@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import { logoutEmailAuth, readEmailAuthSession, type EmailAuthUser } from '../auth/email-auth';
+import {
+  logoutEmailAuth,
+  readEmailAuthSession,
+  reloadAfterEmailIdentityChange,
+  type EmailAuthUser,
+} from '../auth/email-auth';
 import { notifyWorkspaceContextRefresh } from '../collab/useWorkspaceContext';
 import { AMR_LOGIN_STATUS_EVENT, notifyAmrLoginStatusChanged } from './amrLoginPolling';
 import { resetCloudSignInTipDismissal } from './CloudSignInTip';
@@ -51,6 +56,8 @@ export function EmailAccountTip() {
     resetCloudSignInTipDismissal();
     notifyAmrLoginStatusChanged();
     notifyWorkspaceContextRefresh();
+    // The signed-out browser must not keep showing this user's projects.
+    reloadAfterEmailIdentityChange();
   }
 
   const email = user?.email ?? '';

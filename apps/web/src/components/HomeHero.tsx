@@ -248,6 +248,12 @@ interface Props {
   onPickLocalCodeDir?: () => Promise<string | null> | string | null | void;
   onSelectRecentWorkingDir?: (dir: string) => void;
   onClearWorkingDir?: () => void;
+  /**
+   * Replaces the working-directory picker in the row under the composer
+   * (email sign-in: the project picker, since a folder dialog would open on
+   * the server). Attached workspace items then all show as chips beside it.
+   */
+  workdirSlot?: ReactNode;
   onExamplePromptStatusChange?: (info: ExamplePromptInfo | null) => void;
   // "…or start a blank project" — creates an empty project directly (no dialog,
   // no design system / template / prompt) and enters it. Omit to hide the link.
@@ -429,6 +435,7 @@ export const HomeHero = forwardRef<HomeHeroHandle, Props>(function HomeHero(
     onPickLocalCodeDir,
     onSelectRecentWorkingDir,
     onClearWorkingDir,
+    workdirSlot,
     onExamplePromptStatusChange,
     onStartBlankProject,
     executionSwitcher,
@@ -2448,7 +2455,7 @@ export const HomeHero = forwardRef<HomeHeroHandle, Props>(function HomeHero(
           and the design system sits beside the type pill (per product:
           绿色 pill 后面跟设计系统 icon). */}
       <div className="home-hero__workdir-row">
-        {onPickWorkingDir ? (
+        {workdirSlot ? workdirSlot : onPickWorkingDir ? (
           <WorkingDirPicker
             className="home-hero__working-dir-picker"
             /* Docked at the foot of the community view, a downward panel opens
@@ -2513,7 +2520,7 @@ export const HomeHero = forwardRef<HomeHeroHandle, Props>(function HomeHero(
         {/* Only the OVERFLOW: with several projects referenced at once the
             trigger can name one, so the rest ride beside it rather than
             disappearing. A single pick — the normal case — leaves this empty. */}
-        {workdirOverflowItems.map((item) => (
+        {(workdirSlot ? contextWorkspaceItems : workdirOverflowItems).map((item) => (
           <ContextChipHoverCard
             key={`ctx-workspace-${item.id}`}
             className="home-hero__active-chip home-hero__active-chip--context"

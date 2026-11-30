@@ -16,6 +16,8 @@ export interface EmailAuthUser {
   id: string;
   email: string;
   createdAt?: number;
+  /** The user's own directory on the server; each new project gets a subdirectory. */
+  workspaceDir?: string;
 }
 
 export interface EmailAuthSessionRead {
@@ -113,6 +115,30 @@ export async function verifyEmailLoginCode(email: string, code: string): Promise
   } catch {
     return { ok: false, error: 'network' };
   }
+}
+
+// Signing in or out changes which projects this browser may see (each
+// signed-in user only sees their own), and project lists, open projects and
+// conversations are cached all over the app. Reloading is the one way to
+// re-scope all of it at once.
+let emailIdentityReload: () => void = () => {
+  window.location.reload();
+};
+
+export function setEmailIdentityReloadForTests(reload: () => void): void {
+  emailIdentityReload = reload;
+}
+
+/** Reload the page shortly after the signed-in email identity changed. */
+export function reloadAfterEmailIdentityChange(delayMs = 150): void {
+  if (typeof window === 'undefined') return;
+  window.setTimeout(() => {
+    try {
+      emailIdentityReload();
+    } catch {
+      /* nothing else to do */
+    }
+  }, delayMs);
 }
 
 export async function logoutEmailAuth(): Promise<boolean> {

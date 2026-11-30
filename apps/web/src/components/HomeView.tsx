@@ -99,6 +99,9 @@ import {
   requiredInputsAreUserFillable,
 } from '../utils/pluginRequiredInputs';
 import { HomeHero, type ExamplePromptInfo, type HomeHeroHandle } from './HomeHero';
+import { UserProjectPicker } from './UserProjectPicker';
+import { sendHomePromptToProject } from './home-send-to-project';
+import { useEmailAuthUser } from '../auth/use-email-auth-user';
 import { findChip, HOME_HERO_CHIPS, type HomeHeroChip } from './home-hero/chips';
 import {
   legacyPrototypeSceneForChipId,
@@ -662,6 +665,17 @@ export function HomeView({
     if (ownsComposerDraft) clearHomeComposerAttachments();
   }, [ownsComposerDraft]);
   const [workingDir, setWorkingDir] = useState<string | null>(null);
+  // Email sign-in: every project has its own directory on the server, so the
+  // row under the composer picks a project instead of a local folder. Null
+  // (the default) creates a new project with a new directory; an existing
+  // project gets the prompt in a new conversation, run in its directory.
+  const emailUser = useEmailAuthUser();
+  const [targetProjectId, setTargetProjectId] = useState<string | null>(null);
+  const targetProject = emailUser && targetProjectId
+    ? projects.find((project) => project.id === targetProjectId) ?? null
+    : null;
+  const targetProjectRef = useRef(targetProject);
+  targetProjectRef.current = targetProject;
   // Token paired with `workingDir` when picked through the desktop host's
   // native dialog. Spent on the post-creation working-dir POST so the
   // daemon's desktop-auth gate accepts the path. Null for web picks.
@@ -2854,6 +2868,31 @@ export function HomeView({
     // a second click could otherwise re-enter.
     setSending(true);
     try {
+      const sendTarget = targetProjectRef.current;
+      if (sendTarget) {
+        const sent = await sendHomePromptToProject({
+          projectId: sendTarget.id,
+          prompt: trimmed,
+          files: stagedFiles,
+          sessionMode,
+          runContext: contextWorkspaceItems.length > 0
+            ? { workspaceItems: contextWorkspaceItems }
+            : null,
+        });
+        if (!sent.ok) {
+          setError(t('home.createFailed'));
+          return;
+        }
+        if (ownsComposerDraft) clearHomeComposerDraft();
+        clearHomeComposerAttachments();
+        setStagedFiles([]);
+        setPrompt('');
+        setSelectedPluginContexts([]);
+        setSelectedMcpContexts([]);
+        setSelectedConnectorContexts([]);
+        setContextWorkspaceItems([]);
+        return;
+      }
       const defaultInputs = { prompt: trimmed };
       // The persistent picker is the single source of truth for the new project's
       // design system, so every product kind (not just prototype/deck) carries
@@ -3237,6 +3276,16 @@ export function HomeView({
         workingDir={workingDir}
         recentDirs={recentDirs}
         onPickWorkingDir={handlePickWorkingDir}
+        workdirSlot={emailUser ? (
+          <UserProjectPicker
+            className="home-hero__working-dir-picker"
+            placement={variant === 'page' ? 'down' : 'up'}
+            projects={projects}
+            selectedProjectId={targetProject?.id ?? null}
+            onSelect={setTargetProjectId}
+            workspaceDir={emailUser.workspaceDir ?? null}
+          />
+        ) : undefined}
         onPickLocalCodeDir={handlePickLocalCodeDir}
         onSelectRecentWorkingDir={(dir) => {
           setWorkingDir(dir);

@@ -57,15 +57,32 @@ function sessionCookie(req: Request, value: string, maxAgeSeconds: number): stri
   ].join('; ');
 }
 
-function publicUser(user: EmailAuthUser) {
-  return { id: user.id, email: user.email, createdAt: user.createdAt };
+export interface EmailAuthRouteOptions {
+  /** Runs after a successful sign-in / sign-up (e.g. to create the user's directory). */
+  onSignedIn?: (user: EmailAuthUser, info: { isNewUser: boolean }) => void | Promise<void>;
+  /** Extra fields for the signed-in user in session / verify responses. */
+  describeUser?: (user: EmailAuthUser) => Record<string, unknown>;
+}
+
+function publicUser(user: EmailAuthUser, options: EmailAuthRouteOptions = {}) {
+  let extra: Record<string, unknown> = {};
+  try {
+    extra = options.describeUser?.(user) ?? {};
+  } catch {
+    extra = {};
+  }
+  return { ...extra, id: user.id, email: user.email, createdAt: user.createdAt };
 }
 
 function noStore(res: Response) {
   res.setHeader('Cache-Control', 'no-store');
 }
 
-export function registerEmailAuthRoutes(app: Express, service: EmailAuthService): void {
+export function registerEmailAuthRoutes(
+  app: Express,
+  service: EmailAuthService,
+  options: EmailAuthRouteOptions = {},
+): void {
   app.get('/api/auth/email/config', (_req, res) => {
     noStore(res);
     res.json({ enabled: service.isConfigured() });
@@ -89,7 +106,7 @@ export function registerEmailAuthRoutes(app: Express, service: EmailAuthService)
     res.status(status).json(result);
   });
 
-  app.post('/api/auth/email/verify', (req, res) => {
+  app.post('/api/auth/email/verify', async (req, res) => {
     noStore(res);
     const result = service.verifyCode(req.body?.email, req.body?.code);
     if (!result.ok) {
@@ -102,7 +119,14 @@ export function registerEmailAuthRoutes(app: Express, service: EmailAuthService)
       'Set-Cookie',
       sessionCookie(req, result.sessionToken, Math.floor(EMAIL_AUTH_SESSION_TTL_MS / 1000)),
     );
-    res.json({ ok: true, user: publicUser(result.user), isNewUser: result.isNewUser });
+    try {
+      await options.onSignedIn?.(result.user, { isNewUser: result.isNewUser });
+    } catch (error) {
+      console.warn('[email-auth] post sign-in hook failed', {
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
+    res.json({ ok: true, user: publicUser(result.user, options), isNewUser: result.isNewUser });
   });
 
   app.get('/api/auth/session', (req, res) => {
@@ -110,7 +134,7 @@ export function registerEmailAuthRoutes(app: Express, service: EmailAuthService)
     const token = readCookie(req, EMAIL_AUTH_SESSION_COOKIE);
     const user = service.getSessionUser(token);
     if (!user && token) res.setHeader('Set-Cookie', sessionCookie(req, '', 0));
-    res.json({ user: user ? publicUser(user) : null, emailLoginEnabled: service.isConfigured() });
+    res.json({ user: user ? publicUser(user, options) : null, emailLoginEnabled: service.isConfigured() });
   });
 
   app.post('/api/auth/logout', (req, res) => {

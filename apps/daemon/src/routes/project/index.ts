@@ -1,4 +1,5 @@
 import { withCommentFileDeletion, type CommentFileDeletion } from '../../collab/comment-file-deletion.js';
+import { USER_WORKSPACE_IMPORTED_FROM, type UserWorkspaces } from '../../email-auth/user-workspaces.js';
 import { injectMotionSourcePlayer, isMotionVideoComposition, markMotionHostedPreview, MOTION_PREVIEW_OUTPUT_HEADER } from '@open-design/contracts/runtime/motion-source-player';
 import { createHash, randomUUID } from 'node:crypto';
 import { trackedCommentFilePaths } from '../../collab/local-comment-files.js';
@@ -351,6 +352,11 @@ export interface RegisterProjectRoutesDeps extends RouteDeps<'db' | 'design' | '
    * the `OD_PROJECT_CREATE_PREPARATION_TIMEOUT_MS` env seam may shorten it.
    */
   projectCreatePreparationTimeoutMs?: number;
+  /**
+   * Email sign-in: per-user project lists and the directory a signed-in
+   * user's new project is created in (see email-auth/user-workspaces.ts).
+   */
+  userWorkspaces?: Pick<UserWorkspaces, 'identify' | 'filterVisibleProjects' | 'allocateProjectDirForRequest'>;
   pluginScope?: {
     loadRegistry: (options: {
       workspaceId?: string | null;
@@ -3358,7 +3364,7 @@ export function registerProjectRoutes(app: Express, ctx: RegisterProjectRoutesDe
     }
   });
 
-  app.get('/api/projects', async (_req, res) => {
+  app.get('/api/projects', async (req, res) => {
     try {
       const locations = await configuredProjectLocations();
       const latestRunStatuses = listLatestProjectRunStatuses(db);
@@ -3392,8 +3398,14 @@ export function registerProjectRoutes(app: Express, ctx: RegisterProjectRoutesDe
       // lookup needed (a `listWorkspaceProjectBindings` scan here would only
       // ever resolve to misses).
       /** @type {import('@open-design/contracts').ProjectsResponse} */
+      const unboundProjects = listUnboundProjects(db);
+      // Email sign-in: a signed-in user lists only their own projects; anyone
+      // else lists the unowned ones.
+      const visibleProjects = ctx.userWorkspaces
+        ? ctx.userWorkspaces.filterVisibleProjects(ctx.userWorkspaces.identify(req), unboundProjects)
+        : unboundProjects;
       const body = {
-        projects: listUnboundProjects(db)
+        projects: visibleProjects
           .filter((project: any) => projectVisibleForLocations(project, locations))
           .map((project: any) => ({
             ...project,
@@ -4129,6 +4141,29 @@ export function registerProjectRoutes(app: Express, ctx: RegisterProjectRoutesDe
         }
         externalProjectDir = await createLocationProjectDir(location, id);
       }
+      // Email sign-in: a signed-in user's project gets its own directory under
+      // their user workspace, and the agent works in it.
+      let externalProjectOrigin: 'project-location' | 'user-workspace' | null =
+        externalProjectDir ? 'project-location' : null;
+      if (!externalProjectDir && ctx.userWorkspaces?.identify(req).kind === 'user') {
+        if (getProject(db, id)) {
+          return sendApiError(res, 400, 'BAD_REQUEST', 'project id already exists');
+        }
+        const userProjectDir = await ctx.userWorkspaces.allocateProjectDirForRequest(req, id);
+        if (userProjectDir) {
+          externalProjectDir = userProjectDir;
+          externalProjectOrigin = 'user-workspace';
+        }
+      }
+      const externalProjectMetadata: Record<string, any> | null = !externalProjectDir
+        ? null
+        : externalProjectOrigin === 'user-workspace'
+          ? { baseDir: externalProjectDir, importedFrom: USER_WORKSPACE_IMPORTED_FROM }
+          : {
+              baseDir: externalProjectDir,
+              importedFrom: 'project-location',
+              projectLocationId: selectedLocationId,
+            };
       // Website Clone projects that already carry the target URL explicitly
       // skip the project-opening discovery brief: the URL *is* the brief —
       // the user asked for a reproduction, not a requirements interview, and
@@ -4161,7 +4196,7 @@ export function registerProjectRoutes(app: Express, ctx: RegisterProjectRoutesDe
             )),
           )
         : null;
-      const baseProjectMetadata =
+      const baseProjectMetadata: Record<string, any> | null =
         clientMetadata
           ? {
               ...clientMetadata,
@@ -4169,13 +4204,7 @@ export function registerProjectRoutes(app: Express, ctx: RegisterProjectRoutesDe
               ...(skipDiscoveryBrief === true || webCloneUrlSkipsDiscovery
                 ? { skipDiscoveryBrief: true }
                 : {}),
-              ...(externalProjectDir
-                ? {
-                    baseDir: externalProjectDir,
-                    importedFrom: 'project-location',
-                    projectLocationId: selectedLocationId,
-                  }
-                : {}),
+              ...(externalProjectMetadata ?? {}),
               ...(Array.isArray(clientMetadata.linkedDirs)
                 ? (() => {
                     const v = validateLinkedDirs(clientMetadata.linkedDirs);
@@ -4187,20 +4216,12 @@ export function registerProjectRoutes(app: Express, ctx: RegisterProjectRoutesDe
             ? {
                 skipDiscoveryBrief: true,
                 ...(hasLocalCatalogScopes ? { localCatalogScopes } : {}),
-                ...(externalProjectDir
-                  ? {
-                      baseDir: externalProjectDir,
-                      importedFrom: 'project-location',
-                      projectLocationId: selectedLocationId,
-                    }
-                  : {}),
+                ...(externalProjectMetadata ?? {}),
               }
-            : externalProjectDir
+            : externalProjectMetadata
               ? {
                   kind: 'prototype',
-                  baseDir: externalProjectDir,
-                  importedFrom: 'project-location',
-                  projectLocationId: selectedLocationId,
+                  ...externalProjectMetadata,
                 }
               : hasLocalCatalogScopes
                 ? {
@@ -4368,7 +4389,7 @@ export function registerProjectRoutes(app: Express, ctx: RegisterProjectRoutesDe
         failure: ResolveSnapshotError | null;
       } = { snapshot: null, failure: null };
       try {
-        if (externalProjectDir) {
+        if (externalProjectDir && externalProjectOrigin === 'project-location') {
           await writeProjectManifest(externalProjectDir, {
             schemaVersion: 1,
             id,
@@ -5447,6 +5468,9 @@ export function registerProjectRoutes(app: Express, ctx: RegisterProjectRoutesDe
               : {}),
             ...(existingMeta.importedFrom === 'project-location'
               ? { importedFrom: 'project-location' }
+              : {}),
+            ...(existingMeta.importedFrom === USER_WORKSPACE_IMPORTED_FROM
+              ? { importedFrom: USER_WORKSPACE_IMPORTED_FROM }
               : {}),
             ...(typeof existingMeta.projectLocationId === 'string'
               ? { projectLocationId: existingMeta.projectLocationId }

@@ -2113,6 +2113,18 @@ export function getProject(db: SqliteDb, id: string) {
   return row ? normalizeProject(row) : null;
 }
 
+type ProjectInsertObserver = (db: SqliteDb, projectId: string, createdAt: number) => void;
+let projectInsertObserver: ProjectInsertObserver | null = null;
+
+/**
+ * Observe every new project row, inside the same transaction as its insert.
+ * The email sign-in uses it to make the signed-in user the owner of projects
+ * created on their requests, whichever route created them.
+ */
+export function setProjectInsertObserver(observer: ProjectInsertObserver | null): void {
+  projectInsertObserver = observer;
+}
+
 export function insertProject(db: SqliteDb, p: DbRow) {
   db.prepare(
     `INSERT INTO projects
@@ -2130,6 +2142,7 @@ export function insertProject(db: SqliteDb, p: DbRow) {
     p.createdAt,
     p.updatedAt,
   );
+  projectInsertObserver?.(db, p.id, p.createdAt);
   return getProject(db, p.id);
 }
 

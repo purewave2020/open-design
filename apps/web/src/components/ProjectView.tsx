@@ -15159,6 +15159,9 @@ export function ProjectView({
           fileSyncBadge={fileSyncBadge}
           projectKind={projectKindFromMetadataToTrackingOrLegacyDefault(currentProject.metadata)}
           rootDirName={(() => {
+            // A signed-in user's project directory is named by its project
+            // id; it reads like any managed project, not an imported folder.
+            if (currentProject.metadata?.importedFrom === 'user-workspace') return undefined;
             const baseDir = currentProject.metadata?.baseDir;
             return typeof baseDir === 'string'
               ? baseDir.split(/[/\\]/).filter(Boolean).pop()

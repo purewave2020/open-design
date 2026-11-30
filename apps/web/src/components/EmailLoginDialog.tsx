@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type
 import { createRoot, type Root } from 'react-dom/client';
 import {
   closeEmailLoginDialog,
+  reloadAfterEmailIdentityChange,
   getEmailLoginDialogState,
   looksLikeEmail,
   requestEmailLoginCode,
@@ -236,6 +237,8 @@ export function EmailLoginDialog() {
     cooldown = null;
     closeEmailLoginDialog('signed-in');
     notifyAmrLoginStatusChanged();
+    // The signed-in user sees only their own projects from here on.
+    reloadAfterEmailIdentityChange();
   }
 
   function onEmailKeyDown(event: KeyboardEvent<HTMLInputElement>) {

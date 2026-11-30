@@ -790,6 +790,7 @@ import {
   getWorkspaceResourceByResourceId,
   insertConversation,
   insertProject,
+  setProjectInsertObserver,
   insertRoutine,
   insertRoutineRun,
   insertScheduledRoutineRun,
@@ -912,6 +913,7 @@ import { setMessageArtifactHtmlVersionIds } from './chat-artifacts/store.js';
 import { registerVelaRoutes } from './routes/vela.js';
 import { registerEmailAuthRoutes } from './routes/email-auth.js';
 import { createEmailAuthService, resolveEmailAuthSmtpConfig } from './email-auth/service.js';
+import { createUserWorkspaces } from './email-auth/user-workspaces.js';
 import { registerFinalizeRoutes, registerImportRoutes, registerProjectExportRoutes } from './import-export-routes.js';
 import { registerHandoffRoutes } from './routes/handoff.js';
 
@@ -3588,6 +3590,22 @@ export async function startServer({
   });
   const db = openDatabase(PROJECT_ROOT, { dataDir: RUNTIME_DATA_DIR });
   daemonHealth?.setStorageProbe(() => readSqlitePageStats({ db, file: db.name }));
+  // Email verification-code sign-in / sign-up (routes registered further
+  // down). Signed-in users get their own projects, each in its own directory
+  // under the user workspaces root; the guard below runs ahead of every route
+  // so no project route can serve another user's project.
+  const emailAuthService = createEmailAuthService({
+    db,
+    resolveSmtpConfig: () => resolveEmailAuthSmtpConfig(process.env, RUNTIME_DATA_DIR),
+  });
+  const userWorkspaces = createUserWorkspaces({
+    db,
+    emailAuth: emailAuthService,
+    dataDir: RUNTIME_DATA_DIR,
+    getProject: (projectId) => getProject(db, projectId),
+  });
+  setProjectInsertObserver((_db, projectId, createdAt) => userWorkspaces.onProjectInserted(projectId, createdAt));
+  app.use(userWorkspaces.middleware());
   const amrTerminalReportOutbox = createAmrTerminalReportOutboxStore(db);
   // P0-24 N10: notices for turns that end while this process runs (never replayed).
   const runNotices = createRunNoticeLog({
@@ -9365,6 +9383,7 @@ export async function startServer({
   });
   registerProjectRoutes(app, {
     db,
+    userWorkspaces,
     publicFileMutations,
     stopPublicFilesBeforeDelete,
     design,
@@ -10007,13 +10026,13 @@ export async function startServer({
 
   // Email verification-code sign-in / sign-up (replaces the vela device-auth
   // entry points in the web UI). SMTP settings: <data dir>/email-auth.env.
-  registerEmailAuthRoutes(
-    app,
-    createEmailAuthService({
-      db,
-      resolveSmtpConfig: () => resolveEmailAuthSmtpConfig(process.env, RUNTIME_DATA_DIR),
-    }),
-  );
+  registerEmailAuthRoutes(app, emailAuthService, {
+    // A new account gets its user directory right away.
+    onSignedIn: async (user) => {
+      await userWorkspaces.ensureUserDir(user);
+    },
+    describeUser: (user) => ({ workspaceDir: userWorkspaces.userDir(user) }),
+  });
 
   const velaRoutesLifecycle = registerVelaRoutes(app, {
     paths: { RUNTIME_DATA_DIR },
