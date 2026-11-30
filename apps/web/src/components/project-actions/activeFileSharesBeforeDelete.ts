@@ -1,9 +1,11 @@
 import type { WorkspaceCollabContext } from '@open-design/contracts';
 import { currentWorkspaceAccountGeneration, workspaceProjectHeaders } from '../../collab/workspace-identity';
 import { isProjectShareHistory } from '../share/useProjectShareHistory';
+import { NO_WORKSPACE_ACTIVE_SHARE_COUNT } from './noWorkspaceShares';
 
 /** Read only the exact HTML files targeted by a destructive file operation.
- * Unknown/unauthorized responses must never be presented as zero active links. */
+ * Unknown/unauthorized responses must never be presented as zero active links;
+ * without a workspace identity there are none to read (see noWorkspaceShares). */
 export async function activeFileSharesBeforeDelete(
   projectId: string,
   filePaths: readonly string[],
@@ -11,7 +13,7 @@ export async function activeFileSharesBeforeDelete(
 ): Promise<number | null> {
   const htmlPaths = new Set(filePaths.filter(path => /\.html?$/i.test(path)));
   if (htmlPaths.size === 0) return null;
-  if (!context) throw new Error('workspace identity unavailable for shared HTML deletion');
+  if (!context) return NO_WORKSPACE_ACTIVE_SHARE_COUNT;
   const generation = currentWorkspaceAccountGeneration();
   const response = await fetch(`/api/projects/${encodeURIComponent(projectId)}/share-state`, {
     cache: 'no-store', headers: workspaceProjectHeaders(context),

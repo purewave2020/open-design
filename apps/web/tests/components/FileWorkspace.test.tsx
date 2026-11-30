@@ -435,7 +435,7 @@ it('S14 batch deletion warns only for active links attached to selected HTML fil
   expect(request.mock.calls.filter(([url]) => String(url).endsWith('/share-state'))).toHaveLength(1);
 });
 
-it('S14 HTML deletion without workspace identity does not guess that the file has no active links', async () => {
+it('S14 HTML deletion without workspace identity asks without a share warning: there are no links to read', async () => {
   const request = vi.fn(async (_url: RequestInfo | URL) => new Response('', { status: 200 }));
   const confirmDelete = vi.fn(() => true);
   const alertFailure = vi.fn();
@@ -449,8 +449,9 @@ it('S14 HTML deletion without workspace identity does not guess that the file ha
   />);
   fireEvent.click(screen.getByTestId('design-file-menu-index.html'));
   fireEvent.click(screen.getByTestId('design-file-delete-index.html'));
-  await waitFor(() => expect(alertFailure).toHaveBeenCalled());
-  expect(confirmDelete).not.toHaveBeenCalled();
+  await waitFor(() => expect(confirmDelete).toHaveBeenCalledTimes(1));
+  expect(confirmDelete).toHaveBeenCalledWith(expect.not.stringContaining('being shared'));
+  expect(alertFailure).not.toHaveBeenCalled();
   expect(request.mock.calls.filter(([url]) => String(url).endsWith('/share-state'))).toHaveLength(0);
 });
 it('S14 unavailable share-state blocks HTML deletion rather than silently claiming no active links', async () => {
@@ -3381,35 +3382,45 @@ describe('FileWorkspace launcher tab creation', () => {
     await waitFor(() => expect(onDeleteDesignSystemProject).toHaveBeenCalledWith('project-1'));
   });
 
-  it.each(['missing workspace identity', 'share-state HTTP failure'])(
-    'S14 design-system delete blocks unknown active-share count: %s', async (failure) => {
-      const onDeleteDesignSystemProject = vi.fn(async () => true);
-      const request = vi.fn(async (_url: RequestInfo | URL) => new Response('', { status: 503 }));
-      vi.stubGlobal('fetch', request);
-      vi.stubGlobal('confirm', vi.fn(() => true));
-      const panel = (
-        <FileWorkspace
-          projectId="project-1" projectKind="prototype" files={[workspaceFile('kit.html')]}
-          liveArtifacts={[]} onRefreshFiles={vi.fn()} isDeck={false}
-          tabsState={{ tabs: [], active: '__design_system__' }} onTabsStateChange={vi.fn()}
-          designSystemProject={{ id: 'neutral-modern', title: 'Neutral Modern', category: 'Starter', source: 'bundled', updatedAt: 1 } as never}
-          designSystemEditable onDeleteDesignSystemProject={onDeleteDesignSystemProject}
-        />
-      );
-      render(failure === 'missing workspace identity' ? panel
-        : <CollabProvider value={collabValue(teamContext('workspace-a', 'member-a'))}>{panel}</CollabProvider>);
-      fireEvent.click(await screen.findByRole('button', { name: 'More actions' }));
-      fireEvent.click(screen.getByRole('menuitem', { name: 'Delete Neutral Modern' }));
-      const dialog = await screen.findByTestId('project-delete-confirm-dialog');
-      await waitFor(() => expect(within(dialog).getByTestId('project-delete-confirm-accept').hasAttribute('disabled')).toBe(true));
-      expect(onDeleteDesignSystemProject).not.toHaveBeenCalled();
-      if (failure === 'missing workspace identity') {
-        expect(request.mock.calls.some(([url]) => String(url).endsWith('/share-state'))).toBe(false);
-      } else {
-        await waitFor(() => expect(request.mock.calls.some(([url]) => String(url).endsWith('/share-state'))).toBe(true));
-      }
-    },
+  const designSystemPanel = (onDeleteDesignSystemProject: () => Promise<boolean>) => (
+    <FileWorkspace
+      projectId="project-1" projectKind="prototype" files={[workspaceFile('kit.html')]}
+      liveArtifacts={[]} onRefreshFiles={vi.fn()} isDeck={false}
+      tabsState={{ tabs: [], active: '__design_system__' }} onTabsStateChange={vi.fn()}
+      designSystemProject={{ id: 'neutral-modern', title: 'Neutral Modern', category: 'Starter', source: 'bundled', updatedAt: 1 } as never}
+      designSystemEditable onDeleteDesignSystemProject={onDeleteDesignSystemProject}
+    />
   );
+
+  it('S14 design-system delete blocks unknown active-share count: share-state HTTP failure', async () => {
+    const onDeleteDesignSystemProject = vi.fn(async () => true);
+    const request = vi.fn(async (_url: RequestInfo | URL) => new Response('', { status: 503 }));
+    vi.stubGlobal('fetch', request);
+    vi.stubGlobal('confirm', vi.fn(() => true));
+    render(<CollabProvider value={collabValue(teamContext('workspace-a', 'member-a'))}>{designSystemPanel(onDeleteDesignSystemProject)}</CollabProvider>);
+    fireEvent.click(await screen.findByRole('button', { name: 'More actions' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Delete Neutral Modern' }));
+    const dialog = await screen.findByTestId('project-delete-confirm-dialog');
+    await waitFor(() => expect(within(dialog).getByTestId('project-delete-confirm-accept').hasAttribute('disabled')).toBe(true));
+    expect(onDeleteDesignSystemProject).not.toHaveBeenCalled();
+    await waitFor(() => expect(request.mock.calls.some(([url]) => String(url).endsWith('/share-state'))).toBe(true));
+  });
+
+  it('S14 design-system delete without workspace identity goes ahead: there are no links to read', async () => {
+    const onDeleteDesignSystemProject = vi.fn(async () => true);
+    const request = vi.fn(async (_url: RequestInfo | URL) => new Response('', { status: 503 }));
+    vi.stubGlobal('fetch', request);
+    vi.stubGlobal('confirm', vi.fn(() => true));
+    render(designSystemPanel(onDeleteDesignSystemProject));
+    fireEvent.click(await screen.findByRole('button', { name: 'More actions' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Delete Neutral Modern' }));
+    const dialog = await screen.findByTestId('project-delete-confirm-dialog');
+    const accept = within(dialog).getByTestId('project-delete-confirm-accept');
+    expect(accept.hasAttribute('disabled')).toBe(false);
+    fireEvent.click(accept);
+    await waitFor(() => expect(onDeleteDesignSystemProject).toHaveBeenCalledTimes(1));
+    expect(request.mock.calls.some(([url]) => String(url).endsWith('/share-state'))).toBe(false);
+  });
 
   it('focuses the design-system workspace tab without adding it to file tabs', async () => {
     const onTabsStateChange = vi.fn();

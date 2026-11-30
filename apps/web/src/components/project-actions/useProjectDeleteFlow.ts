@@ -11,6 +11,7 @@ import {
 import type { Project } from '../../types';
 import { useProjectShareHistoryState } from '../share/useProjectShareHistory';
 import { currentWorkspaceAccountGeneration } from '../../collab/workspace-identity';
+import { NO_WORKSPACE_ACTIVE_SHARE_COUNT } from './noWorkspaceShares';
 
 /** Return `false` (or reject) when the daemon refused or the request failed;
  *  anything else means the project is gone. */
@@ -40,8 +41,12 @@ export function useProjectDeleteFlow(input: {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const accountGeneration = currentWorkspaceAccountGeneration();
   const { history, status } = useProjectShareHistoryState(target && workspaceContext ? target.id : undefined, workspaceContext, 'delete-confirmation');
-  const shareReadStatus = target && !workspaceContext ? 'error' : status;
-  const activeShareCount = history ? history.publications.filter(publication => publication.status === 'active').length : null;
+  // No workspace identity: no public links to read (see noWorkspaceShares).
+  const withoutWorkspace = !!target && !workspaceContext;
+  const shareReadStatus = withoutWorkspace ? 'ready' : status;
+  const activeShareCount = withoutWorkspace
+    ? NO_WORKSPACE_ACTIVE_SHARE_COUNT
+    : history ? history.publications.filter(publication => publication.status === 'active').length : null;
 
   const request = useCallback((project: Project) => {
     setFailed(false);

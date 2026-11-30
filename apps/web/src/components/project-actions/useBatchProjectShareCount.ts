@@ -7,6 +7,7 @@ import {
 } from '../../collab/workspace-identity';
 import { AMR_LOGIN_STATUS_EVENT } from '../amrLoginPolling';
 import { isProjectShareHistory } from '../share/useProjectShareHistory';
+import { NO_WORKSPACE_ACTIVE_SHARE_COUNT } from './noWorkspaceShares';
 
 type BatchRead = { scope: string; count: number | null; failed: boolean };
 
@@ -14,8 +15,9 @@ type BatchRead = { scope: string; count: number | null; failed: boolean };
  * A batch confirmation cannot claim zero shared links until every selected
  * project's authoritative history has been read for the same account. A failed
  * read keeps the destructive confirmation locked; closing/reopening retries.
- * Without a workspace identity no count is known (as for single-card delete);
- * the daemon still owns the final stop-before-delete authorization.
+ * Without a workspace identity there are no links to read, so the count is
+ * NO_WORKSPACE_ACTIVE_SHARE_COUNT (see noWorkspaceShares); the daemon still
+ * owns the final stop-before-delete authorization.
  */
 export function useBatchProjectShareCount(
   ids: readonly string[],
@@ -64,6 +66,9 @@ export function useBatchProjectShareCount(
     };
   }, [scope, context, generation]);
   const needsRead = ids.length > 0;
+  if (needsRead && !context) {
+    return { count: NO_WORKSPACE_ACTIVE_SHARE_COUNT, pending: false, failed: false, generation };
+  }
   const current = result?.scope === scope ? result : null;
   return {
     count: current?.count ?? null,

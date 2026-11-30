@@ -138,6 +138,7 @@ import { projectIsSharedWithWorkspace } from '../collab/project-shared-status';
 import { FileSyncBadge, type FileSyncBadgeState } from '../collab/FileSyncBadge';
 import { Toast } from './Toast';
 import { activeFileSharesBeforeDelete } from './project-actions/activeFileSharesBeforeDelete';
+import { NO_WORKSPACE_ACTIVE_SHARE_COUNT } from './project-actions/noWorkspaceShares';
 import { ProjectDeleteConfirmDialog } from './project-actions/ProjectDeleteConfirmDialog';
 import { useProjectShareHistoryState } from './share/useProjectShareHistory';
 import { TabLauncherMenu } from './workspace/TabLauncherMenu';
@@ -4917,10 +4918,13 @@ function DesignSystemProjectPanel({
     deleteRequest && workspaceContext ? deleteRequest.projectId : undefined,
     workspaceContext, 'delete-confirmation',
   );
-  const deleteShareStatus = deleteRequest && (!workspaceContext || deleteRequest.projectId !== projectId
-    || deleteRequest.generation !== currentWorkspaceAccountGeneration()) ? 'error' : deleteHistoryStatus;
-  const deleteActiveShareCount = deleteShareHistory
-    ? deleteShareHistory.publications.filter(publication => publication.status === 'active').length : null;
+  // No workspace identity: no public links to read (see noWorkspaceShares).
+  const deleteWithoutWorkspace = !!deleteRequest && !workspaceContext;
+  const deleteShareStatus = deleteRequest && (deleteRequest.projectId !== projectId
+    || deleteRequest.generation !== currentWorkspaceAccountGeneration()) ? 'error'
+    : deleteWithoutWorkspace ? 'ready' : deleteHistoryStatus;
+  const deleteActiveShareCount = deleteWithoutWorkspace ? NO_WORKSPACE_ACTIVE_SHARE_COUNT
+    : deleteShareHistory ? deleteShareHistory.publications.filter(publication => publication.status === 'active').length : null;
   // Transient feedback for kit edits (upload / refresh / reset / delete) so an
   // action that previously fired-and-forgot now reports success or failure.
   const [kitToast, setKitToast] = useState<{ message: string; tone: DesignKitActionFeedbackTone } | null>(null);
