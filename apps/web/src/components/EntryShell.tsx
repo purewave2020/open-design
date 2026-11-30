@@ -109,6 +109,8 @@ import {
   RailAccountRecoveryTip,
   RailAccountSyncTip,
 } from './CloudSignInTip';
+import { EmailAccountTip } from './EmailAccountTip';
+import { isEmailLoginMode } from '../auth/email-auth';
 import {
   resolveEntryRailAccountFooterState,
   requiresAmrReauthentication,
@@ -729,6 +731,7 @@ export function EntryShell({
     workspaceContextState,
     amrLoggedIn,
     amrSessionState,
+    isEmailLoginMode(),
   );
   const railWorkspaceContext = accountFooterState === 'sign-in'
     ? null
@@ -757,6 +760,8 @@ export function EntryShell({
     accountFooterNotice = <RailAccountRecoveryTip />;
   } else if (accountFooterState === 'sign-in') {
     accountFooterNotice = <CloudSignInTip />;
+  } else if (accountFooterState === 'email-account') {
+    accountFooterNotice = <EmailAccountTip />;
   }
   const workspaceContextRef = useRef(workspaceContext);
   workspaceContextRef.current = workspaceContext;

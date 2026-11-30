@@ -1,7 +1,7 @@
 import type { WorkspaceContextState } from '../collab/useWorkspaceContext';
 import { planUnlimitedTier } from '../runtime/amr-unlimited-models';
 
-export type EntryRailAccountFooterState = 'hidden' | 'syncing' | 'recovering' | 'sign-in';
+export type EntryRailAccountFooterState = 'hidden' | 'syncing' | 'recovering' | 'sign-in' | 'email-account';
 
 /** Keep the compact wallet badge quiet at zero on paid plans. Actual quota
  * and wallet are shown separately in the billing panel; this is not admission. */
@@ -38,10 +38,15 @@ export function resolveEntryRailAccountFooterState(
   workspaceState: WorkspaceContextState,
   amrLoggedIn: boolean | null | undefined,
   amrSessionState?: import('@open-design/contracts').AmrSessionState,
+  /** Email verification-code sign-in is the active account backend. */
+  emailLoginMode = false,
 ): EntryRailAccountFooterState {
   if (requiresAmrReauthentication(amrSessionState, workspaceState.failure)) return 'sign-in';
   if (workspaceState.context) return 'hidden';
   if (workspaceState.loading) return 'syncing';
+  // An email account has no cloud workspace identity to show, so the rail
+  // shows the email account row (with sign-out) in its place.
+  if (emailLoginMode && amrLoggedIn === true) return 'email-account';
   if (
     workspaceState.failure === 'unavailable'
     && amrLoggedIn !== false

@@ -910,6 +910,8 @@ import { chatArtifactCaptureResultProps } from './chat-artifacts/telemetry.js';
 import { freezeAndRenderChatArtifactCovers } from './chat-artifacts/cover.js';
 import { setMessageArtifactHtmlVersionIds } from './chat-artifacts/store.js';
 import { registerVelaRoutes } from './routes/vela.js';
+import { registerEmailAuthRoutes } from './routes/email-auth.js';
+import { createEmailAuthService, resolveEmailAuthSmtpConfig } from './email-auth/service.js';
 import { registerFinalizeRoutes, registerImportRoutes, registerProjectExportRoutes } from './import-export-routes.js';
 import { registerHandoffRoutes } from './routes/handoff.js';
 
@@ -10002,6 +10004,16 @@ export async function startServer({
     authorizeProjectRequest,
     authorizeProjectToolRequest,
   });
+
+  // Email verification-code sign-in / sign-up (replaces the vela device-auth
+  // entry points in the web UI). SMTP settings: <data dir>/email-auth.env.
+  registerEmailAuthRoutes(
+    app,
+    createEmailAuthService({
+      db,
+      resolveSmtpConfig: () => resolveEmailAuthSmtpConfig(process.env, RUNTIME_DATA_DIR),
+    }),
+  );
 
   const velaRoutesLifecycle = registerVelaRoutes(app, {
     paths: { RUNTIME_DATA_DIR },

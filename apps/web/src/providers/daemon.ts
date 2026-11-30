@@ -1,3 +1,12 @@
+import {
+  closeEmailLoginDialog,
+  getEmailLoginDialogState,
+  isEmailLoginActive,
+  isEmailLoginMode,
+  logoutEmailAuth,
+  openEmailLoginDialog,
+  readEmailLoginStatus,
+} from '../auth/email-auth';
 import type { AmrLogoutRequest, AmrLogoutResponse } from "@open-design/contracts";
 import type { RunSubmission, UserSubmissionReceipt } from "@open-design/contracts";
 /**
@@ -1395,9 +1404,28 @@ export function readVelaLoginStatus(
   return coalescedGet(
     `vela-login-status:${accountGeneration}:${url}`,
     async (): Promise<VelaLoginStatusRead> => {
-      const resp = await fetch(url, { cache: 'no-store' });
-      const body = await resp.json().catch(() => null);
-      return { ok: resp.ok, httpStatus: resp.status, body };
+      // Email verification-code sign-in (auth/email-auth.ts) replaces the
+      // vela device-auth account whenever the daemon has a mailbox configured.
+      // Known email mode reads only the email session; known vela mode only
+      // the vela status (`readEmailLoginStatus` answers null at once); while
+      // the mode is still unknown both go out together so the first read of
+      // a page costs no extra round trip.
+      const emailRead = readEmailLoginStatus();
+      if (isEmailLoginMode()) {
+        const emailStatus = await emailRead;
+        if (emailStatus) return emailStatus;
+      }
+      const velaRead = (async (): Promise<VelaLoginStatusRead> => {
+        const resp = await fetch(url, { cache: 'no-store' });
+        const body = await resp.json().catch(() => null);
+        return { ok: resp.ok, httpStatus: resp.status, body };
+      })();
+      const emailStatus = await emailRead;
+      if (emailStatus) {
+        velaRead.catch(() => undefined);
+        return emailStatus;
+      }
+      return velaRead;
     },
     // ttl 0 — join an open request, retain nothing after it settles.
     0,
@@ -1465,6 +1493,12 @@ export async function startVelaLogin(
   odDeviceId?: string | null,
   authAttemptId?: string,
 ): Promise<StartVelaLoginResult> {
+  if (await isEmailLoginActive()) {
+    // Callers keep polling `fetchVelaLoginStatus` exactly as for the vela
+    // browser flow: `loginInFlight` while the dialog is open, signed in once
+    // a code verifies, `loginError: 'login_cancelled'` when it is dismissed.
+    return { ok: true, status: 200, authAttemptId: openEmailLoginDialog(authAttemptId) };
+  }
   try {
     const loginAttribution =
       attribution && odDeviceId ? { ...attribution, odDeviceId } : attribution;
@@ -1513,6 +1547,10 @@ export async function startVelaLogin(
 export async function cancelVelaLogin(
   authAttemptId?: string,
 ): Promise<{ ok: boolean; canceled?: boolean }> {
+  if (getEmailLoginDialogState().open || isEmailLoginMode()) {
+    closeEmailLoginDialog('cancelled');
+    return { ok: true, canceled: true };
+  }
   const hasTarget = authAttemptId !== undefined;
   const canonicalAuthAttemptId = authAttemptId
     && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(authAttemptId)
@@ -1546,6 +1584,10 @@ export async function cancelVelaLogin(
 }
 
 export async function velaLogout(target: AmrLogoutRequest): Promise<Omit<Partial<AmrLogoutResponse>, "ok"> & {ok:boolean;status:number}> {
+  if (await isEmailLoginActive()) {
+    const ok = await logoutEmailAuth();
+    return { ok, status: ok ? 200 : 0 };
+  }
   try {
     const resp = await fetch('/api/integrations/vela/logout', { method: 'POST', headers: {'Content-Type':'application/json'}, body:JSON.stringify(target) });
     const body = await resp.json().catch(()=>null) as AmrLogoutResponse | null;

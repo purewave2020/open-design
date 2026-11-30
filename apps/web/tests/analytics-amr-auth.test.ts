@@ -90,26 +90,28 @@ describe('amr-auth single-flight tracking', () => {
     const authRequestId = beginAmrAuthTracking(null);
     expect(authRequestId).toMatch(/^pending-amr-auth-[a-z0-9]+-[a-z0-9]+$/);
     const canonicalId = '936da01f-9abd-4d9d-80c7-02af85c822a8';
-    const fetchMock = vi.fn()
-      .mockResolvedValueOnce({
-        ok: true,
-        status: 202,
-        json: async () => ({ authAttemptId: canonicalId }),
-      })
-      .mockResolvedValueOnce({
-        ok: true,
-        status: 200,
-        json: async () => ({ canceled: true }),
-      });
+    // URL-keyed: the provider first asks `/api/auth/session` whether email
+    // sign-in replaces vela; with no mailbox configured it falls through.
+    const fetchMock = vi.fn(async (url: string, _init?: RequestInit) => {
+      if (url === '/api/auth/session') {
+        return { ok: true, status: 200, json: async () => ({ user: null, emailLoginEnabled: false }) };
+      }
+      if (url === '/api/integrations/vela/login') {
+        return { ok: true, status: 202, json: async () => ({ authAttemptId: canonicalId }) };
+      }
+      return { ok: true, status: 200, json: async () => ({ canceled: true }) };
+    });
     vi.stubGlobal('fetch', fetchMock);
 
     await startVelaLogin(null, null, authRequestId);
     await cancelVelaLogin(authRequestId);
 
-    expect(JSON.parse(fetchMock.mock.calls[0]?.[1]?.body as string)).toEqual({
+    const bodyFor = (url: string) =>
+      JSON.parse(fetchMock.mock.calls.find(([calledUrl]) => calledUrl === url)?.[1]?.body as string);
+    expect(bodyFor('/api/integrations/vela/login')).toEqual({
       authRequestId,
     });
-    expect(JSON.parse(fetchMock.mock.calls[1]?.[1]?.body as string)).toEqual({
+    expect(bodyFor('/api/integrations/vela/login/cancel')).toEqual({
       authRequestId,
     });
     resolveAmrAuthTracking(() => undefined, 'cancelled', undefined, {

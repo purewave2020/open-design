@@ -1,0 +1,74 @@
+.account {
+  order: 2;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 16px);
+  margin: 0 auto;
+  padding: 8px;
+  border: 1px solid var(--border, #dbdbdb);
+  border-radius: 12px;
+  background: var(--bg-subtle, #fafafa);
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #353535;
+  color: #00ff08;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.identity {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.email {
+  overflow: hidden;
+  color: var(--text-strong, #272a30);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error {
+  color: var(--red, #c4352b);
+  font-size: 11.5px;
+  line-height: 16px;
+}
+
+.signOut {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted, #6b6b6b);
+  cursor: pointer;
+}
+
+.signOut:hover:not(:disabled) {
+  background: var(--bg-elevated, #eeede9);
+  color: var(--text-strong, #111);
+}
+
+.signOut:focus-visible {
+  outline: 2px solid #79956d;
+  outline-offset: 2px;
+}
