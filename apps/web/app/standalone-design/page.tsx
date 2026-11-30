@@ -1,5 +1,5 @@
-import { StandaloneDesignWorkspace } from '../../src/components/StandaloneDesignWorkspace';
+import { StandaloneDesignClientPage } from './client-page';
 
 export default function StandaloneDesignPage() {
-  return <StandaloneDesignWorkspace />;
+  return <StandaloneDesignClientPage />;
 }
