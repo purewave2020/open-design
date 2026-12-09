@@ -2,8 +2,11 @@
 <!--
   OD web-prototype seed.
 
-  Copy this file to <project>/index.html, then fill `<main id="content">` by
-  pasting blocks from `references/layouts.md`. Every class referenced in
+  Split this seed into the front-end project layout (see SKILL.md): the
+  `:root` tokens go to src/styles/tokens.css, the rest of `<style>` to
+  src/styles/base.css, the document and chrome become the index.html app
+  shell, and each block from `references/layouts.md` becomes one module under
+  src/modules/<name>/ mounted into `<main id="content">`. Every class referenced in
   layouts.md is defined here — DO NOT remove unused ones unless you also
   remove their callers, and DO NOT invent new global classes (use inline
   style="…" for one-off tweaks).

@@ -87,7 +87,7 @@ describe('bundled OD Next strategy package identity', () => {
     ]);
     expect(prototype.selectedTaskProfile).toEqual(expect.objectContaining({
       taskType: 'prototype',
-      version: '3.1.10',
+      version: '3.2.0',
       path: './assets/task-profiles/prototype.md',
     }));
     expect(ppt.packageHash).not.toBe(prototype.packageHash);

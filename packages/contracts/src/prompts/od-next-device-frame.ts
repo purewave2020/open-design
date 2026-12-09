@@ -55,6 +55,7 @@ export const OD_NEXT_MANAGED_RESOURCE_FILES: ReadonlyArray<string> = [
   ...Object.values(OD_NEXT_DEVICE_FRAME_FILES),
   OD_NEXT_LAYOUT_PRIMITIVES_FILE,
   'deck-framework.md',
+  'prototype-source-layout.md',
 ];
 
 /** Basename of a task resource when it is one the daemon stages, else null. */
@@ -104,6 +105,11 @@ export function detectOdNextLayoutPrimitives(
     return normalizeCss(delivered) === normalizeCss(shipped) ? 'verbatim' : 'modified';
   }
   if (new RegExp(`<link[^>]+href=["'][^"']*${OD_NEXT_DEVICE_FRAME_ROOT}/${OD_NEXT_LAYOUT_PRIMITIVES_FILE}["']`).test(html)) {
+    return 'linked';
+  }
+  // The prototype source layout copies the primitives into the project's own
+  // stylesheet tree and links them from the app shell.
+  if (/<link[^>]+href=["'](?:\.\/)?src\/styles\/layout\.css["']/.test(html)) {
     return 'linked';
   }
   return 'absent';

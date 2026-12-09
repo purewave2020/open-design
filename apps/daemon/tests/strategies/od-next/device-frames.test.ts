@@ -240,7 +240,11 @@ describe('loadOdNextTaskResourcesForSnapshot', () => {
       'android.html',
       'neutral.html',
       'layout.css',
+      'prototype-source-layout.md',
     ]);
+    const layoutGuide = prototype.find((resource) => resource.path === 'prototype-source-layout.md');
+    expect(layoutGuide?.text).toContain('## Prototype source layout');
+    expect(layoutGuide?.text).toContain('src/modules/');
 
     expect(await loadOdNextTaskResourcesForSnapshot({
       bundledPluginsDir: BUNDLED_PLUGINS_DIR,

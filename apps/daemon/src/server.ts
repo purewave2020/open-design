@@ -11361,6 +11361,7 @@ export async function startServer({
           exampleReference: odNextExampleReference,
           ...(odNextDeviceFrame ? { deviceFrame: odNextDeviceFrame } : {}),
           ...(odNextLayoutPrimitivesCss ? { layoutPrimitivesCss: odNextLayoutPrimitivesCss } : {}),
+          prototypeSourceLayout: odNextStrategyRecipe.taskType === 'prototype',
           designSystemBody,
           designSystemTitle,
           designSystemUsageMd,

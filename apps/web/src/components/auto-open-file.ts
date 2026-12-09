@@ -16,6 +16,8 @@
 //      project file (those will have a slash in `filePath` and reach this
 //      step with zero suffix matches → declined).
 
+import { isPrototypeHtmlFragmentPath } from '@open-design/contracts';
+
 interface CandidateFile {
   readonly name: string;
   readonly path?: string;
@@ -47,8 +49,10 @@ export function decideAutoOpenAfterWrite(
   const moduleFileNames = options.moduleFileNames ?? NO_MODULES;
   // Resolve a positive identification into an open decision, declining files
   // that are modules of a multi-file HTML entry rather than standalone pages.
+  // Prototype module fragments (`src/modules/**.html`, `src/components/**.html`)
+  // are mounted by the app-shell entry and have no standalone preview either.
   const resolve = (fileName: string): { shouldOpen: boolean; fileName: string | null } =>
-    moduleFileNames.has(fileName)
+    moduleFileNames.has(fileName) || isPrototypeHtmlFragmentPath(fileName)
       ? { shouldOpen: false, fileName: null }
       : { shouldOpen: true, fileName };
 
@@ -99,6 +103,9 @@ export function decideAutoOpenAfterWrite(
 
 function isHtmlPreviewFile(file: CandidateFile): boolean {
   const path = file.path ?? file.name;
+  // A prototype module fragment is loaded by its app-shell entry at runtime;
+  // on its own it renders unstyled markup, so it is never a page to open.
+  if (isPrototypeHtmlFragmentPath(path) || isPrototypeHtmlFragmentPath(file.name)) return false;
   return file.kind === 'html' || /\.html?$/i.test(path);
 }
 
@@ -393,6 +400,7 @@ export function decideAgentFocusOpen(
   if (!preTurn || preTurn.has(file.name)) return declined;
 
   if ((input.moduleFileNames ?? NO_MODULES).has(file.name)) return declined;
+  if (isPrototypeHtmlFragmentPath(file.path ?? file.name)) return declined;
   return { shouldOpen: true, fileName: file.name };
 }
 

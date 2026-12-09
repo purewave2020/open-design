@@ -15,7 +15,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 67636,
+    "totalChars": 68111,
   },
   "ask-mode-full-context": {
     "sections": [
@@ -36,7 +36,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 19402,
+    "totalChars": 19762,
   },
   "codex-image-dispatcher": {
     "sections": [
@@ -50,7 +50,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 46753,
+    "totalChars": 46883,
   },
   "critique-enabled": {
     "sections": [
@@ -64,6 +64,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "design-system-components-manifest",
       "design-system-pull-index",
       "active-skill",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "critique-panel",
       "active-ds-visual-direction-override",
@@ -73,7 +74,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 67164,
+    "totalChars": 73024,
   },
   "deck-kind-no-skill": {
     "sections": [
@@ -90,7 +91,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 95930,
+    "totalChars": 96175,
   },
   "deck-kind-with-skill-seed": {
     "sections": [
@@ -107,7 +108,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 66692,
+    "totalChars": 66937,
   },
   "design-ds-fixture-fallback": {
     "sections": [
@@ -122,6 +123,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "design-system-pull-index",
       "deck-framework",
       "maybe-deck-framework",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "active-ds-visual-direction-override",
       "filesystem-handoff-override",
@@ -130,7 +132,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 91685,
+    "totalChars": 97545,
   },
   "design-full-stack": {
     "sections": [
@@ -152,6 +154,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "craft-references",
       "active-skill",
       "project-metadata",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "active-ds-visual-direction-override",
       "filesystem-handoff-override",
@@ -160,7 +163,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 74317,
+    "totalChars": 80537,
   },
   "design-minimal": {
     "sections": [
@@ -170,6 +173,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "identity-charter",
       "deck-framework",
       "maybe-deck-framework",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "filesystem-handoff-override",
       "skill-write-boundary",
@@ -177,7 +181,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 95886,
+    "totalChars": 101746,
   },
   "design-no-ds-multitarget": {
     "sections": [
@@ -187,6 +191,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "shared-device-frames",
       "identity-charter",
       "project-metadata",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "filesystem-handoff-override",
       "skill-write-boundary",
@@ -194,7 +199,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 72258,
+    "totalChars": 78478,
   },
   "example-prompt": {
     "sections": [
@@ -204,6 +209,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "direction-library",
       "identity-charter",
       "project-metadata",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "filesystem-handoff-override",
       "skill-write-boundary",
@@ -211,7 +217,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 70505,
+    "totalChars": 76725,
   },
   "freeform-other": {
     "sections": [
@@ -222,6 +228,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "project-metadata",
       "deck-framework",
       "maybe-deck-framework",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "filesystem-handoff-override",
       "skill-write-boundary",
@@ -229,7 +236,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 99582,
+    "totalChars": 105802,
   },
   "freeform-other-no-deck-signal": {
     "sections": [
@@ -238,6 +245,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "direction-library",
       "identity-charter",
       "project-metadata",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "filesystem-handoff-override",
       "skill-write-boundary",
@@ -245,7 +253,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 69428,
+    "totalChars": 75648,
   },
   "media-image": {
     "sections": [
@@ -259,7 +267,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 46751,
+    "totalChars": 46881,
   },
   "memory-hooks-off": {
     "sections": [
@@ -270,6 +278,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "personal-memory",
       "deck-framework",
       "maybe-deck-framework",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "filesystem-handoff-override",
       "skill-write-boundary",
@@ -277,7 +286,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 97391,
+    "totalChars": 103251,
   },
   "plan-mode": {
     "sections": [
@@ -287,6 +296,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "direction-library",
       "identity-charter",
       "project-metadata",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "filesystem-handoff-override",
       "skill-write-boundary",
@@ -294,7 +304,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 73387,
+    "totalChars": 79607,
   },
   "plugin-stages": {
     "sections": [
@@ -306,6 +316,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "active-stage-blocks",
       "deck-framework",
       "maybe-deck-framework",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "filesystem-handoff-override",
       "skill-write-boundary",
@@ -313,7 +324,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 95982,
+    "totalChars": 101842,
   },
   "skip-discovery-brief": {
     "sections": [
@@ -323,6 +334,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "direction-library",
       "identity-charter",
       "project-metadata",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "filesystem-handoff-override",
       "skill-write-boundary",
@@ -330,7 +342,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 70016,
+    "totalChars": 76236,
   },
   "slim-design-full-stack": {
     "sections": [
@@ -352,24 +364,26 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "craft-references",
       "active-skill",
       "project-metadata",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "skill-write-boundary",
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 50353,
+    "totalChars": 56225,
   },
   "slim-freeform-no-deck-signal": {
     "sections": [
       "injection-resistance",
       "slim-core-charter",
       "project-metadata",
+      "prototype-source-layout",
       "media-dispatch-hint",
       "skill-write-boundary",
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 42408,
+    "totalChars": 48280,
   },
 }
 `;

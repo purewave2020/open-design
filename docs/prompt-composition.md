@@ -99,6 +99,7 @@ to the **host**, not to either strategy — if a strategy is retired, these stay
 | Shared motion source player | Composition-only preview controls and persisted playback; suppressed during frame capture | ✅ motion source | ✅ motion source |
 | Motion `data-poster-time` | Agent-selected seconds; daemon validates the linked MP4 and freezes its frame with the composition dimensions | ✅ selected motion skill | ✅ motion task profile |
 | `.od-frames/` device shells | prototype device frames | ❌ | ✅ OD Next only |
+| Prototype source layout (app-shell `index.html` + `src/modules/<name>/<name>.html\|.css\|.js`) | `isPrototypeHtmlFragmentPath` keeps fragments out of auto-open / primary-file selection (`auto-open-file.ts`, `ProjectView.tsx`) | ✅ `renderPrototypeSourceLayoutDirective` for prototype/other projects on filesystem runs | ✅ `prototype-source-layout` instruction on prototype runs + staged `.od-frames/prototype-source-layout.md` for Discovery |
 
 Two things to read off this table.
 
