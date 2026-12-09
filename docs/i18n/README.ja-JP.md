@@ -79,10 +79,6 @@ OpenDesign は**初の共同作業型AIデザインエージェントワーク�
 <img src="../../docs/screenshots/product-tour/studio-image-2026.webp" alt="Image — 会話からビジュアル素材を生成し、結果を確認してダウンロードまたは開きます。" /><br/>
 <sub><b>Image</b> — 会話からビジュアル素材を生成し、結果を確認してダウンロードまたは開きます。</sub>
 </td>
-<td width="50%" valign="top">
-<a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4"><img src="../../docs/screenshots/product-tour/studio-hyperframes-poster-2026.png" alt="HyperFrames — エージェントとモーショングラフィックスを作り、MP4 に書き出します。" /></a><br/>
-<sub><b>HyperFrames</b> — エージェントとモーショングラフィックスを作り、MP4 に書き出します。 <a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4">動画を見る</a>.</sub>
-</td>
 </tr>
 </table>
 

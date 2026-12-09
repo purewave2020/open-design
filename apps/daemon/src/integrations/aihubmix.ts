@@ -158,47 +158,17 @@ export async function aihubmixGeminiImageBytes(
 }
 
 // Catalogue ids vs wire names. The media registry requires globally-unique
-// model ids, but `gpt-image-1` / `dall-e-3` / `tts-1` are already owned by the
+// model ids, but `gpt-image-1` / `dall-e-3` are already owned by the
 // `openai` provider. So AIHubMix's models are registered with an `aihubmix-`
 // prefix and mapped back to the real upstream name here. A plain prefix strip
 // is the fallback so adding a new `aihubmix-<wire>` entry needs no edit here.
 const AIHUBMIX_WIRE_MODELS: Record<string, string> = {
   'aihubmix-gpt-image-1': 'gpt-image-1',
   'aihubmix-dall-e-3': 'dall-e-3',
-  'aihubmix-tts-1': 'tts-1',
 };
 
 export function aihubmixWireModel(catalogId: string): string {
   return AIHUBMIX_WIRE_MODELS[catalogId] ?? catalogId.replace(/^aihubmix-/, '');
-}
-
-// AIHubMix's unified /videos API uses a single `seconds` (string) field for
-// every model family, but the *valid values* differ per family — an
-// out-of-set duration 400s (e.g. Veo rejects 5; only 4/6/8 are allowed, which
-// AIHubMix forwards to Google's native `durationSeconds`). Snap the requested
-// duration to the family's nearest allowed value (ties prefer the shorter one).
-//   veo:  4, 6, 8   (default 8)
-//   sora: 4, 8, 12  (default 4)
-//   wan:  5, 10     (default 5)
-//   seedance/doubao + unknown: accepts a range — clamp to 3–12.
-// `wireModel` is the upstream name (prefix already stripped).
-export function aihubmixVideoSeconds(wireModel: string, requested: number): string {
-  const m = (wireModel || '').toLowerCase();
-  const req = Number.isFinite(requested) ? requested : 5;
-  let allowed: number[] | null = null;
-  if (m.startsWith('veo')) allowed = [4, 6, 8];
-  else if (m.startsWith('sora')) allowed = [4, 8, 12];
-  else if (m.startsWith('wan')) allowed = [5, 10];
-  if (!allowed) {
-    // Seedance/doubao and unknown families take a continuous range.
-    return String(Math.min(12, Math.max(3, Math.round(req))));
-  }
-  // Nearest allowed value; strict `<` keeps the first (smaller) on a tie.
-  const snapped = allowed.reduce(
-    (best, v) => (Math.abs(v - req) < Math.abs(best - req) ? v : best),
-    allowed[0]!,
-  );
-  return String(snapped);
 }
 
 // AIHubMix publishes its catalogue on a NON-OpenAI endpoint:
@@ -208,7 +178,7 @@ export function aihubmixVideoSeconds(wireModel: string, requested: number): stri
 // types, ... }] }` — note `model_id`/`model_name`, not the OpenAI `id`. This
 // lives under the host's `/api/v1` path, not the chat base's `/v1`, so we
 // derive the origin from the configured base URL and append the catalogue path.
-export type AIHubMixCatalogType = 'llm' | 'image_generation' | 'tts' | 'video';
+export type AIHubMixCatalogType = 'llm' | 'image_generation';
 
 export function aihubmixCatalogUrl(baseUrl: string, type: AIHubMixCatalogType): string {
   let origin: string;
@@ -227,8 +197,7 @@ export interface AIHubMixCatalogModel {
 
 // AIHubMix tags every catalogue row with a comma-separated `types` field
 // (e.g. "llm", "llm,search", "image_generation,llm"). These are the
-// media-generation capabilities that belong to the dedicated image/video/audio
-// pickers — NOT the chat model picker.
+// media-generation capabilities that never belong in the chat model picker.
 const AIHUBMIX_MEDIA_GENERATION_TYPES = new Set(['image_generation', 'video', 'tts']);
 
 function aihubmixRowTypes(row: unknown): string[] {
@@ -244,9 +213,9 @@ export interface ParseAIHubMixCatalogOptions {
   /** Keep only genuine chat models, dropping media-generation rows. AIHubMix's
    *  `?type=llm` query matches any model whose `types` merely CONTAINS `llm`, so
    *  dual-tagged image models (e.g. `gpt-image-2` → "image_generation,llm") leak
-   *  into the chat catalogue. The chat model picker passes this; the media
-   *  pickers (which query `?type=image_generation` / `video` / `tts`) leave it
-   *  off so their own catalogues stay intact. Rows with no `types` are kept —
+   *  into the chat catalogue. The chat model picker passes this; the image
+   *  picker (which queries `?type=image_generation`) leaves it
+   *  off so its own catalogue stays intact. Rows with no `types` are kept —
    *  absent metadata shouldn't hide an otherwise-valid chat model. */
   chatOnly?: boolean;
 }

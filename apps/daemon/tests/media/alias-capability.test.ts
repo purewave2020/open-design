@@ -116,46 +116,4 @@ describe('media alias preserves catalog-keyed capability branching (#1309 review
     expect(result.providerNote).toContain('azure-dalle3-deployment');
     expect(result.providerNote).not.toContain('dall-e-3');
   });
-
-  it('alias gpt-4o-mini-tts -> custom-deployment still attaches style instructions', async () => {
-    process.env.OD_MEDIA_MODEL_ALIASES = JSON.stringify({
-      'gpt-4o-mini-tts': 'custom-tts-deployment',
-    });
-
-    let capturedBody: Record<string, unknown> | null = null;
-    const fetchMock = vi.fn(async (_input: unknown, init?: RequestInit) => {
-      capturedBody = JSON.parse(String(init?.body)) as Record<string, unknown>;
-      // Speech endpoints return raw audio bytes, not JSON.
-      return new Response(Buffer.from([1, 2, 3, 4]), {
-        status: 200,
-        headers: { 'content-type': 'audio/mpeg' },
-      });
-    });
-    vi.stubGlobal('fetch', fetchMock);
-
-    const result = await generateMedia({
-      projectRoot,
-      projectsRoot,
-      projectId: 'project-1',
-      surface: 'audio',
-      audioKind: 'speech',
-      model: 'gpt-4o-mini-tts',
-      prompt: 'Hello there.',
-      // gpt-4o-mini-tts accepts free-form speaking style in `voice`
-      // when the value isn't a known OpenAI voice id. The dispatcher
-      // routes that string into `body.instructions` ONLY when the
-      // model branch fires.
-      voice: 'warm and slow',
-      output: 'aliased.mp3',
-    });
-
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(capturedBody).not.toBeNull();
-    expect(capturedBody!.model).toBe('custom-tts-deployment');
-    // Capability branch keyed on the catalog id continues to fire
-    // even though the wire-level model is the alias — the
-    // gpt-4o-mini-tts-specific instructions field is still attached.
-    expect(capturedBody!.instructions).toBe('warm and slow');
-    expect(result.providerNote).toContain('custom-tts-deployment');
-  });
 });

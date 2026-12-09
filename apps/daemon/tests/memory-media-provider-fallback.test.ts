@@ -130,8 +130,8 @@ describe('memory extraction media-provider fallback', () => {
   it('reports unsupported saved media providers instead of missing credentials', async () => {
     await writeMediaConfig({
       providers: {
-        elevenlabs: {
-          apiKey: 'elevenlabs-test-key',
+        leonardo: {
+          apiKey: 'leonardo-test-key',
         },
       },
     });
@@ -159,8 +159,8 @@ describe('memory extraction media-provider fallback', () => {
         minimax: {
           apiKey: 'minimax-test-key',
         },
-        elevenlabs: {
-          apiKey: 'elevenlabs-test-key',
+        leonardo: {
+          apiKey: 'leonardo-test-key',
         },
       },
     });

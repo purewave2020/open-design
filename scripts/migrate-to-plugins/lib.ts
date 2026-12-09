@@ -1,7 +1,7 @@
 // Shared helpers for the migrate-to-plugins generators. Each of the
-// four source categories (image templates, video templates, examples,
-// design-systems) needs the same primitives: a small YAML-frontmatter
-// parser, slug/name builders, a manifest writer with stable key order,
+// three source categories (image templates, examples, design-systems)
+// needs the same primitives: a small YAML-frontmatter parser,
+// slug/name builders, a manifest writer with stable key order,
 // and a tag-normaliser so the daemon's plugin walker ingests every
 // generated folder under the same metadata vocabulary.
 //
@@ -25,7 +25,6 @@ export const PLUGIN_VERSION = '0.1.0';
 // The daemon's bundled walker recurses one level beneath PLUGINS_ROOT,
 // so adding a tier here is purely a data-only operation.
 export const TIER_IMAGE_TEMPLATES = 'image-templates';
-export const TIER_VIDEO_TEMPLATES = 'video-templates';
 export const TIER_EXAMPLES = 'examples';
 export const TIER_DESIGN_SYSTEMS = 'design-systems';
 

@@ -1,9 +1,8 @@
 // Faceted categorisation hook for the Plugins home section.
 //
 // Two-level starter model: the top row is the artifact kind
-// (Prototype / Slides / Image / Video / HyperFrames / Audio). Prototype,
-// Slides, Image, and Video expose scene buckets from the prompt-taxonomy
-// analysis; HyperFrames and Audio stay flat.
+// (Prototype / Slides / Image). Prototype, Slides, and Image expose scene
+// buckets from the prompt-taxonomy analysis.
 //
 // A small "Saved" toggle sits orthogonally to the category row —
 // when active it overrides the category selection and just shows

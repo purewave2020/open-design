@@ -13,8 +13,8 @@ kind of deliverable. The Core instruction order applies: explicit user scope
 and format outrank these defaults. An independent media or document request
 does not require this profile's HTML source, page structure, or export workflow.
 Keep the normal HTML requirements when building the corresponding prototype,
-deck, marketing layout, or HyperFrames composition. Do not add a wrapper merely
-because this profile is loaded.
+deck, or marketing layout. Do not add a wrapper merely because this profile is
+loaded.
 
 ## Profile fields
 

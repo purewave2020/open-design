@@ -243,17 +243,17 @@ test.describe('Settings media providers flows', () => {
 
     let dialog = await openMediaSettings(page);
 
-    await selectMediaProvider(dialog, 'FishAudio');
-    await dialog.getByLabel('FishAudio API key').fill('fish-key');
-    await dialog.getByLabel('FishAudio Base URL').fill('https://fish.example.com');
+    await selectMediaProvider(dialog, 'MiniMax');
+    await dialog.getByLabel('MiniMax API key').fill('minimax-key');
+    await dialog.getByLabel('MiniMax Base URL').fill('https://minimax.example.com');
 
     await page.waitForFunction(
       ({ key }) => {
         const raw = window.localStorage.getItem(key);
         if (!raw) return false;
         const parsed = JSON.parse(raw);
-        return parsed.mediaProviders?.fishaudio?.apiKey === 'fish-key'
-          && parsed.mediaProviders?.fishaudio?.baseUrl === 'https://fish.example.com';
+        return parsed.mediaProviders?.minimax?.apiKey === 'minimax-key'
+          && parsed.mediaProviders?.minimax?.baseUrl === 'https://minimax.example.com';
       },
       { key: STORAGE_KEY },
     );
@@ -264,8 +264,8 @@ test.describe('Settings media providers flows', () => {
     await dialog.getByRole('button', { name: 'Back to home', exact: true }).click();
 
     dialog = await openMediaSettingsFromCurrentPage(page);
-    await expect(dialog.getByLabel('FishAudio API key')).toHaveValue('fish-key');
-    await expect(dialog.getByLabel('FishAudio Base URL')).toHaveValue('https://fish.example.com');
+    await expect(dialog.getByLabel('MiniMax API key')).toHaveValue('minimax-key');
+    await expect(dialog.getByLabel('MiniMax Base URL')).toHaveValue('https://minimax.example.com');
   });
 
   test('[P1] reloads media provider settings from daemon after an initial load failure', async ({ page }) => {
@@ -554,161 +554,5 @@ test.describe('Settings media providers flows', () => {
       },
     });
     expect(JSON.stringify(runBodies[0])).not.toContain('minimax-image-secret');
-  });
-
-  test('[P1] configured video media model is carried into the first daemon run without leaking provider keys', async ({ page }) => {
-    test.fail(true, pickerSyncGap);
-    test.setTimeout(60_000);
-
-    await seedSettingsBase(page);
-
-    const projectId = 'configured-video-run-project';
-    const conversationId = 'configured-video-run-conversation';
-    const runBodies: Array<Record<string, unknown>> = [];
-    await routeBootstrapApis(page, {
-      projectCreate: async (route) => {
-        const body = route.request().postDataJSON() as Record<string, unknown>;
-        await route.fulfill({
-          status: 200,
-          contentType: 'application/json',
-          body: JSON.stringify({
-            project: {
-              id: projectId,
-              name: body.name ?? 'Configured video run',
-              createdAt: Date.now(),
-              updatedAt: Date.now(),
-              metadata: body.metadata ?? {},
-            },
-            conversationId,
-          }),
-        });
-      },
-      runProject: {
-        id: projectId,
-        conversationId,
-        name: 'Configured video run',
-        metadata: { kind: 'video', videoModel: 'doubao-seedance-2-0-fast-260128' },
-        runBodies,
-      },
-    });
-
-    const dialog = await openMediaSettings(page);
-    await selectMediaProvider(dialog, 'Volcengine Ark');
-    await dialog.getByLabel(/Volcengine Ark.*API key/i).fill('volcengine-video-secret');
-    await page.waitForFunction(
-      ({ key }) => {
-        const raw = window.localStorage.getItem(key);
-        if (!raw) return false;
-        const parsed = JSON.parse(raw);
-        return parsed.mediaProviders?.volcengine?.apiKey === 'volcengine-video-secret';
-      },
-      { key: STORAGE_KEY },
-    );
-    await dialog.getByRole('button', { name: 'Back to home', exact: true }).click();
-    await expect(dialog).toHaveCount(0);
-
-    await openNewProjectModal(page);
-    await page.getByTestId('new-project-tab-media').click();
-    await page.getByTestId('new-project-media-surface-video').click();
-    await page.getByTestId('new-project-name').fill('Configured video run');
-    await page.getByTestId('model-picker-trigger').click();
-    const volcengineGroup = page.locator('.ds-picker-group').filter({ has: page.getByText('Volcengine Ark (Doubao)', { exact: true }) });
-    await expect(volcengineGroup).toContainText('Configured', { timeout: 2_000 });
-    await volcengineGroup.getByTestId('model-picker-option-doubao-seedance-2-0-fast-260128').click();
-    await page.getByTestId('create-project').click();
-
-    await expect(page).toHaveURL(new RegExp(`/projects/${projectId}`));
-    await page.getByTestId('chat-composer-input').fill('Generate a launch film using the configured video provider.');
-    await page.getByTestId('chat-send').click();
-
-    await expect.poll(() => runBodies.length, { timeout: 10_000 }).toBe(1);
-    expect(runBodies[0]).toMatchObject({
-      projectId,
-      conversationId,
-      mediaExecution: {
-        mode: 'enabled',
-        allowedSurfaces: ['video'],
-        allowedModels: ['doubao-seedance-2-0-fast-260128'],
-      },
-    });
-    expect(JSON.stringify(runBodies[0])).not.toContain('volcengine-video-secret');
-  });
-
-  test('[P1] configured audio media model is carried into the first daemon run without leaking provider keys', async ({ page }) => {
-    test.fail(true, pickerSyncGap);
-    test.setTimeout(60_000);
-
-    await seedSettingsBase(page);
-
-    const projectId = 'configured-audio-run-project';
-    const conversationId = 'configured-audio-run-conversation';
-    const runBodies: Array<Record<string, unknown>> = [];
-    await routeBootstrapApis(page, {
-      projectCreate: async (route) => {
-        const body = route.request().postDataJSON() as Record<string, unknown>;
-        await route.fulfill({
-          status: 200,
-          contentType: 'application/json',
-          body: JSON.stringify({
-            project: {
-              id: projectId,
-              name: body.name ?? 'Configured audio run',
-              createdAt: Date.now(),
-              updatedAt: Date.now(),
-              metadata: body.metadata ?? {},
-            },
-            conversationId,
-          }),
-        });
-      },
-      runProject: {
-        id: projectId,
-        conversationId,
-        name: 'Configured audio run',
-        metadata: { kind: 'audio', audioKind: 'speech', audioModel: 'fish-speech-2' },
-        runBodies,
-      },
-    });
-
-    const dialog = await openMediaSettings(page);
-    await selectMediaProvider(dialog, 'FishAudio');
-    await dialog.getByLabel('FishAudio API key').fill('fish-audio-run-secret');
-    await page.waitForFunction(
-      ({ key }) => {
-        const raw = window.localStorage.getItem(key);
-        if (!raw) return false;
-        const parsed = JSON.parse(raw);
-        return parsed.mediaProviders?.fishaudio?.apiKey === 'fish-audio-run-secret';
-      },
-      { key: STORAGE_KEY },
-    );
-    await dialog.getByRole('button', { name: 'Back to home', exact: true }).click();
-    await expect(dialog).toHaveCount(0);
-
-    await openNewProjectModal(page);
-    await page.getByTestId('new-project-tab-media').click();
-    await page.getByTestId('new-project-media-surface-audio').click();
-    await page.getByTestId('new-project-name').fill('Configured audio run');
-    await page.getByTestId('model-picker-trigger').click();
-    const fishAudioGroup = page.locator('.ds-picker-group').filter({ has: page.getByText('FishAudio', { exact: true }) });
-    await expect(fishAudioGroup).toContainText('Configured', { timeout: 2_000 });
-    await fishAudioGroup.getByTestId('model-picker-option-fish-speech-2').click();
-    await page.getByTestId('create-project').click();
-
-    await expect(page).toHaveURL(new RegExp(`/projects/${projectId}`));
-    await page.getByTestId('chat-composer-input').fill('Generate narration using the configured audio provider.');
-    await page.getByTestId('chat-send').click();
-
-    await expect.poll(() => runBodies.length, { timeout: 10_000 }).toBe(1);
-    expect(runBodies[0]).toMatchObject({
-      projectId,
-      conversationId,
-      mediaExecution: {
-        mode: 'enabled',
-        allowedSurfaces: ['audio'],
-        allowedModels: ['fish-speech-2'],
-      },
-    });
-    expect(JSON.stringify(runBodies[0])).not.toContain('fish-audio-run-secret');
   });
 });

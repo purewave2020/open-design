@@ -1,6 +1,6 @@
 export type OdNextRolloutMode = 'off' | 'observe' | 'active';
 
-export type OdNextRolloutTaskType = 'prototype' | 'ppt' | 'marketing' | 'hyperframes' | 'discovery' | 'motion-design';
+export type OdNextRolloutTaskType = 'prototype' | 'ppt' | 'marketing' | 'discovery';
 
 /**
  * Which authority decided the requested mode.

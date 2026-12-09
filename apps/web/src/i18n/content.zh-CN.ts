@@ -1,39 +1,17 @@
 import type { PromptTemplateSummary } from '../types';
 
 export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePrompt?: string }> = {
-  'motion-design': {
-    description: '辅助当前任务梳理动效脚本、画面连续性、节奏与时间轴实现；产物创建和导出由任务流程负责。',
-    examplePrompt: '为专注计时器做一支15秒动效短片：让杂乱的想法汇聚成一件清晰的行动，用富有表现力的文字、贯穿的视觉元素和有力的收尾表达。',
-  },
-  '8-bit-orbit-video-template': {
-    description:
-      '基于 Hyperframes 的视频模板，用于复古像素卡组动效设计。\n当用户需要高保真、多场景的 HTML-to-video 合成，并配备高级转场、交互式预览控件和开箱即用的默认样式时使用。',
-    examplePrompt:
-      '创建一个 3 页的 Hyperframes 视频卡组，采用 8-bit 复古风格，配备高级转场、丰富的动效，且每页时长不超过 3 秒。',
-  },
   'ad-creative': {
     description:
       '生成并迭代广告创意，包括标题、描述和主文案。适用于付费社交和搜索广告的迭代。',
     examplePrompt:
       '生成并迭代广告创意，包括标题、描述和主文案。',
   },
-  'after-hours-editorial-template': {
-    description:
-      '奢华暗调编辑风格的 HyperFrames 模板，用于三页式电影感故事板，\n灵感源自高级定制时装的标题卡片与杂志章节跨页。当用户需要高端时尚风格的动效页面、\n以衬线字体主导的氛围叙事，或具有丰富转场的高端暗调演示美学时使用。',
-    examplePrompt:
-      '创建一个三页式 HyperFrames 编辑序列，采用暗调高定时装风格：高端衬线字体、品红点缀色、优雅的章节转场和电影感颗粒质感。保持每页时长不超过 3 秒。',
-  },
   'agent-browser': {
     description:
       '面向 AI agent 的浏览器自动化 CLI。当用户需要检查、\n测试或自动化浏览器行为时使用：导航页面、填写表单、\n点击按钮、截图、提取页面数据、读取选中的\nOpenDesign 浏览器标签页上下文、测试 web 应用、试用 OpenDesign\n预览、QA、缺陷排查或评审应用质量。除非用户明确要求外部浏览，\n否则优先使用本地 OpenDesign 预览 URL。',
     examplePrompt:
       '面向 AI agent 的浏览器自动化 CLI。',
-  },
-  'ai-music-album': {
-    description:
-      '全生命周期 AI 音乐专辑制作——概念构思、歌词撰写、曲目编排和导出。适用于独立专辑实验和品牌配乐。',
-    examplePrompt:
-      '全生命周期 AI 音乐专辑制作——概念构思、歌词撰写、曲目编排和导出。',
   },
   'algorithmic-art': {
     description:
@@ -179,12 +157,6 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
     examplePrompt:
       '会写代码的设计师：先进行视觉审查，再通过原子提交和前后对比截图进行修复。',
   },
-  'digits-fintech-swiss-template': {
-    description:
-      '瑞士网格风格的金融科技幻灯片模板，采用黑色 / 暖色纸张 / 霓虹青柠的对比配色。\n当用户需要高端数据故事幻灯片，要求严格的模块化版式、\n醒目的数字卡片、克制的动效以及键盘/点击导航，并整合在单个 HTML 文件中时使用。',
-    examplePrompt:
-      '创建一个瑞士网格风格的金融科技战略幻灯片，包含模块化数据卡片、青柠强调色和简洁的键盘导航。',
-  },
   'doc': {
     description:
       '通过 OpenAI 的文档技能，以保留格式和版式的方式读取、创建和编辑 .docx 文档。',
@@ -214,12 +186,6 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
       '参考产品式电商图片工作流，可基于真实的产品参考照片，\n生成一组紧凑的、忠于产品的主图、特点图和场景图。\nV1 需要上传产品图片，并有意暂不支持\n仅凭简报生成概念图以及针对特定平台的批量导出。',
     examplePrompt:
       '使用 Ecommerce Image Workflow，将我上传的产品参考照片\n转化为一组紧凑的电商图片：一张主体包装图、一张特点\n突出图和一张生活场景图。请精确保留产品的\n标识、颜色、材质、logo 位置、结构和比例。',
-  },
-  'editorial-burgundy-principles-template': {
-    description:
-      '编辑工作室风格的幻灯片模板，采用酒红 / 粉嫩 / 柔和金的配色。\n当用户需要高端的宣言或文化主题幻灯片，要求药丸标签、\n大号文字陈述、原则卡片以及引导式键盘/点击导航时使用。',
-    examplePrompt:
-      '创建一个采用酒红与粉嫩配色的高端编辑型幻灯片，包含一页标签云幻灯片和一个八原则卡片网格。',
   },
   'emilkowalski-motion': {
     description:
@@ -257,18 +223,6 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
     examplePrompt:
       '通过 fal.ai 托管模型实现 AI 驱动的图像编辑，支持风格迁移、背景移除、物体移除和图像修复。',
   },
-  'fal-kling-o3': {
-    description:
-      '通过 fal.ai 使用 Kling O3 生成图像和视频——Kling 最强大的模型系列。',
-    examplePrompt:
-      '通过 fal.ai 使用 Kling O3 生成图像和视频——Kling 最强大的模型系列。',
-  },
-  'fal-lip-sync': {
-    description:
-      '通过 fal.ai 创建数字人口播视频，并将音频与视频进行唇形同步。适用于讲解类虚拟形象、多语言配音预览和社交媒体剪辑。',
-    examplePrompt:
-      '通过 fal.ai 创建数字人口播视频，并将音频与视频进行唇形同步。',
-  },
   'fal-realtime': {
     description:
       '通过 fal.ai 进行实时流式 AI 图像生成。适用于灵感板探索、草稿变体和快速创意迭代。',
@@ -299,12 +253,6 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
     examplePrompt:
       '使用 fal.ai 托管的 AI 超分辨率模型放大并增强图像和视频的分辨率。',
   },
-  'fal-video-edit': {
-    description:
-      '使用 AI 编辑现有视频——通过 fal.ai 托管的视频模型重混风格、放大画质、移除背景和添加音频。',
-    examplePrompt:
-      '使用 AI 编辑现有视频——通过 fal.ai 托管的视频模型重混风格、放大画质、移除背景和添加音频。',
-  },
   'fal-vision': {
     description:
       '分析图像——通过 fal.ai 视觉模型分割物体、检测目标、运行 OCR、描述内容并回答视觉问题。',
@@ -316,12 +264,6 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
       '一个常见问题（FAQ）页面，包含可折叠的手风琴式分区、搜索功能和分类筛选。当需求提到\n"FAQ"、"帮助中心"、"问题" 或 "支持页面" 时使用。',
     examplePrompt:
       '一个常见问题（FAQ）页面，包含可折叠的手风琴式分区、搜索功能和分类筛选。',
-  },
-  'field-notes-editorial-template': {
-    description:
-      '编辑风格的 "Field Notes" 报告模板，配有柔和的纸质背景、衬线主标题\n排版、圆角粉彩洞察卡片以及一个留存图表面板。\n当用户需要高端杂志风格的商业报告、董事会备忘录\n单页或优雅的数据叙事布局时使用。',
-    examplePrompt:
-      '在一个精致的单文件 HTML 页面中创建编辑风格的 Field Notes 报告，包含三张洞察卡片、关键指标模块和一张留存折线图。',
   },
   'figma-code-connect-components': {
     description:
@@ -370,48 +312,6 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
       '在 Flutter 应用中实现动画效果、转场和动效。适用于原生 iOS/Android 动效设计。',
     examplePrompt:
       '在 Flutter 应用中实现动画效果、转场和动效。',
-  },
-  'frame-data-chart-nyt': {
-    description:
-      'NYT 新闻编辑室风格排版、错落式渐显动画，以及编辑级图表（折线图、柱状图或区间带状图）。',
-    examplePrompt:
-      '使用 NYT-Style Data Chart Frame 模板，将我的内容转化为具有 NYT 新闻编辑室风格排版、错落式渐显动画和编辑级图表的画面。保留模板的视觉特征，使用真实内容和数据，避免使用 lorem ipsum 或占位图片。',
-  },
-  'frame-flowchart-sticky': {
-    description:
-      'SVG 曲线连接线、便利贴节点，以及带有白板头脑风暴质感的光标交互。',
-    examplePrompt:
-      '使用 Sticky Flowchart Frame 模板，将我的内容转化为带有 SVG 曲线连接线、便利贴节点和光标交互的白板头脑风暴画面。保留模板的视觉特征，使用真实内容和数据，避免使用 lorem ipsum 或占位图片。',
-  },
-  'frame-glitch-title': {
-    description:
-      '数字故障、色彩偏移和数据损坏标题画面，适用于视频转场或赛博朋克主视觉。',
-    examplePrompt:
-      '使用 Glitch Title Frame 模板，将我的内容转化为数字故障、色彩偏移、数据损坏的标题画面，用于视频转场或赛博朋克主视觉。保留模板的视觉特征，使用真实内容和数据，避免使用 lorem ipsum 或占位图片。',
-  },
-  'frame-light-leak-cinema': {
-    description:
-      '胶片漏光、颗粒质感、16:9 黑边遮幅和大号衬线字体，适用于电影感开场或章节卡片。',
-    examplePrompt:
-      '使用 Light-Leak Cinematic Frame 模板，将我的内容转化为带有胶片漏光、颗粒质感、遮幅画框和大号衬线字体的电影感开场或章节卡片。保留模板的视觉特征，使用真实内容和数据，避免使用 lorem ipsum 或占位图片。',
-  },
-  'frame-liquid-bg-hero': {
-    description:
-      'WebGL 风格的流体置换背景搭配引言叠层，适用于视频片头、落地页主视觉或海报。',
-    examplePrompt:
-      '使用 Liquid Background Hero 模板，将我的内容转化为带有引言叠层的 WebGL 风格流体置换背景，用于视频片头、落地页主视觉或海报。保留模板的视觉特征，使用真实内容和数据，避免使用 lorem ipsum 或占位图片。',
-  },
-  'frame-logo-outro': {
-    description:
-      '分段式 logo 组合、辉光绽放和标语揭示，适用于视频片尾或品牌收尾画面。',
-    examplePrompt:
-      '使用 Logo Outro Frame 模板，将我的内容转化为带有分段式 logo 组合、辉光绽放和标语揭示的视频片尾或品牌收尾画面。保留模板的视觉特征，使用真实内容和数据，避免使用 lorem ipsum 或占位图片。',
-  },
-  'frame-macos-notification': {
-    description:
-      '逼真的 macOS 通知横幅，含应用图标、标题和正文，适用于视频叠层或产品预告。',
-    examplePrompt:
-      '使用 macOS Notification Banner 模板，将我的内容转化为逼真的 macOS 通知横幅，用于视频叠层或产品预告。保留模板的视觉特征，使用真实内容和数据，避免使用 lorem ipsum 或占位图片。',
   },
   'frontend-design': {
     description:
@@ -514,12 +414,6 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
       '从角色美术、截图、生成图像或视觉参考创建、修复、校验、预览并打包兼容 Codex 的动画宠物精灵图。当用户想孵化一只 Codex 宠物、创建自定义动画宠物，或构建内置宠物资源时使用，包含 8x9 图集、透明的未使用单元格、逐行动画提示词、QA 对照表、预览视频以及 pet.json 打包。本技能调用已安装的 $imagegen 系统技能进行视觉生成，并使用捆绑脚本完成确定性的精灵图组装。',
     examplePrompt:
       '帮我孵化一只小巧的像素风柴犬宠物 — 友好、端坐挺立，带一个小石榴道具。请端到端地使用 hatch-pet 技能。',
-  },
-  'html-ppt-retro-quarterly-review': {
-    description:
-      '复古风季度回顾演示模板，采用大胆的蓝色 + 橙色编辑设计语言。\n当用户需要一份高冲击力的季度回顾 / 路线图演示稿时使用，包含厚重的板状大标题、\n干净的米色纸张区块、结构化网格，以及快速的高级动效节奏\n（3 张幻灯片，视频模式下每张停留不超过 3 秒）。',
-    examplePrompt:
-      '复古风季度回顾演示模板，采用大胆的蓝色 + 橙色编辑设计语言。',
   },
   'image-enhancer': {
     description:
@@ -695,12 +589,6 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
     examplePrompt:
       '为 v2.3.1 撰写发布说明，包含新增、修复、不兼容变更、已知问题和升级提示。',
   },
-  'remotion': {
-    description:
-      '用 React 以编程方式创建视频。适用于品牌讲解片、社媒短片、把仪表盘转成视频，以及可复现的动态图形。',
-    examplePrompt:
-      '用 React 以编程方式创建视频。',
-  },
   'replicate': {
     description:
       '使用 Replicate 的 API 发现、对比并运行 AI 模型。非常适合频繁切换模型的图像、音频和视频生成流水线。',
@@ -779,18 +667,6 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
     examplePrompt:
       '创建一个沉静高端的落地页，搭配精致的排版、柔和的对比、高级的间距、微妙的层次感和克制的动效。',
   },
-  'sora': {
-    description:
-      '通过 OpenAI 的 Sora API 生成、混剪和管理短视频片段。适用于电影级镜头、空镜素材和快速的概念视频迭代。',
-    examplePrompt:
-      '通过 OpenAI 的 Sora API 生成、混剪和管理短视频片段。',
-  },
-  'speech': {
-    description:
-      '使用 OpenAI 的 API 和内置声线将文本转换为语音。适用于讲解旁白、课程音频和快速配音轨道。',
-    examplePrompt:
-      '使用 OpenAI 的 API 和内置声线将文本转换为语音。',
-  },
   'stitch-loop': {
     description:
       '从设计到代码的迭代反馈循环。通过「评审 → 调整 → 交付」的循环，收紧简报与已构建 UI 之间的视觉还原度。',
@@ -808,18 +684,6 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
       'SwiftUI 前端设计 skill——反 AI 套路化规则、设计方向顾问、品牌资产协议和五维评审。兼容 Claude Code、Cursor、Codex 和 OpenCode。',
     examplePrompt:
       'SwiftUI 前端设计 skill——反 AI 套路化规则、设计方向顾问、品牌资产协议和五维评审。',
-  },
-  'swiss-creative-mode-template': {
-    description:
-      '瑞士风格的创意模式演示模板 skill，在单文件 HTML 制品中呈现大胆的编辑式排版、高对比几何卡片、交互式幻灯片导航、主题切换、热点叠层和调色板编排。当用户需要高级演示风格的落地页、瑞士/粗野主义文稿风格或富交互的创意发布页时使用。',
-    examplePrompt:
-      '瑞士风格的创意模式演示模板 skill，在单文件 HTML 制品中呈现大胆的编辑式排版、高对比几何卡片、交互式幻灯片导航、主题切换、热点叠层和调色板编排。',
-  },
-  'swiss-user-research-video-template': {
-    description:
-      '暖纸编辑美学的瑞士风格用户研究叙事模板。\n当用户需要高级研究文稿，或以故事为先、采用极简排版、高清晰度布局、微妙动效、环形图拆解，以及在单 HTML 文件中跨幻灯片进行键盘/点击导航的实时看板时使用。',
-    examplePrompt:
-      '创建一份瑞士风格的用户研究综述文稿，搭配高级极简排版、暖纸色调、参与者环形图拆解和微妙的编辑式交互。',
   },
   'design-taste-frontend': {
     description:
@@ -857,18 +721,6 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
     examplePrompt:
       '仅目录索引的 UI/UX Pro Max 条目。',
   },
-  'venice-audio-music': {
-    description:
-      '通过 Venice.ai 提供的音乐生成排队、检索与完成接口。适合制作广告短曲、背景循环和原型配乐。',
-    examplePrompt:
-      '通过 Venice.ai 提供的音乐生成排队、检索与完成接口。',
-  },
-  'venice-audio-speech': {
-    description:
-      '通过 Venice.ai 提供的文本转语音模型、声音、格式与流式传输。适合旁白、配音和对话式 agent 语音。',
-    examplePrompt:
-      '通过 Venice.ai 提供的文本转语音模型、声音、格式与流式传输。',
-  },
   'venice-image-edit': {
     description:
       '通过 Venice.ai API 进行图像编辑、放大和背景移除。',
@@ -880,30 +732,6 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
       '通过 Venice.ai API 提供的图像生成接口与可用风格。',
     examplePrompt:
       '通过 Venice.ai API 提供的图像生成接口与可用风格。',
-  },
-  'venice-video': {
-    description:
-      '通过 Venice.ai API 实现的视频生成与转录工作流。',
-    examplePrompt:
-      '通过 Venice.ai API 实现的视频生成与转录工作流。',
-  },
-  'vfx-text-cursor': {
-    description:
-      '在视频片头逐字揭示引言时呈现光标光迹、色散光线和方向性光晕。',
-    examplePrompt:
-      '使用 VFX Text Cursor 模板，将我的内容转化为带有光标光迹、色散光线和方向性光晕的视频片头引言揭示动效。保留模板的视觉特征，使用真实内容和数据，避免使用 lorem ipsum 或占位图片。',
-  },
-  'video-downloader': {
-    description:
-      '从 YouTube 及其他平台下载视频，用于离线观看、编辑或归档，支持多种格式和画质选项。',
-    examplePrompt:
-      '从 YouTube 及其他平台下载视频，用于离线观看、编辑或归档，支持多种格式和画质选项。',
-  },
-  'video-hyperframes': {
-    description:
-      '兼容 Hyperframes / Remotion 的连续帧动画，支持自动播放。',
-    examplePrompt:
-      '使用 Hyperframes Video 模板，将我的内容转化为兼容 Hyperframes / Remotion 的连续帧动画，支持自动播放。保留模板的视觉特征，使用真实内容和数据，避免使用 lorem ipsum 或占位图片。',
   },
   'web-artifacts-builder': {
     description:
@@ -917,23 +745,11 @@ export const ZH_CN_SKILL_COPY: Record<string, { description?: string; examplePro
     examplePrompt:
       '由 Vercel 工程团队制定的网页设计指南与标准。',
   },
-  'weread-year-in-review-video-template': {
-    description:
-      '受微信读书启发的 HyperFrames 视频模板，适用于竖版年度阅读报告、\n个人阅读数据看板、读书笔记回顾以及可分享的年度总结\n故事。当用户想要一份 9:16 的 HTML 转 MP4 阅读报告，带有温暖的纸张\n质感、编辑风格的中文排版、书页隐喻、数据亮点\n以及确定性动效时使用。',
-    examplePrompt:
-      '创建一份微信读书风格的 9:16 HyperFrames 年度阅读报告视频，包含 12 个场景、温暖的纸张质感、书页转场、阅读统计、笔记、关键词，以及最终的阅读人格卡片。',
-  },
   'wpds': {
     description:
       'WordPress 设计系统。将 WordPress 官方的设计令牌、排版和组件模式应用到主题和站点。',
     examplePrompt:
       'WordPress 设计系统。',
-  },
-  'youtube-clipper': {
-    description:
-      '借助自动化工作流进行 YouTube 片段生成与编辑——拉取源视频、剪辑高光、添加字幕并导出。',
-    examplePrompt:
-      '借助自动化工作流进行 YouTube 片段生成与编辑——拉取源视频、剪辑高光、添加字幕并导出。',
   },
 };
 
@@ -1192,7 +1008,6 @@ export const ZH_CN_PROMPT_TEMPLATE_TAGS: Record<string, string> = {
   'hud': 'HUD',
   'hud-safe': 'HUD 安全区',
   'hype': '造势',
-  'hyperframes': 'HyperFrames',
   'idol': '偶像',
   'illustration': '插画',
   'image-to-image': '图生图',
@@ -1486,290 +1301,5 @@ export const ZH_CN_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTempl
     title: 'VR 头显爆炸图海报',
     summary:
       '生成一张高科技感的 VR 头显爆炸图，带有详细的部件标注与宣传文案。',
-  },
-  '3d-animated-boy-building-lego': {
-    title: '3D 动画男孩搭乐高',
-    summary:
-      '一条 3D 动画风格的多镜头视频提示词，描绘一个男孩在房间里专注地拼装乐高积木，并带有延时摄影效果。',
-  },
-  'a-decade-of-refinement-glow-up': {
-    title: '十年蜕变焕新',
-    summary:
-      '一条用于 Seedance 2.0 的蜕变提示词，展现一位男子从 2016 年的休闲场景过渡到 2026 年迪拜奢华生活，同时保持角色一致性。',
-  },
-  'ancient-guardian-dragon-rescue': {
-    title: '远古守护龙救援',
-    summary:
-      '一条精细的多镜头电影感提示词，讲述一个雨中村庄的女孩被一条现身巨龙拯救的故事，注重视觉特效与氛围音效。',
-  },
-  'ancient-indian-kingdom-fpv-video': {
-    title: '古印度王国 FPV 视频',
-    summary:
-      '一条节奏明快的 FPV 无人机风格电影感提示词，描绘一座拥有神庙与丛林的神秘印度王国。',
-  },
-  'animation-transfer-and-camera-tracking-prompt': {
-    title: '动画迁移与运镜追踪提示词',
-    summary:
-      '一段面向 Seedance 2.0 的技术提示词，在保持固定镜头跟踪的同时，为角色应用特定的动作参考。',
-  },
-  'beat-synced-outfit-transformation-dance': {
-    title: '卡点节奏换装舞蹈',
-    summary:
-      '一段面向 Seedance 2.0 的提示词，让角色按照分解帧编排舞蹈，并完成与节拍同步的换装。',
-  },
-  'character-intro-motion-graphics-sequence': {
-    title: '角色登场动态图形序列',
-    summary:
-      '一段复杂的多阶段动态图形提示词，用于通过特定的 UI 叠加层和转场效果介绍一支角色团队，专为 Seedance 2.0 模型设计。',
-  },
-  'cinematic-birthday-celebration-sequence': {
-    title: '电影级生日庆祝序列',
-    summary:
-      '一段高度详尽的多镜头视频提示词，用于呈现生日序列，重点在于角色一致性与情感叙事。',
-  },
-  'cinematic-dragon-interaction-flight': {
-    title: '电影级巨龙互动与飞行',
-    summary:
-      '一段详尽的分镜风格提示词，用于制作一段视频：女子与巨龙的情感互动，随后是一段电影级的飞行序列。',
-  },
-  'cinematic-east-asian-woman-hand-dance': {
-    title: '电影级东亚女性手部舞蹈',
-    summary:
-      '一段高度详尽的多镜头电影级视频提示词，用于呈现风格化的手部舞蹈，包含带时间码的镜头运动与角色动作指令。',
-  },
-  'cinematic-emotional-face-close-up': {
-    title: '电影级情绪面部特写',
-    summary:
-      '一段面向 Seedance 2.0 的高度详尽技术提示词，重点呈现逼真的皮肤质感以及一系列复杂的情绪面部过渡。',
-  },
-  'cinematic-marine-biologist-exploration': {
-    title: '电影级海洋生物学家探索',
-    summary:
-      '一段详尽的电影级视频提示词，用于呈现水下场景：一位海洋生物学家在珊瑚礁中发现一艘古代沉船。',
-  },
-  'cinematic-music-podcast-and-guitar-technique': {
-    title: '电影级音乐播客与吉他技巧',
-    summary:
-      '一段进阶的电影级提示词，用于生成 4K 音乐播客视频，重点聚焦吉他技巧、掐拨泛音以及录音棚美学。',
-  },
-  'cinematic-route-navigation-guide': {
-    title: '电影级路线导航指引',
-    summary:
-      '一段结构化的多场景提示词，专为 Seedance 设计，用于制作连贯的步行导航视频，包含一个反复出现的导游角色以及真实场景之间的流畅转场。',
-  },
-  'cinematic-street-racing-sequence-for-seedance-2': {
-    title: '面向 Seedance 2 的电影级街头赛车序列',
-    summary:
-      '一段详尽的多镜头提示词，专为 Seedance 2 设计，用于生成夜间电影级街头赛车序列，重点呈现车手的高度专注、动态的镜头运镜以及爆发式加速，结构化',
-  },
-  'cinematic-vampire-alley-fight-sequence': {
-    title: '电影级吸血鬼巷战序列',
-    summary:
-      '一段全面的动作提示词，用于一段短片场景：在霓虹灯光的小巷中展开动态镜头运动与高速格斗。',
-  },
-  'crimson-horizon-sci-fi-cinematic-sequence': {
-    title: '《赤色地平线》科幻电影级序列',
-    summary:
-      '一段全面的 9 镜头电影级视频序列，用于一部名为《赤色地平线》的科幻影片，从火箭发射到火星上诡异的外星人遭遇，细节一应俱全。',
-  },
-  'cyberpunk-game-trailer-script': {
-    title: '赛博朋克游戏预告脚本',
-    summary:
-      '一段详尽的视频生成提示词，用于制作赛博朋克游戏预告，细致呈现角色设计、UI 动画，以及从白色虚空到贫民窟的环境转场。',
-  },
-  'forbidden-city-cat-satire': {
-    title: '故宫猫咪讽刺剧',
-    summary:
-      '一段面向 Seedance 2.0 的复杂黑色喜剧提示词，在讽刺性的清朝背景下，呈现一只橘猫官员和一位鬣狗皇帝。',
-  },
-  'hollywood-haute-couture-fantasy-video-prompt': {
-    title: '好莱坞高定奇幻视频提示词',
-    summary:
-      '一段详尽的多场景视频生成提示词，面向 Seedance 2.0，用于制作一部好莱坞高定奇幻影片。该提示词指定了风格、分辨率（8K）、渲染引擎（Unreal Engin',
-  },
-  'hunched-character-animation': {
-    title: '驼背角色动画',
-    summary:
-      '指导 Seedance 2 为特定角色参考制作原地行走动画的指令。',
-  },
-  'hyperframes-html-in-canvas-iphone-device': {
-    title: 'HyperFrames HTML-in-Canvas：3D iPhone + MacBook 产品演示',
-    summary:
-      '一段 15 秒的产品演示：真实的 GLTF iPhone 15 Pro Max 与 MacBook Pro 漂浮在简洁的舞台上，屏幕通过 drawElementImage 实时渲染真实的应用 UI。配以变形玻璃镜头光晕 + 360° 旋转台。基于 vfx-iphone-device 目录区块构建。',
-  },
-  'hyperframes-html-in-canvas-text-cursor': {
-    title: 'HyperFrames HTML-in-Canvas：电影级文字光标揭示',
-    summary:
-      '一段 8 秒的戏剧化文字揭示效果，包含光标辉光、色散阴影射线，以及黑色舞台上的定向打光。真实 DOM 排版之上叠加实时着色器后期处理。基于 vfx-text-cursor 目录区块构建。',
-  },
-  'hyperframes-html-in-canvas-shatter': {
-    title: 'HyperFrames HTML-in-Canvas：玻璃碎裂收尾',
-    summary:
-      '一段 12 秒的 HTML 碎裂收尾效果——真实的产品页面或定价卡片停留片刻，随后炸裂成折射的玻璃碎片，伴有景深虚化与色散效果。基于 vfx-shatter 目录区块构建。适合作为较长合成作品之后的尾卡。',
-  },
-  'hyperframes-html-in-canvas-liquid-background': {
-    title: 'HyperFrames HTML-in-Canvas：流体背景主视觉',
-    summary:
-      '一段 12 秒的主视觉：HTML 内容漂浮在有机液态表面之上——顶点位移的细分平面、实时波浪动态，捕获的 DOM 清晰可读地浮于其上。基于 vfx-liquid-background 目录区块构建。',
-  },
-  'hyperframes-html-in-canvas-liquid-glass': {
-    title: 'HyperFrames HTML-in-Canvas：液态玻璃落地页揭幕',
-    summary:
-      '一段 20 秒的 voronoi 液态玻璃效果，揭幕真实的产品落地页——通过 drawElementImage 实时捕获 DOM，碎裂成折射的玻璃单元，随后定格为干净的主视觉镜头。基于 vfx-liquid-glass 目录区块构建。',
-  },
-  'hyperframes-html-in-canvas-magnetic': {
-    title: 'HyperFrames HTML-in-Canvas：磁场可视化',
-    summary:
-      '一段 15 秒的磁场粒子可视化，响应实时 DOM 热力图或图表——粒子描绘出绕捕获 HTML 弯曲的磁力线，非常适合机器学习/数据类产品。基于 vfx-magnetic 目录区块构建。',
-  },
-  'hyperframes-html-in-canvas-portal-reveal': {
-    title: 'HyperFrames HTML-in-Canvas：传送门揭幕仪表盘',
-    summary:
-      '一段 10 秒的维度传送门开启，通向实时数据仪表盘——实时捕获 DOM、体积光溢出、传送门边缘粒子。基于 vfx-portal 目录区块构建。专为主题演讲风格的数据主视觉镜头设计。',
-  },
-  'hyperframes-money-counter-hype': {
-    title: 'HyperFrames：$0 → $10K 金钱计数器爆点（9:16）',
-    summary:
-      '一段 6 秒的竖屏 1080×1920 HyperFrames 爆点短片——Apple 风格的 $0 → $10,000 计数器，配绿色闪光、金钱迸发粒子、现金堆图标和点睛标题。基于 HyperFrames `apple-money-count` 目录区块构建。',
-  },
-  'hyperframes-app-showcase-three-phones': {
-    title: 'HyperFrames：12 秒应用展示——三部漂浮手机',
-    summary:
-      '一段 12 秒的 16:9 应用展示构图——三块漂浮的 iPhone 屏幕悬浮于 3D 空间，依次旋转以展现不同功能，配节拍同步的标签标注，结尾品牌标识锁定。直接基于 HyperFrames `app-showcase` 目录区块构建。',
-  },
-  'hyperframes-brand-sizzle-reel': {
-    title: 'HyperFrames：30 秒品牌精彩集锦片',
-    summary:
-      '一段 30 秒的 16:9 HyperFrames 精彩集锦片——快速剪辑、节拍同步的动态排版、展示词上的音频反应式缩放、五个场景间的着色器转场、结尾卡片配品牌标识光晕。仿照学生套件中的 aisoc-hype 原型。',
-  },
-  'hyperframes-saas-product-promo-30s': {
-    title: 'HyperFrames：30 秒 SaaS 产品宣传片（Linear 风格）',
-    summary:
-      '一段 30 秒的 HyperFrames 构图，仿照 Linear/ClickUp 风格的产品影片——UI 3D 揭幕、节拍同步的动态排版、动态 UI 截图、结尾卡片配品牌标识收尾。由 HF 目录区块（ui-3d-reveal、app-showcase、logo-outro）加场景间着色器转场构建而成。',
-  },
-  'hyperframes-logo-outro-cinematic': {
-    title: 'HyperFrames：4 秒电影级品牌标识收尾',
-    summary:
-      '一段 4 秒的 16:9 品牌标识收尾——逐块拼合的文字标识配光晕、扫过最终锁定画面的微光、柔和颗粒叠层、单行 CTA。基于 HyperFrames `logo-outro`、`shimmer-sweep` 和 `grain-overlay` 区块构建。',
-  },
-  'hyperframes-product-reveal-minimal': {
-    title: 'HyperFrames：5 秒极简产品揭幕',
-    summary:
-      '一段 5 秒的 HyperFrames 构图，用于高端产品揭幕——暗色画布、单一暖色点缀、缓慢推进的标题卡、动态点睛文案、克制的运动。Agent 通过 puppeteer 从 HTML+GSAP 渲染 MP4，无需库存素材。',
-  },
-  'hyperframes-social-overlay-stack': {
-    title: 'HyperFrames：9:16 社交叠层组合（X · Reddit · Spotify · Instagram）',
-    summary:
-      '一段 15 秒的竖屏 1080×1920 HyperFrames 构图，将四张动态社交卡片叠加在面部摄像循环之上——一条 X 帖子、一条 Reddit 反应、一张 Spotify 正在播放卡片，以及结尾的 Instagram 关注 CTA。每张卡片都是一个 HyperFrames 目录区块，编排正是其增值所在。',
-  },
-  'hyperframes-tiktok-karaoke-talking-head': {
-    title: 'HyperFrames：9:16 TikTok 出镜口播配卡拉 OK 字幕',
-    summary:
-      '一段竖屏 1080×1920 的 HyperFrames 短片——在面部摄像循环之上叠加 TTS 旁白的出镜口播，配卡拉 OK 式逐词同步字幕、动态下三分之一字幕条，以及结尾的 tiktok 关注叠层。对应 HyperFrames 学生套件中的 may-shorts-19 原型。',
-  },
-  'hyperframes-data-bar-chart-race': {
-    title: 'HyperFrames：动态条形图竞赛（NYT 风格）',
-    summary:
-      '一段 12 秒的 16:9 数据信息图——动态条形图加折线图，配错落有致的分类揭示、NYT 风格衬线标题、脚注来源、动态数值标签。直接基于 HyperFrames `data-chart` 目录区块构建。',
-  },
-  'hyperframes-flight-map-route': {
-    title: 'HyperFrames：Apple 风格航线地图（出发地 → 目的地）',
-    summary:
-      '一段 8 秒的 16:9 电影级航线地图——逼真地形缩放、飞机沿曲线路径从出发地滑向目的地的动画、标注的城市、动态距离计数器。直接基于 HyperFrames `nyc-paris-flight` 目录区块构建，可复用于任意城市组合。',
-  },
-  'hyperframes-website-to-video-promo': {
-    title: 'HyperFrames：网站转视频流水线（15 秒营销剪辑）',
-    summary:
-      '一段 15 秒的 16:9 HyperFrames 构图，以三种视口尺寸捕获实时网站，随后在它们之间做动画过渡，场景间配色散径向分裂。对应 hyperframes-sizzle 学生套件原型，其中网站即源素材。',
-  },
-  'live-action-anime-adaptation-water-vs-thunder-breathing-duel': {
-    title: '真人版动漫改编：水之呼吸 vs. 雷之呼吸对决',
-    summary:
-      '一个高度详细的 15 秒提示词，用于生成动漫风格对决的真人版改编，呈现「水之呼吸」（蓝色水龙）对战「雷之呼吸」（金色闪电）。该 p',
-  },
-  'luxury-supercar-cinematic-narrative': {
-    title: '豪华超跑电影级叙事',
-    summary:
-      '一个高度详细的多镜头电影级提示词，用于 Seedance 2.0，涉及一位时尚男子、杜宾犬，以及雾气缭绕山间环境中的一辆复古超跑。',
-  },
-  'magical-academy-storyboard-sequence': {
-    title: '魔法学院分镜序列',
-    summary:
-      '一个详细的分镜风格提示词，用于刻画魔法少女在学院中的电影级序列，涵盖抵达、力量觉醒与魔法对决。',
-  },
-  'modern-rural-aesthetics-healing-short-film-video-prompt': {
-    title: '现代乡村美学治愈系短片视频提示词',
-    summary:
-      '一个详细的三镜头提示词，用于 Seedance 2.0 生成现代乡村美学风格的治愈系电影级短片。它指定了风格（电影级广告、4K/8K、极致微距、自然',
-  },
-  'nightclub-flyer-atmospheric-animation': {
-    title: '夜店传单氛围动画',
-    summary:
-      '一个细腻的动画提示词，用于 Seedance 2.0，在保持主体锁定的同时让背景与灯光元素鲜活起来',
-  },
-  'retro-hk-wuxia-film-aesthetic': {
-    title: '复古港式武侠片美学',
-    summary:
-      '一个复杂的多段式视频提示词，重现 80-90 年代香港武侠片的美学风格，呈现一个角色从猫变为人的转变过程，并配以风格化镜头。',
-  },
-  'seedance-2-0-15-second-cinematic-japanese-romance-short-film': {
-    title: 'Seedance 2.0：15 秒电影级日系恋爱短片',
-    summary:
-      '一个高度详尽的 15 秒多场景提示词，专为 Seedance 2.0 设计，用于生成电影感、超写实的日本高中纯爱短片。该提示词指定了场景设定（空旷',
-  },
-  'seedance-2-0-80-year-old-rapper-mv': {
-    title: 'Seedance 2.0：80 岁说唱歌手 MV',
-    summary:
-      '一个详尽的 15 秒 Seedance 2.0 提示词，用于生成一支 16:9 横版街头说唱音乐视频（MV），主角是一位 80 岁的老太太。该提示词指定了风格（霓虹紫/蓝冷色调，曝',
-  },
-  'sequence-and-movement-instruction-for-martial-arts-video': {
-    title: '武术视频的招式与动作编排说明',
-    summary:
-      '一个用于 Seedance 2.0 的视频提示词，指示模型根据角色设定图生成一段动作序列，重点呈现特定的动作和步法。',
-  },
-  'soul-switching-mirror-magic-sequence': {
-    title: '灵魂互换的镜子魔法序列',
-    summary:
-      '一个叙事性视频提示词，描述在镜子前发生的灵魂互换魔法事件，并为每个片段提供了具体的镜头指令和情绪提示。',
-  },
-  'toaster-rocket-jumpscare': {
-    title: '烤面包机火箭惊吓',
-    summary:
-      '一个写实家庭录像风格的镜头提示词，描述一位老人被烤面包机像火箭一样弹出面包吓了一跳。',
-  },
-  'traditional-dance-performance': {
-    title: '传统舞蹈表演',
-    summary:
-      '一个面向 Seedance 2.0 的完整视频提示词，根据编舞和身份参考图生成一段优雅的传统舞蹈。',
-  },
-  'video-seedance-three-kingdoms-guanyu-slaying-yanliang': {
-    title: '视频 - 三国 ARPG - 关羽斩颜良（Seedance 2.0）',
-    summary:
-      '一段约 10 秒的引擎内电影级动作序列，将配套图像模板 game-screenshot-three-kingdoms-guanyu-slaying-yanliang 鲜活呈现。关羽骑着赤兔马径直冲入敌军战阵，举起青龙偃月刀，对敌将颜良施以一记干净利落的劈砍。专为 Seedance 2.0 调校——严谨的镜头控制、一次决定性的攻击、干净的人马与刀刃物理表现、照片级真实光照，画面中绝无血腥（劈砍以一道金色气劲闪光暗示，而非任何血迹）。设计为配套图像模板的直接视频伴侣，使静态图与视频片段可成对呈现。参考图：关羽斩颜良截图模板。',
-  },
-  'video-seedance-three-kingdoms-lyubu-yuanmen-archery': {
-    title: '视频 - 三国 ARPG - 吕布辕门射戟（Seedance 2.0）',
-    summary:
-      '一段约 10 秒的引擎内电影级动作序列，将配套图像模板 game-screenshot-three-kingdoms-lyubu-yuanmen-archery 鲜活呈现。吕布立于两军对峙的尘土飞扬的军营中央，拉开一张朱漆长弓，开弓满月稍作停顿，随即朝远处插在地上的方天画戟射出一支金光闪耀、蕴含气劲的箭。专为 Seedance 2.0 调校——严谨的镜头控制、一次决定性的节拍、干净且适配 HUD 的构图、流畅的弓箭物理表现、风沙与旗帜的动态，以及游戏内截图式的色彩调校。设计为配套图像模板的直接视频伴侣，使静态图与视频片段可成对呈现。参考图：吕布辕门射戟截图模板。',
-  },
-  'video-seedance-three-kingdoms-zhaoyun-cradle-escape': {
-    title: '视频 - 三国 ARPG - 赵云怀抱突围（Seedance 2.0）',
-    summary:
-      '一段约 12 秒的引擎内电影级动作序列，将配套图像模板 game-screenshot-three-kingdoms-zhaoyun-cradle-escape 鲜活呈现。赵云骑着战马穿越残破的长坂坡战场，左臂臂弯中抱着幼主阿斗，右手挥舞长枪，以一记完美闪避（PERFECT DODGE）格挡来袭的攻击，并跃过一辆倾覆的战车杀出一条血路。专为 Seedance 2.0 调校——严谨的镜头控制、单次连贯的节拍、可信的单臂枪法、干净的战马物理表现，且幼儿绝无可见伤害。设计为配套图像模板的直接视频伴侣，使静态图与视频片段可成对呈现。参考图：赵云怀抱突围截图模板。',
-  },
-  'vintage-disney-style-pirate-crocodile-animation': {
-    title: '复古迪士尼风格海盗鳄鱼动画',
-    summary:
-      '一个多场景叙事提示词，用于生成经典复古迪士尼风格的动画，主角是一只鳄鱼海盗和船上的鸟类海盗。',
-  },
-  'viral-k-pop-dance-choreography': {
-    title: '爆红 K-pop 舞蹈编排',
-    summary:
-      '一个详尽的 Seedance 2.0 提示词，根据 16 格分镜参考图，让角色表演一段舞蹈。',
-  },
-  'wasteland-factory-chase': {
-    title: '废土工厂追逐',
-    summary:
-      '一个电影级提示词，呈现一段高速沙漠废土场景，画面中有一座靠机械腿移动的工业工厂，以及一场反抗者的摩托车追逐戏。',
   },
 };

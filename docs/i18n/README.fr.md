@@ -79,10 +79,6 @@ Ce processus est ouvert et extensible. OpenDesign est sous licence Apache 2.0 et
 <img src="../../docs/screenshots/product-tour/studio-image-2026.webp" alt="Image — Générez des visuels depuis la conversation, examinez le résultat, puis téléchargez-le ou ouvrez-le." /><br/>
 <sub><b>Image</b> — Générez des visuels depuis la conversation, examinez le résultat, puis téléchargez-le ou ouvrez-le.</sub>
 </td>
-<td width="50%" valign="top">
-<a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4"><img src="../../docs/screenshots/product-tour/studio-hyperframes-poster-2026.png" alt="HyperFrames — Créez des animations graphiques avec votre agent et exportez-les en MP4." /></a><br/>
-<sub><b>HyperFrames</b> — Créez des animations graphiques avec votre agent et exportez-les en MP4. <a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4">Voir la vidéo</a>.</sub>
-</td>
 </tr>
 </table>
 

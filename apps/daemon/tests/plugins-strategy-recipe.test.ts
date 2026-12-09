@@ -100,7 +100,7 @@ afterAll(() => {
 });
 
 describe('OD Next V2 request recipe wiring', () => {
-  it.each(['prototype', 'ppt', 'marketing', 'hyperframes'] as const)(
+  it.each(['prototype', 'ppt', 'marketing'] as const)(
     'treats %s as guidance rather than overriding the current requested output', async (taskType) => {
       const binding = createBundledStrategyBindingV2({ plugin, taskType });
       const applied = applyPlugin({ plugin, inputs: {}, registry: EMPTY_REGISTRY, internalStrategyBinding: binding }).result.appliedPlugin;

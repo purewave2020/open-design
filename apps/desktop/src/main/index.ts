@@ -24,7 +24,6 @@ import {
   type DesktopEvalInput,
   type DesktopExportArtifactInput,
   type DesktopExportPdfInput,
-  type DesktopRenderFramesInput,
   type DesktopRenderSlidesInput,
   type DesktopScreenshotInput,
   type DesktopStatusSnapshot,
@@ -961,7 +960,6 @@ async function runDesktopMainWithTiming(
     if (activeDesktop == null) {
       return {
         executablePath,
-        capabilities: { frameRenderer: true },
         pid: process.pid,
         state: "idle",
         updatedAt: new Date().toISOString(),
@@ -973,7 +971,6 @@ async function runDesktopMainWithTiming(
     return {
       executablePath,
       ...activeDesktop.status(),
-      capabilities: { frameRenderer: true },
       ...update,
     };
   }
@@ -1071,8 +1068,6 @@ async function runDesktopMainWithTiming(
             return await activeDesktop.click(request.input as DesktopClickInput);
           case SIDECAR_MESSAGES.EXPORT_PDF:
             return await activeDesktop.exportPdf(request.input as DesktopExportPdfInput);
-          case SIDECAR_MESSAGES.RENDER_FRAMES:
-            return await activeDesktop.renderFrames(request.input as DesktopRenderFramesInput);
           case SIDECAR_MESSAGES.RENDER_SLIDES:
             return await activeDesktop.renderSlides(request.input as DesktopRenderSlidesInput);
           case SIDECAR_MESSAGES.EXPORT_ARTIFACT:
@@ -1269,7 +1264,6 @@ if (isDirectEntry()) {
       SIDECAR_MESSAGES.EVAL,
       SIDECAR_MESSAGES.EXPORT_ARTIFACT,
       SIDECAR_MESSAGES.EXPORT_PDF,
-      SIDECAR_MESSAGES.RENDER_FRAMES,
       SIDECAR_MESSAGES.RENDER_SLIDES,
       SIDECAR_MESSAGES.SCREENSHOT,
       SIDECAR_MESSAGES.SHOW,

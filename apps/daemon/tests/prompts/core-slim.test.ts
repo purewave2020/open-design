@@ -559,11 +559,12 @@ describe('detectMediaIntentSignal', () => {
   it('fires on media vocabulary across languages and stays quiet otherwise', async () => {
     const { detectMediaIntentSignal } = await import('../../src/prompts/system.js');
     expect(detectMediaIntentSignal('generate a hero image for the landing')).toBe(true);
-    expect(detectMediaIntentSignal('帮我配一段背景音乐')).toBe(true);
+    expect(detectMediaIntentSignal('帮我画一张海报')).toBe(true);
     expect(detectMediaIntentSignal('给产品页生成图')).toBe(true);
     expect(detectMediaIntentSignal('build a pricing page with three tiers')).toBe(false);
     expect(detectMediaIntentSignal('做一个电商后台')).toBe(false);
-    expect(detectMediaIntentSignal('tweak the nav', '## user\n加个宣传视频')).toBe(true);
+    expect(detectMediaIntentSignal('帮我配一段背景音乐')).toBe(false);
+    expect(detectMediaIntentSignal('tweak the nav', '## user\n加张主视觉配图')).toBe(true);
   });
 });
 

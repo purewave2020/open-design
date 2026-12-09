@@ -49,8 +49,6 @@ export function isProjectScenarioBinding(value: unknown): value is ProjectScenar
       || binding.taskProfile === 'prototype'
       || binding.taskProfile === 'ppt'
       || binding.taskProfile === 'marketing'
-      || binding.taskProfile === 'hyperframes'
-      || binding.taskProfile === 'motion-design'
     );
 }
 

@@ -55,7 +55,7 @@ async function runMedia(args: string[], env: NodeJS.ProcessEnv = {}) {
 
 function expectHelp(result: Awaited<ReturnType<typeof runMedia>>) {
   expect(result, result.stderr).toMatchObject({ code: 0, stderr: '' });
-  expect(result.stdout).toContain('media generate --surface <image|video|audio> --model <id>');
+  expect(result.stdout).toContain('media generate --surface image --model <id>');
   expect(result.stdout).toContain('--model    Model id from /api/media/models');
 }
 
@@ -75,13 +75,13 @@ describe('od media help', () => {
     ], { OD_PROJECT_ID: 'project-media' }));
   });
 
-  it.each([['--help'], ['help'], ['scaffold', '--help']])('preserves existing help entry %j', async (...args) => {
+  it.each([['--help'], ['help']])('preserves existing help entry %j', async (...args) => {
     expectHelp(await runMedia(args));
   });
 
   it.each([
     { args: ['generate'], env: {}, message: 'project id required.' },
-    { args: ['generate'], env: { OD_PROJECT_ID: 'project-media' }, message: '--surface must be one of: image | video | audio' },
+    { args: ['generate'], env: { OD_PROJECT_ID: 'project-media' }, message: '--surface must be: image' },
     { args: ['generate', '--surface', 'image'], env: { OD_PROJECT_ID: 'project-media' }, message: '--model required' },
   ])('still rejects a real generation missing required inputs: $message', async ({ args, env, message }) => {
     const result = await runMedia(args, env);

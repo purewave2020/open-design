@@ -155,7 +155,6 @@ const CODEX_SHELL_ENVIRONMENT_INCLUDE_KEYS = [
   // before the CLI script can run.
   'ELECTRON_RUN_AS_NODE',
   'OD_BIN',
-  'OD_HYPERFRAMES_BIN',
   'OD_NODE_BIN',
   // macOS packages use Electron Helper as OD_NODE_BIN. Preserve its Node mode
   // when Codex applies this second environment filter to tool shell commands.

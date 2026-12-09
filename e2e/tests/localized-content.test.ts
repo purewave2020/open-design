@@ -236,7 +236,7 @@ async function readPromptTemplateResources(): Promise<PromptTemplateResource[]> 
   await assertDirectory(templatesRoot, 'prompt templates');
 
   const resources: PromptTemplateResource[] = [];
-  for (const surface of ['image', 'video']) {
+  for (const surface of ['image']) {
     const dir = path.join(templatesRoot, surface);
     await assertDirectory(dir, `prompt templates/${surface}`);
     const entries = await readdir(dir, { withFileTypes: true });

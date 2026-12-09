@@ -213,16 +213,6 @@ const VISUAL_PLUGINS = [
     previewEntry: 'preview.html',
   }),
   makeVisualPlugin({
-    id: 'visual-video-storyboard',
-    title: 'Video Storyboard',
-    description: 'Storyboard a video concept with scenes and voiceover beats.',
-    mode: 'video',
-    taskKind: 'new-generation',
-    featured: true,
-    tags: ['video'],
-    query: 'Create a {{topic}} video storyboard.',
-  }),
-  makeVisualPlugin({
     id: 'visual-figma-importer',
     title: 'Figma Importer',
     description: 'Migrate a Figma frame into an editable OpenDesign project.',
@@ -248,14 +238,6 @@ const VISUAL_DESIGN_SYSTEMS = [
     summary: 'Travel marketplace with warm coral accents.',
     surface: 'web',
     swatches: ['#a3165b', '#ff385c'],
-  },
-  {
-    id: 'motion-poster',
-    title: 'Motion Poster',
-    category: 'Design & Creative',
-    summary: 'Motion-first visual system for video concepts.',
-    surface: 'video',
-    swatches: ['#111827', '#38bdf8'],
   },
 ] as const;
 

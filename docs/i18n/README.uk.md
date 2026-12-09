@@ -79,10 +79,6 @@ OpenDesign — **перший спільний робочий простір і�
 <img src="../../docs/screenshots/product-tour/studio-image-2026.webp" alt="Image — Створюйте візуальні матеріали з розмови, перевіряйте результат, а потім завантажуйте або відкривайте." /><br/>
 <sub><b>Image</b> — Створюйте візуальні матеріали з розмови, перевіряйте результат, а потім завантажуйте або відкривайте.</sub>
 </td>
-<td width="50%" valign="top">
-<a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4"><img src="../../docs/screenshots/product-tour/studio-hyperframes-poster-2026.png" alt="HyperFrames — Створюйте анімовану графіку з агентом та експортуйте її в MP4." /></a><br/>
-<sub><b>HyperFrames</b> — Створюйте анімовану графіку з агентом та експортуйте її в MP4. <a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4">Переглянути відео</a>.</sub>
-</td>
 </tr>
 </table>
 

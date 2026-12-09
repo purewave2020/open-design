@@ -141,7 +141,7 @@ import {
   openExternalUrl,
 } from '../providers/registry';
 import { MEDIA_PROVIDERS } from '../media/models';
-import { useByokImageModelOptions, useByokVideoModelOptions, useByokSpeechModelOptions } from '../media/aihubmix-image-models';
+import { useByokImageModelOptions } from '../media/aihubmix-image-models';
 import { isVisualStabilityMode } from '../utils/visualStability';
 import { byokProviderRequiresApiKey } from '../utils/byokProvider';
 import { XaiOAuthControl } from './XaiOAuthControl';
@@ -1025,9 +1025,6 @@ function currentApiProtocolConfig(config: AppConfig): ApiProtocolConfig {
     apiVersion: config.apiVersion ?? '',
     apiProviderBaseUrl: config.apiProviderBaseUrl ?? null,
     byokImageModel: config.byokImageModel ?? '',
-    byokVideoModel: config.byokVideoModel ?? '',
-    byokSpeechModel: config.byokSpeechModel ?? '',
-    byokSpeechVoice: config.byokSpeechVoice ?? '',
   };
 }
 
@@ -1112,9 +1109,6 @@ export function resolveSettingsAutosavePayload(
     baseUrl: active.baseUrl,
     model: active.model,
     byokImageModel: active.byokImageModel,
-    byokVideoModel: active.byokVideoModel,
-    byokSpeechModel: active.byokSpeechModel,
-    byokSpeechVoice: active.byokSpeechVoice,
     maxTokens: active.maxTokens,
   };
 }
@@ -1170,15 +1164,6 @@ function applyApiProtocolConfig(
       protocol === 'senseaudio' || protocol === 'aihubmix'
         ? (apiConfig.byokImageModel ?? '')
         : '',
-    // byokVideoModel only applies to AIHubMix today (the only BYOK chat with a
-    // video-model picker; SenseAudio's video tool uses a fixed model).
-    byokVideoModel:
-      protocol === 'aihubmix' ? (apiConfig.byokVideoModel ?? '') : '',
-    // Speech model + voice also AIHubMix-only today.
-    byokSpeechModel:
-      protocol === 'aihubmix' ? (apiConfig.byokSpeechModel ?? '') : '',
-    byokSpeechVoice:
-      protocol === 'aihubmix' ? (apiConfig.byokSpeechVoice ?? '') : '',
   };
 }
 
@@ -3867,8 +3852,6 @@ export function SettingsDialog({
   // Shared hook: live AIHubMix catalogue for aihubmix, static registry for
   // other providers (same list the chat composer's image picker uses).
   const byokImageModelOptions = useByokImageModelOptions(apiProtocol);
-  const byokVideoModelOptions = useByokVideoModelOptions(apiProtocol);
-  const byokSpeechModelOptions = useByokSpeechModelOptions(apiProtocol);
   const apiModelIds = useMemo(
     () => apiModelOptions.map((m) => m.id),
     [apiModelOptions],
@@ -5849,67 +5832,6 @@ export function SettingsDialog({
                   />
                 </label>
               ) : null}
-              {apiProtocol === 'aihubmix' ? (
-                <label className="field">
-                  <span className="field-label">{t('settings.byokVideoModel')}</span>
-                  <select
-                    value={cfg.byokVideoModel ?? ''}
-                    onChange={(e) =>
-                      updateApiConfig({ byokVideoModel: e.target.value })
-                    }
-                  >
-                    {/* Empty resolves to the default video model on the daemon
-                        side. The LLM can still override per-call via the tool's
-                        `model` arg. */}
-                    <option value="">
-                      {byokVideoModelOptions[0]?.label
-                        ? `${byokVideoModelOptions[0].label} (${t('settings.byokModelDefaultOption')})`
-                        : t('settings.byokModelDefaultOption')}
-                    </option>
-                    {byokVideoModelOptions.map((m) => (
-                      <option key={m.id} value={m.id}>
-                        {m.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ) : null}
-              {apiProtocol === 'aihubmix' ? (
-                <label className="field">
-                  <span className="field-label">{t('settings.byokSpeechModel')}</span>
-                  <select
-                    value={cfg.byokSpeechModel ?? ''}
-                    onChange={(e) => updateApiConfig({ byokSpeechModel: e.target.value })}
-                  >
-                    <option value="">
-                      {byokSpeechModelOptions[0]?.label
-                        ? `${byokSpeechModelOptions[0].label} (${t('settings.byokModelDefaultOption')})`
-                        : t('settings.byokModelDefaultOption')}
-                    </option>
-                    {byokSpeechModelOptions.map((m) => (
-                      <option key={m.id} value={m.id}>
-                        {m.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ) : null}
-              {apiProtocol === 'aihubmix' ? (
-                <label className="field">
-                  <span className="field-label">{t('settings.byokSpeechVoice')}</span>
-                  <select
-                    value={cfg.byokSpeechVoice ?? ''}
-                    onChange={(e) => updateApiConfig({ byokSpeechVoice: e.target.value })}
-                  >
-                    <option value="">alloy (default)</option>
-                    {['alloy', 'echo', 'fable', 'onyx', 'nova', 'shimmer'].map((v) => (
-                      <option key={v} value={v}>
-                        {v}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ) : null}
             </section>
           )}
             </>
@@ -7876,14 +7798,12 @@ function MediaProvidersSection({
     ?? availableProviders[0]
     ?? null;
   // Capability chip copy is derived from the provider's marketing hint —
-  // deliberately English tags ("Image · Audio · Custom configuration"), matching
+  // deliberately English tags ("Image · Custom configuration"), matching
   // the reference design.
   const providerCapabilityLabel = (provider: MediaProvider) => {
     const hint = provider.hint.toLowerCase();
     const parts: string[] = [];
     if (/image|imagen|flux|dall|banana|leonardo|gpt-image|seedream/.test(hint)) parts.push('Image');
-    if (/video|sora|veo|wan|seedance|grok-imagine/.test(hint)) parts.push('Video');
-    if (/voice|speech|audio|sfx|tts|clone/.test(hint) || provider.id === 'senseaudio') parts.push('Audio');
     if (/research|search/.test(hint)) parts.push('Research');
     if (provider.supportsCustomModel) parts.push('Custom configuration');
     if (parts.length === 0) {

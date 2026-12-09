@@ -6,14 +6,10 @@ export function homeTemplateTrigger(page: Page): Locator {
     .or(page.getByTestId('home-hero-type-pills-more'));
 }
 
-export const HOME_TYPE_PRIMARY_CHIP_IDS = ['prototype', 'motion-design', 'deck'] as const;
+export const HOME_TYPE_PRIMARY_CHIP_IDS = ['prototype', 'deck', 'image'] as const;
 export const HOME_TYPE_OTHER_CHIP_IDS = [
-  'image',
   'document',
-  'hyperframes',
   'web-clone',
-  'video',
-  'audio',
   'live-artifact',
   'webgl',
 ] as const;

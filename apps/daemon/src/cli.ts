@@ -50,7 +50,7 @@ const RESUME_CONTINUE_PROMPT =
 //   - default mode: starts the daemon + opens the web UI.
 //   - `od media …`: a thin client that POSTs to the running daemon. This
 //     is what the code agent invokes from inside a chat to actually
-//     produce image / video / audio bytes (the unifying contract).
+//     produce image bytes (the unifying contract).
 //
 // We dispatch on the first positional argument so flags like --port keep
 // working unchanged. Subcommand routing is keyword-based; flags are
@@ -78,29 +78,13 @@ const MEDIA_GENERATE_STRING_FLAGS = new Set([
   'aspect',
   'quality',
   'resolution',
-  'length',
-  'duration',
-  'prompt-influence',
-  'voice',
-  'audio-kind',
-  'composition-dir',
   'image',
   'daemon-url',
-  'language',
 ]);
 const MEDIA_GENERATE_BOOLEAN_FLAGS = new Set([
   'help',
   'h',
-  'loop',
 ]);
-const MEDIA_SCAFFOLD_STRING_FLAGS = new Set([
-  'project',
-  'workspace',
-  'workspace-member',
-  'composition-dir',
-  'daemon-url',
-]);
-const MEDIA_SCAFFOLD_BOOLEAN_FLAGS = new Set(['help', 'h', 'json']);
 const MEDIA_STOCK_SEARCH_STRING_FLAGS = new Set(['slots', 'slots-file', 'out-dir', 'budget-ms', 'timeout-ms', 'concurrency', 'project', 'workspace', 'workspace-member', 'daemon-url']);
 const MEDIA_STOCK_SEARCH_BOOLEAN_FLAGS = new Set(['help', 'h', 'json']);
 
@@ -256,7 +240,7 @@ const MESSAGE_CENTER_STRING_FLAGS = new Set([
 ]);
 const MESSAGE_CENTER_BOOLEAN_FLAGS = new Set(['help', 'h', 'json']);
 const PROJECT_STRING_FLAGS = new Set([
-  'daemon-url', 'name', 'skill', 'design-system', 'plugin', 'metadata-json', 'task-type',
+  'daemon-url', 'name', 'skill', 'design-system', 'plugin', 'metadata-json',
   'pending-prompt', 'project', 'conversation', 'message', 'prompt',
   'prompt-file', 'task-execution', 'path', 'dir', 'as', 'url',
   'client-request-id',
@@ -1258,22 +1242,10 @@ function printRootHelp() {
   "$OD_NODE_BIN" "$OD_BIN" tools ...
       Recommended agent-runtime form; avoids relying on user PATH for od or node.
 
-  od media generate --surface <image|video|audio> --model <id> [opts]
-      Generate a media artifact and write it into the active project.
+  od media generate --surface image --model <id> [opts]
+      Generate an image and write it into the active project.
       Designed to be invoked by a code agent - picks up OD_DAEMON_URL
       and OD_PROJECT_ID from the env that the daemon injected on spawn.
-
-  od media scaffold --composition-dir .hyperframes-cache/<id>
-      Create a deterministic HyperFrames composition without npx or global
-      skill installation, before dispatching it through media generate.
-
-  od media reference --source <file|link>
-      Measure a reference video (shot cuts, frames, contact sheet) before
-      replicating it as a Motion film.
-
-  od media compare --reference <video> --candidate <film>
-      Put the produced film beside the reference at the same timestamps and
-      score how far apart the frames are, so a check reads real evidence.
 
   od media stock-search --slots '<json>'
       Download licensed Pexels / Pixabay photos for several image slots in one
@@ -1297,8 +1269,8 @@ What the daemon does:
   * scans PATH for installed code-agent CLIs (claude, codex, devin, opencode, cursor-agent, ...)
   * serves the chat UI at http://<host>:<port>
   * proxies messages (text + images) to the selected agent via child-process spawn
-  * exposes project-scoped media scaffold/generate APIs — the unified path
-     that the agent calls via \`od media scaffold\` and \`od media generate\`.`);
+  * exposes project-scoped media generate APIs — the unified path
+     that the agent calls via \`od media generate\`.`);
 }
 
 // ---------------------------------------------------------------------------
@@ -2022,7 +1994,7 @@ async function runMedia(args) {
     printMediaHelp();
     return;
   }
-  if (sub !== 'generate' && sub !== 'wait' && sub !== 'scaffold' && sub !== 'stock-search' && sub !== 'models' && sub !== 'reference' && sub !== 'compare') {
+  if (sub !== 'generate' && sub !== 'wait' && sub !== 'stock-search' && sub !== 'models') {
     console.error(`unknown subcommand: od media ${sub}`);
     printMediaHelp();
     process.exit(1);
@@ -2031,13 +2003,11 @@ async function runMedia(args) {
   const idx = args.indexOf(sub);
   const subArgs = [...args.slice(0, idx), ...args.slice(idx + 1)];
   if (sub === 'models') {
-    const flags = parseFlags(subArgs, { string: ['daemon-url', 'project', 'workspace', 'workspace-member'], boolean: ['json', 'cloud', 'help', 'h'] });
+    const flags = parseFlags(subArgs, { string: ['daemon-url', 'project', 'workspace', 'workspace-member'], boolean: ['json', 'help', 'h'] });
     if (flags.help || flags.h) { printMediaHelp(); return; }
     const daemonUrl = await cliDaemonUrl(flags);
     const token = process.env.OD_TOOL_TOKEN;
-    const query = new URLSearchParams();
-    if (flags.cloud) { query.set('cloud', 'true'); query.set('projectId', flags.project || process.env.OD_PROJECT_ID || ''); }
-    const response = await fetch(`${daemonUrl.replace(/\/$/, '')}/api/media/models?${query}`, {
+    const response = await fetch(`${daemonUrl.replace(/\/$/, '')}/api/media/models`, {
       headers: token ? { Authorization: `Bearer ${token}` } : workspaceHeadersFromExplicitFlags(flags) ?? {},
     });
     if (!response.ok) throw new Error(`Media catalog request failed (${response.status})`);
@@ -2045,111 +2015,8 @@ async function runMedia(args) {
     return;
   }
   if (sub === 'wait') return runMediaWait(subArgs);
-  if (sub === 'scaffold') return runMediaScaffold(subArgs);
   if (sub === 'stock-search') return runMediaStockSearch(subArgs);
-  if (sub === 'reference') return runMediaReference(subArgs);
-  if (sub === 'compare') return runMediaCompare(subArgs);
   return runMediaGenerate(subArgs);
-}
-
-async function runMediaReference(rawArgs) {
-  let flags;
-  try {
-    flags = parseFlags(rawArgs, { string: ['daemon-url', 'project', 'source', 'id', 'workspace', 'workspace-member'], boolean: ['json', 'help', 'h'] });
-  } catch (err) {
-    console.error(err.message);
-    printMediaHelp();
-    process.exit(2);
-  }
-  if (flags.help || flags.h) { printMediaHelp(); return; }
-  const source = flags.source;
-  if (!source) {
-    console.error('--source required: a project file path (an attached video) or an http(s) link');
-    process.exit(2);
-  }
-  const daemonUrl = await cliDaemonUrl(flags);
-  const projectId = flags.project || process.env.OD_PROJECT_ID;
-  const token = process.env.OD_TOOL_TOKEN;
-  if (!projectId && !token) {
-    console.error('project id required. Pass --project <id> or set OD_PROJECT_ID.');
-    process.exit(2);
-  }
-  const url = token
-    ? `${daemonUrl.replace(/\/$/, '')}/api/tools/media/motion-reference`
-    : `${daemonUrl.replace(/\/$/, '')}/api/projects/${encodeURIComponent(projectId)}/media/motion-reference`;
-  let resp;
-  try {
-    resp = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        ...(token ? { authorization: `Bearer ${token}` } : {}),
-        ...(token ? {} : workspaceHeadersFromExplicitFlags(flags) ?? {}),
-      },
-      body: JSON.stringify({ source, ...(flags.id ? { id: flags.id } : {}) }),
-    });
-  } catch (err) {
-    surfaceFetchError(err, daemonUrl);
-    process.exit(3);
-  }
-  const text = await resp.text();
-  if (!resp.ok) {
-    console.error(`daemon ${resp.status}: ${text}`);
-    process.exit(resp.status === 422 ? 5 : 4);
-  }
-  process.stdout.write(`${text.trim()}\n`);
-}
-
-async function runMediaCompare(rawArgs) {
-  let flags;
-  try {
-    flags = parseFlags(rawArgs, { string: ['daemon-url', 'project', 'reference', 'candidate', 'times', 'id', 'workspace', 'workspace-member'], boolean: ['json', 'help', 'h'] });
-  } catch (err) {
-    console.error(err.message);
-    printMediaHelp();
-    process.exit(2);
-  }
-  if (flags.help || flags.h) { printMediaHelp(); return; }
-  const reference = flags.reference;
-  const candidate = flags.candidate;
-  if (!reference || !candidate) {
-    console.error('--reference and --candidate required: two project file paths (the video the film was made from, and the film just produced)');
-    process.exit(2);
-  }
-  const daemonUrl = await cliDaemonUrl(flags);
-  const projectId = flags.project || process.env.OD_PROJECT_ID;
-  const token = process.env.OD_TOOL_TOKEN;
-  if (!projectId && !token) {
-    console.error('project id required. Pass --project <id> or set OD_PROJECT_ID.');
-    process.exit(2);
-  }
-  const times = typeof flags.times === 'string' && flags.times.trim()
-    ? flags.times.split(',').map((t) => Number(t.trim())).filter((t) => Number.isFinite(t))
-    : undefined;
-  const url = token
-    ? `${daemonUrl.replace(/\/$/, '')}/api/tools/media/motion-compare`
-    : `${daemonUrl.replace(/\/$/, '')}/api/projects/${encodeURIComponent(projectId)}/media/motion-compare`;
-  let resp;
-  try {
-    resp = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        ...(token ? { authorization: `Bearer ${token}` } : {}),
-        ...(token ? {} : workspaceHeadersFromExplicitFlags(flags) ?? {}),
-      },
-      body: JSON.stringify({ reference, candidate, ...(times ? { times } : {}), ...(flags.id ? { id: flags.id } : {}) }),
-    });
-  } catch (err) {
-    surfaceFetchError(err, daemonUrl);
-    process.exit(3);
-  }
-  const text = await resp.text();
-  if (!resp.ok) {
-    console.error(`daemon ${resp.status}: ${text}`);
-    process.exit(4);
-  }
-  process.stdout.write(`${text.trim()}\n`);
 }
 
 async function runMediaStockSearch(rawArgs) {
@@ -2221,62 +2088,6 @@ async function runMediaStockSearch(rawArgs) {
   process.stdout.write(`${JSON.stringify(report)}\n`);
 }
 
-async function runMediaScaffold(rawArgs) {
-  let flags;
-  try {
-    flags = parseFlags(rawArgs, {
-      string: MEDIA_SCAFFOLD_STRING_FLAGS,
-      boolean: MEDIA_SCAFFOLD_BOOLEAN_FLAGS,
-    });
-  } catch (err) {
-    console.error(err.message);
-    printMediaHelp();
-    process.exit(2);
-  }
-  if (flags.help || flags.h) {
-    printMediaHelp();
-    return;
-  }
-
-  const daemonUrl = await cliDaemonUrl(flags);
-  const projectId = flags.project || process.env.OD_PROJECT_ID;
-  const token = process.env.OD_TOOL_TOKEN;
-  if (!projectId && !token) {
-    console.error('project id required. Pass --project <id> or set OD_PROJECT_ID.');
-    process.exit(2);
-  }
-  const compositionDir = flags['composition-dir'];
-  if (!compositionDir) {
-    console.error('--composition-dir required (expected .hyperframes-cache/<id> or motion-source/<id>)');
-    process.exit(2);
-  }
-
-  const url = token
-    ? `${daemonUrl.replace(/\/$/, '')}/api/tools/media/hyperframes/scaffold`
-    : `${daemonUrl.replace(/\/$/, '')}/api/projects/${encodeURIComponent(projectId)}/media/hyperframes/scaffold`;
-  let resp;
-  try {
-    resp = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        ...(token ? { authorization: `Bearer ${token}` } : {}),
-        ...(token ? {} : workspaceHeadersFromExplicitFlags(flags) ?? {}),
-      },
-      body: JSON.stringify({ compositionDir }),
-    });
-  } catch (err) {
-    surfaceFetchError(err, daemonUrl);
-    process.exit(3);
-  }
-  if (!resp.ok) {
-    const responseText = await resp.text();
-    console.error(`daemon ${resp.status}: ${responseText}`);
-    process.exit(4);
-  }
-  process.stdout.write(`${JSON.stringify(await resp.json())}\n`);
-}
-
 async function runMediaGenerate(rawArgs) {
   let flags;
   try {
@@ -2308,8 +2119,8 @@ async function runMediaGenerate(rawArgs) {
   }
 
   const surface = flags.surface;
-  if (!surface || !['image', 'video', 'audio'].includes(surface)) {
-    console.error('--surface must be one of: image | video | audio');
+  if (surface !== 'image') {
+    console.error('--surface must be: image');
     process.exit(2);
   }
   if (!flags.model) {
@@ -2322,7 +2133,7 @@ async function runMediaGenerate(rawArgs) {
     process.exit(2);
   }
 
-  // Long-form media prompts (detailed image/video descriptions, program-
+  // Long-form media prompts (detailed image descriptions, program-
   // generated prompts) arrive via --prompt-file <path|-> (stdin) per the CLI
   // contract; readPromptFromFlags prefers an inline --prompt and otherwise reads
   // the file/stdin, matching od run / od brand / od automation.
@@ -2336,17 +2147,9 @@ async function runMediaGenerate(rawArgs) {
     aspect: flags.aspect,
     quality: flags.quality,
     resolution: flags.resolution,
-    voice: flags.voice,
-    audioKind: flags['audio-kind'],
-    compositionDir: flags['composition-dir'],
     image: images[0],
     images,
-    language: flags.language,
   };
-  if (flags.length != null) body.length = Number(flags.length);
-  if (flags.duration != null) body.duration = Number(flags.duration);
-  if (flags['prompt-influence'] != null) body.promptInfluence = Number(flags['prompt-influence']);
-  if (flags.loop === true) body.loop = true;
 
   const url = token
     ? `${daemonUrl.replace(/\/$/, '')}/api/tools/media/generate`
@@ -2714,37 +2517,20 @@ async function cliDaemonBaseUrl(flags) {
 }
 
 function printMediaHelp() {
-  console.log(`Usage: od media models [--cloud --project <id>] --json
-       od media scaffold --composition-dir .hyperframes-cache/<id> [opts]
-       od media generate --surface <image|video|audio> --model <id> [opts]
+  console.log(`Usage: od media models --json
+       od media generate --surface image --model <id> [opts]
        od media stock-search --slots '<json>' [--json] [opts]
-       od media reference --source <project-file|http(s)-link> [--id <id>]
-       od media compare --reference <video> --candidate <film> [--times t1,t2] [--id <id>]
-       "$OD_NODE_BIN" "$OD_BIN" media generate --surface <image|video|audio> --model <id> [opts]
-
-Reference:
-  Measures a reference video for replication: copies an attached project file
-  (or downloads a link with yt-dlp when installed, else a direct video file
-  link) into .motion-reference/<id>/, and writes facts.json (duration, size,
-  fps, audio, shot cuts), one frame per shot under frames/ and contact.jpg.
-  Up to 200 MB and 180 s. Exit 5 means the link needs the user to upload the
-  file instead; the JSON error says why.
-
-Scaffold:
-  Creates hyperframes.json, meta.json, and index.html without running
-  HyperFrames init or installing global skills. The target must be new and
-  live directly under .hyperframes-cache or motion-source (visible editable source).
-  --json is accepted for consistency; scaffold output is always one JSON line.
+       "$OD_NODE_BIN" "$OD_BIN" media generate --surface image --model <id> [opts]
 
 Generate required:
-  --surface  image | video | audio
-  --model    Model id from /api/media/models (e.g. gpt-image-2, seedance-2, suno-v5).
+  --surface  image
+  --model    Model id from /api/media/models (e.g. gpt-image-2).
   --project  Project id. Auto-resolved from OD_PROJECT_ID when invoked by the daemon.
   --workspace <id>         Explicit Workspace id for a bound project.
   --workspace-member <id>  Explicit Workspace member id for a bound project.
 
 Common options:
-  --prompt "<text>"         Generation prompt. ElevenLabs SFX prompts must stay under 450 characters.
+  --prompt "<text>"         Generation prompt.
   --prompt-file <path|->     Read the prompt from a file, or - for stdin (for long-form prompts).
   --output <filename>       File to write under the project. Auto-named if omitted.
   --aspect 1:1|16:9|9:16|4:3|3:4
@@ -2755,23 +2541,10 @@ Common options:
   --resolution <res>        OpenDesign Cloud images only: published output resolution
                             (e.g. 1K, 2K). Must name a resolution the model publishes
                             for --aspect. Omit to use the model's default profile.
-  --length <seconds>        Video length.
-  --duration <seconds>      Audio duration.
-  --prompt-influence <0-1>  ElevenLabs SFX prompt adherence. Higher values follow the prompt more closely.
-  --loop                    ElevenLabs SFX only: request a seamless loop.
-  --voice <voice-id>        Speech / TTS voice.
-  --language <lang>         Language boost for TTS (e.g. Chinese,Yue for Cantonese).
-  --audio-kind music|speech|sfx
-  --composition-dir <path>  hyperframes-html only — project-relative path
-                            to the dir containing hyperframes.json /
-                            meta.json / index.html. Use \`media scaffold\` to
-                            create it; the daemon renders it with its pinned
-                            HyperFrames runtime.
   --image <path>            Project-relative reference image; repeat up to 5
-                            times for Vela image editing or video references.
-                            The first video image is the first frame; the rest
-                            are references. Existing providers still receive
-                            the first image through the legacy single-image field.
+                            times for Vela image editing. Existing providers
+                            still receive the first image through the legacy
+                            single-image field.
   --daemon-url <url>
 
 Output: a single line of JSON: {"file": { name, size, kind, mime, ... }}
@@ -7687,7 +7460,7 @@ async function runProject(args) {
     console.log(`Usage:
   od project create [--name "<title>"] [--skill <id>] [--design-system <id>]
                     [--plugin <id>] [--inputs <json>] [--metadata-json <path|->]
-                    [--mode design|chat|plan] [--task-type motion-design]
+                    [--mode design|chat|plan]
                     [--prompt-file <path|->] [--json]
   od project create-design-system <id> [--name "<title>"]
                     [--prompt "<text>" | --prompt-file <path|->] [--json]
@@ -7910,19 +7683,6 @@ Common options:
       }
       const prompt = await readPromptFromFlags(flags);
       if (prompt) body.pendingPrompt = prompt;
-      if (flags['task-type']) {
-        if (flags['task-type'] !== 'motion-design') {
-          console.error('--task-type currently supports motion-design');
-          process.exit(2);
-        }
-        if (flags.plugin || (conversationMode && conversationMode !== 'design')) {
-          console.error('--task-type motion-design requires Design mode and no explicit --plugin');
-          process.exit(2);
-        }
-        body.conversationMode = 'design';
-        body.metadata = { ...body.metadata, kind: 'video', intent: 'motion-design', videoModel: 'hyperframes-html' };
-        body.automaticStrategyTaskProfile = 'motion-design';
-      }
       if (flags.plugin) body.pluginId = flags.plugin;
       if (flags.inputs) {
         try { body.pluginInputs = JSON.parse(flags.inputs); } catch (err) {
@@ -10284,7 +10044,7 @@ Commands:
 Options:
   --json                    Machine-readable output.
   --daemon-url <url>        Override daemon URL (default: auto-discover).
-  --kind <image|design-system|video|...>
+  --kind <image|design-system|...>
                             Filter/declare asset kind.
   --tag <tag>               Filter by / attach a tag.
   --source <kind>           Filter by source (clipper|manual-upload|agent-task|design-system|generated).

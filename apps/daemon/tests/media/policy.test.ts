@@ -19,14 +19,14 @@ describe('media execution policy parsing', () => {
   it('normalizes allowed surfaces and models', () => {
     expect(parseMediaExecutionPolicyInput({
       mode: 'enabled',
-      allowedSurfaces: ['image', 'video', 'image'],
-      allowedModels: [' gpt-image-2 ', 'gpt-image-2', 'video-model'],
+      allowedSurfaces: ['image', 'image'],
+      allowedModels: [' gpt-image-2 ', 'gpt-image-2', 'dall-e-3'],
     })).toEqual({
       ok: true,
       policy: {
         mode: 'enabled',
-        allowedSurfaces: ['image', 'video'],
-        allowedModels: ['gpt-image-2', 'video-model'],
+        allowedSurfaces: ['image'],
+        allowedModels: ['gpt-image-2', 'dall-e-3'],
       },
     });
   });
@@ -35,6 +35,13 @@ describe('media execution policy parsing', () => {
     expect(parseMediaExecutionPolicyInput({ mode: 'provider-router' })).toMatchObject({
       ok: false,
       message: expect.stringContaining('mediaExecution.mode'),
+    });
+    expect(parseMediaExecutionPolicyInput({
+      mode: 'enabled',
+      allowedSurfaces: ['image', 'video'],
+    })).toMatchObject({
+      ok: false,
+      message: expect.stringContaining('allowedSurfaces'),
     });
     expect(parseMediaExecutionPolicyInput({
       mode: 'enabled',
@@ -58,8 +65,9 @@ describe('media execution policy parsing', () => {
     })).toMatchObject({ code: 'MEDIA_EXECUTION_DISABLED' });
     expect(mediaPolicyDenial({
       mode: 'enabled',
-      allowedSurfaces: ['video'],
-    }, {
+      // A persisted policy may still carry a surface this build no longer ships.
+      allowedSurfaces: ['legacy-surface'],
+    } as unknown as Parameters<typeof mediaPolicyDenial>[0], {
       surface: 'image',
       model: 'gpt-image-2',
     })).toMatchObject({ code: 'MEDIA_SURFACE_DENIED' });

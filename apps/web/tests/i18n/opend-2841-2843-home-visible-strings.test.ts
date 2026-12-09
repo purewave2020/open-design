@@ -35,13 +35,12 @@ const WORKING_DIR_KEYS = [
 ] as const;
 
 const CHIP_IDS = [
-  'prototype', 'webClone', 'wireframe', 'mobile', 'deck', 'document', 'image', 'video', 'audio',
+  'prototype', 'webClone', 'wireframe', 'mobile', 'deck', 'document', 'image',
 ] as const;
 const CHIP_KEYS = [
   ...CHIP_IDS.map((id) => `homeHero.chip.${id}` as const),
   ...CHIP_IDS.map((id) => `homeHero.chip.${id}Desc` as const),
   ...CHIP_IDS.map((id) => `homeHero.chip.${id}Next` as const),
-  'homeHero.chip.hyperframesDesc',
   'homeHero.chip.liveArtifactDesc',
   'homeHero.chip.createBrandKitDesc',
 ] as const;
@@ -60,13 +59,13 @@ type TargetKey = (typeof TARGET_KEYS)[number];
 
 /** 该语言里与英文同形的词，以该 locale 已有译法为准（如 de `settings.amrUpgrade` = "Upgrade"）。 */
 const SAME_WORD: Partial<Record<Locale, readonly TargetKey[]>> = {
-  de: ['homeHero.chip.video', 'homeHero.chip.audio', 'homeHero.chip.wireframe', 'entry.creditsUpgrade'],
-  'es-ES': ['homeHero.chip.audio', 'homeHero.chip.wireframe'],
-  fr: ['homeHero.chip.prototype', 'homeHero.chip.image', 'homeHero.chip.audio', 'homeHero.chip.document'],
-  id: ['homeHero.chip.video', 'homeHero.chip.audio', 'homeHero.chip.wireframe'],
-  it: ['homeHero.chip.video', 'homeHero.chip.audio', 'homeHero.chip.wireframe'],
+  de: ['homeHero.chip.wireframe', 'entry.creditsUpgrade'],
+  'es-ES': ['homeHero.chip.wireframe'],
+  fr: ['homeHero.chip.prototype', 'homeHero.chip.image', 'homeHero.chip.document'],
+  id: ['homeHero.chip.wireframe'],
+  it: ['homeHero.chip.wireframe'],
   'pt-BR': ['homeHero.chip.wireframe'],
-  tr: ['homeHero.chip.video'],
+  tr: [],
 };
 
 /** 非拉丁文字：值里至少要出现一个该文字的字符。 */

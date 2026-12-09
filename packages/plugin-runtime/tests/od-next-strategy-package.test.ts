@@ -56,9 +56,7 @@ describe('bundled OD Next Strategy V2 package', () => {
       ['prototype', 'active', ['prototype']],
       ['ppt', 'active', ['deck']],
       ['marketing', 'active', ['image']],
-      ['hyperframes', 'active', ['video']],
       ['discovery', 'active', ['generic']],
-      ['motion-design', 'active', ['video']],
     ]);
   });
 
@@ -92,15 +90,6 @@ describe('bundled OD Next Strategy V2 package', () => {
       // Resources (shells, stylesheets) are quoted as facts, never as
       // instructions, so the pre-Build vocabulary rule applies to prose only.
       if (!assetPath.endsWith('.md')) continue;
-      // Motion is the synced public Skill and explicitly permits one bounded
-      // video check. Animation "repeat" is not a repeating pipeline stage.
-      if (assetPath === './assets/task-profiles/motion-design.md') {
-        expect(content).toBe(readFileSync(`${pluginRoot}/../../../../skills/motion-design/SKILL.md`, 'utf8'));
-        expect(content).toContain('make at most one');
-        expect(content).toContain('Do not spawn acceptance agents, score aesthetics, add a separate pipeline');
-        expect(() => assertOdNextPlanningBuildOnlyV2(content, assetPath)).not.toThrow();
-        continue;
-      }
       for (const forbidden of forbiddenContent) {
         expect(content, `${assetPath} must not match ${forbidden}`).not.toMatch(forbidden);
       }

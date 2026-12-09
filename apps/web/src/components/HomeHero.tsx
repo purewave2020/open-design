@@ -81,10 +81,7 @@ import {
   localizeSkillName,
 } from '../i18n/content';
 import { readHomeGuideStage, writeHomeGuideStage } from './home-hero/firstRunGuide';
-import {
-  CURATED_MOTION_DESIGN_PLUGIN_IDS,
-  curatedPluginPriorityForChip,
-} from './plugins-home/curatedPriority';
+import { curatedPluginPriorityForChip } from './plugins-home/curatedPriority';
 import { comparePluginGalleryOrder } from './plugins-home/pluginPopularity';
 import { notifyCompletionFeedbackGesture } from '../utils/notifications';
 import { inferPluginPreview } from './plugins-home/preview';
@@ -1367,7 +1364,7 @@ export const HomeHero = forwardRef<HomeHeroHandle, Props>(function HomeHero(
     onPickExamplePlugin(record, chipId, promptText);
   }
 
-  // The task-type rail (原型 / 幻灯片 / HyperFrames / 视频 / …). Records which
+  // The task-type rail (原型 / 幻灯片 / 图片 / …). Records which
   // task type the user picked before delegating to the host's chip handler.
   function handlePickTaskChip(chip: HomeHeroChip) {
     trackHomeChatComposerClick(analytics.track, {
@@ -3421,11 +3418,7 @@ interface ModelOptionIconSpec {
     | 'google'
     | 'router'
     | 'flux'
-    | 'elevenlabs'
-    | 'fishaudio'
     | 'minimax'
-    | 'suno'
-    | 'audio'
     | 'custom';
   src?: string;
 }
@@ -3570,17 +3563,17 @@ function footerInputValueIcon(field: InputFieldSpec, value: string): IconName | 
 function modelOptionIcon(value: string, label: string): ModelOptionIconSpec {
   const normalized = `${value} ${label}`.toLowerCase();
   if (normalized.includes('dall-e')) return { label: 'OpenAI', tone: 'dalle', src: '/model-icons/openai.svg' };
-  if (normalized.includes('gpt-image') || normalized.includes('openai') || normalized.includes('sora')) {
+  if (normalized.includes('gpt-image') || normalized.includes('openai')) {
     return { label: 'OpenAI', tone: 'openai', src: '/model-icons/openai.svg' };
   }
-  if (normalized.includes('seedream') || normalized.includes('seededit') || normalized.includes('seedance') || normalized.includes('doubao') || normalized.includes('bytedance')) {
+  if (normalized.includes('seedream') || normalized.includes('seededit') || normalized.includes('doubao') || normalized.includes('bytedance')) {
     return { label: 'ByteDance', tone: 'seed', src: '/model-icons/bytedance.svg' };
   }
   if (normalized.includes('senseaudio')) return { label: 'SA', tone: 'sense' };
   if (normalized.includes('grok') || normalized.includes('xai') || normalized.includes('xai/')) {
     return { label: 'xAI', tone: 'grok', src: '/model-icons/x.svg' };
   }
-  if (normalized.includes('gemini') || normalized.includes('imagen') || normalized.includes('veo') || normalized.includes('google') || normalized.includes('nano-banana')) {
+  if (normalized.includes('gemini') || normalized.includes('imagen') || normalized.includes('google') || normalized.includes('nano-banana')) {
     return { label: 'Google Gemini', tone: 'google', src: '/model-icons/google-gemini.svg' };
   }
   if (normalized.includes('flux') || normalized.includes('bfl') || normalized.includes('black-forest')) {
@@ -3588,22 +3581,8 @@ function modelOptionIcon(value: string, label: string): ModelOptionIconSpec {
   }
   if (normalized.includes('openrouter')) return { label: 'OpenRouter', tone: 'router', src: '/model-icons/openrouter.svg' };
   if (normalized.includes('imagerouter') || normalized.includes('/')) return { label: 'IR', tone: 'router' };
-  if (normalized.includes('eleven')) {
-    return { label: 'ElevenLabs', tone: 'elevenlabs', src: '/model-icons/elevenlabs.svg' };
-  }
-  if (normalized.includes('fish')) {
-    return { label: 'Fish Audio', tone: 'fishaudio', src: '/model-icons/fishaudio.svg' };
-  }
   if (normalized.includes('minimax')) {
     return { label: 'MiniMax', tone: 'minimax', src: '/model-icons/minimax.svg' };
-  }
-  if (normalized.includes('suno')) return { label: 'Suno', tone: 'suno', src: '/model-icons/suno.svg' };
-  if (
-    normalized.includes('udio') ||
-    normalized.includes('audio') ||
-    normalized.includes('voice')
-  ) {
-    return { label: modelInitials(label), tone: 'audio' };
   }
   return { label: modelInitials(label || value), tone: 'custom' };
 }
@@ -4112,10 +4091,6 @@ function homeHeroChipDescription(chipId: string, t: ReturnType<typeof useT>): st
     case 'deck': return t('homeHero.chip.deckDesc');
     case 'document': return t('homeHero.chip.documentDesc');
     case 'image': return t('homeHero.chip.imageDesc');
-    case 'video': return t('homeHero.chip.videoDesc');
-    case 'audio': return t('homeHero.chip.audioDesc');
-    case 'motion-design': return t('homeHero.chip.motionDesignDesc');
-    case 'hyperframes': return t('homeHero.chip.hyperframesDesc');
     case 'webgl': return t('homeHero.chip.webglDesc');
     case 'live-artifact': return t('homeHero.chip.liveArtifactDesc');
     case 'create-brand-kit': return t('homeHero.chip.createBrandKitDesc');
@@ -4154,11 +4129,7 @@ function homeHeroChipTitle(chip: HomeHeroChip, t: ReturnType<typeof useT>): stri
     case 'deck': return t('homeHero.chip.deckNext');
     case 'document': return t('homeHero.chip.documentNext');
     case 'image': return t('homeHero.chip.imageNext');
-    case 'video': return t('homeHero.chip.videoNext');
-    case 'audio': return t('homeHero.chip.audioNext');
     case 'live-artifact': return t('homeHero.chip.liveArtifactHint');
-    case 'motion-design': return t('homeHero.chip.motionDesignHint');
-    case 'hyperframes': return t('homeHero.chip.hyperframesHint');
     case 'create-brand-kit': return t('homeHero.chip.createBrandKitHint');
     case 'create-plugin': return t('homeHero.chip.createPluginHint');
     case 'figma': return t('homeHero.chip.figmaHint');
@@ -4201,7 +4172,6 @@ const HOME_PRESET_PLUGIN_IDS_BY_CHIP: Partial<Record<string, readonly string[]>>
     'example-resume-modern',
     'example-invoice',
   ],
-  'motion-design': CURATED_MOTION_DESIGN_PLUGIN_IDS,
   image: [
     'image-template-vr-headset-exploded-view-poster',
     'image-template-social-media-post-psg-transfer-announcement-poster',
@@ -4314,7 +4284,7 @@ export function pluginMatchesExampleChip(record: InstalledPluginRecord, chipId: 
       return (
         (hasPart('mobile') ||
           has('ios-app', 'android-app', 'phone-screen', 'app-mockup', 'app-ui')) &&
-        !hasPart('video', 'audio', 'image', 'hyperframes')
+        !hasPart('image')
       );
     case 'document':
       // Documents: resumes, reports, invoices, papers, briefs, PDFs.
@@ -4335,14 +4305,10 @@ export function pluginMatchesExampleChip(record: InstalledPluginRecord, chipId: 
             'dossier',
             'memo',
           )) &&
-        !hasPart('video', 'audio', 'hyperframes', 'deck', 'slides')
+        !hasPart('deck', 'slides')
       );
     case 'deck':
       return has('deck', 'slides', 'slide-deck') || hasPart('slide', 'deck');
-    case 'hyperframes':
-      return hasPart('hyperframes', 'hyperframe');
-    case 'motion-design':
-      return has('motion-design');
     case 'live-artifact':
       return has('live-artifact') || hasPart('live-artifact');
     case 'webgl':
@@ -4351,14 +4317,7 @@ export function pluginMatchesExampleChip(record: InstalledPluginRecord, chipId: 
         hasPart('webgl', 'shader', 'gpu')
       );
     case 'image':
-      return (has('image') || hasPart('image-template')) && !hasPart('video', 'audio', 'live-artifact');
-    case 'video':
-      return (has('video') || hasPart('video-template')) && !hasPart('hyperframes', 'audio', 'motion-design');
-    case 'audio':
-      // Exclude video / HyperFrames templates that merely carry an
-      // `audio-reactive` tag (substring-matched by hasPart('audio')): their
-      // home is the Video / HyperFrames chips, not the audio gallery.
-      return (has('audio') || hasPart('audio')) && !hasPart('video', 'hyperframes');
+      return (has('image') || hasPart('image-template')) && !hasPart('live-artifact');
     default:
       return false;
   }
@@ -4544,9 +4503,6 @@ function pluginPresetArtifactLabel(chipId: string, kind: PromptLocaleKind): stri
       case 'prototype': return '一个交互原型';
       case 'deck': return '一套 PPT slide';
       case 'image': return '一张图片';
-      case 'video': return '一段视频';
-      case 'hyperframes': return '一段 HyperFrames 动效视频';
-      case 'audio': return '一段音频';
       default: return '一个设计产物';
     }
   }
@@ -4555,9 +4511,6 @@ function pluginPresetArtifactLabel(chipId: string, kind: PromptLocaleKind): stri
       case 'prototype': return 'インタラクティブなプロトタイプ';
       case 'deck': return 'PPT スライド';
       case 'image': return '画像';
-      case 'video': return '動画';
-      case 'hyperframes': return 'HyperFrames のモーション動画';
-      case 'audio': return 'オーディオ';
       default: return 'デザイン成果物';
     }
   }
@@ -4565,9 +4518,6 @@ function pluginPresetArtifactLabel(chipId: string, kind: PromptLocaleKind): stri
     case 'prototype': return 'interactive prototype';
     case 'deck': return 'PPT slide deck';
     case 'image': return 'image';
-    case 'video': return 'video';
-    case 'hyperframes': return 'HyperFrames motion video';
-    case 'audio': return 'audio clip';
     default: return 'design artifact';
   }
 }
@@ -4635,24 +4585,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "Design a minimalist tech launch key visual with a clean composition, strong product focus, and restrained launch copy",
       "Make a social teaser set for a product drop, including countdown, close-up detail, benefit reveal, and launch-day visual",
     ],
-    video: [
-      "Make an 8-second product reveal film that moves from silhouette to close-up detail and ends on the brand mark",
-      "Generate an app feature demo video that follows the user journey, key states, and final outcome",
-      "Create a vertical brand opener with rhythmic typography, product close-ups, and a clean logo ending for short-form video",
-      "Turn a website into a 15-second social ad by extracting the hero claim, interaction highlights, and a clear CTA",
-    ],
-    hyperframes: [
-      "Build a captioned product launch short with title cards, feature shots, rhythmic transitions, and an ending CTA",
-      "Generate an audio-reactive data visualization where bars, particles, and titles respond to narration beats",
-      "Create a 3-second logo outro using line convergence, subtle elasticity, and the brand color system",
-      "Make an animated flight-route map showing city nodes, route growth, mileage data, and a final summary frame",
-    ],
-    audio: [
-      "Generate a product startup sound that feels light, trustworthy, slightly futuristic, and suitable for a desktop app launch",
-      "Create a 20-second podcast intro bed with a warm opening, clear pulse, and a clean handoff into voiceover",
-      "Make a seamless ambient loop for a meditation app using soft nature textures, low-frequency warmth, and calm pacing",
-      "Generate a branded notification sound set for success, reminder, and error states while keeping one sonic identity",
-    ],
   },
   "id": {
     prototype: [
@@ -4673,24 +4605,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "Desain key visual peluncuran teknologi minimalis dengan komposisi bersih, fokus produk yang kuat, dan teks peluncuran yang ringkas",
       "Buat set teaser sosial untuk perilisan produk, termasuk hitung mundur, detail close-up, pengungkapan manfaat, dan visual hari peluncuran",
     ],
-    video: [
-      "Buat film pengungkapan produk 8 detik yang bergerak dari siluet ke detail close-up dan berakhir pada brand mark",
-      "Buat video demo fitur app yang mengikuti perjalanan pengguna, state utama, dan hasil akhir",
-      "Buat brand opener vertikal dengan tipografi berirama, close-up produk, dan akhiran logo yang bersih untuk video short-form",
-      "Ubah website menjadi iklan sosial 15 detik dengan mengekstrak klaim utama, sorotan interaksi, dan CTA yang jelas",
-    ],
-    hyperframes: [
-      "Bangun short peluncuran produk bertakarir dengan title card, shot fitur, transisi berirama, dan CTA penutup",
-      "Buat visualisasi data audio-reaktif di mana bar, partikel, dan judul merespons ketukan narasi",
-      "Buat outro logo 3 detik menggunakan pertemuan garis, elastisitas halus, dan sistem warna brand",
-      "Buat peta rute penerbangan beranimasi yang menampilkan node kota, pertumbuhan rute, data jarak tempuh, dan frame ringkasan akhir",
-    ],
-    audio: [
-      "Buat suara startup produk yang terasa ringan, terpercaya, sedikit futuristik, dan cocok untuk peluncuran app desktop",
-      "Buat bed intro podcast 20 detik dengan pembuka hangat, pulsa yang jelas, dan transisi mulus ke voiceover",
-      "Buat loop ambient mulus untuk app meditasi menggunakan tekstur alam yang lembut, kehangatan frekuensi rendah, dan tempo yang tenang",
-      "Buat set suara notifikasi berbranding untuk state sukses, pengingat, dan error dengan tetap menjaga satu identitas sonik",
-    ],
   },
   "de": {
     prototype: [
@@ -4710,24 +4624,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "Erstelle ein E-Commerce-Hero-Bild für neue kabellose Kopfhörer, das Materialdetails, Lifestyle-Kontext und Kernvorteile hervorhebt",
       "Gestalte ein minimalistisches Key Visual für einen Tech-Launch mit klarer Komposition, starkem Produktfokus und zurückhaltendem Launch-Text",
       "Erstelle ein Social-Teaser-Set für einen Produkt-Drop mit Countdown, Detailaufnahme, Benefit-Reveal und Visual für den Launch-Tag",
-    ],
-    video: [
-      "Erstelle einen 8-sekündigen Produkt-Reveal-Film, der von der Silhouette zur Detailaufnahme führt und mit dem Markenzeichen endet",
-      "Generiere ein App-Feature-Demo-Video, das der User Journey, den wichtigsten Zuständen und dem Endergebnis folgt",
-      "Erstelle einen vertikalen Marken-Opener mit rhythmischer Typografie, Produkt-Nahaufnahmen und einem klaren Logo-Abschluss für Kurzvideos",
-      "Verwandle eine Website in eine 15-sekündige Social Ad, indem du die Hero-Aussage, Interaktions-Highlights und eine klare CTA herausziehst",
-    ],
-    hyperframes: [
-      "Baue einen untertitelten Produktlaunch-Clip mit Titelkarten, Feature-Aufnahmen, rhythmischen Übergängen und einer CTA am Ende",
-      "Generiere eine audioreaktive Datenvisualisierung, bei der Balken, Partikel und Titel auf den Rhythmus der Erzählung reagieren",
-      "Erstelle ein 3-sekündiges Logo-Outro mit zusammenlaufenden Linien, subtiler Elastizität und dem Markenfarbsystem",
-      "Erstelle eine animierte Flugrouten-Karte mit Stadtknoten, wachsenden Routen, Meilendaten und einem abschließenden Zusammenfassungsframe",
-    ],
-    audio: [
-      "Generiere einen Produkt-Startsound, der sich leicht, vertrauenswürdig, leicht futuristisch anfühlt und für den Launch einer Desktop-App geeignet ist",
-      "Erstelle ein 20-sekündiges Podcast-Intro-Bett mit warmem Einstieg, klarem Puls und sauberem Übergang in den Voiceover",
-      "Erstelle einen nahtlosen Ambient-Loop für eine Meditations-App mit sanften Naturtexturen, tieffrequenter Wärme und ruhigem Tempo",
-      "Generiere ein gebrandetes Benachrichtigungston-Set für Erfolgs-, Erinnerungs- und Fehlerzustände mit einer einheitlichen Klangidentität",
     ],
   },
   "zh-CN": {
@@ -4752,24 +4648,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "设计一张极简科技发布会 KV，用干净构图、强主视觉和少量文字表达新品发布",
       "做一套社媒新品预热视觉，包含倒计时、局部特写、卖点揭示和发布日主图",
     ],
-    video: [
-      "做一个 8 秒产品 reveal 短片，从暗场轮廓推进到完整产品特写，结尾出现品牌标识",
-      "生成一段 App 功能演示视频，按用户操作路径展示核心流程、关键状态和结果反馈",
-      "制作竖屏品牌开场动画，用节奏化文字、产品局部和 logo 收束，适合短视频开头",
-      "把一个网站转成 15 秒社媒广告，提炼首屏卖点、交互亮点和明确行动号召",
-    ],
-    hyperframes: [
-      "做一个带字幕的产品发布短片，包含标题卡、功能镜头、节奏转场和结尾 CTA",
-      "生成一段音频响应数据可视化，让柱状图、粒子和标题随旁白节奏变化",
-      "制作 logo outro 动效，用线条收束、轻微弹性和品牌色完成 3 秒结尾动画",
-      "做一个航线地图动态演示，展示城市节点、路径增长、里程数据和最终汇总画面",
-    ],
-    audio: [
-      "生成一段产品启动音效，听起来轻盈、可信、带一点未来感，适合桌面 App 打开时播放",
-      "制作 20 秒播客片头音乐，包含温暖前奏、清晰节拍和适合人声进入的收尾",
-      "做一个冥想 App 的环境音循环，使用柔和自然声、低频铺底和无缝循环结构",
-      "生成一组品牌通知提示音，区分成功、提醒和错误状态，但保持同一声音识别度",
-    ],
   },
   "zh-TW": {
     prototype: [
@@ -4789,24 +4667,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "為全新無線耳機製作電商主視覺，凸顯材質細節、生活情境與核心優點",
       "設計極簡的科技上市主視覺，構圖乾淨、產品焦點明確，搭配克制的上市文案",
       "為產品開賣製作社群預告系列，包含倒數計時、細節特寫、優點揭露與上市當天視覺",
-    ],
-    video: [
-      "製作一支 8 秒的產品揭曉影片，從剪影過渡到細節特寫，最後收在品牌標誌",
-      "產生一支 app 功能示範影片，依循使用者旅程、關鍵狀態與最終成果",
-      "為短影音製作直式品牌開場，搭配節奏感字體動畫、產品特寫與乾淨的 logo 收尾",
-      "將網站轉換成 15 秒社群廣告，萃取主視覺主張、互動亮點與清晰的 CTA",
-    ],
-    hyperframes: [
-      "製作一支附字幕的產品上市短片，包含標題卡、功能畫面、節奏轉場與結尾 CTA",
-      "產生一個聲音反應式資料視覺化，讓長條、粒子與標題隨旁白節拍律動",
-      "運用線條匯聚、細膩彈性動態與品牌色彩系統，製作一個 3 秒的 logo 收尾動畫",
-      "製作一張動態飛行航線地圖，呈現城市節點、航線延伸、里程數據與最終摘要畫面",
-    ],
-    audio: [
-      "產生一個產品啟動音效，感覺輕盈、值得信賴、略帶未來感，適合桌面 app 啟動使用",
-      "製作一段 20 秒的 Podcast 開場墊樂，溫暖開場、脈動清晰，並乾淨地接入旁白",
-      "為冥想 app 製作無縫環境音循環，運用柔和的自然音質、低頻溫暖感與沉穩的節奏",
-      "產生一組品牌通知音效，涵蓋成功、提醒與錯誤狀態，並維持一致的聲音識別",
     ],
   },
   "pt-BR": {
@@ -4828,24 +4688,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "Crie um key visual minimalista de lançamento tech com composição limpa, foco forte no produto e texto de lançamento enxuto",
       "Faça um conjunto de teasers para redes sociais de um lançamento de produto, incluindo contagem regressiva, close de detalhes, revelação de benefícios e visual do dia do lançamento",
     ],
-    video: [
-      "Faça um filme de revelação de produto de 8 segundos que vai da silhueta ao close de detalhes e termina na marca",
-      "Gere um vídeo de demonstração de recursos do app que segue a jornada do usuário, os estados principais e o resultado final",
-      "Crie uma abertura de marca vertical com tipografia ritmada, closes do produto e um encerramento limpo com o logo para vídeo short-form",
-      "Transforme um site em um anúncio social de 15 segundos extraindo a promessa do hero, os destaques de interação e um CTA claro",
-    ],
-    hyperframes: [
-      "Crie um short legendado de lançamento de produto com cartelas de título, takes de recursos, transições ritmadas e um CTA no final",
-      "Gere uma visualização de dados que reage ao áudio, com barras, partículas e títulos respondendo ao ritmo da narração",
-      "Crie um outro de logo de 3 segundos usando convergência de linhas, elasticidade sutil e o sistema de cores da marca",
-      "Faça um mapa animado de rotas de voo mostrando nós de cidades, crescimento das rotas, dados de milhagem e um quadro final de resumo",
-    ],
-    audio: [
-      "Gere um som de inicialização de produto que soe leve, confiável, levemente futurista e adequado para o lançamento de um app desktop",
-      "Crie uma base de abertura de podcast de 20 segundos com início acolhedor, pulso nítido e uma transição limpa para a locução",
-      "Faça um loop ambiente contínuo para um app de meditação usando texturas suaves da natureza, calor de baixa frequência e ritmo tranquilo",
-      "Gere um conjunto de sons de notificação da marca para os estados de sucesso, lembrete e erro mantendo uma única identidade sonora",
-    ],
   },
   "es-ES": {
     prototype: [
@@ -4865,24 +4707,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "Crea una imagen hero de ecommerce para unos nuevos auriculares inalámbricos que destaque el detalle del material, el contexto de uso y los beneficios clave",
       "Diseña un key visual minimalista para un lanzamiento tecnológico con una composición limpia, foco en el producto y un mensaje de lanzamiento contenido",
       "Crea un set de teasers para redes para el lanzamiento de un producto, con cuenta atrás, detalle en primer plano, revelación del beneficio y visual del día de lanzamiento",
-    ],
-    video: [
-      "Crea un vídeo de revelación de producto de 8 segundos que pase de la silueta al detalle en primer plano y termine en la marca",
-      "Genera un vídeo demo de las funciones de una app que siga el recorrido del usuario, los estados clave y el resultado final",
-      "Crea una intro de marca en vertical con tipografía rítmica, primeros planos del producto y un cierre de logo limpio para vídeo de formato corto",
-      "Convierte una web en un anuncio de 15 segundos para redes extrayendo el mensaje principal, los momentos de interacción y un CTA claro",
-    ],
-    hyperframes: [
-      "Crea un corto subtitulado de lanzamiento de producto con tarjetas de título, planos de funciones, transiciones rítmicas y un CTA final",
-      "Genera una visualización de datos reactiva al audio donde barras, partículas y títulos respondan al ritmo de la narración",
-      "Crea un outro de logo de 3 segundos con líneas que convergen, una elasticidad sutil y el sistema de color de la marca",
-      "Crea un mapa animado de rutas de vuelo que muestre nodos de ciudades, el crecimiento de las rutas, datos de millas y un fotograma final de resumen",
-    ],
-    audio: [
-      "Genera un sonido de inicio de producto que transmita ligereza, confianza y un toque futurista, ideal para el lanzamiento de una app de escritorio",
-      "Crea una base de intro de pódcast de 20 segundos con una apertura cálida, un pulso claro y una transición limpia hacia la voz en off",
-      "Crea un loop ambiental fluido para una app de meditación con texturas suaves de la naturaleza, calidez de baja frecuencia y un ritmo tranquilo",
-      "Genera un set de sonidos de notificación de marca para los estados de éxito, recordatorio y error manteniendo una misma identidad sonora",
     ],
   },
   "ru": {
@@ -4904,24 +4728,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "Разработайте минималистичный key visual для технологического запуска с чистой композицией, акцентом на продукте и лаконичным текстом",
       "Сделайте набор тизеров для соцсетей к выходу продукта: обратный отсчёт, крупный план детали, раскрытие преимущества и визуал дня запуска",
     ],
-    video: [
-      "Сделайте 8-секундный ролик-презентацию продукта, который переходит от силуэта к крупному плану детали и завершается фирменным знаком",
-      "Сгенерируйте видео с демонстрацией возможностей app, следуя пути пользователя, ключевым состояниям и итоговому результату",
-      "Создайте вертикальную брендовую заставку с ритмичной типографикой, крупными планами продукта и чистым завершением на logo для коротких видео",
-      "Превратите сайт в 15-секундную рекламу для соцсетей, выделив главный тезис, ключевые взаимодействия и понятный CTA",
-    ],
-    hyperframes: [
-      "Соберите короткий ролик о запуске продукта с субтитрами: титульные карточки, кадры возможностей, ритмичные переходы и CTA в финале",
-      "Сгенерируйте аудиореактивную визуализацию данных, где столбцы, частицы и заголовки откликаются на ритм закадрового текста",
-      "Создайте 3-секундную заставку с logo на основе схождения линий, лёгкой упругости и фирменной цветовой системы",
-      "Сделайте анимированную карту авиамаршрутов с узлами городов, ростом маршрутов, данными о километраже и итоговым кадром",
-    ],
-    audio: [
-      "Сгенерируйте звук запуска продукта — лёгкий, вызывающий доверие, слегка футуристичный и подходящий для запуска десктопного app",
-      "Создайте 20-секундную подложку для интро подкаста с тёплым началом, чётким пульсом и плавным переходом к озвучке",
-      "Сделайте бесшовный эмбиент-луп для приложения для медитации с мягкими природными текстурами, низкочастотным теплом и спокойным темпом",
-      "Сгенерируйте набор фирменных звуков уведомлений для успеха, напоминания и ошибки, сохранив единую звуковую идентичность",
-    ],
   },
   "fa": {
     prototype: [
@@ -4941,24 +4747,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "یک تصویر اصلی فروشگاهی برای هدفون بی‌سیم جدید بساز که جزئیات متریال، بافت سبک زندگی و مزایای اصلی را برجسته کند",
       "یک کلیدتصویر مینیمال برای عرضه محصول فناوری طراحی کن با ترکیب‌بندی تمیز، تمرکز قوی روی محصول و متن عرضه‌ای موجز",
       "یک مجموعه تیزر شبکه‌های اجتماعی برای عرضه محصول بساز شامل شمارش معکوس، نمای نزدیک جزئیات، رونمایی از مزیت و تصویر روز عرضه",
-    ],
-    video: [
-      "یک فیلم رونمایی محصول ۸ ثانیه‌ای بساز که از سایه به نمای نزدیک جزئیات می‌رسد و با نشان برند تمام می‌شود",
-      "یک ویدیوی دموی ویژگی app بساز که سفر کاربر، حالت‌های کلیدی و نتیجه نهایی را دنبال کند",
-      "یک تیتراژ آغازین برند عمودی برای ویدیوی کوتاه بساز با تایپوگرافی ریتمیک، نماهای نزدیک محصول و پایان تمیز با logo",
-      "یک وب‌سایت را با استخراج ادعای اصلی، نکات برجسته تعامل و یک CTA شفاف به یک تبلیغ اجتماعی ۱۵ ثانیه‌ای تبدیل کن",
-    ],
-    hyperframes: [
-      "یک ویدیوی کوتاه عرضه محصول با زیرنویس بساز با کارت‌های عنوان، نماهای ویژگی، گذارهای ریتمیک و یک CTA پایانی",
-      "یک مصورسازی داده واکنش‌گرا به صدا بساز که میله‌ها، ذرات و عنوان‌ها به ضرب‌آهنگ روایت پاسخ بدهند",
-      "یک اوترو logo سه‌ثانیه‌ای بساز با همگرایی خطوط، کشسانی ظریف و سیستم رنگ برند",
-      "یک نقشه مسیر پرواز متحرک بساز که نقاط شهرها، رشد مسیر، داده‌های مسافت و یک فریم خلاصه نهایی را نشان بدهد",
-    ],
-    audio: [
-      "یک صدای راه‌اندازی محصول بساز که سبک، قابل‌اعتماد، کمی آینده‌نگرانه و مناسب عرضه یک app دسکتاپ باشد",
-      "یک بستر آغازین پادکست ۲۰ ثانیه‌ای بساز با شروعی گرم، ضربان شفاف و واگذاری تمیز به صدای گوینده",
-      "یک لوپ محیطی یکپارچه برای یک app مدیتیشن بساز با بافت‌های نرم طبیعت، گرمای فرکانس پایین و ریتم آرام",
-      "یک مجموعه صدای اعلان برند برای حالت‌های موفقیت، یادآوری و خطا بساز در حالی که یک هویت صوتی واحد حفظ شود",
     ],
   },
   "ar": {
@@ -4980,24 +4768,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "صمّم هوية بصرية محورية لإطلاق تقني بأسلوب بسيط مع تكوين نظيف وتركيز قوي على المنتج ونص إطلاق مقتضب",
       "اصنع مجموعة تشويقية لوسائل التواصل لإطلاق منتج تتضمن العد التنازلي ولقطة قريبة للتفاصيل وكشف الفائدة وصورة يوم الإطلاق",
     ],
-    video: [
-      "اصنع فيلم كشف عن منتج مدته 8 ثوانٍ ينتقل من الظل إلى التفاصيل القريبة وينتهي بشعار العلامة",
-      "أنشئ فيديو عرض لميزة في app يتتبع رحلة المستخدم والحالات الرئيسية والنتيجة النهائية",
-      "أنشئ مقدمة عمودية للعلامة بحروف إيقاعية ولقطات قريبة للمنتج ونهاية نظيفة بالشعار للفيديوهات القصيرة",
-      "حوّل موقعًا إلى إعلان اجتماعي مدته 15 ثانية باستخراج العبارة الرئيسية وأبرز التفاعلات وزر CTA واضح",
-    ],
-    hyperframes: [
-      "اصنع فيديو قصيرًا لإطلاق منتج مع نصوص توضيحية وبطاقات عنوان ولقطات للميزات وانتقالات إيقاعية وزر CTA في النهاية",
-      "أنشئ تصورًا للبيانات يتفاعل مع الصوت حيث تستجيب الأعمدة والجسيمات والعناوين لإيقاع السرد",
-      "أنشئ خاتمة للشعار مدتها 3 ثوانٍ باستخدام تقارب الخطوط ومرونة خفيفة ونظام ألوان العلامة",
-      "اصنع خريطة متحركة لمسارات الطيران تُظهر عُقد المدن ونمو المسارات وبيانات الأميال وإطار ملخص نهائي",
-    ],
-    audio: [
-      "أنشئ صوت بدء تشغيل لمنتج يبدو خفيفًا وموثوقًا ومستقبليًا قليلًا ومناسبًا لإطلاق app على سطح المكتب",
-      "أنشئ مقدمة موسيقية لبودكاست مدتها 20 ثانية ببداية دافئة ونبض واضح وانتقال سلس إلى التعليق الصوتي",
-      "اصنع حلقة صوتية محيطة متواصلة لتطبيق تأمل باستخدام نسائج طبيعية ناعمة ودفء بترددات منخفضة وإيقاع هادئ",
-      "أنشئ مجموعة أصوات إشعارات للعلامة لحالات النجاح والتذكير والخطأ مع الحفاظ على هوية صوتية واحدة",
-    ],
   },
   "ja": {
     prototype: [
@@ -5017,24 +4787,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "素材の質感・装着シーン・主要な利点を強調した、新型ワイヤレスイヤホンの EC ヒーロー画像を作って",
       "クリーンな構図・強いプロダクトフォーカス・抑えたコピーで、ミニマルなテック発表のキービジュアルをデザインして",
       "カウントダウン・クローズアップ・利点の提示・ローンチ当日のビジュアルを含む、新製品予告の SNS ビジュアルセットを作って",
-    ],
-    video: [
-      "シルエットからクローズアップへと展開し、最後にブランドマークで締める 8 秒のプロダクトリビール動画を作って",
-      "ユーザージャーニー・主要な状態・最終的な結果を追う、App 機能デモ動画を生成して",
-      "リズミカルなタイポグラフィ・プロダクトのクローズアップ・logo の収束で締める、縦型のブランドオープナーを作って",
-      "ヒーローの訴求・インタラクションの見どころ・明確な CTA を抽出して、Web サイトを 15 秒の SNS 広告に変換して",
-    ],
-    hyperframes: [
-      "タイトルカード・機能ショット・リズミカルなトランジション・結びの CTA を備えた、字幕付きのプロダクトローンチ短編を作って",
-      "バー・パーティクル・タイトルがナレーションのビートに反応する、オーディオリアクティブなデータ可視化を生成して",
-      "線の収束・わずかな弾性・ブランドカラーを使った、3 秒の logo アウトロを作って",
-      "都市ノード・経路の伸び・距離データ・最終サマリーフレームを見せる、アニメーションのフライトルートマップを作って",
-    ],
-    audio: [
-      "軽やかで信頼感があり、少し未来的で、デスクトップ App の起動時に流すのにふさわしいプロダクト起動音を生成して",
-      "温かいオープニング・明確なパルス・ナレーションへのスムーズな受け渡しを備えた、20 秒のポッドキャストイントロを作って",
-      "柔らかな自然音・低域の温かみ・穏やかなテンポを使った、瞑想 App 向けのシームレスな環境音ループを作って",
-      "成功・リマインド・エラーの状態を区別しつつ、ひとつの音のアイデンティティを保ったブランド通知音セットを生成して",
     ],
   },
   "ko": {
@@ -5056,24 +4808,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "깔끔한 구성, 강한 제품 집중도, 절제된 카피를 살린 미니멀 테크 출시 키 비주얼을 디자인해 줘",
       "카운트다운, 클로즈업 디테일, 혜택 공개, 출시 당일 비주얼을 담은 제품 출시 소셜 티저 세트를 만들어 줘",
     ],
-    video: [
-      "실루엣에서 클로즈업 디테일로 이어지다 브랜드 마크로 마무리되는 8초 제품 공개 영상을 만들어 줘",
-      "사용자 여정, 핵심 상태, 최종 결과를 따라가는 app 기능 데모 영상을 생성해 줘",
-      "리듬감 있는 타이포그래피, 제품 클로즈업, 깔끔한 logo 엔딩을 담은 숏폼용 세로형 브랜드 오프너를 만들어 줘",
-      "히어로 메시지, 인터랙션 하이라이트, 명확한 CTA를 뽑아 website를 15초 소셜 광고로 만들어 줘",
-    ],
-    hyperframes: [
-      "타이틀 카드, 기능 컷, 리듬감 있는 트랜지션, 엔딩 CTA를 담은 자막형 제품 출시 숏폼을 만들어 줘",
-      "막대, 파티클, 타이틀이 내레이션 비트에 반응하는 오디오 반응형 데이터 시각화를 생성해 줘",
-      "라인 수렴, 은은한 탄성, 브랜드 컬러 시스템을 활용한 3초 logo 아웃트로를 만들어 줘",
-      "도시 노드, 노선 성장, 마일리지 데이터, 최종 요약 프레임을 보여주는 비행 경로 애니메이션 지도를 만들어 줘",
-    ],
-    audio: [
-      "가볍고 신뢰감 있으며 살짝 미래적인, 데스크톱 app 출시에 어울리는 제품 시작음을 생성해 줘",
-      "따뜻한 도입부, 또렷한 펄스, 보이스오버로 매끄럽게 이어지는 20초 팟캐스트 인트로 베드를 만들어 줘",
-      "부드러운 자연음 텍스처, 저주파의 따스함, 차분한 페이싱을 활용한 명상 app용 끊김 없는 앰비언트 루프를 만들어 줘",
-      "하나의 사운드 아이덴티티를 유지하면서 성공, 알림, 오류 상태를 위한 브랜드 알림음 세트를 생성해 줘",
-    ],
   },
   "pl": {
     prototype: [
@@ -5093,24 +4827,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "Stwórz zdjęcie hero do e-commerce dla nowych słuchawek bezprzewodowych, podkreślające detale materiału, kontekst lifestyle i kluczowe korzyści",
       "Zaprojektuj minimalistyczny key visual premiery technologicznej z czystą kompozycją, mocnym akcentem na produkt i oszczędnym tekstem",
       "Przygotuj zestaw zapowiedzi do social media dla premiery produktu, w tym odliczanie, zbliżenie detalu, ujawnienie korzyści i grafikę na dzień premiery",
-    ],
-    video: [
-      "Stwórz 8-sekundowy film z premierą produktu, który przechodzi od sylwetki do zbliżenia detalu i kończy się logiem marki",
-      "Wygeneruj wideo demonstrujące funkcje aplikacji, podążające za ścieżką użytkownika, kluczowymi stanami i końcowym efektem",
-      "Stwórz pionową czołówkę marki z rytmiczną typografią, zbliżeniami produktu i czystym zakończeniem z logo do wideo w formacie short",
-      "Zamień stronę internetową w 15-sekundową reklamę do social media, wydobywając główny przekaz, najważniejsze interakcje i czytelne CTA",
-    ],
-    hyperframes: [
-      "Zbuduj krótki film z premierą produktu z napisami, planszami tytułowymi, ujęciami funkcji, rytmicznymi przejściami i CTA na końcu",
-      "Wygeneruj wizualizację danych reagującą na dźwięk, gdzie słupki, cząsteczki i napisy odpowiadają na rytm narracji",
-      "Stwórz 3-sekundowe zakończenie z logo wykorzystujące zbieżność linii, subtelną elastyczność i system kolorów marki",
-      "Przygotuj animowaną mapę tras lotów pokazującą węzły miast, rozwój tras, dane o milach i końcową klatkę podsumowania",
-    ],
-    audio: [
-      "Wygeneruj dźwięk uruchomienia produktu, który brzmi lekko, godnie zaufania, lekko futurystycznie i pasuje do premiery aplikacji desktopowej",
-      "Stwórz 20-sekundowy podkład intro do podcastu z ciepłym otwarciem, wyraźnym pulsem i czystym przejściem w lektora",
-      "Przygotuj bezszwową pętlę ambientową do aplikacji do medytacji z miękkimi teksturami natury, niskoczęstotliwościowym ciepłem i spokojnym tempem",
-      "Wygeneruj markowy zestaw dźwięków powiadomień dla statusów sukcesu, przypomnienia i błędu, zachowując jedną tożsamość dźwiękową",
     ],
   },
   "hu": {
@@ -5132,24 +4848,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "Tervezz minimalista tech bevezetési kulcsvizuált letisztult kompozícióval, erős termékfókusszal és visszafogott bevezetési szöveggel",
       "Készíts közösségi teaser-csomagot egy termékmegjelenéshez visszaszámlálással, közeli részlettel, előnyök bemutatásával és a megjelenés napi vizuáljával",
     ],
-    video: [
-      "Készíts 8 másodperces termékbemutató filmet, amely a sziluettől a közeli részletekig halad, és a márkajelzéssel zárul",
-      "Készíts app funkciót bemutató videót, amely követi a felhasználói utat, a kulcsállapotokat és a végeredményt",
-      "Készíts függőleges márkanyitót ritmikus tipográfiával, közeli termékfelvételekkel és letisztult logo-zárással rövid videókhoz",
-      "Alakíts át egy weboldalt 15 másodperces közösségi hirdetéssé a hero üzenet, az interakciós kiemelések és egy egyértelmű CTA kiemelésével",
-    ],
-    hyperframes: [
-      "Építs feliratozott termékbevezetési rövidfilmet címkártyákkal, funkciófelvételekkel, ritmikus átmenetekkel és záró CTA-val",
-      "Készíts hangra reagáló adatvizualizációt, ahol az oszlopok, részecskék és feliratok a narráció ritmusára válaszolnak",
-      "Készíts 3 másodperces logo-zárót vonalak összetartásával, finom rugalmassággal és a márka színrendszerével",
-      "Készíts animált útvonaltérképet, amely városcsomópontokat, útvonalak növekedését, távolsági adatokat és egy záró összefoglaló képkockát mutat",
-    ],
-    audio: [
-      "Készíts termékindítási hangot, amely könnyed, megbízható, kissé futurisztikus, és alkalmas egy asztali app indításához",
-      "Készíts 20 másodperces podcast intro alapot meleg nyitással, tiszta lüktetéssel és letisztult átmenettel a narrációba",
-      "Készíts zökkenőmentes ambient loopot egy meditációs apphoz lágy természeti textúrákkal, mély frekvenciás melegséggel és nyugodt tempóval",
-      "Készíts márkázott értesítési hangcsomagot a sikeres, emlékeztető és hiba állapotokhoz, megőrizve egyetlen hangzásbeli identitást",
-    ],
   },
   "fr": {
     prototype: [
@@ -5169,24 +4867,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "Créez une image hero e-commerce pour un nouveau casque sans fil, mettant en valeur le détail des matériaux, le contexte lifestyle et les bénéfices clés",
       "Concevez un key visual minimaliste de lancement tech, avec une composition épurée, un fort focus produit et un texte de lancement sobre",
       "Réalisez une série de teasers sociaux pour une sortie produit, avec compte à rebours, détail en gros plan, révélation des bénéfices et visuel du jour J",
-    ],
-    video: [
-      "Réalisez un film de révélation produit de 8 secondes qui passe de la silhouette au gros plan et se termine sur la signature de la marque",
-      "Générez une vidéo de démo des fonctionnalités d'une app qui suit le parcours utilisateur, les états clés et le résultat final",
-      "Créez une ouverture de marque verticale avec une typographie rythmée, des gros plans produit et une fin sur logo épurée pour la vidéo short",
-      "Transformez un site web en une publicité sociale de 15 secondes en extrayant l'accroche hero, les temps forts d'interaction et un CTA clair",
-    ],
-    hyperframes: [
-      "Créez un short de lancement produit sous-titré avec cartons de titre, plans des fonctionnalités, transitions rythmées et un CTA de fin",
-      "Générez une visualisation de données réactive à l'audio où barres, particules et titres répondent au rythme de la narration",
-      "Créez un outro de logo de 3 secondes avec convergence de lignes, légère élasticité et le système de couleurs de la marque",
-      "Réalisez une carte animée d'itinéraires aériens montrant les nœuds des villes, la croissance des routes, les données de kilométrage et un cadre de synthèse final",
-    ],
-    audio: [
-      "Générez un son de démarrage produit léger, rassurant, légèrement futuriste et adapté au lancement d'une app desktop",
-      "Créez un lit sonore d'intro de podcast de 20 secondes avec une ouverture chaleureuse, une pulsation nette et un enchaînement propre vers la voix off",
-      "Réalisez une boucle d'ambiance fluide pour une app de méditation, avec de douces textures naturelles, une chaleur basse fréquence et un rythme apaisant",
-      "Générez un jeu de sons de notification de marque pour les états de succès, de rappel et d'erreur, en conservant une seule identité sonore",
     ],
   },
   "uk": {
@@ -5208,24 +4888,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "Створіть мінімалістичний ключовий візуал для технологічного запуску з чистою композицією, сильним акцентом на продукт і стриманим текстом",
       "Зробіть набір соціальних тизерів для виходу продукту: відлік часу, деталі крупним планом, розкриття переваг і візуал у день запуску",
     ],
-    video: [
-      "Зробіть 8-секундний ролик-розкриття продукту, що переходить від силуету до деталей крупним планом і завершується знаком бренду",
-      "Згенеруйте відео з демонстрацією функцій застосунку, що повторює шлях користувача, ключові стани та фінальний результат",
-      "Створіть вертикальну заставку бренду з ритмічною типографікою, продуктом крупним планом і чистим завершенням з logo для короткого відео",
-      "Перетворіть вебсайт на 15-секундну соціальну рекламу, виділивши головну тезу, ключові взаємодії та чіткий CTA",
-    ],
-    hyperframes: [
-      "Створіть короткий ролик про запуск продукту з субтитрами, титрами, кадрами функцій, ритмічними переходами та фінальним CTA",
-      "Згенеруйте візуалізацію даних, що реагує на звук, де смуги, частинки й заголовки відповідають ритму озвучення",
-      "Створіть 3-секундну фінальну заставку з logo, використовуючи сходження ліній, легку пружність і колірну систему бренду",
-      "Зробіть анімовану карту авіамаршрутів із вузлами міст, ростом маршрутів, даними про відстань і фінальним кадром-підсумком",
-    ],
-    audio: [
-      "Згенеруйте звук запуску продукту, що звучить легко, надійно, трохи футуристично й підходить для запуску десктопного app",
-      "Створіть 20-секундну музичну підкладку для вступу подкасту з теплим початком, чітким пульсом і плавним переходом до озвучення",
-      "Зробіть безшовний ембієнт-луп для застосунку медитації з м’якими природними текстурами, низькочастотним теплом і спокійним темпом",
-      "Згенеруйте набір фірмових звуків сповіщень для станів успіху, нагадування та помилки, зберігаючи єдину звукову ідентичність",
-    ],
   },
   "tr": {
     prototype: [
@@ -5245,24 +4907,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "Malzeme detaylarını, yaşam tarzı bağlamını ve temel faydaları öne çıkaran, yeni kablosuz kulaklıklar için bir e-ticaret hero görseli oluştur",
       "Sade bir kompozisyon, güçlü bir ürün odağı ve ölçülü lansman metni içeren minimalist bir teknoloji lansmanı ana görseli tasarla",
       "Geri sayım, yakın çekim detay, fayda tanıtımı ve lansman günü görseli içeren bir ürün lansmanı sosyal medya teaser seti hazırla",
-    ],
-    video: [
-      "Silüetten yakın çekim detaya geçen ve marka logosuyla biten 8 saniyelik bir ürün tanıtım filmi hazırla",
-      "Kullanıcı yolculuğunu, temel ekranları ve nihai sonucu takip eden bir app özellik demo videosu oluştur",
-      "Kısa form videolar için ritmik tipografi, ürün yakın çekimleri ve sade bir logo finali içeren dikey bir marka açılışı oluştur",
-      "Bir website'ı hero iddiasını, etkileşim öne çıkanlarını ve net bir CTA'yı çıkararak 15 saniyelik bir sosyal medya reklamına dönüştür",
-    ],
-    hyperframes: [
-      "Başlık kartları, özellik çekimleri, ritmik geçişler ve bir bitiş CTA'sı içeren altyazılı kısa bir ürün lansmanı videosu oluştur",
-      "Çubukların, parçacıkların ve başlıkların anlatım ritmine tepki verdiği, sese duyarlı bir veri görselleştirmesi oluştur",
-      "Çizgi birleşimi, ince bir esneklik ve marka renk sistemini kullanan 3 saniyelik bir logo outro'su oluştur",
-      "Şehir düğümleri, rota büyümesi, mesafe verileri ve son bir özet kareyi gösteren animasyonlu bir uçuş rotası haritası hazırla",
-    ],
-    audio: [
-      "Hafif, güven veren, hafifçe fütüristik bir his veren ve bir masaüstü app lansmanına uygun bir ürün açılış sesi oluştur",
-      "Sıcak bir açılış, net bir nabız ve seslendirmeye temiz bir geçiş içeren 20 saniyelik bir podcast intro müziği oluştur",
-      "Yumuşak doğa dokuları, düşük frekanslı sıcaklık ve sakin bir tempo kullanan bir meditasyon app'i için kusursuz bir ambiyans döngüsü hazırla",
-      "Tek bir sonik kimliği korurken başarı, hatırlatma ve hata durumları için markalı bir bildirim sesi seti oluştur",
     ],
   },
   "th": {
@@ -5284,24 +4928,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "ออกแบบคีย์วิชวลเปิดตัวเทคโนโลยีสไตล์มินิมอล พร้อมองค์ประกอบที่สะอาดตา เน้นผลิตภัณฑ์ชัดเจน และข้อความเปิดตัวที่กระชับ",
       "ทำชุดภาพทีเซอร์สำหรับโซเชียลของการเปิดตัวผลิตภัณฑ์ รวมถึงนับถอยหลัง ภาพระยะใกล้ การเผยประโยชน์ และภาพในวันเปิดตัว",
     ],
-    video: [
-      "ทำหนังเปิดตัวผลิตภัณฑ์ความยาว 8 วินาที ที่ไล่จากภาพเงาไปสู่รายละเอียดระยะใกล้ และจบด้วยเครื่องหมายแบรนด์",
-      "สร้างวิดีโอสาธิตฟีเจอร์ของ app ที่ดำเนินไปตามเส้นทางของผู้ใช้ สถานะสำคัญ และผลลัพธ์สุดท้าย",
-      "สร้างวิดีโอเปิดแบรนด์แนวตั้งสำหรับคลิปสั้น พร้อมตัวอักษรที่เคลื่อนไหวเป็นจังหวะ ภาพผลิตภัณฑ์ระยะใกล้ และจบด้วย logo ที่สะอาดตา",
-      "เปลี่ยนเว็บไซต์ให้เป็นโฆษณาโซเชียลความยาว 15 วินาที โดยดึงข้อความ hero ไฮไลต์การโต้ตอบ และ CTA ที่ชัดเจน",
-    ],
-    hyperframes: [
-      "สร้างคลิปสั้นเปิดตัวผลิตภัณฑ์พร้อมคำบรรยาย ด้วยการ์ดหัวเรื่อง ภาพฟีเจอร์ การเปลี่ยนฉากเป็นจังหวะ และ CTA ตอนจบ",
-      "สร้างการแสดงผลข้อมูลที่ตอบสนองต่อเสียง โดยแท่งกราฟ อนุภาค และหัวเรื่องขยับตามจังหวะการบรรยาย",
-      "สร้าง outro ของ logo ความยาว 3 วินาที โดยใช้เส้นที่ลู่เข้าหากัน ความยืดหยุ่นเล็กน้อย และระบบสีของแบรนด์",
-      "ทำแผนที่เส้นทางการบินแบบเคลื่อนไหว ที่แสดงจุดเมือง การขยายเส้นทาง ข้อมูลระยะทาง และเฟรมสรุปตอนจบ",
-    ],
-    audio: [
-      "สร้างเสียงเปิดผลิตภัณฑ์ที่ให้ความรู้สึกเบาสบาย น่าเชื่อถือ ล้ำสมัยเล็กน้อย และเหมาะกับการเปิดตัว app บนเดสก์ท็อป",
-      "สร้างดนตรีเปิดพอดแคสต์ความยาว 20 วินาที พร้อมการเปิดที่อบอุ่น จังหวะที่ชัดเจน และส่งต่อเข้าสู่เสียงบรรยายอย่างราบรื่น",
-      "ทำลูปเสียงบรรยากาศแบบไร้รอยต่อสำหรับ app นั่งสมาธิ โดยใช้พื้นผิวเสียงธรรมชาติที่นุ่มนวล ความอบอุ่นของย่านความถี่ต่ำ และจังหวะที่ผ่อนคลาย",
-      "สร้างชุดเสียงแจ้งเตือนของแบรนด์สำหรับสถานะสำเร็จ เตือนความจำ และข้อผิดพลาด โดยคงเอกลักษณ์เสียงเดียวกันไว้",
-    ],
   },
   "it": {
     prototype: [
@@ -5322,24 +4948,6 @@ const HOME_PROMPT_EXAMPLES: Record<Locale, Record<string, string[]>> = {
       "Progetta un key visual minimalista per un lancio tech con una composizione pulita, un forte focus sul prodotto e un copy di lancio essenziale",
       "Realizza un set di teaser social per il drop di un prodotto, con countdown, dettaglio in primo piano, rivelazione dei benefici e visual per il giorno del lancio",
     ],
-    video: [
-      "Realizza un product reveal di 8 secondi che passa dalla silhouette al dettaglio in primo piano e si chiude sul brand mark",
-      "Genera un video demo delle funzionalità di una app che segue il percorso dell'utente, gli stati chiave e il risultato finale",
-      "Crea un brand opener verticale con tipografia ritmica, primi piani del prodotto e una chiusura pulita sul logo per i video short-form",
-      "Trasforma un sito web in un annuncio social di 15 secondi estraendo la hero claim, i momenti chiave dell'interazione e una CTA chiara",
-    ],
-    hyperframes: [
-      "Crea uno short di lancio prodotto con sottotitoli, title card, riprese delle funzionalità, transizioni ritmiche e una CTA finale",
-      "Genera una visualizzazione dati audio-reattiva in cui barre, particelle e titoli reagiscono al ritmo della narrazione",
-      "Crea un outro del logo di 3 secondi con convergenza di linee, una leggera elasticità e il sistema di colori del brand",
-      "Realizza una mappa animata di rotte di volo che mostra i nodi delle città, la crescita delle rotte, i dati di chilometraggio e un frame riassuntivo finale",
-    ],
-    audio: [
-      "Genera un suono di avvio prodotto che risulti leggero, affidabile, leggermente futuristico e adatto al lancio di una app desktop",
-      "Crea un intro bed per podcast di 20 secondi con un'apertura calda, un pulse chiaro e un passaggio pulito verso il voiceover",
-      "Realizza un loop ambient continuo per una app di meditazione con texture naturali soffuse, calore sulle basse frequenze e un ritmo calmo",
-      "Genera un set di suoni di notifica brandizzati per gli stati di successo, promemoria ed errore mantenendo un'unica identità sonora",
-    ],
   },
 };
 
@@ -5347,9 +4955,6 @@ export const HOME_PROMPT_EXAMPLE_CHIP_IDS = [
   'prototype',
   'deck',
   'image',
-  'video',
-  'hyperframes',
-  'audio',
 ] as const;
 
 // Every supported locale must resolve its own localized example prompts; a
@@ -5380,12 +4985,6 @@ function briefForChipId(chipId: string): Record<string, string> {
       return { artifact_type: 'pitch deck / presentation', audience: 'decision makers', slide_count: '10-15 pages' };
     case 'image':
       return { artifact_type: 'image', style: 'cinematic, high-quality, on-brand' };
-    case 'video':
-      return { artifact_type: 'video', style: 'cinematic, high-quality, on-brand' };
-    case 'hyperframes':
-      return { artifact_type: 'motion graphic / animated sequence', style: 'cinematic, polished transitions' };
-    case 'audio':
-      return { artifact_type: 'audio', style: 'professional, polished, brand-appropriate' };
     default:
       return { artifact_type: chipId };
   }

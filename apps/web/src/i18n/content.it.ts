@@ -1,35 +1,17 @@
 import type { PromptTemplateSummary } from '../types';
 
 export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt?: string }> = {
-  '8-bit-orbit-video-template': {
-    description:
-      'Template video basato su Hyperframes per motion design di deck in stile pixel retro.\nDa usare quando gli utenti desiderano una composizione HTML-to-video multi-scena ad alta fedeltà\ncon transizioni avanzate, controlli di anteprima interattivi e uno stile\npredefinito pronto al rendering.',
-    examplePrompt:
-      'Crea un deck video Hyperframes di 3 pagine in stile retro a 8 bit con transizioni avanzate, motion ricco e ogni pagina sotto i 3 secondi.',
-  },
   'ad-creative': {
     description:
       'Genera e itera creatività pubblicitarie tra cui titoli, descrizioni e testo principale. Utile per l\'iterazione di annunci paid social e di ricerca.',
     examplePrompt:
       'Genera e itera creatività pubblicitarie tra cui titoli, descrizioni e testo principale.',
   },
-  'after-hours-editorial-template': {
-    description:
-      'Template HyperFrames dark-editorial di lusso per storyboard cinematografici di tre pagine,\nispirato alle title card dell\'alta moda e agli spread di capitolo delle riviste. Da usare quando\nl\'utente richiede pagine motion in stile fashion premium, uno storytelling intenso guidato dai serif\no un\'estetica di presentazione dark di alta gamma con transizioni ricche.',
-    examplePrompt:
-      'Crea una sequenza editoriale HyperFrames di tre pagine in uno stile dark haute-couture: tipografia serif premium, accento magenta, eleganti transizioni di capitolo e grana cinematografica. Mantieni ogni pagina sotto i 3 secondi.',
-  },
   'agent-browser': {
     description:
       'CLI di automazione del browser per agenti AI. Da usare quando l\'utente ha bisogno di ispezionare,\ntestare o automatizzare il comportamento del browser: navigare tra le pagine, compilare moduli,\ncliccare pulsanti, acquisire screenshot, estrarre dati dalle pagine, leggere il contesto selezionato\ndella scheda del browser di OpenDesign, testare app web, fare dogfooding delle anteprime di OpenDesign,\nQA, ricerca di bug o revisione della qualità dell\'app. Preferisci gli URL di anteprima locali di OpenDesign\na meno che l\'utente non richieda esplicitamente la navigazione esterna.',
     examplePrompt:
       'CLI di automazione del browser per agenti AI.',
-  },
-  'ai-music-album': {
-    description:
-      'Produzione di album musicali AI a ciclo completo — concept, stesura dei testi, sequenziamento dei brani ed esportazione. Utile per esperimenti di album indie e colonne sonore per i brand.',
-    examplePrompt:
-      'Produzione di album musicali AI a ciclo completo — concept, stesura dei testi, sequenziamento dei brani ed esportazione.',
   },
   'algorithmic-art': {
     description:
@@ -175,12 +157,6 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Designer Who Codes: audit visivo seguito da correzioni con commit atomici e screenshot prima/dopo.',
   },
-  'digits-fintech-swiss-template': {
-    description:
-      'Template di deck fintech con griglia svizzera nel contrasto nero / carta calda / verde-lime fluo.\nUsalo quando gli utenti richiedono slide premium di data-story con layout modulare rigoroso,\ncard numeriche audaci, movimento misurato e navigazione da tastiera/click in un unico file HTML.',
-    examplePrompt:
-      'Crea un deck strategico fintech con griglia svizzera, card dati modulari, accenti lime e navigazione da tastiera pulita.',
-  },
   'doc': {
     description:
       'Leggi, crea e modifica documenti .docx con fedeltà di formattazione e layout tramite la document skill di OpenAI.',
@@ -210,12 +186,6 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Workflow di immagini ecommerce basato su prodotto di riferimento per generare un set compatto\ndi immagini principali, di funzionalità e lifestyle fedeli al prodotto a partire da foto reali\ndi riferimento del prodotto. La V1 richiede immagini di prodotto caricate e rimanda intenzionalmente\nla generazione di concept basati solo sul brief e le esportazioni batch specifiche per piattaforma.',
     examplePrompt:
       'Usa l\'Ecommerce Image Workflow per trasformare la foto di riferimento del prodotto che ho caricato\nin un set compatto di immagini ecommerce: un packshot principale, un\'immagine di\nevidenziazione di una funzionalità e una scena lifestyle. Mantieni l\'esatta identità\ndel prodotto, colore, materiale, posizionamento del logo, struttura e proporzioni.',
-  },
-  'editorial-burgundy-principles-template': {
-    description:
-      'Template di deck editoriale da studio nella palette bordeaux / rosa cipria / oro tenue.\nUsalo quando gli utenti richiedono slide premium di manifesto o cultura con tag a pillola,\nampie affermazioni tipografiche, card di principi e navigazione guidata da tastiera/click.',
-    examplePrompt:
-      'Crea un deck editoriale premium in bordeaux e rosa cipria con una slide a nuvola di tag e una griglia di card con otto principi.',
   },
   'emilkowalski-motion': {
     description:
@@ -253,18 +223,6 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Editing di immagini basato su AI con trasferimento di stile, rimozione dello sfondo, rimozione di oggetti e inpainting tramite i modelli ospitati su fal.ai.',
   },
-  'fal-kling-o3': {
-    description:
-      'Genera immagini e video con Kling O3 — la famiglia di modelli più potente di Kling — tramite fal.ai.',
-    examplePrompt:
-      'Genera immagini e video con Kling O3 — la famiglia di modelli più potente di Kling — tramite fal.ai.',
-  },
-  'fal-lip-sync': {
-    description:
-      'Crea video di talking head e sincronizza l\'audio con il video tramite fal.ai. Utile per avatar esplicativi, anteprime di doppiaggio multilingue e clip social.',
-    examplePrompt:
-      'Crea video di talking head e sincronizza l\'audio con il video tramite fal.ai.',
-  },
   'fal-realtime': {
     description:
       'Generazione di immagini AI in tempo reale e in streaming tramite fal.ai. Adatta all\'esplorazione di moodboard, alle varianti di bozza e all\'iterazione creativa rapida.',
@@ -295,12 +253,6 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Aumenta la risoluzione e migliora la qualità di immagini e video utilizzando i modelli AI di super-risoluzione ospitati su fal.ai.',
   },
-  'fal-video-edit': {
-    description:
-      'Modifica video esistenti con l\'AI — rielabora lo stile, aumenta la risoluzione, rimuovi lo sfondo e aggiungi audio tramite i modelli video ospitati su fal.ai.',
-    examplePrompt:
-      'Modifica video esistenti con l\'AI — rielabora lo stile, aumenta la risoluzione, rimuovi lo sfondo e aggiungi audio tramite i modelli video ospitati su fal.ai.',
-  },
   'fal-vision': {
     description:
       'Analizza immagini — segmenta oggetti, rileva, esegui l\'OCR, descrivi e rispondi a domande visive tramite i modelli di visione di fal.ai.',
@@ -312,12 +264,6 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Una pagina di Domande Frequenti (FAQ) con sezioni a fisarmonica comprimibili,\nfunzionalità di ricerca e filtro per categoria. Usala quando il brief richiede\n"FAQ", "centro assistenza", "domande" o "pagina di supporto".',
     examplePrompt:
       'Una pagina di Domande Frequenti (FAQ) con sezioni a fisarmonica comprimibili, funzionalità di ricerca e filtro per categoria.',
-  },
-  'field-notes-editorial-template': {
-    description:
-      'Template di report editoriale in stile "Field Notes" con sfondo carta tenue, tipografia\nhero con grazie, schede insight pastello arrotondate e un pannello con grafico di retention.\nUsalo quando gli utenti richiedono un report aziendale premium in stile rivista, un memo\nper il consiglio in una pagina o un elegante layout di data storytelling.',
-    examplePrompt:
-      'Crea un report editoriale in stile Field Notes con tre schede insight, blocchi di metriche chiave e un grafico a linee della retention in un\'unica raffinata pagina HTML a file singolo.',
   },
   'figma-code-connect-components': {
     description:
@@ -366,48 +312,6 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Implementa effetti animati, transizioni e movimento nelle app Flutter. Utile per il motion design nativo iOS/Android.',
     examplePrompt:
       'Implementa effetti animati, transizioni e movimento nelle app Flutter.',
-  },
-  'frame-data-chart-nyt': {
-    description:
-      'Tipografia da redazione NYT, animazione di rivelazione scaglionata e grafici di livello editoriale (a linee, a barre o a banda di intervallo).',
-    examplePrompt:
-      'Usa il template NYT-Style Data Chart Frame per trasformare i miei contenuti in un frame con tipografia da redazione NYT, animazione di rivelazione scaglionata e grafici di livello editoriale. Mantieni la firma visiva del template, usa contenuti e dati reali ed evita lorem ipsum o immagini segnaposto.',
-  },
-  'frame-flowchart-sticky': {
-    description:
-      'Connettori a curva SVG, nodi tipo post-it e interazione del cursore con un\'atmosfera da brainstorming su lavagna.',
-    examplePrompt:
-      'Usa il template Sticky Flowchart Frame per trasformare i miei contenuti in un frame da brainstorming su lavagna con connettori a curva SVG, nodi tipo post-it e interazione del cursore. Mantieni la firma visiva del template, usa contenuti e dati reali ed evita lorem ipsum o immagini segnaposto.',
-  },
-  'frame-glitch-title': {
-    description:
-      'Frame di titolo con glitch digitale, scostamento cromatico e corruzione dei dati per transizioni video o hero cyberpunk.',
-    examplePrompt:
-      'Usa il template Glitch Title Frame per trasformare i miei contenuti in un frame di titolo con glitch digitale, scostamento cromatico e corruzione dei dati per una transizione video o un hero cyberpunk. Mantieni la firma visiva del template, usa contenuti e dati reali ed evita lorem ipsum o immagini segnaposto.',
-  },
-  'frame-light-leak-cinema': {
-    description:
-      'Light leak cinematografici, grana, letterbox 16:9 e caratteri serif di grandi dimensioni per aperture cinematografiche o schede di capitolo.',
-    examplePrompt:
-      'Usa il template Light-Leak Cinematic Frame per trasformare i miei contenuti in un\'apertura cinematografica o una scheda di capitolo con light leak cinematografici, grana, inquadratura letterbox e caratteri serif di grandi dimensioni. Mantieni la firma visiva del template, usa contenuti e dati reali ed evita lorem ipsum o immagini segnaposto.',
-  },
-  'frame-liquid-bg-hero': {
-    description:
-      'Sfondo a distorsione fluida in stile WebGL con un overlay di citazione, adatto a intro video, hero di landing page o poster.',
-    examplePrompt:
-      'Usa il template Liquid Background Hero per trasformare i miei contenuti in uno sfondo a distorsione fluida in stile WebGL con un overlay di citazione per un\'intro video, un hero di landing page o un poster. Mantieni la firma visiva del template, usa contenuti e dati reali ed evita lorem ipsum o immagini segnaposto.',
-  },
-  'frame-logo-outro': {
-    description:
-      'Assemblaggio del logo a segmenti, bagliore bloom e rivelazione del tagline per outro video o frame di chiusura del brand.',
-    examplePrompt:
-      'Usa il template Logo Outro Frame per trasformare i miei contenuti in un outro video o un frame di chiusura del brand con assemblaggio del logo a segmenti, bagliore bloom e rivelazione del tagline. Mantieni la firma visiva del template, usa contenuti e dati reali ed evita lorem ipsum o immagini segnaposto.',
-  },
-  'frame-macos-notification': {
-    description:
-      'Banner di notifica macOS realistico con icona dell\'app, titolo e corpo, adatto a overlay video o teaser di prodotto.',
-    examplePrompt:
-      'Usa il template macOS Notification Banner per trasformare i miei contenuti in un banner di notifica macOS realistico per un overlay video o un teaser di prodotto. Mantieni la firma visiva del template, usa contenuti e dati reali ed evita lorem ipsum o immagini segnaposto.',
   },
   'frontend-design': {
     description:
@@ -510,12 +414,6 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Crea, ripara, valida, visualizza in anteprima e impacchetta spritesheet animati di pet compatibili con Codex a partire da artwork di personaggi, screenshot, immagini generate o riferimenti visivi. Da usare quando un utente vuole far schiudere un pet Codex, creare un pet animato personalizzato o costruire un asset di pet integrato con un atlas 8x9, celle inutilizzate trasparenti, prompt di animazione riga per riga, contact sheet per il QA, video di anteprima e packaging pet.json. Questa skill compone la skill di sistema $imagegen installata per la generazione visiva e utilizza script integrati per l\'assemblaggio deterministico degli spritesheet.',
     examplePrompt:
       'Fai schiudere un piccolo pet shiba in pixel-art — amichevole, seduto dritto, con un piccolo accessorio a forma di melagrana. Usa la skill hatch-pet dall\'inizio alla fine.',
-  },
-  'html-ppt-retro-quarterly-review': {
-    description:
-      'Template di presentazione Retro Quarterly Review in un linguaggio editoriale audace blu + arancione.\nDa usare quando gli utenti richiedono un deck di revisione trimestrale / roadmap ad alto impatto\ncon titoli slab pesanti, sezioni pulite su carta color crema, griglie strutturate\ne un ritmo di movimento premium e veloce (3 slide, ciascuna mantenuta sotto i 3s in modalità video).',
-    examplePrompt:
-      'Template di presentazione Retro Quarterly Review in un linguaggio editoriale audace blu + arancione.',
   },
   'image-enhancer': {
     description:
@@ -691,12 +589,6 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Scrivi le note di rilascio per la v2.3.1 con Aggiunto, Corretto, Modifiche che rompono la compatibilità, Problemi noti e una Nota sull\'aggiornamento.',
   },
-  'remotion': {
-    description:
-      'Creazione programmatica di video con React. Utile per explainer con brand, clip per i social, dashboard trasformate in video e motion graphics riproducibili.',
-    examplePrompt:
-      'Creazione programmatica di video con React.',
-  },
   'replicate': {
     description:
       'Scopri, confronta ed esegui modelli AI usando l\'API di Replicate. Ideale per pipeline di generazione di immagini, audio e video che cambiano modello di frequente.',
@@ -775,18 +667,6 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Crea una landing page sobria e di alto livello con tipografia raffinata, contrasto morbido, spaziatura premium, profondità sottile e movimento misurato.',
   },
-  'sora': {
-    description:
-      'Genera, remixa e gestisci brevi clip video tramite l\'API Sora di OpenAI. Utile per riprese cinematografiche, b-roll e iterazione rapida di video concept.',
-    examplePrompt:
-      'Genera, remixa e gestisci brevi clip video tramite l\'API Sora di OpenAI.',
-  },
-  'speech': {
-    description:
-      'Genera audio parlato dal testo usando l\'API di OpenAI con voci integrate. Utile per spiegazioni narrate, audio di lezioni e tracce di voiceover rapide.',
-    examplePrompt:
-      'Genera audio parlato dal testo usando l\'API di OpenAI con voci integrate.',
-  },
   'stitch-loop': {
     description:
       'Loop di feedback iterativo dal design al codice. Ciclo critica → modifica → rilascio per affinare la fedeltà visiva tra il brief e l\'UI realizzata.',
@@ -804,18 +684,6 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Skill di 前端设计 SwiftUI — regole anti AI-slop, advisor per la direzione di design, protocollo per gli asset di brand e revisione a cinque dimensioni. Funziona con Claude Code, Cursor, Codex e OpenCode.',
     examplePrompt:
       'Skill di 前端设计 SwiftUI — regole anti AI-slop, advisor per la direzione di design, protocollo per gli asset di brand e revisione a cinque dimensioni.',
-  },
-  'swiss-creative-mode-template': {
-    description:
-      'Skill di template per presentazioni in modalità creativa di ispirazione svizzera con tipografia editoriale audace,\ncard geometriche ad alto contrasto, navigazione interattiva tra slide,\ncambio di tema, overlay con hotspot e coreografia delle palette in un singolo\nartefatto HTML. Usala quando gli utenti chiedono una landing premium in stile presentazione,\nun look da deck svizzero/brutalista o una pagina di lancio creativa con interazioni ricche.',
-    examplePrompt:
-      'Skill di template per presentazioni in modalità creativa di ispirazione svizzera con tipografia editoriale audace, card geometriche ad alto contrasto, navigazione interattiva tra slide, cambio di tema, overlay con hotspot e coreografia delle palette in un singolo artefatto HTML.',
-  },
-  'swiss-user-research-video-template': {
-    description:
-      'Template narrativo per ricerca utente in stile svizzero con un\'estetica editoriale dai toni caldi della carta.\nUsalo quando gli utenti chiedono un deck di ricerca premium o un artefatto live story-first con\ntipografia minimalista, layout ad alta chiarezza, movimento sottile, grafici a ciambella\ne navigazione tramite tastiera/click tra le slide in un singolo file HTML.',
-    examplePrompt:
-      'Crea un deck di sintesi di ricerca utente in stile svizzero con tipografia minimalista premium, tono caldo della carta, un grafico a ciambella dei partecipanti e sottili interazioni editoriali.',
   },
   'design-taste-frontend': {
     description:
@@ -853,18 +721,6 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Voce UI/UX Pro Max solo a catalogo.',
   },
-  'venice-audio-music': {
-    description:
-      'Endpoint di accodamento, recupero e completamento per la generazione musicale tramite Venice.ai. Adatto a jingle, loop di sottofondo e colonne sonore prototipo.',
-    examplePrompt:
-      'Endpoint di accodamento, recupero e completamento per la generazione musicale tramite Venice.ai.',
-  },
-  'venice-audio-speech': {
-    description:
-      'Modelli text-to-speech, voci, formati e streaming tramite Venice.ai. Utile per narrazione, voiceover e voci di agenti conversazionali.',
-    examplePrompt:
-      'Modelli text-to-speech, voci, formati e streaming tramite Venice.ai.',
-  },
   'venice-image-edit': {
     description:
       'Modifica delle immagini, upscaling e rimozione dello sfondo tramite l\'API di Venice.ai.',
@@ -876,30 +732,6 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Endpoint per la generazione di immagini e stili disponibili tramite l\'API di Venice.ai.',
     examplePrompt:
       'Endpoint per la generazione di immagini e stili disponibili tramite l\'API di Venice.ai.',
-  },
-  'venice-video': {
-    description:
-      'Flussi di lavoro per la generazione e la trascrizione di video tramite l\'API di Venice.ai.',
-    examplePrompt:
-      'Flussi di lavoro per la generazione e la trascrizione di video tramite l\'API di Venice.ai.',
-  },
-  'vfx-text-cursor': {
-    description:
-      'Scia luminosa del cursore, raggi cromatici e bagliori direzionali per rivelazioni di citazioni parola per parola nelle intro video.',
-    examplePrompt:
-      'Usa il template VFX Text Cursor per trasformare i miei contenuti in una rivelazione di citazione per intro video con scie luminose del cursore, raggi cromatici e bagliori direzionali. Mantieni la firma visiva del template, usa contenuti e dati reali ed evita lorem ipsum o immagini segnaposto.',
-  },
-  'video-downloader': {
-    description:
-      'Scarica video da YouTube e altre piattaforme per la visione offline, il montaggio o l\'archiviazione, con supporto per vari formati e opzioni di qualità.',
-    examplePrompt:
-      'Scarica video da YouTube e altre piattaforme per la visione offline, il montaggio o l\'archiviazione, con supporto per vari formati e opzioni di qualità.',
-  },
-  'video-hyperframes': {
-    description:
-      'Animazione a frame continui compatibile con Hyperframes / Remotion con supporto per la riproduzione automatica.',
-    examplePrompt:
-      'Usa il template Hyperframes Video per trasformare i miei contenuti in un\'animazione a frame continui compatibile con Hyperframes / Remotion con supporto per la riproduzione automatica. Mantieni la firma visiva del template, usa contenuti e dati reali ed evita lorem ipsum o immagini segnaposto.',
   },
   'web-artifacts-builder': {
     description:
@@ -913,23 +745,11 @@ export const IT_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Linee guida e standard di web design del team di ingegneria di Vercel.',
   },
-  'weread-year-in-review-video-template': {
-    description:
-      'Template video HyperFrames ispirato a WeRead per report di lettura annuali verticali,\ndashboard di lettura personali, riepiloghi di note sui libri e storie di year-in-review\ncondivisibili. Da usare quando gli utenti vogliono un report di lettura HTML-to-MP4 in 9:16 con calda\ntexture di carta, tipografia editoriale cinese, metafore delle pagine dei libri, dati in evidenza\ne movimento deterministico.',
-    examplePrompt:
-      'Crea un video di report di lettura annuale HyperFrames in stile WeRead in 9:16 con 12 scene, calda texture di carta, transizioni tra pagine di libro, statistiche di lettura, note, parole chiave e una scheda finale del profilo di lettore.',
-  },
   'wpds': {
     description:
       'Design System di WordPress. Applica i design token ufficiali, la tipografia e i pattern dei componenti di WordPress a temi e siti.',
     examplePrompt:
       'Design System di WordPress.',
-  },
-  'youtube-clipper': {
-    description:
-      'Generazione e montaggio di clip da YouTube con flussi di lavoro automatizzati: importa il video sorgente, ritaglia i momenti salienti, aggiungi i sottotitoli ed esporta.',
-    examplePrompt:
-      'Generazione e montaggio di clip da YouTube con flussi di lavoro automatizzati: importa il video sorgente, ritaglia i momenti salienti, aggiungi i sottotitoli ed esporta.',
   },
 };
 
@@ -1188,7 +1008,6 @@ export const IT_PROMPT_TEMPLATE_TAGS: Record<string, string> = {
   'hud': 'hud',
   'hud-safe': 'hud-safe',
   'hype': 'hype',
-  'hyperframes': 'hyperframes',
   'idol': 'idol',
   'illustration': 'illustrazione',
   'image-to-image': 'image-to-image',
@@ -1482,290 +1301,5 @@ export const IT_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplate
     title: 'Poster con Vista Esplosa del Visore VR',
     summary:
       'Genera un diagramma high-tech con vista esplosa di un visore VR con didascalie dettagliate dei componenti e testo promozionale.',
-  },
-  '3d-animated-boy-building-lego': {
-    title: 'Bambino che Costruisce con i Lego in Animazione 3D',
-    summary:
-      'Un prompt video multi-inquadratura in stile animazione 3D che descrive un bambino mentre assembla con cura pezzi di Lego in una stanza, con effetti time-lapse.',
-  },
-  'a-decade-of-refinement-glow-up': {
-    title: 'Un Decennio di Trasformazione e Crescita',
-    summary:
-      'Un prompt di trasformazione per Seedance 2.0 che mostra la transizione di un uomo da un ambiente casual del 2016 a un lussuoso stile di vita a Dubai nel 2026 mantenendo la coerenza del personaggio.',
-  },
-  'ancient-guardian-dragon-rescue': {
-    title: 'Salvataggio dell\'Antico Drago Guardiano',
-    summary:
-      'Un prompt cinematografico multi-inquadratura dettagliato per una storia su una ragazza in un villaggio sotto la pioggia salvata da un drago che emerge, incentrato su VFX e suono atmosferico.',
-  },
-  'ancient-indian-kingdom-fpv-video': {
-    title: 'Video FPV di un Antico Regno Indiano',
-    summary:
-      'Un prompt cinematografico in stile drone FPV dal ritmo serrato che raffigura un mistico regno indiano con templi e giungle.',
-  },
-  'animation-transfer-and-camera-tracking-prompt': {
-    title: 'Prompt di trasferimento dell\'animazione e tracciamento della camera',
-    summary:
-      'Un prompt tecnico per Seedance 2.0 che applica un riferimento di movimento specifico a un personaggio mantenendo un tracking della camera fisso.',
-  },
-  'beat-synced-outfit-transformation-dance': {
-    title: 'Danza con Trasformazione dell\'Outfit Sincronizzata al Ritmo',
-    summary:
-      'Un prompt per Seedance 2.0 che coordina la danza di un personaggio seguendo i breakdown frame mentre esegue un cambio d\'outfit sincronizzato al ritmo.',
-  },
-  'character-intro-motion-graphics-sequence': {
-    title: 'Sequenza di Motion Graphics per la Presentazione dei Personaggi',
-    summary:
-      'Un prompt di motion graphics complesso e multifase per presentare un team di personaggi con specifici overlay UI e transizioni, progettato per il modello Seedance 2.0.',
-  },
-  'cinematic-birthday-celebration-sequence': {
-    title: 'Sequenza Cinematografica di Festa di Compleanno',
-    summary:
-      'Un prompt video multi-inquadratura estremamente dettagliato per una sequenza di compleanno, incentrato sulla coerenza dei personaggi e sullo storytelling emotivo.',
-  },
-  'cinematic-dragon-interaction-flight': {
-    title: 'Interazione e Volo Cinematografico con il Drago',
-    summary:
-      'Un prompt dettagliato in stile storyboard per un video che presenta l\'interazione emotiva di una donna con un drago, seguita da una sequenza di volo cinematografica.',
-  },
-  'cinematic-east-asian-woman-hand-dance': {
-    title: 'Danza delle Mani Cinematografica di una Donna dell\'Asia Orientale',
-    summary:
-      'Un prompt video cinematografico multi-inquadratura estremamente dettagliato per una danza delle mani stilizzata, con istruzioni con timecode per il movimento della camera e le azioni del personaggio.',
-  },
-  'cinematic-emotional-face-close-up': {
-    title: 'Primo Piano Cinematografico di un Volto Emotivo',
-    summary:
-      'Un prompt tecnico estremamente dettagliato per Seedance 2.0 incentrato su texture della pelle realistiche e su una serie di complesse transizioni facciali emotive.',
-  },
-  'cinematic-marine-biologist-exploration': {
-    title: 'Esplorazione Cinematografica di una Biologa Marina',
-    summary:
-      'Un prompt video cinematografico dettagliato per una scena subacquea con una biologa marina che scopre un antico relitto in una barriera corallina.',
-  },
-  'cinematic-music-podcast-and-guitar-technique': {
-    title: 'Podcast Musicale Cinematografico e Tecnica Chitarristica',
-    summary:
-      'Un prompt cinematografico avanzato per generare un video podcast musicale in 4K, con particolare attenzione alla tecnica chitarristica, ai pinch harmonics e all\'estetica da studio.',
-  },
-  'cinematic-route-navigation-guide': {
-    title: 'Guida di Navigazione del Percorso Cinematografica',
-    summary:
-      'Un prompt strutturato multi-scena progettato per Seedance per creare un video di navigazione a piedi coerente con un personaggio guida turistica ricorrente e transizioni fluide tra luoghi del mondo reale.',
-  },
-  'cinematic-street-racing-sequence-for-seedance-2': {
-    title: 'Sequenza Cinematografica di Corsa Clandestina per Seedance 2',
-    summary:
-      'Un prompt dettagliato e multi-inquadratura progettato per Seedance 2 per generare una sequenza cinematografica di corsa clandestina di notte, incentrata sull\'intensa concentrazione del pilota, su un lavoro di camera dinamico e su accelerazioni esplosive, strutt',
-  },
-  'cinematic-vampire-alley-fight-sequence': {
-    title: 'Sequenza cinematografica di combattimento tra vampiri nel vicolo',
-    summary:
-      'Un prompt d\'azione completo per una scena di cortometraggio che coinvolge movimenti di camera dinamici e combattimento ad alta velocità in un vicolo illuminato al neon.',
-  },
-  'crimson-horizon-sci-fi-cinematic-sequence': {
-    title: 'Sequenza Cinematografica Sci-Fi Crimson Horizon',
-    summary:
-      'Una sequenza video cinematografica completa a 9 inquadrature per un film di fantascienza intitolato \'Crimson Horizon\', che descrive tutto, dal lancio di un razzo a un inquietante incontro alieno su Marte.',
-  },
-  'cyberpunk-game-trailer-script': {
-    title: 'Script per Trailer di Gioco Cyberpunk',
-    summary:
-      'Un prompt esteso per la generazione video di un trailer di gioco cyberpunk, che descrive il design dei personaggi, le animazioni dell\'interfaccia UI e le transizioni ambientali da un vuoto bianco a una favela.',
-  },
-  'forbidden-city-cat-satire': {
-    title: 'Satira del Gatto della Città Proibita',
-    summary:
-      'Un prompt complesso di commedia nera per Seedance 2.0 con un gatto arancione funzionario e un imperatore iena in un\'ambientazione satirica della dinastia Qing.',
-  },
-  'hollywood-haute-couture-fantasy-video-prompt': {
-    title: 'Prompt Video Fantasy di Alta Moda Hollywoodiana',
-    summary:
-      'Un prompt dettagliato e multi-scena per la generazione video con Seedance 2.0, progettato per creare un film fantasy di alta moda hollywoodiana. Il prompt specifica lo stile, la risoluzione (8K), il motore di rendering (Unreal Engin',
-  },
-  'hunched-character-animation': {
-    title: 'Animazione di Personaggio Curvo',
-    summary:
-      'Istruzione per Seedance 2 per creare un\'animazione di camminata sul posto per un riferimento di personaggio specifico.',
-  },
-  'hyperframes-html-in-canvas-iphone-device': {
-    title: 'HyperFrames HTML-in-Canvas: Demo di Prodotto 3D iPhone + MacBook',
-    summary:
-      'Una demo di prodotto di 15 secondi in cui un vero iPhone 15 Pro Max GLTF e un MacBook Pro fluttuano su un palco pulito con la reale interfaccia UI dell\'app renderizzata dal vivo sui loro schermi tramite drawElementImage. Lens flare di vetro che si trasforma + giradischi a 360°. Costruito sul catalog block vfx-iphone-device.',
-  },
-  'hyperframes-html-in-canvas-text-cursor': {
-    title: 'HyperFrames HTML-in-Canvas: Rivelazione Cinematografica del Testo con Cursore',
-    summary:
-      'Una rivelazione del testo drammatica di 8 secondi con bagliore del cursore, raggi d\'ombra cromatici e illuminazione direzionale su un palco nero. Tipografia DOM reale sotto post-processing shader dal vivo. Costruito sul catalog block vfx-text-cursor.',
-  },
-  'hyperframes-html-in-canvas-shatter': {
-    title: 'HyperFrames HTML-in-Canvas: Outro con Vetro in Frantumi',
-    summary:
-      'Un outro HTML in frantumi di 12 secondi — una vera pagina di prodotto o card dei prezzi si ferma per un attimo, poi esplode in frammenti di vetro rifrangenti con sfocatura di profondità e dispersione cromatica. Costruito sul catalog block vfx-shatter. Si abbina come end-card dopo una composizione più lunga.',
-  },
-  'hyperframes-html-in-canvas-liquid-background': {
-    title: 'HyperFrames HTML-in-Canvas: Hero con Sfondo Liquido',
-    summary:
-      'Una hero di 12 secondi con contenuto HTML che fluttua sopra una superficie liquida organica — piano suddiviso con vertici spostati, dinamiche delle onde in tempo reale, il DOM catturato scorre in cima nitido e leggibile. Costruita sul blocco di catalogo vfx-liquid-background.',
-  },
-  'hyperframes-html-in-canvas-liquid-glass': {
-    title: 'HyperFrames HTML-in-Canvas: Liquid Glass Landing Reveal',
-    summary:
-      'Un reveal di 20 secondi in stile voronoi liquid-glass di una vera landing page di prodotto — il DOM viene catturato in tempo reale tramite drawElementImage, frantumato in celle di vetro rifrangenti, per poi assestarsi in una pulita inquadratura hero. Costruito sul blocco di catalogo vfx-liquid-glass.',
-  },
-  'hyperframes-html-in-canvas-magnetic': {
-    title: 'HyperFrames HTML-in-Canvas: Magnetic Field Visualisation',
-    summary:
-      'Una visualizzazione di particelle in campo magnetico di 15 secondi che reagisce a una heatmap o a un grafico DOM in tempo reale — le particelle tracciano linee di campo che si curvano attorno all\'HTML catturato, ideale per prodotti ML/dati. Costruita sul blocco di catalogo vfx-magnetic.',
-  },
-  'hyperframes-html-in-canvas-portal-reveal': {
-    title: 'HyperFrames HTML-in-Canvas: Portal Reveal Dashboard',
-    summary:
-      'Un portale dimensionale di 10 secondi si apre su una dashboard di dati in tempo reale — DOM catturato in tempo reale, fuoriuscita di luce volumetrica, particelle ai bordi del portale. Costruito sul blocco di catalogo vfx-portal. Pensato per inquadrature hero di dati in stile keynote.',
-  },
-  'hyperframes-money-counter-hype': {
-    title: 'HyperFrames: Hype del contatore di denaro da $0 → $10K (9:16)',
-    summary:
-      'Una clip hype HyperFrames verticale 1080×1920 di 6 secondi — contatore in stile Apple da $0 → $10.000 con flash verde, particelle di esplosione di denaro, icona di pila di contanti, titolo kicker. Costruita sul blocco di catalogo HyperFrames `apple-money-count`.',
-  },
-  'hyperframes-app-showcase-three-phones': {
-    title: 'HyperFrames: Showcase di app di 12 secondi — Tre telefoni fluttuanti',
-    summary:
-      'Una composizione showcase di app 16:9 di 12 secondi — tre schermi iPhone fluttuanti sospesi nello spazio 3D, ognuno ruota a turno per mostrare una funzionalità diversa, callout testuali sincronizzati al beat, lockup del logo finale. Costruita direttamente sul blocco di catalogo HyperFrames `app-showcase`.',
-  },
-  'hyperframes-brand-sizzle-reel': {
-    title: 'HyperFrames: Sizzle reel di brand di 30 secondi',
-    summary:
-      'Un sizzle reel HyperFrames 16:9 di 30 secondi — tagli rapidi, tipografia cinetica sincronizzata al beat, scala audio-reattiva sulle parole in evidenza, transizioni shader tra cinque scene, end-card con bloom del logo. Modellato sull\'archetipo aisoc-hype dello student kit.',
-  },
-  'hyperframes-saas-product-promo-30s': {
-    title: 'HyperFrames: Promo di prodotto SaaS di 30 secondi (in stile Linear)',
-    summary:
-      'Una composizione HyperFrames di 30 secondi modellata su film di prodotto in stile Linear/ClickUp — reveal 3D dell\'interfaccia, tipografia cinetica sincronizzata al beat, screenshot animati dell\'interfaccia, end-card con outro del logo. Costruita da blocchi di catalogo HF (ui-3d-reveal, app-showcase, logo-outro) più transizioni shader tra le scene.',
-  },
-  'hyperframes-logo-outro-cinematic': {
-    title: 'HyperFrames: Outro cinematografico del logo di 4 secondi',
-    summary:
-      'Un outro del logo 16:9 di 4 secondi — assemblaggio del wordmark pezzo per pezzo con bloom, scia di shimmer sul lockup finale, sovrapposizione di grana soffusa, CTA su una sola riga. Costruito sui blocchi HyperFrames `logo-outro`, `shimmer-sweep` e `grain-overlay`.',
-  },
-  'hyperframes-product-reveal-minimal': {
-    title: 'HyperFrames: Reveal di prodotto minimale di 5 secondi',
-    summary:
-      'Una composizione HyperFrames di 5 secondi per un reveal di prodotto di alta gamma — canvas scuro, un unico accento caldo, title card con lento push-in, riga kicker cinetica, movimento sobrio. L\'agente esegue il rendering dell\'MP4 da HTML+GSAP tramite puppeteer; nessun filmato stock necessario.',
-  },
-  'hyperframes-social-overlay-stack': {
-    title: 'HyperFrames: Stack di overlay social 9:16 (X · Reddit · Spotify · Instagram)',
-    summary:
-      'Una composizione HyperFrames verticale 1080×1920 di 15 secondi che impila quattro card social animate su un loop face-cam — un post su X, una reazione su Reddit, una card now-playing di Spotify e una CTA di follow su Instagram alla fine. Ogni card è un blocco di catalogo HyperFrames; la coreografia è il valore aggiunto.',
-  },
-  'hyperframes-tiktok-karaoke-talking-head': {
-    title: 'HyperFrames: Talking-head TikTok 9:16 con sottotitoli karaoke',
-    summary:
-      'Un short HyperFrames verticale 1080×1920 — talking-head con narrazione TTS su un loop face-cam, con sottotitoli sincronizzati parola per parola in stile karaoke, lower third animato e un overlay di follow su tiktok alla fine. Rispecchia l\'archetipo may-shorts-19 dello student kit di HyperFrames.',
-  },
-  'hyperframes-data-bar-chart-race': {
-    title: 'HyperFrames: Bar-Chart Race animata (in stile NYT)',
-    summary:
-      'Un\'infografica di dati 16:9 di 12 secondi — grafico a barre + linee animato con reveal scaglionato delle categorie, titolo serif in stile NYT, fonte in nota a piè di pagina, etichette di valore cinetiche. Costruita direttamente sul blocco di catalogo HyperFrames `data-chart`.',
-  },
-  'hyperframes-flight-map-route': {
-    title: 'HyperFrames: Mappa di volo in stile Apple (Origine → Destinazione)',
-    summary:
-      'Una mappa cinematografica di rotta di volo 16:9 di 8 secondi — zoom realistico sul terreno, aereo animato che plana dall\'origine alla destinazione lungo un percorso curvo, città etichettate, contatore cinetico della distanza. Costruita direttamente sul blocco di catalogo HyperFrames `nyc-paris-flight`, riutilizzabile per qualsiasi coppia di città.',
-  },
-  'hyperframes-website-to-video-promo': {
-    title: 'HyperFrames: Pipeline da sito web a video (montaggio marketing di 15 secondi)',
-    summary:
-      'Una composizione HyperFrames 16:9 di 15 secondi che cattura un sito web dal vivo a tre dimensioni di viewport, per poi animarsi tra di esse con uno split radiale cromatico tra le scene. Rispecchia l\'archetipo hyperframes-sizzle dello student kit in cui il sito è l\'asset sorgente.',
-  },
-  'live-action-anime-adaptation-water-vs-thunder-breathing-duel': {
-    title: 'Adattamento anime live-action: Duello tra Respirazione dell\'Acqua e Respirazione del Tuono',
-    summary:
-      'Un prompt estremamente dettagliato di 15 secondi per generare un adattamento live-action di un duello in stile anime, con la \'Respirazione dell\'Acqua\' (drago d\'acqua blu) contro la \'Respirazione del Tuono\' (fulmine dorato). Il p',
-  },
-  'luxury-supercar-cinematic-narrative': {
-    title: 'Narrazione cinematografica di supercar di lusso',
-    summary:
-      'Un prompt cinematografico multi-inquadratura estremamente dettagliato per Seedance 2.0 che coinvolge un uomo elegante, dei Dobermann e una supercar d\'epoca in un\'ambientazione montana e nebbiosa.',
-  },
-  'magical-academy-storyboard-sequence': {
-    title: 'Sequenza storyboard dell\'Accademia Magica',
-    summary:
-      'Un prompt dettagliato in stile storyboard per una sequenza cinematografica che ritrae una ragazza magica in un\'accademia, coprendo l\'arrivo, la scoperta del potere e un duello magico.',
-  },
-  'modern-rural-aesthetics-healing-short-film-video-prompt': {
-    title: 'Prompt video per cortometraggio rilassante in stile Modern Rural Aesthetics',
-    summary:
-      'Un prompt dettagliato a tre inquadrature per Seedance 2.0 per generare un cortometraggio cinematografico e rilassante nello stile Modern Rural Aesthetics. Specifica lo stile (Cinematic Commercial, 4K/8K, Extreme Macro, nat',
-  },
-  'nightclub-flyer-atmospheric-animation': {
-    title: 'Animazione atmosferica di volantino per nightclub',
-    summary:
-      'Un prompt di animazione sottile per Seedance 2.0 per dare vita agli elementi di sfondo e di illuminazione mantenendo il soggetto fisso',
-  },
-  'retro-hk-wuxia-film-aesthetic': {
-    title: 'Estetica del film wuxia di Hong Kong retrò',
-    summary:
-      'Un prompt video complesso e multi-parte che ricrea l\'estetica dei film Wuxia di Hong Kong degli anni \'80-\'90, con la trasformazione di un personaggio da gatto a essere umano attraverso inquadrature stilizzate.',
-  },
-  'seedance-2-0-15-second-cinematic-japanese-romance-short-film': {
-    title: 'Seedance 2.0: cortometraggio cinematografico romantico giapponese di 15 secondi',
-    summary:
-      'Un prompt multi-scena estremamente dettagliato di 15 secondi per Seedance 2.0, progettato per generare un cortometraggio cinematografico e ultra-realistico di puro amore tra studenti di liceo giapponese. Il prompt specifica l\'ambientazione della scena (vuota',
-  },
-  'seedance-2-0-80-year-old-rapper-mv': {
-    title: 'Seedance 2.0: MV di una rapper di 80 anni',
-    summary:
-      'Un prompt dettagliato di 15 secondi per Seedance 2.0 per generare un video musicale (MV) di street rap orizzontale 16:9 con protagonista una donna di 80 anni. Il prompt specifica lo stile (toni freddi viola/blu al neon, esp',
-  },
-  'sequence-and-movement-instruction-for-martial-arts-video': {
-    title: 'Istruzioni di sequenza e movimento per video di arti marziali',
-    summary:
-      'Un prompt video per Seedance 2.0 che istruisce il modello ad animare una sequenza basata su un character sheet, concentrandosi su movimenti e passaggi specifici.',
-  },
-  'soul-switching-mirror-magic-sequence': {
-    title: 'Sequenza magica di scambio di anime allo specchio',
-    summary:
-      'Un prompt video narrativo che descrive un evento magico di scambio di anime davanti a uno specchio, con istruzioni specifiche per la camera e spunti emotivi per ogni segmento.',
-  },
-  'toaster-rocket-jumpscare': {
-    title: 'Jumpscare del tostapane razzo',
-    summary:
-      'Un prompt per un\'inquadratura in stile home-video realistico di un anziano spaventato da un tostapane che lancia il pane come un razzo.',
-  },
-  'traditional-dance-performance': {
-    title: 'Spettacolo di danza tradizionale',
-    summary:
-      'Un prompt video completo per Seedance 2.0 per generare un\'elegante danza tradizionale basata su coreografia e immagini di riferimento dell\'identità.',
-  },
-  'video-seedance-three-kingdoms-guanyu-slaying-yanliang': {
-    title: 'Video - ARPG dei Tre Regni - Guan Yu uccide Yan Liang (Seedance 2.0)',
-    summary:
-      'Una sequenza d\'azione cinematografica in-engine di circa 10s che dà vita al template di immagine companion game-screenshot-three-kingdoms-guanyu-slaying-yanliang. Guan Yu (关羽) cavalca il suo cavallo Lepre Rossa dritto nella linea di battaglia nemica, solleva la Lama a Mezzaluna del Drago Verde ed esegue un singolo fendente netto sul generale avversario Yan Liang. Ottimizzato per Seedance 2.0 — disciplina di camera serrata, un singolo colpo decisivo, fisica pulita di cavallo e lama, illuminazione fotorealistica, assolutamente nessuna scena cruenta a schermo (il colpo è suggerito da un lampo dorato di qi, non da alcun sangue). Progettato come diretto companion video del template di immagine corrispondente, così che il fermo immagine e la clip possano essere serviti in coppia. Immagine di riferimento: il template screenshot di Guan Yu che uccide Yan Liang.',
-  },
-  'video-seedance-three-kingdoms-lyubu-yuanmen-archery': {
-    title: 'Video - ARPG dei Tre Regni - Lyu Bu, il tiro con l\'arco alla porta dell\'accampamento (Seedance 2.0)',
-    summary:
-      'Una sequenza d\'azione cinematografica in-engine di circa 10s che dà vita al template di immagine companion game-screenshot-three-kingdoms-lyubu-yuanmen-archery. Lyu Bu (吕布) si erge al centro di un polveroso accampamento militare tra due eserciti contrapposti, tende un arco lungo laccato di rosso, mantiene la trazione con la freccia incoccata, poi scocca una singola freccia luminosa dorata imbevuta di qi lungo il campo verso un\'alabarda piantata a terra in lontananza. Ottimizzato per Seedance 2.0 — disciplina di camera serrata, un singolo battito decisivo, inquadratura nitida HUD-safe, fisica pulita di arco/freccia, movimento di vento + polvere + stendardi e color grading da screenshot in-game. Progettato come diretto companion video del template di immagine corrispondente, così che il fermo immagine e la clip possano essere serviti in coppia. Immagine di riferimento: il template screenshot di Lyu Bu al tiro con l\'arco alla porta dell\'accampamento.',
-  },
-  'video-seedance-three-kingdoms-zhaoyun-cradle-escape': {
-    title: 'Video - ARPG dei Tre Regni - Zhao Yun, la fuga con il neonato (Seedance 2.0)',
-    summary:
-      'Una sequenza d\'azione cinematografica in-engine di circa 12s che dà vita al template di immagine companion game-screenshot-three-kingdoms-zhaoyun-cradle-escape. Zhao Yun (赵云) cavalca il suo destriero attraverso il devastato campo di battaglia di Changban, cullando l\'erede neonato A Dou nell\'incavo del braccio sinistro e impugnando la lancia con il destro, parando un colpo in arrivo con una singola SCHIVATA PERFETTA e scavalcando un carro da guerra caduto per aprirsi un varco. Ottimizzato per Seedance 2.0 — disciplina di camera serrata, un singolo battito continuo, credibile manovra della lancia con un solo braccio, fisica pulita del cavallo e assolutamente nessun danno visibile al neonato. Progettato come diretto companion video del template di immagine corrispondente, così che il fermo immagine e la clip possano essere serviti in coppia. Immagine di riferimento: il template screenshot della fuga di Zhao Yun con il neonato.',
-  },
-  'vintage-disney-style-pirate-crocodile-animation': {
-    title: 'Animazione di un coccodrillo pirata in stile Disney vintage',
-    summary:
-      'Un prompt narrativo multi-scena per un\'animazione classica in stile Disney vintage con protagonisti un coccodrillo pirata e uccelli pirati su una nave.',
-  },
-  'viral-k-pop-dance-choreography': {
-    title: 'Coreografia di danza K-pop virale',
-    summary:
-      'Un prompt dettagliato per Seedance 2.0 per animare un personaggio che esegue una danza basata su uno storyboard di riferimento a 16 pannelli.',
-  },
-  'wasteland-factory-chase': {
-    title: 'Inseguimento nella fabbrica delle terre desolate',
-    summary:
-      'Un prompt cinematografico per una scena ad alta velocità in una landa desertica desolata con protagonisti una fabbrica industriale in movimento su zampe e l\'inseguimento di una moto ribelle.',
   },
 };

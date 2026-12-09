@@ -1575,15 +1575,6 @@ process.stdin.on('end', () => {
         taskProfile: 'marketing',
         pluginId: 'example-web-prototype',
       },
-      {
-        ...(await createProjectForScenario(started.url, 'approved-hyperframes', {
-          kind: 'video',
-          intent: 'hyperframes',
-          videoModel: 'hyperframes-html',
-        }, undefined, 'hyperframes')),
-        taskProfile: 'hyperframes',
-        pluginId: 'example-hyperframes',
-      },
     ];
     for (const candidate of approved) {
       expect(candidate.metadata?.strategyBinding).toMatchObject({

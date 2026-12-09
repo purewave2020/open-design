@@ -9,7 +9,7 @@ type UserSystem = {
   title: string;
   category: string;
   summary: string;
-  surface: 'web' | 'image' | 'video' | 'audio';
+  surface: 'web' | 'image';
   source: 'user';
   status: 'draft' | 'published';
   updatedAt: string;

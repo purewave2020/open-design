@@ -79,10 +79,6 @@ Dieser Ablauf ist offen und erweiterbar. OpenDesign steht unter der Apache-2.0-L
 <img src="../../docs/screenshots/product-tour/studio-image-2026.webp" alt="Image — Erzeugen Sie visuelle Inhalte aus dem Gespräch, prüfen Sie das Ergebnis und laden oder öffnen Sie es." /><br/>
 <sub><b>Image</b> — Erzeugen Sie visuelle Inhalte aus dem Gespräch, prüfen Sie das Ergebnis und laden oder öffnen Sie es.</sub>
 </td>
-<td width="50%" valign="top">
-<a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4"><img src="../../docs/screenshots/product-tour/studio-hyperframes-poster-2026.png" alt="HyperFrames — Erstellen Sie Motion Graphics mit Ihrem Agenten und exportieren Sie sie als MP4." /></a><br/>
-<sub><b>HyperFrames</b> — Erstellen Sie Motion Graphics mit Ihrem Agenten und exportieren Sie sie als MP4. <a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4">Video ansehen</a>.</sub>
-</td>
 </tr>
 </table>
 

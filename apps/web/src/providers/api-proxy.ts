@@ -30,9 +30,6 @@ export interface ProxyContext {
   /** Exact persisted scope of `projectId`, captured when the turn starts. */
   workspaceContext?: WorkspaceCollabContext | null;
   byokImageModel?: string;
-  byokVideoModel?: string;
-  byokSpeechModel?: string;
-  byokSpeechVoice?: string;
 }
 
 export async function streamProxyEndpoint(
@@ -72,15 +69,6 @@ export async function streamProxyEndpoint(
         ...(context?.projectId ? { projectId: context.projectId } : {}),
         ...(context?.byokImageModel
           ? { byokImageModel: context.byokImageModel }
-          : {}),
-        ...(context?.byokVideoModel
-          ? { byokVideoModel: context.byokVideoModel }
-          : {}),
-        ...(context?.byokSpeechModel
-          ? { byokSpeechModel: context.byokSpeechModel }
-          : {}),
-        ...(context?.byokSpeechVoice
-          ? { byokSpeechVoice: context.byokSpeechVoice }
           : {}),
       }),
       signal,

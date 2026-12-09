@@ -1,35 +1,17 @@
 import type { PromptTemplateSummary } from '../types';
 
 export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt?: string }> = {
-  '8-bit-orbit-video-template': {
-    description:
-      'Template video berbasis HyperFrames untuk motion design deck piksel retro.\nGunakan saat pengguna menginginkan komposisi HTML-to-video multi-adegan dengan fidelitas tinggi,\ntransisi canggih, kontrol pratinjau interaktif, dan gaya\ndefault yang siap dirender.',
-    examplePrompt:
-      'Buat deck video HyperFrames 3 halaman dengan gaya retro 8-bit, lengkap dengan transisi canggih, motion yang kaya, dan setiap halaman berdurasi di bawah 3 detik.',
-  },
   'ad-creative': {
     description:
       'Hasilkan dan iterasi materi iklan termasuk headline, deskripsi, dan teks utama. Berguna untuk iterasi iklan paid social dan search.',
     examplePrompt:
       'Hasilkan dan iterasi materi iklan termasuk headline, deskripsi, dan teks utama.',
   },
-  'after-hours-editorial-template': {
-    description:
-      'Template HyperFrames editorial gelap mewah untuk storyboard sinematik tiga halaman,\nterinspirasi dari kartu judul haute couture dan spread bab majalah. Gunakan saat\npengguna meminta halaman motion bergaya fashion premium, penceritaan moody dengan serif yang dominan,\natau estetika presentasi gelap kelas atas dengan transisi yang kaya.',
-    examplePrompt:
-      'Buat urutan editorial HyperFrames tiga halaman dengan gaya haute couture gelap: tipografi serif premium, aksen magenta, transisi bab yang elegan, dan grain sinematik. Jaga setiap halaman tetap di bawah 3 detik.',
-  },
   'agent-browser': {
     description:
       'CLI otomasi browser untuk AI agent. Gunakan saat pengguna perlu memeriksa,\nmenguji, atau mengotomatiskan perilaku browser: menavigasi halaman, mengisi formulir,\nmengeklik tombol, mengambil tangkapan layar, mengekstrak data halaman, membaca konteks tab browser\nOpenDesign yang dipilih, menguji aplikasi web, dogfooding pratinjau\nOpenDesign, QA, perburuan bug, atau meninjau kualitas aplikasi. Utamakan URL pratinjau\nOpenDesign lokal kecuali pengguna secara eksplisit meminta penjelajahan eksternal.',
     examplePrompt:
       'CLI otomasi browser untuk AI agent.',
-  },
-  'ai-music-album': {
-    description:
-      'Produksi album musik AI siklus penuh — konsep, penyusunan lirik, pengurutan trek, dan ekspor. Berguna untuk eksperimen album indie dan soundtrack brand.',
-    examplePrompt:
-      'Produksi album musik AI siklus penuh — konsep, penyusunan lirik, pengurutan trek, dan ekspor.',
   },
   'algorithmic-art': {
     description:
@@ -175,12 +157,6 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Designer Who Codes: audit visual lalu perbaikan dengan commit atomik dan tangkapan layar sebelum/sesudah.',
   },
-  'digits-fintech-swiss-template': {
-    description:
-      'Template deck fintech bergaya grid Swiss dengan kontras hitam / kertas hangat / neon-lime.\nGunakan saat pengguna meminta slide data-story premium dengan tata letak modular yang ketat,\nkartu numerik tebal, gerakan terkendali, dan navigasi keyboard/klik dalam satu file HTML.',
-    examplePrompt:
-      'Buat deck strategi fintech bergaya grid Swiss dengan kartu data modular, aksen lime, dan navigasi keyboard yang bersih.',
-  },
   'doc': {
     description:
       'Membaca, membuat, dan mengedit dokumen .docx dengan kesetiaan format dan tata letak melalui skill dokumen dari OpenAI.',
@@ -210,12 +186,6 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Alur kerja gambar ecommerce berbasis produk referensi untuk menghasilkan satu set ringkas\ngambar utama, fitur, dan lifestyle yang setia pada produk dari foto referensi produk\nnyata. V1 membutuhkan unggahan citra produk dan secara sengaja\nmenangguhkan pembuatan konsep hanya dari brief serta ekspor batch spesifik platform.',
     examplePrompt:
       'Gunakan Ecommerce Image Workflow untuk mengubah foto referensi produk yang saya unggah\nmenjadi satu set gambar ecommerce yang ringkas: satu packshot utama, satu gambar sorotan\nfitur, dan satu adegan lifestyle. Pertahankan identitas produk yang persis,\nwarna, material, penempatan logo, struktur, dan proporsinya.',
-  },
-  'editorial-burgundy-principles-template': {
-    description:
-      'Template deck studio editorial dengan palet burgundy / blush / muted-gold.\nGunakan saat pengguna meminta slide manifesto atau budaya premium dengan tag pil,\npernyataan tipografi besar, kartu prinsip, dan navigasi keyboard/klik yang terpandu.',
-    examplePrompt:
-      'Buat deck editorial premium dengan warna burgundy dan blush yang dilengkapi slide tag cloud dan grid kartu delapan prinsip.',
   },
   'emilkowalski-motion': {
     description:
@@ -253,18 +223,6 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Pengeditan gambar bertenaga AI dengan transfer gaya, penghapusan latar belakang, penghapusan objek, dan inpainting melalui model yang di-host fal.ai.',
   },
-  'fal-kling-o3': {
-    description:
-      'Hasilkan gambar dan video dengan Kling O3 — keluarga model Kling yang paling andal — melalui fal.ai.',
-    examplePrompt:
-      'Hasilkan gambar dan video dengan Kling O3 — keluarga model Kling yang paling andal — melalui fal.ai.',
-  },
-  'fal-lip-sync': {
-    description:
-      'Buat video talking head dan sinkronkan audio ke video melalui fal.ai. Berguna untuk avatar penjelas, pratinjau sulih suara multibahasa, dan potongan untuk media sosial.',
-    examplePrompt:
-      'Buat video talking head dan sinkronkan audio ke video melalui fal.ai.',
-  },
   'fal-realtime': {
     description:
       'Pembuatan gambar AI secara real-time dan streaming melalui fal.ai. Cocok untuk eksplorasi moodboard, variasi draf, dan iterasi kreatif yang cepat.',
@@ -295,12 +253,6 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Tingkatkan dan perbaiki resolusi gambar dan video menggunakan model super-resolution AI yang di-host di fal.ai.',
   },
-  'fal-video-edit': {
-    description:
-      'Edit video yang sudah ada menggunakan AI — remix gaya, tingkatkan resolusi, hapus latar belakang, dan tambahkan audio melalui model video yang di-host fal.ai.',
-    examplePrompt:
-      'Edit video yang sudah ada menggunakan AI — remix gaya, tingkatkan resolusi, hapus latar belakang, dan tambahkan audio melalui model video yang di-host fal.ai.',
-  },
   'fal-vision': {
     description:
       'Analisis gambar — segmentasikan objek, deteksi, jalankan OCR, deskripsikan, dan jawab pertanyaan visual melalui model vision fal.ai.',
@@ -312,12 +264,6 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Halaman Pertanyaan yang Sering Diajukan (FAQ) dengan bagian akordeon yang dapat dilipat,\nfungsi pencarian, dan pemfilteran kategori. Gunakan ketika brief meminta\n"FAQ", "pusat bantuan", "pertanyaan", atau "halaman dukungan".',
     examplePrompt:
       'Halaman Pertanyaan yang Sering Diajukan (FAQ) dengan bagian akordeon yang dapat dilipat, fungsi pencarian, dan pemfilteran kategori.',
-  },
-  'field-notes-editorial-template': {
-    description:
-      'Template laporan editorial "Field Notes" dengan latar belakang kertas lembut, tipografi hero\nserif, kartu insight pastel membulat, dan panel grafik retensi.\nGunakan ketika pengguna meminta laporan bisnis premium bergaya majalah, memo dewan\nsatu halaman, atau tata letak penceritaan data yang elegan.',
-    examplePrompt:
-      'Buat laporan bergaya editorial Field Notes dengan tiga kartu insight, blok metrik utama, dan grafik garis retensi dalam satu halaman HTML file tunggal yang rapi.',
   },
   'figma-code-connect-components': {
     description:
@@ -366,48 +312,6 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Terapkan efek animasi, transisi, dan gerak di aplikasi Flutter. Berguna untuk desain gerak native iOS/Android.',
     examplePrompt:
       'Terapkan efek animasi, transisi, dan gerak di aplikasi Flutter.',
-  },
-  'frame-data-chart-nyt': {
-    description:
-      'Tipografi ala ruang redaksi NYT, animasi reveal bertahap, dan grafik berkualitas editorial (garis, batang, atau range band).',
-    examplePrompt:
-      'Gunakan template NYT-Style Data Chart Frame untuk mengubah konten saya menjadi frame dengan tipografi ala ruang redaksi NYT, animasi reveal bertahap, dan grafik berkualitas editorial. Pertahankan ciri visual template, gunakan konten dan data nyata, serta hindari lorem ipsum atau gambar placeholder.',
-  },
-  'frame-flowchart-sticky': {
-    description:
-      'Konektor kurva SVG, node sticky-note, dan interaksi kursor dengan nuansa brainstorm papan tulis.',
-    examplePrompt:
-      'Gunakan template Sticky Flowchart Frame untuk mengubah konten saya menjadi frame brainstorm papan tulis dengan konektor kurva SVG, node sticky-note, dan interaksi kursor. Pertahankan ciri visual template, gunakan konten dan data nyata, serta hindari lorem ipsum atau gambar placeholder.',
-  },
-  'frame-glitch-title': {
-    description:
-      'Frame judul dengan glitch digital, offset kromatik, dan korupsi data untuk transisi video atau hero bergaya cyberpunk.',
-    examplePrompt:
-      'Gunakan template Glitch Title Frame untuk mengubah konten saya menjadi frame judul dengan glitch digital, offset kromatik, dan korupsi data untuk transisi video atau hero bergaya cyberpunk. Pertahankan ciri visual template, gunakan konten dan data nyata, serta hindari lorem ipsum atau gambar placeholder.',
-  },
-  'frame-light-leak-cinema': {
-    description:
-      'Light leak film, grain, letterbox 16:9, dan tipe serif besar untuk pembuka sinematik atau kartu bab.',
-    examplePrompt:
-      'Gunakan template Light-Leak Cinematic Frame untuk mengubah konten saya menjadi pembuka sinematik atau kartu bab dengan light leak film, grain, framing letterbox, dan tipe serif besar. Pertahankan ciri visual template, gunakan konten dan data nyata, serta hindari lorem ipsum atau gambar placeholder.',
-  },
-  'frame-liquid-bg-hero': {
-    description:
-      'Latar belakang fluid displacement bergaya WebGL dengan overlay kutipan, cocok untuk intro video, hero landing, atau poster.',
-    examplePrompt:
-      'Gunakan template Liquid Background Hero untuk mengubah konten saya menjadi latar belakang fluid displacement bergaya WebGL dengan overlay kutipan untuk intro video, hero landing, atau poster. Pertahankan ciri visual template, gunakan konten dan data nyata, serta hindari lorem ipsum atau gambar placeholder.',
-  },
-  'frame-logo-outro': {
-    description:
-      'Perakitan logo bersegmen, glow bloom, dan reveal tagline untuk outro video atau frame penutup brand.',
-    examplePrompt:
-      'Gunakan template Logo Outro Frame untuk mengubah konten saya menjadi outro video atau frame penutup brand dengan perakitan logo bersegmen, glow bloom, dan reveal tagline. Pertahankan ciri visual template, gunakan konten dan data nyata, serta hindari lorem ipsum atau gambar placeholder.',
-  },
-  'frame-macos-notification': {
-    description:
-      'Banner notifikasi macOS yang realistis dengan ikon aplikasi, judul, dan isi, cocok untuk overlay video atau teaser produk.',
-    examplePrompt:
-      'Gunakan template macOS Notification Banner untuk mengubah konten saya menjadi banner notifikasi macOS yang realistis untuk overlay video atau teaser produk. Pertahankan ciri visual template, gunakan konten dan data nyata, serta hindari lorem ipsum atau gambar placeholder.',
   },
   'frontend-design': {
     description:
@@ -510,12 +414,6 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Buat, perbaiki, validasi, pratinjau, dan kemas spritesheet hewan peliharaan animasi yang kompatibel dengan Codex dari karya seni karakter, screenshot, gambar yang dihasilkan, atau referensi visual. Gunakan saat pengguna ingin menetaskan hewan peliharaan Codex, membuat hewan peliharaan animasi kustom, atau membangun aset hewan peliharaan bawaan dengan atlas 8x9, sel yang tidak terpakai dibuat transparan, prompt animasi baris demi baris, contact sheet QA, video pratinjau, dan pengemasan pet.json. Skill ini menyusun system skill $imagegen yang terpasang untuk generasi visual dan menggunakan skrip bawaan untuk perakitan spritesheet yang deterministik.',
     examplePrompt:
       'Tetaskan untukku hewan peliharaan shiba pixel-art mungil — ramah, duduk tegak, dengan properti delima kecil. Gunakan skill hatch-pet dari awal hingga akhir.',
-  },
-  'html-ppt-retro-quarterly-review': {
-    description:
-      'Template presentasi Retro Quarterly Review dengan bahasa editorial biru + oranye yang berani.\nGunakan saat pengguna meminta deck quarterly review / roadmap berdampak tinggi\ndengan judul slab yang tebal, bagian kertas krem yang bersih, grid terstruktur,\ndan tempo gerak premium yang cepat (3 slide, masing-masing tahan di bawah 3 detik dalam mode video).',
-    examplePrompt:
-      'Template presentasi Retro Quarterly Review dengan bahasa editorial biru + oranye yang berani.',
   },
   'image-enhancer': {
     description:
@@ -691,12 +589,6 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Tulis catatan rilis untuk v2.3.1 dengan Ditambahkan, Diperbaiki, Perubahan yang merusak, Masalah yang diketahui, dan Catatan upgrade.',
   },
-  'remotion': {
-    description:
-      'Pembuatan video secara programatik dengan React. Berguna untuk explainer berbranding, potongan untuk media sosial, dashboard-ke-video, dan motion graphics yang dapat direproduksi.',
-    examplePrompt:
-      'Pembuatan video secara programatik dengan React.',
-  },
   'replicate': {
     description:
       'Temukan, bandingkan, dan jalankan model AI menggunakan API Replicate. Sangat cocok untuk pipeline pembuatan gambar, audio, dan video yang sering berganti model.',
@@ -775,18 +667,6 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Buat landing page kelas atas yang tenang dengan tipografi yang halus, kontras lembut, spasi premium, kedalaman halus, dan gerakan yang terkendali.',
   },
-  'sora': {
-    description:
-      'Hasilkan, remix, dan kelola klip video pendek melalui API Sora dari OpenAI. Berguna untuk shot sinematik, b-roll, dan iterasi cepat konsep video.',
-    examplePrompt:
-      'Hasilkan, remix, dan kelola klip video pendek melalui API Sora dari OpenAI.',
-  },
-  'speech': {
-    description:
-      'Hasilkan audio ucapan dari teks menggunakan API dari OpenAI dengan suara bawaan. Berguna untuk explainer bernarasi, audio kuliah, dan trek voiceover cepat.',
-    examplePrompt:
-      'Hasilkan audio ucapan dari teks menggunakan API dari OpenAI dengan suara bawaan.',
-  },
   'stitch-loop': {
     description:
       'Loop umpan balik desain-ke-kode yang iteratif. Siklus kritik → sesuaikan → rilis untuk mempererat fidelitas visual antara brief dan UI yang dibangun.',
@@ -804,18 +684,6 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Skill 前端设计 SwiftUI — aturan anti AI-slop, penasihat arah desain, protokol aset merek, dan tinjauan lima dimensi. Bekerja dengan Claude Code, Cursor, Codex, dan OpenCode.',
     examplePrompt:
       'Skill 前端设计 SwiftUI — aturan anti AI-slop, penasihat arah desain, protokol aset merek, dan tinjauan lima dimensi.',
-  },
-  'swiss-creative-mode-template': {
-    description:
-      'Skill template presentasi mode kreatif terinspirasi Swiss dengan tipografi\neditorial yang berani, kartu geometris kontras tinggi, navigasi slide interaktif,\npergantian tema, overlay hotspot, dan koreografi palet dalam satu artefak\nHTML berkas tunggal. Gunakan saat pengguna meminta landing bergaya presentasi premium,\ntampilan dek Swiss/brutalis, atau halaman peluncuran kreatif dengan interaksi kaya.',
-    examplePrompt:
-      'Skill template presentasi mode kreatif terinspirasi Swiss dengan tipografi editorial yang berani, kartu geometris kontras tinggi, navigasi slide interaktif, pergantian tema, overlay hotspot, dan koreografi palet dalam satu artefak HTML berkas tunggal.',
-  },
-  'swiss-user-research-video-template': {
-    description:
-      'Template narasi riset pengguna bergaya Swiss dengan estetika editorial warm-paper.\nGunakan saat pengguna meminta dek riset premium atau artefak live yang mengutamakan cerita dengan\ntipografi minimalis, tata letak berkejelasan tinggi, gerakan halus, rincian donut,\ndan navigasi keyboard/klik antar slide dalam satu file HTML.',
-    examplePrompt:
-      'Buat dek sintesis riset pengguna bergaya Swiss dengan tipografi minimalis premium, nuansa warm paper, rincian donut partisipan, dan interaksi editorial yang halus.',
   },
   'design-taste-frontend': {
     description:
@@ -853,18 +721,6 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Entri UI/UX Pro Max khusus katalog.',
   },
-  'venice-audio-music': {
-    description:
-      'Endpoint antrean, pengambilan, dan penyelesaian pembuatan musik melalui Venice.ai. Cocok untuk jingle, loop latar, dan scoring prototipe.',
-    examplePrompt:
-      'Endpoint antrean, pengambilan, dan penyelesaian pembuatan musik melalui Venice.ai.',
-  },
-  'venice-audio-speech': {
-    description:
-      'Model text-to-speech, suara, format, dan streaming melalui Venice.ai. Berguna untuk narasi, voiceover, dan suara agen percakapan.',
-    examplePrompt:
-      'Model text-to-speech, suara, format, dan streaming melalui Venice.ai.',
-  },
   'venice-image-edit': {
     description:
       'Pengeditan gambar, upscaling, dan penghapusan latar belakang melalui API Venice.ai.',
@@ -876,30 +732,6 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Endpoint pembuatan gambar dan gaya yang tersedia melalui API Venice.ai.',
     examplePrompt:
       'Endpoint pembuatan gambar dan gaya yang tersedia melalui API Venice.ai.',
-  },
-  'venice-video': {
-    description:
-      'Alur kerja pembuatan video dan transkripsi melalui API Venice.ai.',
-    examplePrompt:
-      'Alur kerja pembuatan video dan transkripsi melalui API Venice.ai.',
-  },
-  'vfx-text-cursor': {
-    description:
-      'Jejak cahaya kursor, sinar kromatik, dan flare terarah untuk pemunculan kutipan kata demi kata pada intro video.',
-    examplePrompt:
-      'Gunakan template VFX Text Cursor untuk mengubah konten saya menjadi pemunculan kutipan intro video dengan jejak cahaya kursor, sinar kromatik, dan flare terarah. Pertahankan ciri visual template, gunakan konten dan data nyata, serta hindari lorem ipsum atau gambar placeholder.',
-  },
-  'video-downloader': {
-    description:
-      'Unduh video dari YouTube dan platform lain untuk ditonton offline, diedit, atau diarsipkan dengan dukungan berbagai format dan opsi kualitas.',
-    examplePrompt:
-      'Unduh video dari YouTube dan platform lain untuk ditonton offline, diedit, atau diarsipkan dengan dukungan berbagai format dan opsi kualitas.',
-  },
-  'video-hyperframes': {
-    description:
-      'Animasi frame berkelanjutan yang kompatibel dengan HyperFrames / Remotion dengan dukungan autoplay.',
-    examplePrompt:
-      'Gunakan template HyperFrames Video untuk mengubah konten saya menjadi animasi frame berkelanjutan yang kompatibel dengan HyperFrames / Remotion dengan dukungan autoplay. Pertahankan ciri visual template, gunakan konten dan data nyata, serta hindari lorem ipsum atau gambar placeholder.',
   },
   'web-artifacts-builder': {
     description:
@@ -913,23 +745,11 @@ export const ID_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Pedoman dan standar desain web oleh tim engineering Vercel.',
   },
-  'weread-year-in-review-video-template': {
-    description:
-      'Template video HyperFrames terinspirasi WeRead untuk laporan membaca tahunan vertikal,\ndashboard membaca pribadi, ringkasan catatan buku, dan cerita year-in-review\nyang dapat dibagikan. Gunakan saat pengguna menginginkan laporan membaca HTML-ke-MP4 9:16 dengan tekstur kertas\nhangat, tipografi Tionghoa editorial, metafora halaman buku, sorotan data,\ndan motion deterministik.',
-    examplePrompt:
-      'Buat video laporan membaca tahunan HyperFrames 9:16 bergaya WeRead dengan 12 scene, tekstur kertas hangat, transisi halaman buku, statistik membaca, catatan, kata kunci, dan kartu persona membaca di akhir.',
-  },
   'wpds': {
     description:
       'WordPress Design System. Terapkan token desain, tipografi, dan pola komponen resmi WordPress pada tema dan situs.',
     examplePrompt:
       'WordPress Design System.',
-  },
-  'youtube-clipper': {
-    description:
-      'Pembuatan dan pengeditan klip YouTube dengan alur kerja otomatis — ambil video sumber, potong sorotan, tambahkan caption, dan ekspor.',
-    examplePrompt:
-      'Pembuatan dan pengeditan klip YouTube dengan alur kerja otomatis — ambil video sumber, potong sorotan, tambahkan caption, dan ekspor.',
   },
 };
 
@@ -1188,7 +1008,6 @@ export const ID_PROMPT_TEMPLATE_TAGS: Record<string, string> = {
   'hud': 'hud',
   'hud-safe': 'aman-hud',
   'hype': 'hype',
-  'hyperframes': 'hyperframes',
   'idol': 'idola',
   'illustration': 'ilustrasi',
   'image-to-image': 'gambar-ke-gambar',
@@ -1482,290 +1301,5 @@ export const ID_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplate
     title: 'Poster Tampilan Terurai Headset VR',
     summary:
       'Menghasilkan diagram tampilan terurai berteknologi tinggi dari headset VR dengan keterangan komponen yang detail dan teks promosi.',
-  },
-  '3d-animated-boy-building-lego': {
-    title: 'Anak Laki-laki Animasi 3D Merakit Lego',
-    summary:
-      'Prompt video multi-bidikan bergaya animasi 3D yang menggambarkan seorang anak laki-laki dengan hati-hati merakit potongan Lego di sebuah ruangan, menampilkan efek time-lapse.',
-  },
-  'a-decade-of-refinement-glow-up': {
-    title: 'Glow-Up Penyempurnaan Satu Dekade',
-    summary:
-      'Prompt transformasi untuk Seedance 2.0 yang menampilkan transisi seorang pria dari suasana kasual 2016 ke gaya hidup mewah Dubai 2026 sambil mempertahankan konsistensi karakter.',
-  },
-  'ancient-guardian-dragon-rescue': {
-    title: 'Penyelamatan Naga Penjaga Kuno',
-    summary:
-      'Prompt sinematik multi-bidikan yang detail untuk cerita tentang seorang gadis di desa yang diguyur hujan yang diselamatkan oleh naga yang muncul, berfokus pada VFX dan suara atmosferik.',
-  },
-  'ancient-indian-kingdom-fpv-video': {
-    title: 'Video FPV Kerajaan India Kuno',
-    summary:
-      'Prompt sinematik bergaya drone FPV yang bertempo cepat yang menggambarkan kerajaan India mistis dengan kuil-kuil dan hutan.',
-  },
-  'animation-transfer-and-camera-tracking-prompt': {
-    title: 'Prompt transfer animasi dan pelacakan kamera',
-    summary:
-      'Prompt teknis untuk Seedance 2.0 yang menerapkan referensi gerakan tertentu pada karakter sambil mempertahankan pelacakan kamera yang tetap.',
-  },
-  'beat-synced-outfit-transformation-dance': {
-    title: 'Tarian Transformasi Pakaian Tersinkron dengan Beat',
-    summary:
-      'Prompt untuk Seedance 2.0 yang mengoordinasikan tarian karakter mengikuti breakdown frame sambil melakukan pergantian pakaian yang tersinkron dengan beat.',
-  },
-  'character-intro-motion-graphics-sequence': {
-    title: 'Sekuens Motion Graphics Perkenalan Karakter',
-    summary:
-      'Prompt motion graphics yang kompleks dan bertahap untuk memperkenalkan tim karakter dengan overlay UI dan transisi tertentu, dirancang untuk model Seedance 2.0.',
-  },
-  'cinematic-birthday-celebration-sequence': {
-    title: 'Sekuens Perayaan Ulang Tahun Sinematik',
-    summary:
-      'Prompt video multi-shot yang sangat detail untuk sekuens ulang tahun, berfokus pada konsistensi karakter dan penceritaan emosional.',
-  },
-  'cinematic-dragon-interaction-flight': {
-    title: 'Interaksi & Penerbangan Naga Sinematik',
-    summary:
-      'Prompt bergaya storyboard yang detail untuk video menampilkan interaksi emosional seorang wanita dengan naga, diikuti sekuens penerbangan sinematik.',
-  },
-  'cinematic-east-asian-woman-hand-dance': {
-    title: 'Tarian Tangan Wanita Asia Timur Sinematik',
-    summary:
-      'Prompt video sinematik multi-shot yang sangat detail untuk tarian tangan bergaya, menampilkan instruksi berkode waktu untuk pergerakan kamera dan aksi karakter.',
-  },
-  'cinematic-emotional-face-close-up': {
-    title: 'Close-up Wajah Emosional Sinematik',
-    summary:
-      'Prompt teknis yang sangat detail untuk Seedance 2.0 yang berfokus pada tekstur kulit realistis dan serangkaian transisi ekspresi wajah emosional yang kompleks.',
-  },
-  'cinematic-marine-biologist-exploration': {
-    title: 'Eksplorasi Ahli Biologi Kelautan Sinematik',
-    summary:
-      'Prompt video sinematik yang detail untuk adegan bawah air menampilkan seorang ahli biologi kelautan menemukan bangkai kapal kuno di terumbu karang.',
-  },
-  'cinematic-music-podcast-and-guitar-technique': {
-    title: 'Podcast Musik dan Teknik Gitar Sinematik',
-    summary:
-      'Prompt sinematik tingkat lanjut untuk menghasilkan video podcast musik 4K, dengan fokus khusus pada teknik gitar, pinch harmonic, dan estetika studio.',
-  },
-  'cinematic-route-navigation-guide': {
-    title: 'Panduan Navigasi Rute Sinematik',
-    summary:
-      'Prompt multi-adegan terstruktur yang dirancang untuk Seedance guna membuat video navigasi berjalan yang konsisten, menampilkan karakter pemandu wisata yang berulang dan transisi mulus antar lokasi dunia nyata.',
-  },
-  'cinematic-street-racing-sequence-for-seedance-2': {
-    title: 'Sekuens Balap Jalanan Sinematik untuk Seedance 2',
-    summary:
-      'Prompt multi-shot yang detail dirancang untuk Seedance 2 guna menghasilkan sekuens balap jalanan sinematik di malam hari, berfokus pada konsentrasi intens pengemudi, kerja kamera dinamis, dan akselerasi eksplosif, terstruktur',
-  },
-  'cinematic-vampire-alley-fight-sequence': {
-    title: 'Sekuens pertarungan vampir di gang sinematik',
-    summary:
-      'Prompt aksi komprehensif untuk adegan film pendek yang melibatkan pergerakan kamera dinamis dan pertarungan berkecepatan tinggi di gang berlampu neon.',
-  },
-  'crimson-horizon-sci-fi-cinematic-sequence': {
-    title: 'Sekuens Sinematik Fiksi Ilmiah Crimson Horizon',
-    summary:
-      'Sekuens video sinematik 9-shot yang komprehensif untuk film fiksi ilmiah berjudul \'Crimson Horizon\', merinci segalanya mulai dari peluncuran roket hingga perjumpaan alien yang menyeramkan di Mars.',
-  },
-  'cyberpunk-game-trailer-script': {
-    title: 'Naskah Trailer Game Cyberpunk',
-    summary:
-      'Prompt pembuatan video yang ekstensif untuk trailer game cyberpunk, merinci desain karakter, animasi UI, dan transisi lingkungan dari ruang kosong putih ke favela.',
-  },
-  'forbidden-city-cat-satire': {
-    title: 'Satire Kucing Kota Terlarang',
-    summary:
-      'Prompt komedi gelap yang kompleks untuk Seedance 2.0 menampilkan seekor kucing oranye pejabat dan seekor hyena kaisar dalam latar dinasti Qing yang satiris.',
-  },
-  'hollywood-haute-couture-fantasy-video-prompt': {
-    title: 'Prompt Video Fantasi Haute Couture Hollywood',
-    summary:
-      'Prompt pembuatan video multi-adegan yang detail untuk Seedance 2.0, dirancang untuk membuat film Fantasi Haute Couture Hollywood. Prompt ini menentukan gaya, resolusi (8K), engine rendering (Unreal Engin',
-  },
-  'hunched-character-animation': {
-    title: 'Animasi Karakter Membungkuk',
-    summary:
-      'Instruksi untuk Seedance 2 guna membuat animasi berjalan di tempat untuk referensi karakter tertentu.',
-  },
-  'hyperframes-html-in-canvas-iphone-device': {
-    title: 'HyperFrames HTML-in-Canvas: Demo Produk 3D iPhone + MacBook',
-    summary:
-      'Demo produk 15 detik di mana iPhone 15 Pro Max dan MacBook Pro GLTF asli melayang di panggung bersih dengan UI aplikasi sungguhan yang dirender langsung di layarnya melalui drawElementImage. Lens flare kaca yang bermorf + turntable 360°. Dibangun di atas catalog block vfx-iphone-device.',
-  },
-  'hyperframes-html-in-canvas-text-cursor': {
-    title: 'HyperFrames HTML-in-Canvas: Reveal Teks Kursor Sinematik',
-    summary:
-      'Reveal teks dramatis 8 detik dengan cahaya kursor, sinar bayangan kromatik, dan pencahayaan terarah di panggung hitam. Tipografi DOM asli di bawah post-processing shader langsung. Dibangun di atas catalog block vfx-text-cursor.',
-  },
-  'hyperframes-html-in-canvas-shatter': {
-    title: 'HyperFrames HTML-in-Canvas: Outro Pecahan Kaca',
-    summary:
-      'Outro pecahan HTML 12 detik — halaman produk atau kartu harga asli menahan sejenak, lalu meledak menjadi pecahan kaca yang membiaskan cahaya dengan depth blur dan dispersi kromatik. Dibangun di atas catalog block vfx-shatter. Cocok sebagai end-card setelah komposisi yang lebih panjang.',
-  },
-  'hyperframes-html-in-canvas-liquid-background': {
-    title: 'HyperFrames HTML-in-Canvas: Hero Latar Cair',
-    summary:
-      'Hero berdurasi 12 detik dengan konten HTML mengambang di atas permukaan cairan organik — bidang tersubdivisi dengan perpindahan verteks, dinamika gelombang real-time, DOM yang ditangkap melayang di atasnya dengan tajam dan mudah dibaca. Dibuat dari blok katalog vfx-liquid-background.',
-  },
-  'hyperframes-html-in-canvas-liquid-glass': {
-    title: 'HyperFrames HTML-in-Canvas: Reveal Landing Liquid Glass',
-    summary:
-      'Reveal liquid-glass voronoi berdurasi 20 detik dari halaman landing produk nyata — DOM ditangkap secara langsung via drawElementImage, dipecah menjadi sel-sel kaca yang membiaskan cahaya, lalu mengendap menjadi hero shot yang bersih. Dibuat dari blok katalog vfx-liquid-glass.',
-  },
-  'hyperframes-html-in-canvas-magnetic': {
-    title: 'HyperFrames HTML-in-Canvas: Visualisasi Medan Magnet',
-    summary:
-      'Visualisasi partikel medan magnet berdurasi 15 detik yang bereaksi terhadap heatmap atau grafik DOM secara langsung — partikel menelusuri garis medan yang membelok di sekitar HTML yang ditangkap, ideal untuk produk ML/data. Dibuat dari blok katalog vfx-magnetic.',
-  },
-  'hyperframes-html-in-canvas-portal-reveal': {
-    title: 'HyperFrames HTML-in-Canvas: Dashboard Reveal Portal',
-    summary:
-      'Portal dimensional berdurasi 10 detik terbuka ke arah dashboard data langsung — DOM ditangkap secara real-time, limpahan cahaya volumetrik, partikel di tepi portal. Dibuat dari blok katalog vfx-portal. Dirancang untuk hero shot data bergaya keynote.',
-  },
-  'hyperframes-money-counter-hype': {
-    title: 'HyperFrames: Hype Penghitung Uang $0 → $10K (9:16)',
-    summary:
-      'Klip hype HyperFrames vertikal 1080×1920 berdurasi 6 detik — penghitung bergaya Apple $0 → $10.000 dengan kilatan hijau, ledakan partikel uang, ikon tumpukan uang, judul kicker. Dibuat dari blok katalog HyperFrames `apple-money-count`.',
-  },
-  'hyperframes-app-showcase-three-phones': {
-    title: 'HyperFrames: Showcase Aplikasi 12 Detik — Tiga Ponsel Mengambang',
-    summary:
-      'Komposisi showcase aplikasi 16:9 berdurasi 12 detik — tiga layar iPhone mengambang melayang di ruang 3D, masing-masing berputar bergiliran untuk menampilkan fitur berbeda, callout label yang tersinkron dengan beat, lockup logo di akhir. Dibuat langsung dari blok katalog HyperFrames `app-showcase`.',
-  },
-  'hyperframes-brand-sizzle-reel': {
-    title: 'HyperFrames: Sizzle Reel Brand 30 Detik',
-    summary:
-      'Sizzle reel HyperFrames 16:9 berdurasi 30 detik — potongan cepat, tipografi kinetik tersinkron beat, skala reaktif audio pada kata-kata display, transisi shader antara lima adegan, end-card dengan bloom logo. Dimodelkan dari arketipe aisoc-hype dari student kit.',
-  },
-  'hyperframes-saas-product-promo-30s': {
-    title: 'HyperFrames: Promo Produk SaaS 30 Detik (gaya Linear)',
-    summary:
-      'Komposisi HyperFrames berdurasi 30 detik yang dimodelkan dari film produk bergaya Linear/ClickUp — reveal UI 3D, tipografi kinetik tersinkron beat, screenshot UI beranimasi, end-card dengan outro logo. Dibuat dari blok katalog HF (ui-3d-reveal, app-showcase, logo-outro) ditambah transisi shader antar adegan.',
-  },
-  'hyperframes-logo-outro-cinematic': {
-    title: 'HyperFrames: Outro Logo Sinematik 4 Detik',
-    summary:
-      'Outro logo 16:9 berdurasi 4 detik — perakitan wordmark sepotong demi sepotong dengan bloom, sapuan shimmer melintasi lockup akhir, overlay grain lembut, CTA satu baris. Dibuat dari blok HyperFrames `logo-outro`, `shimmer-sweep`, dan `grain-overlay`.',
-  },
-  'hyperframes-product-reveal-minimal': {
-    title: 'HyperFrames: Reveal Produk Minimal 5 Detik',
-    summary:
-      'Komposisi HyperFrames berdurasi 5 detik untuk reveal produk kelas atas — kanvas gelap, satu aksen hangat tunggal, title card dengan push-in lambat, baris kicker kinetik, gerakan yang terkendali. Agen merender MP4 dari HTML+GSAP via puppeteer; tidak perlu stock footage.',
-  },
-  'hyperframes-social-overlay-stack': {
-    title: 'HyperFrames: Tumpukan Overlay Sosial 9:16 (X · Reddit · Spotify · Instagram)',
-    summary:
-      'Komposisi HyperFrames vertikal 1080×1920 berdurasi 15 detik yang menumpuk empat kartu sosial beranimasi di atas loop face-cam — sebuah postingan X, reaksi Reddit, kartu now-playing Spotify, dan CTA follow Instagram di akhir. Setiap kartu adalah blok katalog HyperFrames; koreografinya adalah nilai tambahnya.',
-  },
-  'hyperframes-tiktok-karaoke-talking-head': {
-    title: 'HyperFrames: Talking-Head TikTok 9:16 dengan Caption Karaoke',
-    summary:
-      'Short HyperFrames vertikal 1080×1920 — talking-head bernarasi TTS di atas loop face-cam, dengan caption bergaya karaoke yang tersinkron per kata, lower third beranimasi, dan overlay follow tiktok di akhir. Mencerminkan arketipe may-shorts-19 dari student kit HyperFrames.',
-  },
-  'hyperframes-data-bar-chart-race': {
-    title: 'HyperFrames: Bar-Chart Race Beranimasi (gaya NYT)',
-    summary:
-      'Infografik data 16:9 berdurasi 12 detik — grafik batang + garis beranimasi dengan reveal kategori bertahap, judul serif bergaya NYT, sumber catatan kaki, label nilai kinetik. Dibuat langsung dari blok katalog HyperFrames `data-chart`.',
-  },
-  'hyperframes-flight-map-route': {
-    title: 'HyperFrames: Peta Penerbangan Bergaya Apple (Asal → Tujuan)',
-    summary:
-      'Peta rute penerbangan sinematik 16:9 berdurasi 8 detik — zoom medan realistis, pesawat beranimasi meluncur dari asal ke tujuan sepanjang jalur melengkung, kota-kota berlabel, penghitung jarak kinetik. Dibuat langsung dari blok katalog HyperFrames `nyc-paris-flight`, dapat dipakai ulang untuk pasangan kota mana pun.',
-  },
-  'hyperframes-website-to-video-promo': {
-    title: 'HyperFrames: Pipeline Website-ke-Video (Potongan Marketing 15 Detik)',
-    summary:
-      'Komposisi HyperFrames 16:9 berdurasi 15 detik yang menangkap website langsung pada tiga ukuran viewport, lalu menganimasikan perpindahan di antaranya dengan pembelahan radial kromatik antar adegan. Mencerminkan arketipe student-kit hyperframes-sizzle di mana situs adalah aset sumbernya.',
-  },
-  'live-action-anime-adaptation-water-vs-thunder-breathing-duel': {
-    title: 'Adaptasi Live-Action Anime: Duel Pernapasan Air vs. Petir',
-    summary:
-      'Prompt yang sangat detail berdurasi 15 detik untuk menghasilkan adaptasi live-action dari duel bergaya anime, menampilkan \'Pernapasan Air\' (naga air biru) melawan \'Pernapasan Petir\' (kilat emas). The p',
-  },
-  'luxury-supercar-cinematic-narrative': {
-    title: 'Narasi Sinematik Supercar Mewah',
-    summary:
-      'Prompt sinematik multi-shot yang sangat detail untuk Seedance 2.0 yang melibatkan seorang pria bergaya, anjing Doberman, dan supercar vintage dalam latar pegunungan berkabut.',
-  },
-  'magical-academy-storyboard-sequence': {
-    title: 'Sekuens Storyboard Akademi Sihir',
-    summary:
-      'Prompt detail bergaya storyboard untuk sekuens sinematik yang menggambarkan seorang gadis ajaib di sebuah akademi, mencakup kedatangan, penemuan kekuatan, dan duel sihir.',
-  },
-  'modern-rural-aesthetics-healing-short-film-video-prompt': {
-    title: 'Prompt Video Film Pendek Penyembuhan Estetika Pedesaan Modern',
-    summary:
-      'Prompt detail tiga-shot untuk Seedance 2.0 guna menghasilkan film pendek sinematik yang menyembuhkan dalam gaya Estetika Pedesaan Modern. Prompt ini menentukan gaya (Iklan Sinematik, 4K/8K, Makro Ekstrem, nat',
-  },
-  'nightclub-flyer-atmospheric-animation': {
-    title: 'Animasi Atmosferik Flyer Klub Malam',
-    summary:
-      'Prompt animasi halus untuk Seedance 2.0 untuk menghidupkan elemen latar dan pencahayaan sambil menjaga subjek tetap terkunci',
-  },
-  'retro-hk-wuxia-film-aesthetic': {
-    title: 'Estetika Film Wuxia HK Retro',
-    summary:
-      'Prompt video multi-bagian yang kompleks untuk menciptakan kembali estetika film Wuxia Hong Kong era 80-90an, menampilkan transformasi karakter dari kucing menjadi manusia dengan bidikan bergaya.',
-  },
-  'seedance-2-0-15-second-cinematic-japanese-romance-short-film': {
-    title: 'Seedance 2.0: Film Pendek Romansa Jepang Sinematik 15 Detik',
-    summary:
-      'Prompt multi-adegan 15 detik yang sangat detail untuk Seedance 2.0, dirancang untuk menghasilkan film pendek cinta murni anak SMA Jepang yang sinematik dan ultra-realistis. Prompt ini menentukan latar adegan (kosong',
-  },
-  'seedance-2-0-80-year-old-rapper-mv': {
-    title: 'Seedance 2.0: MV Rapper Berusia 80 Tahun',
-    summary:
-      'Prompt 15 detik yang detail untuk Seedance 2.0 untuk menghasilkan video musik (MV) rap jalanan horizontal 16:9 yang menampilkan seorang wanita berusia 80 tahun. Prompt ini menentukan gaya (nada dingin ungu/biru neon, exp',
-  },
-  'sequence-and-movement-instruction-for-martial-arts-video': {
-    title: 'Instruksi Urutan dan Gerakan untuk Video Seni Bela Diri',
-    summary:
-      'Prompt video untuk Seedance 2.0 yang menginstruksikan model untuk menganimasikan sebuah urutan berdasarkan lembar karakter, dengan fokus pada gerakan dan langkah tertentu.',
-  },
-  'soul-switching-mirror-magic-sequence': {
-    title: 'Urutan Sihir Cermin Penukar Jiwa',
-    summary:
-      'Prompt video naratif yang menggambarkan peristiwa pertukaran jiwa ajaib di sebuah cermin, dengan instruksi kamera spesifik dan isyarat emosional untuk setiap segmen.',
-  },
-  'toaster-rocket-jumpscare': {
-    title: 'Jumpscare Roket Pemanggang Roti',
-    summary:
-      'Prompt untuk bidikan bergaya video rumahan realistis tentang seorang pria tua yang dikejutkan oleh pemanggang roti yang meluncurkan roti seperti roket.',
-  },
-  'traditional-dance-performance': {
-    title: 'Pertunjukan Tari Tradisional',
-    summary:
-      'Prompt video komprehensif untuk Seedance 2.0 untuk menghasilkan tarian tradisional yang anggun berdasarkan koreografi dan gambar referensi identitas.',
-  },
-  'video-seedance-three-kingdoms-guanyu-slaying-yanliang': {
-    title: 'Video - Three Kingdoms ARPG - Guan Yu Membunuh Yan Liang (Seedance 2.0)',
-    summary:
-      'Urutan aksi sinematik in-engine ~10 detik yang menghidupkan template gambar pendamping game-screenshot-three-kingdoms-guanyu-slaying-yanliang. Guan Yu (关羽) menunggang kuda Red Hare-nya langsung menerjang barisan pertempuran musuh, mengangkat Green Dragon Crescent Blade, dan melakukan satu tebasan bersih terhadap jenderal lawan Yan Liang. Disesuaikan untuk Seedance 2.0 — disiplin kamera yang ketat, satu pukulan menentukan, fisika kuda-dan-bilah yang bersih, pencahayaan fotorealistis, sama sekali tanpa darah di layar (pukulan disiratkan oleh kilatan qi emas, bukan oleh darah apa pun). Dirancang sebagai pendamping video langsung untuk template gambar yang cocok sehingga gambar diam dan klip dapat disajikan berpasangan. Gambar referensi: template screenshot Guan Yu membunuh Yan Liang.',
-  },
-  'video-seedance-three-kingdoms-lyubu-yuanmen-archery': {
-    title: 'Video - Three Kingdoms ARPG - Panahan Yuanmen Lyu Bu (Seedance 2.0)',
-    summary:
-      'Urutan aksi sinematik in-engine ~10 detik yang menghidupkan template gambar pendamping game-screenshot-three-kingdoms-lyubu-yuanmen-archery. Lyu Bu (吕布) berdiri di tengah perkemahan militer berdebu di antara dua pasukan yang berhadapan, menarik busur panjang berpernis merah, menahan tarikan, lalu melepaskan satu anak panah berisi qi yang bercahaya emas menyusuri lintasan menuju tombak halberd jauh yang tertancap di tanah. Disesuaikan untuk Seedance 2.0 — disiplin kamera yang ketat, satu ketukan menentukan, pembingkaian aman HUD yang tajam, fisika busur/panah yang bersih, gerakan angin + debu + panji, dan gradasi warna in-game-screenshot. Dirancang sebagai pendamping video langsung untuk template gambar yang cocok sehingga gambar diam dan klip dapat disajikan berpasangan. Gambar referensi: template screenshot panahan yuanmen Lyu Bu.',
-  },
-  'video-seedance-three-kingdoms-zhaoyun-cradle-escape': {
-    title: 'Video - Three Kingdoms ARPG - Pelarian Zhao Yun Membawa Bayi (Seedance 2.0)',
-    summary:
-      'Urutan aksi sinematik in-engine ~12 detik yang menghidupkan template gambar pendamping game-screenshot-three-kingdoms-zhaoyun-cradle-escape. Zhao Yun (赵云) menunggang kuda perangnya melintasi medan perang Changban yang hancur, menggendong pewaris bayi A Dou di lipatan lengan kirinya dan memegang tombaknya di tangan kanan, menangkis serangan yang datang dengan satu PERFECT DODGE dan melompati kereta perang yang jatuh untuk membuka jalan. Disesuaikan untuk Seedance 2.0 — disiplin kamera yang ketat, satu ketukan berkelanjutan, permainan tombak satu tangan yang meyakinkan, fisika kuda yang bersih, dan sama sekali tanpa bahaya yang terlihat pada bayi. Dirancang sebagai pendamping video langsung untuk template gambar yang cocok sehingga gambar diam dan klip dapat disajikan berpasangan. Gambar referensi: template screenshot pelarian Zhao Yun membawa bayi.',
-  },
-  'vintage-disney-style-pirate-crocodile-animation': {
-    title: 'Animasi Buaya Bajak Laut Gaya Disney Antik',
-    summary:
-      'Prompt naratif multi-adegan untuk animasi gaya Disney antik klasik yang menampilkan seekor buaya bajak laut dan burung-burung bajak laut di sebuah kapal.',
-  },
-  'viral-k-pop-dance-choreography': {
-    title: 'Koreografi Tari K-pop Viral',
-    summary:
-      'Prompt detail untuk Seedance 2.0 untuk menganimasikan karakter yang menampilkan tarian berdasarkan referensi storyboard 16 panel.',
-  },
-  'wasteland-factory-chase': {
-    title: 'Pengejaran Pabrik Tanah Tandus',
-    summary:
-      'Prompt sinematik untuk adegan tanah tandus gurun berkecepatan tinggi yang menampilkan pabrik industri bergerak berkaki dan pengejaran motor pemberontak.',
   },
 };

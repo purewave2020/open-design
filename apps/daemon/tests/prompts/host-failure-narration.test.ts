@@ -140,7 +140,7 @@ function scan(): Hit[] {
   const hits: Hit[] = [];
   for (const [root, suffix] of SCAN_ROOTS) {
     for (const file of walk(path.join(REPO, root), suffix)) {
-      const rel = path.relative(REPO, file);
+      const rel = path.relative(REPO, file).replace(/\\/g, '/');
       readFileSync(file, 'utf8').split('\n').forEach((raw, index) => {
         const text = raw.trim();
         if (text.length < 15) return;
@@ -177,14 +177,6 @@ interface Entry {
 }
 
 const REGISTRY: readonly Entry[] = [
-  {
-    file: 'skills/motion-design/SKILL.md',
-    match: 'If required audio production fails, report the blocker instead of delivering',
-    chars: [76],
-    verdict: 'self-report',
-    why: 'Reports an incomplete audible film delivery, not host infrastructure '
-      + 'state or diagnostic text. Required sound cannot be presented as completed silence.',
-  },
   // ---- The two prior fixes. These lines FORBID narration. ----
   {
     file: 'apps/daemon/src/prompts/official-system.ts',
@@ -312,14 +304,6 @@ const REGISTRY: readonly Entry[] = [
       + 'half is the real content. "report the error" is loose and could be '
       + 'tightened, but it is inside the carve-out, not outside it.',
   },
-  {
-    file: 'design-templates/hyperframes/references/transcript-guide.md',
-    match: 'tell the user the audio is too noisy for local transcription',
-    chars: [144],
-    verdict: 'user-requested',
-    why: "About the user's own input file, not our infrastructure, and it ends "
-      + 'in a suggestion.',
-  },
 
   // ---- The model reporting on its own work. Must survive. ----
   {
@@ -363,13 +347,6 @@ const REGISTRY: readonly Entry[] = [
       + 'animation is appropriate. It offers a static alternative, not an outage report.',
   },
   {
-    file: 'design-templates/audio-jingle/SKILL.md',
-    match: 'Branch by known values and use them verbatim',
-    chars: [78],
-    verdict: 'unrelated',
-    why: '"verbatim" is about copying metadata values, not error text.',
-  },
-  {
     file: 'skills/web-clone/references/complex-playbooks.md',
     match: '交易/写入接口只做 mock 成功/失败状态',
     chars: [43],
@@ -400,27 +377,6 @@ const REGISTRY: readonly Entry[] = [
   },
 
   // ---- Parked for a product ruling. Deliberately NOT fixed by W84. ----
-  {
-    file: 'apps/daemon/src/prompts/system.ts',
-    match: 'because the ElevenLabs API key is missing',
-    chars: [190],
-    verdict: 'pending-ruling',
-    why: 'The user asked for speech, so a next step is owed — but this branch '
-      + 'also names a provider and a settings route. A deliberate '
-      + 'PROMPT_SAFE_HTTP_STATUS_LABELS sanitizer already exists beside it, so '
-      + 'tightening further is re-litigating a considered design, not applying '
-      + 'OPEND-2577. Needs a ruling.',
-  },
-  {
-    file: 'packages/contracts/src/prompts/system.ts',
-    match: 'because the ElevenLabs API key is missing',
-    chars: [190],
-    verdict: 'pending-ruling',
-    why: 'BYOK/API mirror of the daemon branch above. It is a byte-for-byte '
-      + 'copy, so the same ruling covers both and they must move together — '
-      + 'changing one alone is the drift media-contract-mirror.test.ts exists '
-      + 'to catch.',
-  },
   {
     file: 'apps/daemon/src/prompts/system.ts',
     match: 'if the runtime cannot call the tool, briefly explain that',
@@ -578,25 +534,19 @@ describe('host-failure narration — class guard', () => {
     ).toEqual([]);
   });
 
-  it('pins the three W84 rewrites the detector can no longer see', () => {
+  it('pins the remaining W84 rewrites the detector can no longer see', () => {
     // Once a leak is rewritten correctly it stops matching the scanner, so the
     // registry cannot hold it. Without these, someone could restore the old
     // wording in a form the scanner also misses. Each negative is paired with a
     // positive: a bare "does not contain" passes just as happily against a file
     // that lost the whole rule.
-    const read = (rel: string) => readFileSync(path.join(REPO, rel), 'utf8');
+    const read = (rel: string) => readFileSync(path.join(REPO, rel), 'utf8').replace(/\r\n/g, '\n');
 
     const research = read('apps/daemon/src/prompts/research-contract.ts');
     expect(research).not.toContain('report the actual stderr/error');
     expect(research).toContain('tool trace and daemon logs');
     // The user asked for a search, so the fallback disclosure is still owed.
     expect(research).toContain('Label the fallback clearly');
-
-    const video = read('design-templates/video-shortform/SKILL.md');
-    expect(video).not.toContain('report the error verbatim');
-    expect(video).toContain('Never\n  paste upstream error text into the reply');
-    // The anti-retry rule shares those lines and must survive the rewrite.
-    expect(video).toContain("Don't silently retry");
 
     const last30 = read('design-templates/last30days/SKILL.md');
     expect(last30).not.toContain('report the real missing\nrequirement');
@@ -609,7 +559,7 @@ describe('host-failure narration — class guard', () => {
     // W84 deliberately did not rule on these. Keeping the count asserted means
     // the list cannot quietly grow into a dumping ground.
     const pending = REGISTRY.filter((e) => e.verdict === 'pending-ruling');
-    expect(pending).toHaveLength(6);
+    expect(pending).toHaveLength(4);
     for (const entry of pending) {
       expect(entry.why.length, `${entry.match} needs a real reason`).toBeGreaterThan(80);
     }

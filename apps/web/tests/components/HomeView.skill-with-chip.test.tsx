@@ -221,20 +221,6 @@ async function submitAndRead(onSubmit: SubmitSpy) {
 }
 
 describe('HomeView — @-mentioning a Skill on top of a picked task type', () => {
-  it('sends a free-form motion-design brief with the real bundled required-input manifest', async () => {
-    stubFetch();
-    stubAnimationFrame();
-    const onSubmit = submitSpy();
-    renderHome(onSubmit);
-    await act(async () => { requestHomeChip('motion-design'); });
-    await waitFor(() => expect(screen.getByTestId('home-hero-template-trigger').textContent).toContain('Motion design'));
-    const prompt = '帮我做一段 15 秒的专注计时器产品介绍，产品名叫「一刻」，横版，不需要配音。';
-    setHomeHeroPrompt(prompt);
-    await settle();
-    expect((screen.getByTestId('home-hero-submit') as HTMLButtonElement).disabled).toBe(false);
-    const payload = await submitAndRead(onSubmit);
-    expect(payload).toMatchObject({ prompt, automaticStrategyTaskProfile: 'motion-design', pluginId: null });
-  });
   afterEach(() => {
     vi.unstubAllGlobals();
     cleanup();

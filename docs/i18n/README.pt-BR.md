@@ -79,10 +79,6 @@ Esse fluxo de trabalho é aberto e extensível. O OpenDesign é licenciado sob A
 <img src="../../docs/screenshots/product-tour/studio-image-2026.webp" alt="Image — Gere recursos visuais pela conversa, confira o resultado e baixe ou abra o arquivo." /><br/>
 <sub><b>Image</b> — Gere recursos visuais pela conversa, confira o resultado e baixe ou abra o arquivo.</sub>
 </td>
-<td width="50%" valign="top">
-<a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4"><img src="../../docs/screenshots/product-tour/studio-hyperframes-poster-2026.png" alt="HyperFrames — Crie animações gráficas com seu agente e exporte para MP4." /></a><br/>
-<sub><b>HyperFrames</b> — Crie animações gráficas com seu agente e exporte para MP4. <a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4">Assistir ao vídeo</a>.</sub>
-</td>
 </tr>
 </table>
 

@@ -1,12 +1,6 @@
 import type { PromptTemplateSummary } from '../types';
 
 export const FR_SKILL_COPY: Record<string, { description?: string; examplePrompt?: string }> = {
-  'audio-jingle': {
-    examplePrompt:
-      'Un jingle indie-pop joyeux de 30 secondes pour le lancement d’un coffee shop — piano électrique chaleureux, batterie aux balais, basse douce et un seul chœur “ahhh” lumineux au refrain. Sans chant. Fin facile à boucler.',
-    description:
-      'Génération audio pour jingles, musiques de fond, voix off et effets sonores. Les demandes de musique partent vers Suno V5 / Udio / Lyria, la voix vers MiniMax TTS / FishAudio / ElevenLabs V3, et les SFX vers ElevenLabs SFX ou AudioCraft. La sortie est un fichier MP3/WAV dans le dossier projet.',
-  },
   'agent-browser': {
     examplePrompt:
       'Vérifiez la preview locale OpenDesign avec agent-browser : démarrez ou connectez Chrome CDP, ouvrez http://127.0.0.1:17573/, puis rapportez le titre, l’URL, le texte visible et enregistrez un screenshot.',
@@ -96,12 +90,6 @@ export const FR_SKILL_COPY: Record<string, { description?: string; examplePrompt
   'html-ppt-weekly-report': {},
   'html-ppt-xhs-pastel-card': {},
   'html-ppt-xhs-white-editorial': {},
-  'hyperframes': {
-    examplePrompt:
-      'Product reveal de 5 secondes : produit premium minimaliste sur une surface crème propre, lumière latérale douce, lent push-in caméra, mouvement retenu, aucun overlay texte.',
-    description:
-      'Crée des compositions vidéo, animations, title cards, overlays, sous-titres, voiceovers, visuels audio-réactifs et transitions de scènes en HTML HyperFrames.',
-  },
   'image-poster': {
     examplePrompt:
       'Poster éditorial pour un festival de cinéma indie — silhouette abstraite forte sur papier chaud légèrement grainé ; titre sans-serif composé à la main en haut, dates et lieu du festival en monospace en bas. Palette ocre et encre atténuée.',
@@ -148,10 +136,6 @@ export const FR_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Concevez un flow mobile onboarding en 3 écrans pour une app de méditation — welcome, value props, sign-in.',
   },
-  'motion-frames': {
-    examplePrompt:
-      'Concevez un hero animé — un type ring rotatif autour d’un globe wireframe, avec le headline “Reach every country.” Boucle à 12s, prêt pour export HyperFrames.',
-  },
   'pm-spec': {
     examplePrompt:
       'Rédigez une PRD pour l’authentification à deux facteurs dans notre app SaaS — problème, scope, milestones, questions ouvertes.',
@@ -191,12 +175,6 @@ export const FR_SKILL_COPY: Record<string, { description?: string; examplePrompt
   'tweaks': {
     examplePrompt:
       'Ajoutez à cette landing page un Tweak Panel — Accent Color, Type Scale, Density, Light/Dark — et persistez dans localStorage pour conserver le choix après refresh.',
-  },
-  'video-shortform': {
-    examplePrompt:
-      'Product reveal de 5 secondes — une tasse en céramique tourne sur fond papier doux, lumière chaude latérale depuis la gauche, fines particules de poussière dans le rayon. Cinématique, 16:9, lent drift caméra.',
-    description:
-      'Génération vidéo short-form pour clips de 3 à 10 secondes : product reveals, motion teasers et ambient loops.',
   },
   'web-prototype': {
     examplePrompt:
@@ -398,7 +376,6 @@ export const FR_PROMPT_TEMPLATE_TAGS: Record<string, string> = {
   hud: 'HUD',
   'hud-safe': 'HUD-safe',
   hype: 'hype',
-  hyperframes: 'HyperFrames',
   idol: 'idol',
   illustration: 'illustration',
   'image-to-image': 'image-to-image',
@@ -655,253 +632,10 @@ export const FR_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplate
     summary:
       'Génère un diagramme high-tech en vue éclatée d’un casque VR, avec callouts détaillés de composants et texte promotionnel.',
   },
-  '3d-animated-boy-building-lego': {
-    title: 'Garçon animé 3D construisant des Lego',
-    summary:
-      'Prompt vidéo multi-shot en style animation 3D décrivant un garçon qui assemble soigneusement des briques Lego dans une chambre, avec effets time-lapse.',
-  },
-  'a-decade-of-refinement-glow-up': {
-    title: 'Une décennie de raffinement : glow-up',
-    summary:
-      'Prompt de transformation pour Seedance 2.0 montrant la transition d’un homme depuis un décor casual de 2016 vers un lifestyle luxueux à Dubaï en 2026.',
-  },
-  'ancient-guardian-dragon-rescue': {
-    title: 'Sauvetage par un ancien dragon gardien',
-    summary:
-      'Prompt cinématique multi-shot détaillé sur une fille dans un village pluvieux sauvée par un dragon émergent.',
-  },
-  'ancient-indian-kingdom-fpv-video': {
-    title: 'Vidéo FPV d’un ancien royaume indien',
-    summary:
-      'Prompt FPV drone rapide et cinématique montrant un royaume indien mystique avec temples et jungles.',
-  },
-  'animation-transfer-and-camera-tracking-prompt': {
-    title: 'Prompt de transfert d’animation et de camera tracking',
-    summary:
-      'Prompt technique pour Seedance 2.0 appliquant une référence de mouvement précise à un personnage tout en conservant un camera tracking fixe.',
-  },
-  'beat-synced-outfit-transformation-dance': {
-    title: 'Danse de transformation d’outfit synchronisée au beat',
-    summary:
-      'Prompt Seedance 2.0 qui fait danser un personnage depuis des breakdown frames et déclenche un changement d’outfit synchronisé au beat.',
-  },
-  'character-intro-motion-graphics-sequence': {
-    title: 'Séquence motion graphics d’introduction de personnage',
-    summary:
-      'Prompt motion graphics complexe en plusieurs étapes pour présenter une équipe de personnages avec overlays UI et transitions.',
-  },
-  'cinematic-birthday-celebration-sequence': {
-    title: 'Séquence cinématique de fête d’anniversaire',
-    summary:
-      'Prompt vidéo multi-shot très détaillé pour une séquence d’anniversaire, avec focus sur cohérence des personnages et storytelling émotionnel.',
-  },
-  'cinematic-dragon-interaction-flight': {
-    title: 'Interaction cinématique avec dragon et envol',
-    summary:
-      'Prompt storyboard détaillé pour une vidéo avec interaction émotionnelle entre une femme et un dragon, suivie d’un vol cinématique.',
-  },
-  'cinematic-east-asian-woman-hand-dance': {
-    title: 'Danse de mains cinématique d’une femme est-asiatique',
-    summary:
-      'Prompt vidéo cinématique multi-shot très détaillé pour une danse de mains stylisée avec instructions caméra et action time-coded.',
-  },
-  'cinematic-emotional-face-close-up': {
-    title: 'Close-up facial émotionnel cinématique',
-    summary:
-      'Prompt technique Seedance 2.0 très détaillé centré sur textures de peau réalistes et transitions émotionnelles complexes du visage.',
-  },
-  'cinematic-marine-biologist-exploration': {
-    title: 'Exploration cinématique d’une biologiste marine',
-    summary:
-      'Prompt vidéo cinématique détaillé pour une scène sous-marine où une biologiste marine découvre une épave ancienne dans un récif corallien.',
-  },
-  'cinematic-music-podcast-and-guitar-technique': {
-    title: 'Podcast musical cinématique et technique guitare',
-    summary:
-      'Prompt cinématique avancé pour une vidéo podcast musical 4K, centrée sur technique guitare, pinch harmonics et esthétique studio.',
-  },
-  'cinematic-route-navigation-guide': {
-    title: 'Guide de navigation d’itinéraire cinématique',
-    summary:
-      'Prompt multi-scène structuré pour Seedance afin de créer une vidéo de navigation à pied cohérente avec guide récurrent.',
-  },
-  'cinematic-street-racing-sequence-for-seedance-2': {
-    title: 'Séquence street racing cinématique pour Seedance 2',
-    summary:
-      'Prompt multi-shot détaillé pour une séquence de street racing nocturne avec focus intense sur le pilote, caméra dynamique et accélération explosive.',
-  },
-  'cinematic-vampire-alley-fight-sequence': {
-    title: 'Séquence de combat vampire dans une ruelle',
-    summary:
-      'Prompt d’action complet pour une scène de court-métrage avec caméra dynamique et combat à grande vitesse dans une ruelle éclairée au néon.',
-  },
-  'crimson-horizon-sci-fi-cinematic-sequence': {
-    title: 'Séquence cinématique sci-fi Crimson Horizon',
-    summary:
-      'Séquence filmique complète en 9 shots pour un film sci-fi nommé “Crimson Horizon”, du lancement de fusée à la rencontre alien inquiétante sur Mars.',
-  },
-  'cyberpunk-game-trailer-script': {
-    title: 'Script de trailer de jeu cyberpunk',
-    summary:
-      'Prompt vidéo détaillé pour trailer de jeu cyberpunk avec character design, animations UI et transitions d’environnement du void blanc à la favela.',
-  },
-  'forbidden-city-cat-satire': {
-    title: 'Satire avec chat dans la Cité interdite',
-    summary:
-      'Prompt dark comedy complexe pour Seedance 2.0 avec chat fonctionnaire orange et empereur hyène dans une scène satirique de dynastie Qing.',
-  },
   'game-screenshot-anime-fighting-game-captain-ryuuga-vs-kaze-renshin': {},
   'game-screenshot-three-kingdoms-guanyu-slaying-yanliang': {},
   'game-screenshot-three-kingdoms-lyubu-yuanmen-archery': {},
   'game-screenshot-three-kingdoms-zhaoyun-cradle-escape': {},
-  'hollywood-haute-couture-fantasy-video-prompt': {
-    title: 'Prompt vidéo fantasy haute couture hollywoodienne',
-    summary:
-      'Prompt vidéo multi-scène détaillé pour Seedance 2.0, conçu pour un film fantasy haute couture hollywoodien en esthétique 8K / Unreal Engine.',
-  },
-  'hyperframes-app-showcase-three-phones': {
-    title: 'HyperFrames : app showcase 12 secondes avec trois phones flottants',
-    summary:
-      'Composition app showcase 16:9 de 12 secondes — trois écrans iPhone flottent dans l’espace 3D, chacun tourne pour révéler une feature, avec label callouts beat-sync et end logo lockup. Bâti directement sur le bloc de catalogue HyperFrames `app-showcase`.',
-  },
-  'hyperframes-brand-sizzle-reel': {
-    title: 'HyperFrames : brand sizzle reel de 30 secondes',
-    summary:
-      'Sizzle reel HyperFrames 16:9 de 30 secondes — coupes rapides, typographie cinétique beat-sync, scale audio-réactif sur les mots display, transitions shader entre cinq scènes, end-card avec logo bloom. Modélisé sur l’archétype aisoc-hype du student kit.',
-  },
-  'hyperframes-data-bar-chart-race': {
-    title: 'HyperFrames : bar chart race animé style NYT',
-    summary:
-      'Infographie data 16:9 de 12 secondes — bar chart et line chart animés avec reveal de catégories en stagger, headline serif façon NYT, footnote source, labels de valeur cinétiques. Bâti sur le bloc HyperFrames `data-chart`.',
-  },
-  'hyperframes-flight-map-route': {
-    title: 'HyperFrames : carte de vol style Apple (origin → destination)',
-    summary:
-      'Carte de route aérienne cinématique 16:9 de 8 secondes — zoom terrain réaliste, avion animé sur route courbe, villes labellisées, compteur de distance cinétique. Bâti sur le bloc HyperFrames `nyc-paris-flight`, réutilisable pour toute paire de villes.',
-  },
-  'hyperframes-logo-outro-cinematic': {
-    title: 'HyperFrames : logo outro cinématique de 4 secondes',
-    summary:
-      'Logo outro 16:9 de 4 secondes — construction progressive du wordmark avec bloom, shimmer sweep sur le lockup final, grain overlay doux, CTA en une ligne. Bâti sur les blocs HyperFrames `logo-outro`, `shimmer-sweep` et `grain-overlay`.',
-  },
-  'hyperframes-money-counter-hype': {
-    title: 'HyperFrames : money counter hype $0 → $10K (9:16)',
-    summary:
-      'Clip hype vertical HyperFrames 1080×1920 de 6 secondes — compteur style Apple de $0 à $10,000 avec flash vert, particules money-burst, icône cash stack et kicker headline. Bâti sur le bloc HyperFrames `apple-money-count`.',
-  },
-  'weread-year-in-review-video-template': {
-    title: 'Template vidéo WeRead Year in Review',
-    summary:
-      'Template vidéo HyperFrames 9:16 pour rapports annuels de lecture façon WeRead : papier chaud, typographie chinoise éditoriale, transitions de pages, statistiques de lecture, traces de notes, mots-clés d’intérêt et carte finale de persona lecteur.',
-  },
-  'hyperframes-product-reveal-minimal': {
-    title: 'HyperFrames : product reveal minimal de 5 secondes',
-    summary:
-      'Composition HyperFrames de 5 secondes pour product reveal haut de gamme — canvas dark, accent chaud unique, push-in title-card lent, ligne kicker cinétique, mouvement retenu. L’agent rend le MP4 depuis HTML+GSAP via Puppeteer ; pas besoin de stock footage.',
-  },
-  'hyperframes-saas-product-promo-30s': {
-    title: 'HyperFrames : promo produit SaaS 30 secondes style Linear',
-    summary:
-      'Composition HyperFrames de 30 secondes inspirée des films produit Linear/ClickUp — reveals UI 3D, typographie cinétique beat-sync, screenshots UI animés, end-card avec logo outro. Construite avec blocs HF Catalog et transitions shader.',
-  },
-  'hyperframes-social-overlay-stack': {
-    title: 'HyperFrames : stack d’overlays sociaux 9:16 (X · Reddit · Spotify · Instagram)',
-    summary:
-      'Composition HyperFrames verticale 1080×1920 de 15 secondes empilant quatre cartes sociales animées sur un loop face-cam — post X, réaction Reddit, carte Spotify Now Playing, puis CTA Instagram follow.',
-  },
-  'hyperframes-tiktok-karaoke-talking-head': {
-    title: 'HyperFrames : talking head TikTok 9:16 avec sous-titres karaoke',
-    summary:
-      'Short vertical HyperFrames 1080×1920 — talking head narré en TTS sur loop face-cam, sous-titres mot-à-mot façon karaoke, lower third animé et overlay follow TikTok en fin.',
-  },
-  'hyperframes-website-to-video-promo': {
-    title: 'HyperFrames : pipeline website-to-video (marketing cut 15 secondes)',
-    summary:
-      'Composition HyperFrames 16:9 de 15 secondes qui capture un site live en trois tailles de viewport puis anime les scènes avec radial split chromatique.',
-  },
-  'hunched-character-animation': {
-    title: 'Animation d’un personnage voûté',
-    summary:
-      'Instruction pour Seedance 2 afin de créer une animation de marche sur place à partir d’une référence de personnage précise.',
-  },
-  'live-action-anime-adaptation-water-vs-thunder-breathing-duel': {
-    title: 'Adaptation live-action anime : duel souffle eau vs tonnerre',
-    summary:
-      'Prompt 15 secondes très détaillé pour adaptation live-action d’un duel anime avec effets d’eau bleue et d’éclairs dorés.',
-  },
-  'luxury-supercar-cinematic-narrative': {
-    title: 'Narration cinématique de supercar de luxe',
-    summary:
-      'Prompt cinématique multi-shot très détaillé pour Seedance 2.0 avec homme stylé, dobermans et supercar vintage dans une scène de montagne brumeuse.',
-  },
-  'magical-academy-storyboard-sequence': {
-    title: 'Séquence storyboard d’une académie magique',
-    summary:
-      'Prompt storyboard détaillé pour une séquence cinématique autour d’une magical girl dans une académie, de l’arrivée au duel magique.',
-  },
-  'modern-rural-aesthetics-healing-short-film-video-prompt': {
-    title: 'Court-métrage healing en esthétique rural moderne',
-    summary:
-      'Prompt three-shot détaillé pour Seedance 2.0 produisant un court-métrage healing cinématique dans une esthétique rural moderne.',
-  },
-  'nightclub-flyer-atmospheric-animation': {
-    title: 'Animation atmosphérique de flyer nightclub',
-    summary:
-      'Prompt d’animation subtil Seedance 2.0 qui donne vie aux éléments de fond et de lumière tout en gardant le sujet principal fixe.',
-  },
-  'retro-hk-wuxia-film-aesthetic': {
-    title: 'Esthétique film wuxia HK rétro',
-    summary:
-      'Prompt vidéo complexe en plusieurs parties recréant l’esthétique wuxia hongkongaise des années 80/90 avec transformation de chat en humain.',
-  },
-  'seedance-2-0-15-second-cinematic-japanese-romance-short-film': {
-    title: 'Seedance 2.0 : court-métrage romance japonaise cinématique de 15 secondes',
-    summary:
-      'Prompt multi-scène 15 secondes très détaillé pour court-métrage romance high school japonais cinématique et ultraréaliste.',
-  },
-  'seedance-2-0-80-year-old-rapper-mv': {
-    title: 'Seedance 2.0 : rappeuse de 80 ans en clip',
-    summary:
-      'Prompt 15 secondes détaillé pour un clip street rap horizontal 16:9 avec une femme de 80 ans et des tons néon violet/bleu froid.',
-  },
-  'sequence-and-movement-instruction-for-martial-arts-video': {
-    title: 'Instruction de séquence et mouvement pour vidéo d’arts martiaux',
-    summary:
-      'Prompt vidéo pour Seedance 2.0 animant une séquence à partir d’un character sheet et mettant l’accent sur mouvements et étapes spécifiques.',
-  },
-  'soul-switching-mirror-magic-sequence': {
-    title: 'Séquence de magie miroir avec échange d’âmes',
-    summary:
-      'Prompt vidéo narratif sur un événement magique d’échange d’âmes devant un miroir, avec instructions caméra et cues émotionnels.',
-  },
-  'toaster-rocket-jumpscare': {
-    title: 'Jumpscare de grille-pain fusée',
-    summary:
-      'Prompt pour une vidéo home-video réaliste d’un vieil homme surpris lorsqu’un grille-pain lance du pain comme une fusée.',
-  },
-  'traditional-dance-performance': {
-    title: 'Performance de danse traditionnelle',
-    summary:
-      'Prompt Seedance 2.0 complet pour une danse traditionnelle gracieuse basée sur des images de référence de chorégraphie et d’identité.',
-  },
-  'video-seedance-three-kingdoms-guanyu-slaying-yanliang': {},
-  'video-seedance-three-kingdoms-lyubu-yuanmen-archery': {},
-  'video-seedance-three-kingdoms-zhaoyun-cradle-escape': {},
-  'vintage-disney-style-pirate-crocodile-animation': {
-    title: 'Animation crocodile pirate style Disney vintage',
-    summary:
-      'Prompt narratif multi-scène pour animation classique vintage Disney avec crocodile pirate et oiseaux pirates sur un navire.',
-  },
-  'viral-k-pop-dance-choreography': {
-    title: 'Chorégraphie K-pop virale',
-    summary:
-      'Prompt Seedance 2.0 détaillé faisant danser un personnage selon une chorégraphie basée sur un storyboard de référence en 16 panels.',
-  },
-  'wasteland-factory-chase': {
-    title: 'Poursuite dans une usine wasteland',
-    summary:
-      'Prompt cinématique pour scène wasteland désertique à haute vitesse avec usine industrielle marchant sur jambes et poursuite en rebel bike.',
-  },
   'game-ui-ancient-china-open-world-mmo-hud': {
     title: 'Game UI - HUD MMO open-world Chine ancienne',
     summary:

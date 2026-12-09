@@ -1,7 +1,6 @@
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import vm from 'node:vm';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { listSkills, type SkillInfo } from '../src/skills.js';
@@ -13,7 +12,7 @@ const skillsRoot = path.join(root, 'skills');
 const ids = [
   'animate', 'ui-animation', 'gsap-core', 'gsap-timeline', 'gsap-scrolltrigger',
   'gsap-react', 'gsap-frameworks', 'gsap-plugins', 'gsap-performance', 'gsap-utils',
-  'huashu-art-motion', 'oil-motion', 'motion-lab',
+  'oil-motion', 'motion-lab',
 ];
 let catalog: SkillInfo[];
 
@@ -64,8 +63,8 @@ describe('bundled motion helpers selected through the skill catalogue', () => {
     }
   });
 
-  it('materializes all three creative adapters together within the existing package limits', async () => {
-    const selected = ['huashu-art-motion', 'oil-motion', 'motion-lab'];
+  it('materializes both creative adapters together within the existing package limits', async () => {
+    const selected = ['oil-motion', 'motion-lab'];
     const frozen = await captureOdNextSessionSkillPackage({
       metadata: { kind: 'prototype' },
       getLocalPluginBySource: undefined,
@@ -82,7 +81,7 @@ describe('bundled motion helpers selected through the skill catalogue', () => {
             .toEqual(Buffer.from(file.bytesBase64, 'base64'));
         }
       }
-      const oilRoot = path.join(cwd, roots[1]!);
+      const oilRoot = path.join(cwd, roots[0]!);
       expect(await readFile(path.join(oilRoot, 'scripts/create_explainer.py'), 'utf8'))
         .toContain('motion-explainer-template.html');
       expect(await readFile(path.join(oilRoot, 'assets/motion-explainer-template.html'), 'utf8'))
@@ -93,7 +92,7 @@ describe('bundled motion helpers selected through the skill catalogue', () => {
     }
   });
 
-  it('ships 160 unique Motion.Lab records and all 35 art / nine grammar cards', async () => {
+  it('ships 160 unique Motion.Lab records', async () => {
     const categories = await Promise.all(['basic', 'text', 'interaction', 'advanced'].map((name) =>
       readFile(path.join(skillsRoot, 'motion-lab/references', `${name}.md`), 'utf8')));
     const effectIds = categories.flatMap((body) => [...body.matchAll(/^## ([A-Za-z0-9-]+) —/gm)].map((m) => m[1]));
@@ -105,26 +104,6 @@ describe('bundled motion helpers selected through the skill catalogue', () => {
       expect([...body.matchAll(/^```css$/gm)]).toHaveLength(count);
       expect([...body.matchAll(/^```javascript$/gm)]).toHaveLength(count);
     }
-    const styles = await Promise.all([1, 2].map((n) =>
-      readFile(path.join(skillsRoot, `huashu-art-motion/references/art-styles-${n}.md`), 'utf8')));
-    expect([...styles.join('\n').matchAll(/<a id="\d+_[^"]+"><\/a>/g)]).toHaveLength(35);
-    const grammar = await readFile(path.join(skillsRoot, 'huashu-art-motion/references/explainer-grammars.md'), 'utf8');
-    expect([...grammar.matchAll(/<a id="[ty]\d_[^"]+"><\/a>/g)]).toHaveLength(9);
-  });
-
-  it('loads pure geometry and timing helpers and preserves deterministic motion', async () => {
-    const body = await readFile(path.join(skillsRoot, 'huashu-art-motion/references/canvas-helpers.md'), 'utf8');
-    const code = [...body.matchAll(/```javascript\n([\s\S]*?)\n```/g)].map((m) => m[1]!);
-    expect(code).toHaveLength(8);
-    const context = vm.createContext({});
-    vm.runInContext('window = globalThis', context);
-    // Canvas paint modules require browser Path2D; exercise numerical modules here.
-    for (const index of [0, 2, 6, 7]) vm.runInContext(code[index]!, context, { timeout: 1000 });
-    expect(vm.runInContext('U.rng(42)() === U.rng(42)()', context)).toBe(true);
-    expect(vm.runInContext('KIT.densify([[0,0],[10,10]], 4).length', context)).toBe(5);
-    expect(vm.runInContext('MO.anim(1, 0, 1)', context)).toBe(1);
-    expect(vm.runInContext(`U.setStage(640,360); JSON.stringify(CAM.toWorld({x:100,y:100,z:2}, ...CAM.toScreen({x:100,y:100,z:2}, 150, 200)))`, context))
-      .toBe('[150,200]');
   });
 
   it('can combine UI craft, recorded-motion analysis and GSAP without dropping a selection', async () => {

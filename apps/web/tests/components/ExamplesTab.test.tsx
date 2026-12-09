@@ -113,15 +113,6 @@ const skills: SkillSummary[] = [
     scenario: 'design',
   }),
   skill({
-    id: 'launch-video',
-    name: 'launch-video',
-    description: 'Video generation prompt',
-    mode: 'video',
-    surface: 'video',
-    platform: null,
-    scenario: 'marketing',
-  }),
-  skill({
     id: 'brief-template',
     name: 'brief-template',
     description: 'Reusable project brief template',
@@ -256,16 +247,15 @@ describe('ExamplesTab', () => {
     expect(screen.getByTestId('example-card-hero-image')).toBeTruthy();
     expect(screen.queryByTestId('example-card-live-dashboard')).toBeNull();
 
-    fireEvent.click(within(filterRow('Surface')).getByRole('tab', { name: /All7/ }));
+    fireEvent.click(within(filterRow('Surface')).getByRole('tab', { name: /All6/ }));
     fireEvent.click(within(filterRow('Type')).getByRole('tab', { name: /Prototypes · Mobile1/ }));
     expect(screen.getByTestId('example-card-mobile-checkout')).toBeTruthy();
     expect(screen.queryByTestId('example-card-live-dashboard')).toBeNull();
 
-    fireEvent.click(within(filterRow('Type')).getByRole('tab', { name: /All7/ }));
-    fireEvent.click(within(filterRow('Scenario')).getByRole('button', { name: /Marketing3/ }));
+    fireEvent.click(within(filterRow('Type')).getByRole('tab', { name: /All6/ }));
+    fireEvent.click(within(filterRow('Scenario')).getByRole('button', { name: /Marketing2/ }));
     expect(screen.getByTestId('example-card-open-design-landing')).toBeTruthy();
     expect(screen.getByTestId('example-card-brand-deck')).toBeTruthy();
-    expect(screen.getByTestId('example-card-launch-video')).toBeTruthy();
     expect(screen.queryByTestId('example-card-live-dashboard')).toBeNull();
   });
 

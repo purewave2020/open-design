@@ -43,7 +43,7 @@ describe('listPromptTemplates', () => {
     expect(await listPromptTemplates(root)).toEqual([]);
   });
 
-  it('loads valid templates from both surfaces', async () => {
+  it('loads valid image templates and ignores a legacy video folder', async () => {
     await writeFile(
       path.join(root, 'image', 'still-life.json'),
       JSON.stringify(makeTemplate({ id: 'still-life', title: 'Still life' })),
@@ -53,11 +53,11 @@ describe('listPromptTemplates', () => {
       JSON.stringify(makeTemplate({ id: 'pan-shot', surface: 'video', title: 'Pan shot' })),
     );
     const result = await listPromptTemplates(root);
-    expect(result).toHaveLength(2);
-    expect(result.map((t) => t.id)).toEqual(['still-life', 'pan-shot']);
+    expect(result).toHaveLength(1);
+    expect(result.map((t) => t.id)).toEqual(['still-life']);
   });
 
-  it('orders image surface before video, then alpha by title', async () => {
+  it('orders image templates alpha by title', async () => {
     await writeFile(
       path.join(root, 'image', 'b.json'),
       JSON.stringify(makeTemplate({ id: 'b', title: 'Beta' })),
@@ -71,7 +71,7 @@ describe('listPromptTemplates', () => {
       JSON.stringify(makeTemplate({ id: 'z', surface: 'video', title: 'Zeta' })),
     );
     const result = await listPromptTemplates(root);
-    expect(result.map((t) => t.title)).toEqual(['Alpha', 'Beta', 'Zeta']);
+    expect(result.map((t) => t.title)).toEqual(['Alpha', 'Beta']);
   });
 
   it('skips files whose surface does not match the folder', async () => {

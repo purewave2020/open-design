@@ -275,12 +275,12 @@ test.describe('new project modal from left rail', () => {
     await expect(page.getByTestId('new-project-name')).toHaveValue('Prototype draft survives');
   });
 
-  test('[P1] new project media tab switches inner media surfaces', async ({ page }) => {
+  test('[P1] new project media tab opens the image surface', async ({ page }) => {
     await stubEmptyProjectsNewProjectData(page);
     await openNewProjectFromProjectsView(page);
 
-    // Playwright auto-scrolls the tab into view; the consolidated media flow
-    // keeps image/video/audio as inner segmented surfaces.
+    // Playwright auto-scrolls the tab into view; the media flow hosts the
+    // image surface.
     await page.getByTestId('new-project-tab-media').click();
     await expect(page.getByTestId('new-project-tab-media')).toHaveAttribute('aria-selected', 'true');
     await page.getByTestId('new-project-media-surface-image').click();
@@ -289,14 +289,6 @@ test.describe('new project modal from left rail', () => {
     await expect(page.getByTestId('design-system-picker')).toHaveCount(0);
     await expect(page.getByText('Model', { exact: true })).toBeVisible();
     await expect(page.getByText('Aspect', { exact: true })).toBeVisible();
-
-    await page.getByTestId('new-project-media-surface-video').click();
-    await expect(page.getByTestId('new-project-media-surface-video')).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('.newproj-title')).toContainText('New video');
-
-    await page.getByTestId('new-project-media-surface-audio').click();
-    await expect(page.getByTestId('new-project-media-surface-audio')).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('.newproj-title')).toContainText('New audio');
   });
 });
 

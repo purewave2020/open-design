@@ -74,7 +74,6 @@ import {
 export { deckPreviewSrcDoc } from '../lib/project-cover-pipeline';
 import { useInView } from './plugins-home/useInView';
 import { currentWorkspaceAccountGeneration, workspaceIdentityCacheKey } from '../collab/workspace-identity';
-import { mutedMotionCoverUrl } from '../lib/muted-motion-cover-url';
 import { useAnalytics } from '../analytics/provider';
 import {
   trackProjectCollectionClick,
@@ -170,7 +169,7 @@ type OwnerFilter = 'all' | 'mine' | 'others';
  *  定稿), resolved per project by {@link projectKindFilterCategory} from the
  *  creation metadata the Home chips stamp — so a project files under the type
  *  the user picked to create it, not under the storage kind it happens to use
- *  (a HyperFrames project is stored as a video, a WebGL one as a prototype). */
+ *  (a WebGL project is stored as a prototype). */
 type ProjectKindFilter = 'all' | ProjectKindFilterCategory;
 type ProjectSort = 'updatedDesc' | 'updatedAsc' | 'nameAsc';
 /** The three collection tabs of the 全部项目 page (OPEND-3108). */
@@ -187,22 +186,18 @@ type KindFilterOption =
   | { id: ProjectKindFilter; label: string; labelKey?: undefined };
 
 // The twelve entries, in the order product specified (OPEND-3107, 2026-09-16):
-// 任何类型、原型、幻灯片、文档、图片、HyperFrames、网站克隆、视频、音频、实时产物、
-// WebGL、设计体系. Every creation type reuses the Home type chip's own label key
+// 任何类型、原型、幻灯片、文档、图片、网站克隆、实时产物、WebGL、设计体系.
+// Every creation type reuses the Home type chip's own label key
 // (home-hero/chip-labels.ts) so the filter names a type exactly the way the
 // user picked it; Design system is the same noun the project page's type
-// label uses. Media (the merged video / audio bucket) is gone: video, audio
-// and HyperFrames are listed on their own.
+// label uses.
 const KIND_FILTER_OPTIONS: KindFilterOption[] = [
   { id: 'all', labelKey: 'recentProjects.kindAll' },
   { id: 'prototype', labelKey: 'homeHero.chip.prototype' },
   { id: 'slide', labelKey: 'homeHero.chip.deck' },
   { id: 'document', labelKey: 'homeHero.chip.document' },
   { id: 'image', labelKey: 'homeHero.chip.image' },
-  { id: 'hyperframes', labelKey: 'homeHero.chip.hyperframes' },
   { id: 'web-clone', labelKey: 'homeHero.chip.webClone' },
-  { id: 'video', labelKey: 'homeHero.chip.video' },
-  { id: 'audio', labelKey: 'homeHero.chip.audio' },
   { id: 'live-artifact', labelKey: 'homeHero.chip.liveArtifact' },
   { id: 'webgl', labelKey: 'homeHero.chip.webgl' },
   { id: 'design-system', labelKey: 'dsManager.tabDesignSystem' },
@@ -2093,7 +2088,7 @@ function VerifiedHtmlCoverFrame({
   return (
     <iframe
       className="recent-projects__thumb-iframe"
-      src={mutedMotionCoverUrl(src)}
+      src={src}
       title=""
       loading="lazy"
       sandbox="allow-scripts"
@@ -2281,7 +2276,6 @@ export function projectCover(
       workspaceContext,
     );
     if (meta?.kind === 'image') return { kind: 'image', src, style, initial };
-    if (meta?.kind === 'video') return { kind: 'video', src, style, initial };
     if (/\.html?$/i.test(entry)) return { kind: 'html', src, style, initial, name: entry };
   }
   return { kind: 'fallback', style, initial };
@@ -2318,10 +2312,7 @@ export type ProjectKindFilterCategory =
   | 'slide'
   | 'document'
   | 'image'
-  | 'hyperframes'
   | 'web-clone'
-  | 'video'
-  | 'audio'
   | 'live-artifact'
   | 'webgl'
   | 'design-system';
@@ -2330,20 +2321,17 @@ export type ProjectKindFilterCategory =
  * The type-filter bucket a project falls into: the type the user picked to
  * create it. Every project resolves to exactly one bucket. The creation
  * `intent` the Home chips stamp (home-hero/chips.ts) outranks the storage
- * `kind`, because two intents share a kind with something else — HyperFrames
- * is stored as a video, WebGL and Document as prototypes — and a bare kind
- * then names the four media / deck / design-system buckets; whatever is left
- * is a blank prototype. This deliberately differs from the card chip
- * ({@link projectCardCategory}), which still folds video / audio into one
- * Media chip and shows no Document, HyperFrames or WebGL chip at all.
+ * `kind`, because two intents share a kind with something else — WebGL and
+ * Document are stored as prototypes — and a bare kind then names the image /
+ * deck / design-system buckets; whatever is left is a blank prototype. This
+ * deliberately differs from the card chip ({@link projectCardCategory}),
+ * which shows no Document or WebGL chip at all.
  */
 export function projectKindFilterCategory(project: Project): ProjectKindFilterCategory {
   if (isDesignSystemProject(project) || project.metadata?.kind === 'brand') return 'design-system';
   switch (project.metadata?.intent) {
     case 'document':
       return 'document';
-    case 'hyperframes':
-      return 'hyperframes';
     case 'web-clone':
       return 'web-clone';
     case 'webgl-experience':
@@ -2359,10 +2347,6 @@ export function projectKindFilterCategory(project: Project): ProjectKindFilterCa
       return 'slide';
     case 'image':
       return 'image';
-    case 'video':
-      return 'video';
-    case 'audio':
-      return 'audio';
     default:
       return 'prototype';
   }
@@ -2381,7 +2365,7 @@ export function projectCategory(project: Project): ProjectCategory {
   if (meta?.intent === 'web-clone') return 'web-clone';
   if (meta?.kind === 'deck') return 'slide';
   if (meta?.kind === 'brand') return 'brand';
-  if (meta?.kind === 'image' || meta?.kind === 'video' || meta?.kind === 'audio') {
+  if (meta?.kind === 'image') {
     return 'media';
   }
   return 'prototype';

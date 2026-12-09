@@ -297,8 +297,8 @@ describe('task analytics operations', () => {
     }),
     record({ id: 'marketing', taskType: 'marketing' }),
     record({
-      id: 'hyperframes',
-      taskType: 'hyperframes',
+      id: 'discovery',
+      taskType: 'discovery',
       externalSignals: { feedbackCount: 2, blindEvaluationCount: 1 },
     }),
     record({ id: 'unknown', taskType: null, environment: 'dev' }),
@@ -328,7 +328,7 @@ describe('task analytics operations', () => {
       prototype: 1,
       ppt: 1,
       marketing: 1,
-      hyperframes: 1,
+      discovery: 1,
       unknown: 1,
     });
     expect(report.dimensions.stages).toEqual({ request: 1, production: 5 });

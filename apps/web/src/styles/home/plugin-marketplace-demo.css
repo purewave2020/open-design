@@ -1483,9 +1483,8 @@
   align-items: center;
   gap: 8px;
 }
-/* The five folded kinds (HyperFrames / 视频 / 音频 / 实时产物 / WebGL) stay on
-   one line, centred under the tab row (per product: 一排横向居中). The row
-   shrink-wraps its five pills (~405px) and the open line is wider (~510px), so
+/* The folded kinds (实时产物 / WebGL) stay on one line, centred under the tab
+   row (per product: 一排横向居中). The row shrink-wraps its pills and the open line is wider (~510px), so
    the shared `left: 50%` + `translate: -50%` centring would push the panel
    past the page's left edge. Instead the panel starts on the row's left edge,
    is at least as wide as the row, and centres its pills: exactly centred on
@@ -1915,21 +1914,18 @@
   background: color-mix(in srgb, var(--template-accent) 14%, var(--bg-panel));
 }
 
-.community-template-thumb--image,
-.community-template-thumb--video {
+.community-template-thumb--image {
   background:
     radial-gradient(circle at 76% 30%, color-mix(in srgb, var(--template-accent) 48%, transparent), transparent 24%),
     linear-gradient(180deg, #111, #080808);
 }
 
-.community-template-thumb--image .community-template-thumb__paper,
-.community-template-thumb--video .community-template-thumb__paper {
+.community-template-thumb--image .community-template-thumb__paper {
   background: linear-gradient(180deg, color-mix(in srgb, var(--template-accent) 35%, #111), #111);
   color: #fff;
 }
 
-.community-template-thumb--image .community-template-thumb__paper strong,
-.community-template-thumb--video .community-template-thumb__paper strong {
+.community-template-thumb--image .community-template-thumb__paper strong {
   color: #fff;
 }
 
@@ -1946,13 +1942,6 @@
   height: 54px;
 }
 
-.community-template-thumb--hyperframes {
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--template-accent) 18%, transparent) 1px, transparent 1px),
-    linear-gradient(color-mix(in srgb, var(--template-accent) 16%, transparent) 1px, transparent 1px),
-    color-mix(in srgb, var(--template-accent) 6%, var(--bg-panel));
-  background-size: 22px 22px;
-}
 
 .community-template-preview {
   /* Room above the panel. 28px matches the other three sides; the macOS

@@ -79,10 +79,6 @@ Bu iş akışı açık ve genişletilebilir. OpenDesign, Apache 2.0 lisansıyla 
 <img src="../../docs/screenshots/product-tour/studio-image-2026.webp" alt="Image — Sohbetten görsel varlıklar üretin, sonucu inceleyip indirin veya açın." /><br/>
 <sub><b>Image</b> — Sohbetten görsel varlıklar üretin, sonucu inceleyip indirin veya açın.</sub>
 </td>
-<td width="50%" valign="top">
-<a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4"><img src="../../docs/screenshots/product-tour/studio-hyperframes-poster-2026.png" alt="HyperFrames — Ajanınızla hareketli grafikler oluşturun ve MP4 olarak dışa aktarın." /></a><br/>
-<sub><b>HyperFrames</b> — Ajanınızla hareketli grafikler oluşturun ve MP4 olarak dışa aktarın. <a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4">Videoyu izleyin</a>.</sub>
-</td>
 </tr>
 </table>
 

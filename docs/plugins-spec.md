@@ -761,7 +761,7 @@ Promote what already exists in [`apps/daemon/src/prompts/system.ts`](../apps/dae
 | `todo-write` | same | TodoWrite-driven plan | all |
 | `file-read` / `file-write` / `file-edit` | code-agent native | File ops | all |
 | `research-search` | `od research search` ([`apps/daemon/src/cli.ts`](../apps/daemon/src/cli.ts)) | Tavily web research | new-generation |
-| `media-image` / `media-video` / `media-audio` | `od media generate` | Media generation with provider config | new-generation, tune-collab |
+| `media-image` | `od media generate` | Image generation with provider config | new-generation, tune-collab |
 | `live-artifact` | MCP `mcp__live-artifacts__*` | Create/refresh live artifacts | all |
 | `connector` | MCP `mcp__connectors__*` | Composio connectors | all |
 | `critique-theater` | `system.ts` critique addendum | 5-dim panel critique; devloop convergence signal | all |
@@ -2107,7 +2107,7 @@ Original v1 gaps and their current disposition:
 
 **What v1 already gives you for free (this is the v1 native scenario):**
 
-- All required atoms are already implemented: `discovery-question-form`, `direction-picker`, `todo-write`, `live-artifact`, `media-image` / `media-video` / `media-audio`, `critique-theater`. See §10 atom table.
+- All required atoms are already implemented: `discovery-question-form`, `direction-picker`, `todo-write`, `live-artifact`, `media-image`, `critique-theater`. See §10 atom table.
 - The default reference pipeline `discovery → plan → generate → critique` matches the typical `new-generation` flow; plugins do not have to declare `od.pipeline` to get a working pipeline.
 - All four GenUI built-in surface kinds (`form` / `choice` / `confirmation` / `oauth-prompt`) target this scenario directly.
 - Live preview through `live-artifact` and the `od files watch` CLI primitive (§12) means hot reloading and CLI co-watching both work in v1.

@@ -5,8 +5,6 @@ import { stockSearch, StockSearchServiceError, StockSearchInputError } from '../
 import { createStockRecorder } from '../media/stock-telemetry.js';
 import type { Express } from 'express';
 import type {
-  HyperFramesScaffoldRequest,
-  HyperFramesScaffoldResponse,
   MediaExecutionPolicy,
   MediaGenerationResultProps,
   ProjectFile,
@@ -15,9 +13,7 @@ import type {
 import type { AnalyticsContext } from '../analytics.js';
 import { defaultMediaExecutionPolicy, mediaPolicyDenial } from '../media/policy.js';
 import { formatMediaTaskDiagnostic } from '../media/diagnostics.js';
-import { findMediaModel, type MediaModel } from '../media/models.js';
-import { fetchVelaVideoModels } from '../media/vela.js';
-import type { CloudVideoModelsResponse } from '@open-design/contracts';
+import { findMediaModel } from '../media/models.js';
 import type { ImageGenerationRequestSummary } from '../media/image-generation-retry.js';
 import type { RouteDeps } from '../server-context.js';
 import type {
@@ -36,18 +32,11 @@ import { createChatArtifactBlobStore } from '../chat-artifacts/blob-store.js';
 import { captureChatArtifactSnapshotFromBytes } from '../chat-artifacts/capture.js';
 import { resolveChatArtifactQuota } from '../chat-artifacts/quota.js';
 import {
-  HYPERFRAMES_SCAFFOLD_TOOL_ENDPOINT,
-  MOTION_REFERENCE_TOOL_ENDPOINT,
-  MOTION_COMPARE_TOOL_ENDPOINT,
   STOCK_SEARCH_TOOL_ENDPOINT,
   MEDIA_TASK_WAIT_TOOL_ENDPOINT,
   type ToolTokenGrant,
 } from '../tool-tokens.js';
 import { associateLateRunProducedFile } from '../runtimes/run-produced-files.js';
-import { scaffoldHyperFramesComposition } from '../media/hyperframes-scaffold.js';
-import { buildMotionReference, MotionReferenceError } from '../media/motion-reference.js';
-import { compareMotionFilms, MotionCompareError } from '../media/motion-compare.js';
-import path from 'node:path';
 import { assignMediaTaskBatches } from '../media/task-batches.js';
 import { mediaTaskErrorFromFailure } from '../media/task-error.js';
 import { normalizePersistedAutomationWorkspaceScope } from '../automations/workspace-scope.js';
@@ -245,7 +234,7 @@ export function registerMediaRoutes(app: Express, ctx: RegisterMediaRoutesDeps) 
   const chatArtifactQuota = resolveChatArtifactQuota(process.env);
   const { authorizeToolRequest, optionalToolGrantFromRequest, requestProjectOverride } = ctx.auth;
   const { randomUUID } = ctx.ids;
-  const { MEDIA_PROVIDERS, IMAGE_MODELS, VIDEO_MODELS, AUDIO_MODELS_BY_KIND, MEDIA_ASPECTS, VIDEO_LENGTHS_SEC, AUDIO_DURATIONS_SEC, readMaskedConfig, writeConfig, generateMedia, createMediaTask, persistMediaTask, appendTaskProgress, notifyTaskWaiters, getLiveMediaTask, mediaTaskSnapshot, listMediaTasksByProject, listElevenLabsVoiceOptions } = ctx.media;
+  const { MEDIA_PROVIDERS, IMAGE_MODELS, MEDIA_ASPECTS, readMaskedConfig, writeConfig, generateMedia, createMediaTask, persistMediaTask, appendTaskProgress, notifyTaskWaiters, getLiveMediaTask, mediaTaskSnapshot, listMediaTasksByProject } = ctx.media;
   const { readAppConfig, writeAppConfig } = ctx.appConfig;
   const onAppConfigWritten =
     typeof ctx.appConfig.onAppConfigWritten === 'function'
@@ -317,8 +306,8 @@ export function registerMediaRoutes(app: Express, ctx: RegisterMediaRoutesDeps) 
     if (!project) return res.status(404).json({ error: 'project not found' });
 
     const surface = req.body?.surface;
-    if (surface !== 'image' && surface !== 'video' && surface !== 'audio') {
-      return sendApiError(res, 400, 'BAD_REQUEST', 'surface must be image, video, or audio');
+    if (surface !== 'image') {
+      return sendApiError(res, 400, 'BAD_REQUEST', 'surface must be image');
     }
     const model = typeof req.body?.model === 'string' ? req.body.model : '';
     if (!model) {
@@ -401,7 +390,6 @@ export function registerMediaRoutes(app: Express, ctx: RegisterMediaRoutesDeps) 
           : req.body?.image
             ? 1
             : 0,
-        hasCompositionDir: Boolean(req.body?.compositionDir),
       }));
 
       /**
@@ -459,20 +447,6 @@ export function registerMediaRoutes(app: Express, ctx: RegisterMediaRoutesDeps) 
         aspect: req.body?.aspect,
         quality: typeof req.body?.quality === 'string' ? req.body.quality : undefined,
         resolution: typeof req.body?.resolution === 'string' ? req.body.resolution : undefined,
-        length:
-          typeof req.body?.length === 'number' ? req.body.length : undefined,
-        duration:
-          typeof req.body?.duration === 'number'
-            ? req.body.duration
-            : undefined,
-        voice: req.body?.voice,
-        audioKind: req.body?.audioKind,
-        language: typeof req.body?.language === 'string' ? req.body.language : undefined,
-        loop: typeof req.body?.loop === 'boolean' ? req.body.loop : undefined,
-        promptInfluence: typeof req.body?.promptInfluence === 'number'
-          ? req.body.promptInfluence
-          : undefined,
-        compositionDir: req.body?.compositionDir,
         image: req.body?.image,
         images: Array.isArray(req.body?.images) ? req.body.images : undefined,
         workspaceId,
@@ -611,27 +585,6 @@ export function registerMediaRoutes(app: Express, ctx: RegisterMediaRoutesDeps) 
     }
   };
 
-  const handleHyperFramesScaffold = async (
-    req: any,
-    res: any,
-    projectId: string,
-  ) => {
-    const project = getProject(db, projectId);
-    if (!project) {
-      return sendApiError(res, 404, 'PROJECT_NOT_FOUND', 'project not found');
-    }
-    const body = (req.body ?? {}) as Partial<HyperFramesScaffoldRequest>;
-    if (typeof body.compositionDir !== 'string' || !body.compositionDir.trim()) {
-      return sendApiError(res, 400, 'BAD_REQUEST', 'compositionDir is required');
-    }
-    const projectDir = resolveProjectDir(PROJECTS_DIR, project.id, project.metadata);
-    const result: HyperFramesScaffoldResponse = await scaffoldHyperFramesComposition({
-      projectDir,
-      compositionDir: body.compositionDir,
-    });
-    return res.status(201).json(result);
-  };
-
   const captureMediaGenerationResult = (input: {
     analyticsContext: AnalyticsContext;
     durationMs: number;
@@ -688,36 +641,11 @@ export function registerMediaRoutes(app: Express, ctx: RegisterMediaRoutesDeps) 
       // Analytics is best-effort and must not change the media task outcome.
     }
   };
-  app.get('/api/media/models', async (req, res) => {
-    if (req.query.cloud === 'true') {
-      if (!isLocalSameOrigin(req, getResolvedPort())) return res.status(403).json({ error: 'cross-origin request rejected' });
-      const grant = optionalToolGrantFromRequest(req, { operation: 'media:generate' });
-      const projectId = grant?.projectId ?? (typeof req.query.projectId === 'string' ? req.query.projectId : '');
-      if (!projectId) return sendApiError(res, 400, 'BAD_REQUEST', 'projectId is required for the scoped cloud catalogue');
-      if (grant) {
-        if (!await ctx.authorizeProjectToolRequest(res, projectId, { mode: 'read' }, grant.runId)) return;
-      } else if (!await ctx.authorizeProjectRequest(req, res, projectId, { mode: 'read' })) return;
-      try {
-        const workspaceId = getWorkspaceProjectByProjectId(db, projectId)?.workspaceId?.trim() || undefined;
-        const available = await fetchVelaVideoModels(workspaceId);
-        const catalogue: CloudVideoModelsResponse = {
-          video: VIDEO_MODELS.filter((model: MediaModel) => model.provider === 'vela'
-            && available.includes(model.id.replace(/^vela\//, ''))),
-          source: 'account_workspace_catalogue',
-        };
-        return res.json(catalogue);
-      } catch {
-        return sendApiError(res, 503, 'MEDIA_CATALOG_UNAVAILABLE', 'Cloud video availability could not be verified; do not infer availability from the static catalogue.');
-      }
-    }
+  app.get('/api/media/models', (_req, res) => {
     res.json({
       providers: MEDIA_PROVIDERS,
       image: IMAGE_MODELS,
-      video: VIDEO_MODELS,
-      audio: AUDIO_MODELS_BY_KIND,
       aspects: MEDIA_ASPECTS,
-      videoLengthsSec: VIDEO_LENGTHS_SEC,
-      audioDurationsSec: AUDIO_DURATIONS_SEC,
     });
   });
 
@@ -733,10 +661,7 @@ export function registerMediaRoutes(app: Express, ctx: RegisterMediaRoutesDeps) 
       return res.status(403).json({ error: 'cross-origin request rejected' });
     }
     const raw = req.query.type;
-    const type: AIHubMixCatalogType =
-      raw === 'llm' || raw === 'video' || raw === 'tts'
-        ? raw
-        : 'image_generation';
+    const type: AIHubMixCatalogType = raw === 'llm' ? raw : 'image_generation';
     // This is an unauthenticated, public GET. The AIHubMix catalogue lives at a
     // single fixed origin, so we deliberately do NOT honour a caller-supplied
     // `baseUrl` here — letting the caller pick the fetch target would open an
@@ -801,30 +726,6 @@ export function registerMediaRoutes(app: Express, ctx: RegisterMediaRoutesDeps) 
       res
         .status(status)
         .json({ error: String(err && err.message ? err.message : err) });
-    }
-  });
-
-  app.get('/api/media/providers/elevenlabs/voices', async (req, res) => {
-    if (!isLocalSameOrigin(req, getResolvedPort())) {
-      return res.status(403).json({ error: 'cross-origin request rejected' });
-    }
-    try {
-      const rawLimit = Number(req.query.limit);
-      const limit = Number.isFinite(rawLimit) ? rawLimit : undefined;
-      const proxyDispatcher = proxyDispatcherRequestInit(process.env);
-      try {
-        const voices = await listElevenLabsVoiceOptions(PROJECT_ROOT, {
-          limit,
-          requestInit: proxyDispatcher.requestInit,
-        });
-        res.json({ voices });
-      } finally {
-        await proxyDispatcher.close();
-      }
-    } catch (err: any) {
-      const message = String(err && err.message ? err.message : err);
-      const status = message.includes('no ElevenLabs API key') ? 400 : 502;
-      res.status(status).json({ error: message });
     }
   });
 
@@ -1110,182 +1011,6 @@ export function registerMediaRoutes(app: Express, ctx: RegisterMediaRoutesDeps) 
       authorizedWorkspaceId = authority.workspace?.workspaceId ?? null;
     } else if (!await ctx.authorizeProjectRequest(req, res, req.params.id, { mode: 'write', capability: 'writeFiles' })) return;
     await handleStockSearch(req, res, req.params.id, grant, authorizedWorkspaceId);
-  });
-
-  app.post('/api/projects/:id/media/hyperframes/scaffold', async (req, res) => {
-    if (!isLocalSameOrigin(req, getResolvedPort())) {
-      return res.status(403).json({
-        error: 'cross-origin request rejected: HyperFrames scaffolding is restricted to the local UI / CLI',
-      });
-    }
-    try {
-      const project = getProject(db, req.params.id);
-      if (!project) {
-        return sendApiError(res, 404, 'PROJECT_NOT_FOUND', 'project not found');
-      }
-      if (!await ctx.authorizeProjectRequest(
-        req,
-        res,
-        project.id,
-        { mode: 'write', capability: 'writeFiles' },
-      )) return;
-      await handleHyperFramesScaffold(req, res, project.id);
-    } catch (err: any) {
-      const status = typeof err?.status === 'number' ? err.status : 400;
-      const code = err?.code;
-      const body: any = { error: String(err && err.message ? err.message : err) };
-      if (code) body.code = code;
-      res.status(status).json(body);
-    }
-  });
-
-  app.post(HYPERFRAMES_SCAFFOLD_TOOL_ENDPOINT, async (req, res) => {
-    const grant = authorizeToolRequest(req, res, 'media:scaffold', {
-      endpoint: HYPERFRAMES_SCAFFOLD_TOOL_ENDPOINT,
-    });
-    if (!grant) return;
-    try {
-      if (!await ctx.authorizeProjectToolRequest(
-        res,
-        grant.projectId,
-        { mode: 'write', capability: 'writeFiles' },
-        grant.runId,
-      )) return;
-      await handleHyperFramesScaffold(req, res, grant.projectId);
-    } catch (err: any) {
-      const status = typeof err?.status === 'number' ? err.status : 400;
-      const code = err?.code;
-      const body: any = { error: String(err && err.message ? err.message : err) };
-      if (code) body.code = code;
-      res.status(status).json(body);
-    }
-  });
-
-  // Motion reference pack: measure a user's reference video (attached file or
-  // link) into facts, frames and a contact sheet for replication.
-  const handleMotionReference = async (req: any, res: any, projectId: string) => {
-    const project = getProject(db, projectId);
-    if (!project) return sendApiError(res, 404, 'PROJECT_NOT_FOUND', 'project not found');
-    const body = (req.body ?? {}) as { source?: unknown; id?: unknown };
-    if (typeof body.source !== 'string' || !body.source.trim()) {
-      return sendApiError(res, 400, 'BAD_REQUEST', 'source is required (a project file path or an http(s) link)');
-    }
-    const source = body.source.trim();
-    const sourceKind = /^https?:\/\//i.test(source) ? 'url' as const : 'file' as const;
-    const captureReplicationResult = async (props: {
-      result: 'success' | 'failed';
-      durationSec?: number;
-      shotCount?: number;
-      hasAudio?: boolean;
-      failureCode?: string;
-    }) => {
-      // Best effort: a replication never fails because telemetry did. This is
-      // the only product signal that says whether anyone uses replication and
-      // where it stops working — no prompt, no file name, no frame content.
-      try {
-        const context = await mediaAnalyticsContext(req, null);
-        if (!context) return;
-        design.analytics.capture({
-          eventName: 'motion_replicate_result',
-          context,
-          appVersion: design.getAppVersion(),
-          properties: {
-            page_name: 'studio',
-            area: 'motion_replication',
-            project_id: project.id,
-            source_kind: sourceKind,
-            ...props,
-          },
-          // Opaque per-attempt id: never derive it from the source path or link.
-          insertId: `motion_replicate_result:${randomUUID()}`,
-        });
-      } catch {
-        // ignore
-      }
-    };
-    try {
-      const result = await buildMotionReference({
-        projectDir: resolveProjectDir(PROJECTS_DIR, project.id, project.metadata),
-        source: body.source,
-        toolsDir: path.join(RUNTIME_DATA_DIR, 'tools'),
-        rulesFile: path.join(ctx.paths.SKILLS_DIR, 'motion-design', 'references', 'replicate.md'),
-        ...(typeof body.id === 'string' && body.id.trim() ? { id: body.id } : {}),
-      });
-      await captureReplicationResult({
-        result: 'success',
-        durationSec: result.durationSec,
-        shotCount: result.cuts.length + 1,
-        hasAudio: result.hasAudio,
-      });
-      return res.status(201).json(result);
-    } catch (err: any) {
-      if (err instanceof MotionReferenceError) {
-        await captureReplicationResult({ result: 'failed', failureCode: err.code });
-        return sendApiError(res, err.code === 'BAD_REQUEST' ? 400 : 422, err.code, err.message);
-      }
-      await captureReplicationResult({ result: 'failed', failureCode: 'MOTION_REFERENCE_FAILED' });
-      return sendApiError(res, 500, 'MOTION_REFERENCE_FAILED', String(err?.message ?? err));
-    }
-  };
-
-  app.post('/api/projects/:id/media/motion-reference', async (req, res) => {
-    if (!isLocalSameOrigin(req, getResolvedPort())) return sendApiError(res, 403, 'FORBIDDEN', 'cross-origin request rejected');
-    if (!await ctx.authorizeProjectRequest(req, res, req.params.id, { mode: 'write', capability: 'writeFiles' })) return;
-    await handleMotionReference(req, res, req.params.id);
-  });
-
-  app.post(MOTION_REFERENCE_TOOL_ENDPOINT, async (req, res) => {
-    const grant = authorizeToolRequest(req, res, 'media:reference', { endpoint: MOTION_REFERENCE_TOOL_ENDPOINT });
-    if (!grant) return;
-    if (!await ctx.authorizeProjectToolRequest(res, grant.projectId, { mode: 'write', capability: 'writeFiles' }, grant.runId)) return;
-    await handleMotionReference(req, res, grant.projectId);
-  });
-
-  // Motion compare: put the produced film beside the reference at the same
-  // timestamps, so the agent looks at real evidence instead of trusting a
-  // film it remembers writing.
-  const handleMotionCompare = async (req: any, res: any, projectId: string) => {
-    const project = getProject(db, projectId);
-    if (!project) return sendApiError(res, 404, 'PROJECT_NOT_FOUND', 'project not found');
-    const body = (req.body ?? {}) as { reference?: unknown; candidate?: unknown; times?: unknown; cuts?: unknown; id?: unknown };
-    if (typeof body.reference !== 'string' || !body.reference.trim()) {
-      return sendApiError(res, 400, 'BAD_REQUEST', 'reference is required (the video the film was made from)');
-    }
-    if (typeof body.candidate !== 'string' || !body.candidate.trim()) {
-      return sendApiError(res, 400, 'BAD_REQUEST', 'candidate is required (the film just produced)');
-    }
-    const numbers = (value: unknown): number[] | null => Array.isArray(value)
-      ? value.filter((n): n is number => typeof n === 'number' && Number.isFinite(n))
-      : null;
-    const times = numbers(body.times);
-    const cuts = numbers(body.cuts);
-    try {
-      const result = await compareMotionFilms({
-        projectDir: resolveProjectDir(PROJECTS_DIR, project.id, project.metadata),
-        reference: body.reference,
-        candidate: body.candidate,
-        ...(times ? { times } : {}),
-        ...(cuts ? { cuts } : {}),
-        ...(typeof body.id === 'string' && body.id.trim() ? { id: body.id } : {}),
-      });
-      return res.status(201).json(result);
-    } catch (err: any) {
-      if (err instanceof MotionCompareError) return sendApiError(res, err.status, err.code, err.message);
-      return sendApiError(res, 500, 'MOTION_COMPARE_FAILED', String(err?.message ?? err));
-    }
-  };
-
-  app.post('/api/projects/:id/media/motion-compare', async (req, res) => {
-    if (!isLocalSameOrigin(req, getResolvedPort())) return sendApiError(res, 403, 'FORBIDDEN', 'cross-origin request rejected');
-    if (!await ctx.authorizeProjectRequest(req, res, req.params.id, { mode: 'write', capability: 'writeFiles' })) return;
-    await handleMotionCompare(req, res, req.params.id);
-  });
-
-  app.post(MOTION_COMPARE_TOOL_ENDPOINT, async (req, res) => {
-    const grant = authorizeToolRequest(req, res, 'media:compare', { endpoint: MOTION_COMPARE_TOOL_ENDPOINT });
-    if (!grant) return;
-    if (!await ctx.authorizeProjectToolRequest(res, grant.projectId, { mode: 'write', capability: 'writeFiles' }, grant.runId)) return;
-    await handleMotionCompare(req, res, grant.projectId);
   });
 
   app.post('/api/projects/:id/media/generate', async (req, res) => {

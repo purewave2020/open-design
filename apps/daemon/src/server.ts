@@ -16,8 +16,6 @@ import type {
   DesktopExportArtifactResult,
   DesktopExportPdfInput,
   DesktopExportPdfResult,
-  DesktopRenderFramesInput,
-  DesktopRenderFramesResult,
   DesktopRenderSlidesInput,
   DesktopRenderSlidesResult,
 } from '@open-design/sidecar-proto';
@@ -649,18 +647,12 @@ import { loadCraftSections, resolveCraftRequirements } from './craft.js';
 import { skillCwdAliasSegment, stageActiveSkill } from './cwd-aliases.js';
 import { buildDesktopArtifactExportInput, buildDesktopPdfExportInput } from './pdf-export.js';
 import { generateMedia } from './media/index.js';
-import { resolveHyperFramesCliPath } from './media/hyperframes-runtime.js';
-import { listElevenLabsVoiceOptions } from './integrations/elevenlabs-voices.js';
 import { searchResearch, ResearchError } from './research/index.js';
 
 import {
-  AUDIO_DURATIONS_SEC,
-  AUDIO_MODELS_BY_KIND,
   IMAGE_MODELS,
   MEDIA_ASPECTS,
   MEDIA_PROVIDERS,
-  VIDEO_LENGTHS_SEC,
-  VIDEO_MODELS,
 } from './media/models.js';
 import { readMaskedConfig, writeConfig } from './media/config.js';
 import {
@@ -1957,7 +1949,6 @@ export function createAgentRuntimeToolPrompt(
     '',
     `- Daemon URL: \`${daemonUrl}\` (also available as \`OD_DAEMON_URL\`).`,
     '- `OD_NODE_BIN` is the absolute path to the Node-compatible runtime that started the daemon; packaged desktop installs provide this even when the user has no system `node` on PATH.',
-    '- `OD_HYPERFRAMES_BIN` is the absolute path to Open Design\'s pinned HyperFrames CLI. Run lightweight commands through `OD_NODE_BIN`; use `"$OD_NODE_BIN" "$OD_BIN" media scaffold` for composition setup and never use a user-level `npx` cache.',
     '- `OD_BIN` is the absolute path to the OpenDesign CLI script. On POSIX shells run wrappers with `"$OD_NODE_BIN" "$OD_BIN" tools ...`; do not call bare `od`, which may resolve to the system octal-dump command on Unix-like systems.',
     '- On PowerShell use `& $env:OD_NODE_BIN $env:OD_BIN tools ...`; on cmd.exe use `"%OD_NODE_BIN%" "%OD_BIN%" tools ...`.',
     tokenLine,
@@ -1968,7 +1959,6 @@ export function createAgentRuntimeToolPrompt(
 
 export function createOpenDesignToolEnv({
   daemonUrl,
-  hyperFramesBin = resolveHyperFramesCliPath(),
   projectDir,
   projectId,
   workspaceScope,
@@ -1977,7 +1967,6 @@ export function createOpenDesignToolEnv({
   analyticsContext,
 }: {
   daemonUrl: string;
-  hyperFramesBin?: string;
   projectDir?: string | null;
   projectId?: string | null;
   workspaceScope?: RunWorkspaceScope | null;
@@ -1989,7 +1978,6 @@ export function createOpenDesignToolEnv({
   return {
     OD_BIN,
     OD_DATA_DIR: RUNTIME_DATA_DIR,
-    OD_HYPERFRAMES_BIN: hyperFramesBin,
     OD_NODE_BIN,
     OD_DAEMON_URL: daemonUrl,
     OD_STOCK_RUN_ID: runId ?? '',
@@ -3165,7 +3153,6 @@ export function createSseResponse(
 }
 
 export type DesktopPdfExporter = (input: DesktopExportPdfInput) => Promise<DesktopExportPdfResult>;
-export type DesktopFrameRenderer = (input: DesktopRenderFramesInput) => Promise<DesktopRenderFramesResult>;
 export type DesktopSlideRenderer = (input: DesktopRenderSlidesInput) => Promise<DesktopRenderSlidesResult>;
 export type DesktopArtifactExporter = (input: DesktopExportArtifactInput) => Promise<DesktopExportArtifactResult>;
 
@@ -3182,7 +3169,6 @@ export interface DaemonRuntimeContext {
 
 export interface StartServerOptions {
   desktopArtifactExporter?: DesktopArtifactExporter | null;
-  desktopFrameRenderer?: DesktopFrameRenderer | null;
   desktopPdfExporter?: DesktopPdfExporter | null;
   desktopSlideRenderer?: DesktopSlideRenderer | null;
   host?: string;
@@ -3222,7 +3208,6 @@ export async function startServer({
   host = normalizeDaemonBindHost(process.env.OD_BIND_HOST),
   returnServer = false,
   desktopPdfExporter = null,
-  desktopFrameRenderer = null,
   desktopSlideRenderer = null,
   desktopArtifactExporter = null,
   runtime = null,
@@ -9181,14 +9166,10 @@ export async function startServer({
   const mediaDeps = {
     MEDIA_PROVIDERS,
     IMAGE_MODELS,
-    VIDEO_MODELS,
-    AUDIO_MODELS_BY_KIND,
     MEDIA_ASPECTS,
-    VIDEO_LENGTHS_SEC,
-    AUDIO_DURATIONS_SEC,
     readMaskedConfig,
     writeConfig,
-    generateMedia: (args) => generateMedia({ ...args, desktopFrameRenderer }),
+    generateMedia,
     mediaTasks: mediaTaskStore.mediaTasks,
     createMediaTask: mediaTaskStore.createMediaTask,
     persistMediaTask: mediaTaskStore.persistMediaTask,
@@ -9197,7 +9178,6 @@ export async function startServer({
     getLiveMediaTask: mediaTaskStore.getLiveMediaTask,
     mediaTaskSnapshot: mediaTaskStore.mediaTaskSnapshot,
     listMediaTasksByProject,
-    listElevenLabsVoiceOptions,
   };
   const appConfigDeps = {
     readAppConfig,
@@ -10286,7 +10266,7 @@ export async function startServer({
   // Plan §3.O1 / §C-stage of plugin-driven-flow-plan: more than one
   // bundled scenario may share a `taskKind` (e.g. `od-media-generation`
   // also claims `new-generation` so the kind → scenario map can route
-  // image / video / audio projects to it). The pipeline-fallback
+  // image projects to it). The pipeline-fallback
   // resolver expects ONE scenario per taskKind, so this function
   // dedupes and prefers the canonical id `od-<taskKind>` as the
   // pipeline-fallback winner. Non-canonical scenarios still install
@@ -11068,22 +11048,6 @@ export async function startServer({
       metadata?.kind === 'template' && typeof metadata.templateId === 'string'
         ? (getTemplate(db, metadata.templateId) ?? undefined)
         : undefined;
-    let audioVoiceOptions = [];
-    let audioVoiceOptionsError;
-    if (
-      metadata?.kind === 'audio' &&
-      metadata?.audioKind === 'speech' &&
-      metadata?.audioModel === 'elevenlabs-v3' &&
-      !metadata?.voice
-    ) {
-      try {
-        audioVoiceOptions = await listElevenLabsVoiceOptions(PROJECT_ROOT, { limit: 100 });
-      } catch (err) {
-        audioVoiceOptionsError = err && err.message ? err.message : String(err);
-        console.warn('[elevenlabs] voice option lookup failed:', audioVoiceOptionsError);
-      }
-    }
-
     // Thread the critique config plus the active design-system / skill data
     // into the composer when critique is enabled. Without this the spawned
     // child receives the legacy single-pass prompt and the parser waits for
@@ -11145,10 +11109,7 @@ export async function startServer({
       skillMode,
       skillModes: skillModes.size > 0 ? Array.from(skillModes) : undefined,
     });
-    const isMediaSurface =
-      resolvedExclusiveSurface === 'image'
-      || resolvedExclusiveSurface === 'video'
-      || resolvedExclusiveSurface === 'audio';
+    const isMediaSurface = resolvedExclusiveSurface === 'image';
     const isPlainAdapter = (streamFormat ?? 'plain') === 'plain';
     const critiqueShouldRun = critiqueEnabledForRun
       && critiqueBrand !== undefined
@@ -11265,8 +11226,6 @@ export async function startServer({
       memoryHooks,
       metadata,
       template,
-      audioVoiceOptions,
-      audioVoiceOptionsError,
       // critiqueCfg.enabled is loaded from OD_CRITIQUE_ENABLED only, so a
       // run that the resolver enabled via phase / project / skill (env
       // unset) would have critiqueShouldRun = true while critiqueCfg.enabled

@@ -527,9 +527,6 @@ type ProjectPageKind =
   | 'mobile'
   | 'document'
   | 'image'
-  | 'video'
-  | 'hyperframes'
-  | 'audio'
   | 'liveArtifact';
 type ProjectPageCategoryId = 'recommended' | ProjectPageKind;
 type ProjectPagePresetId = string;
@@ -618,33 +615,6 @@ const BLANK_PAGE_PRESETS: ProjectPagePreset[] = [
     descriptionKey: 'homeHero.chip.imageDesc',
     icon: 'image',
     fileBaseName: 'image-board',
-    source: 'blank',
-  },
-  {
-    id: 'blank-video',
-    category: 'video',
-    titleKey: 'homeHero.chip.video',
-    descriptionKey: 'homeHero.chip.videoDesc',
-    icon: 'play',
-    fileBaseName: 'video-storyboard',
-    source: 'blank',
-  },
-  {
-    id: 'blank-hyperframes',
-    category: 'hyperframes',
-    titleKey: 'homeHero.chip.hyperframes',
-    descriptionKey: 'homeHero.chip.hyperframesDesc',
-    icon: 'sparkles',
-    fileBaseName: 'hyperframes',
-    source: 'blank',
-  },
-  {
-    id: 'blank-audio',
-    category: 'audio',
-    titleKey: 'homeHero.chip.audio',
-    descriptionKey: 'homeHero.chip.audioDesc',
-    icon: 'volume',
-    fileBaseName: 'audio-brief',
     source: 'blank',
   },
   {
@@ -975,136 +945,6 @@ const COMMUNITY_PAGE_PRESETS: ProjectPagePreset[] = [
     fileBaseName: 'showa-magazine-cover',
     source: 'community',
   },
-  {
-    id: 'community-three-kingdoms-video',
-    category: 'video',
-    title: pageText('Three Kingdoms Cinematic', '三国电影感短片', '三國電影感短片'),
-    description: pageText(
-      'Cinematic video storyboard with hero action, environment notes, timing, and negatives.',
-      '电影感视频故事板，包含英雄动作、环境说明、时间线和负面约束。',
-      '電影感影片故事板，包含英雄動作、環境說明、時間軸和負面約束。',
-    ),
-    icon: 'play',
-    fileBaseName: 'three-kingdoms-cinematic',
-    source: 'community',
-  },
-  {
-    id: 'community-romance-short-film',
-    category: 'video',
-    title: pageText('Romance Short Film', '浪漫短片', '浪漫短片'),
-    description: pageText(
-      'Short-film plan with scene beats, lighting, camera moves, dialogue, and sound.',
-      '短片策划页，包含场景节拍、光线、镜头运动、对白和声音。',
-      '短片企劃頁，包含場景節拍、光線、鏡頭運動、對白和聲音。',
-    ),
-    icon: 'play',
-    fileBaseName: 'romance-short-film',
-    source: 'community',
-  },
-  {
-    id: 'community-hand-dance-video',
-    category: 'video',
-    title: pageText('Hand Dance Video', '手势舞视频', '手勢舞影片'),
-    description: pageText(
-      'Performance video sheet for motion timing, close-ups, styling, and edit beats.',
-      '表演类视频页面，规划动作时机、特写、造型和剪辑节拍。',
-      '表演類影片頁面，規劃動作時機、特寫、造型和剪輯節拍。',
-    ),
-    icon: 'play',
-    fileBaseName: 'hand-dance-video',
-    source: 'community',
-  },
-  {
-    id: 'community-supercar-video',
-    category: 'video',
-    title: pageText('Luxury Supercar Video', '豪车宣传片', '豪車宣傳片'),
-    description: pageText(
-      'Premium product-film storyboard with hero shots, pacing, materials, and sound design.',
-      '高端产品影片故事板，覆盖主视觉镜头、节奏、材质和声音设计。',
-      '高端產品影片故事板，涵蓋主視覺鏡頭、節奏、材質和聲音設計。',
-    ),
-    icon: 'play',
-    fileBaseName: 'luxury-supercar-video',
-    source: 'community',
-  },
-  {
-    id: 'community-hf-app-showcase',
-    category: 'hyperframes',
-    title: pageText('HyperFrames App Showcase', 'HyperFrames 应用展示', 'HyperFrames 應用展示'),
-    description: pageText(
-      'HTML motion composition plan with floating devices, labels, transitions, and timing.',
-      'HTML 动效方案，包含漂浮设备、标签、转场和时间线。',
-      'HTML 動效方案，包含漂浮裝置、標籤、轉場和時間軸。',
-    ),
-    icon: 'sparkles',
-    fileBaseName: 'hyperframes-app-showcase',
-    source: 'community',
-  },
-  {
-    id: 'community-hf-brand-sizzle',
-    category: 'hyperframes',
-    title: pageText('HyperFrames Brand Sizzle', 'HyperFrames 品牌混剪', 'HyperFrames 品牌混剪'),
-    description: pageText(
-      'Motion brand reel with kinetic type, scene cuts, shader transitions, and end card.',
-      '品牌动效混剪，包含动态排版、场景剪辑、着色器转场和收尾卡。',
-      '品牌動效混剪，包含動態排版、場景剪輯、著色器轉場和收尾卡。',
-    ),
-    icon: 'sparkles',
-    fileBaseName: 'hyperframes-brand-sizzle',
-    source: 'community',
-  },
-  {
-    id: 'community-hf-social-overlay',
-    category: 'hyperframes',
-    title: pageText('HyperFrames Social Overlay', 'HyperFrames 社交叠层', 'HyperFrames 社群疊層'),
-    description: pageText(
-      'Vertical motion stack with social cards, captions, lower thirds, and CTA timing.',
-      '竖屏动效叠层，包含社交卡片、字幕、下三分之一和 CTA 时间点。',
-      '直式動效疊層，包含社群卡片、字幕、下三分之一和 CTA 時間點。',
-    ),
-    icon: 'sparkles',
-    fileBaseName: 'hyperframes-social-overlay',
-    source: 'community',
-  },
-  {
-    id: 'community-hf-flight-map',
-    category: 'hyperframes',
-    title: pageText('HyperFrames Flight Map', 'HyperFrames 航线地图', 'HyperFrames 航線地圖'),
-    description: pageText(
-      'Animated route map brief with path drawing, counters, city labels, and camera moves.',
-      '动态航线地图 brief，包含路径绘制、计数器、城市标签和镜头运动。',
-      '動態航線地圖 brief，包含路徑繪製、計數器、城市標籤和鏡頭運動。',
-    ),
-    icon: 'sparkles',
-    fileBaseName: 'hyperframes-flight-map',
-    source: 'community',
-  },
-  {
-    id: 'community-hf-website-promo',
-    category: 'hyperframes',
-    title: pageText('Website to Video Promo', '网站转宣传片', '網站轉宣傳片'),
-    description: pageText(
-      'Website capture-to-motion plan with viewport shots, transitions, and marketing pacing.',
-      '网站捕获转动效方案，包含多视口镜头、转场和营销节奏。',
-      '網站擷取轉動效方案，包含多視口鏡頭、轉場和行銷節奏。',
-    ),
-    icon: 'sparkles',
-    fileBaseName: 'website-to-video-promo',
-    source: 'community',
-  },
-  {
-    id: 'community-audio-jingle',
-    category: 'audio',
-    title: pageText('Audio Jingle', '音频 Jingle', '音訊 Jingle'),
-    description: pageText(
-      'Audio generation brief for jingles, beds, voiceovers, SFX, duration, and delivery notes.',
-      '音频生成 brief，规划 jingle、铺底音乐、旁白、音效、时长和交付说明。',
-      '音訊生成 brief，規劃 jingle、鋪底音樂、旁白、音效、時長和交付說明。',
-    ),
-    icon: 'volume',
-    fileBaseName: 'audio-jingle',
-    source: 'community',
-  },
 ];
 
 const PROJECT_PAGE_PRESETS: ProjectPagePreset[] = [
@@ -1119,9 +959,6 @@ const PROJECT_PAGE_CATEGORY_ORDER: ProjectPageCategoryId[] = [
   'mobile',
   'document',
   'image',
-  'video',
-  'hyperframes',
-  'audio',
 ];
 const COMMUNITY_PLUGIN_CHIP_TO_PAGE_KIND: Record<string, ProjectPageKind> = {
   prototype: 'prototype',
@@ -1130,8 +967,6 @@ const COMMUNITY_PLUGIN_CHIP_TO_PAGE_KIND: Record<string, ProjectPageKind> = {
   document: 'document',
   deck: 'slides',
   image: 'image',
-  video: 'video',
-  hyperframes: 'hyperframes',
   'live-artifact': 'liveArtifact',
 };
 const PROJECT_PAGE_CATEGORIES: Array<{
@@ -1145,23 +980,19 @@ const PROJECT_PAGE_CATEGORIES: Array<{
   { id: 'mobile', icon: 'smartphone', labelKey: 'homeHero.chip.mobile' },
   { id: 'document', icon: 'file-text', labelKey: 'homeHero.chip.document' },
   { id: 'image', icon: 'image', labelKey: 'homeHero.chip.image' },
-  { id: 'video', icon: 'play', labelKey: 'homeHero.chip.video' },
-  { id: 'hyperframes', icon: 'sparkles', labelKey: 'homeHero.chip.hyperframes' },
-  { id: 'audio', icon: 'volume', labelKey: 'homeHero.chip.audio' },
   { id: 'liveArtifact', icon: 'kanban', labelKey: 'homeHero.chip.liveArtifact' },
 ];
-const PAGE_CREATOR_HIDDEN_CATEGORIES = new Set<ProjectPageKind>(['image', 'video', 'audio']);
+const PAGE_CREATOR_HIDDEN_CATEGORIES = new Set<ProjectPageKind>(['image']);
 const PAGE_CREATOR_CATEGORIES = PROJECT_PAGE_CATEGORIES.filter((item) =>
   pageCreatorCategoryVisible(item.id),
 );
 // Page categories that map onto a plugins-home facet primary with a meaningful
-// sub-category taxonomy (Prototype / Slides / Image / Video). Other kinds stay
+// sub-category taxonomy (Prototype / Slides / Image). Other kinds stay
 // flat — selecting them shows no second-level filter row.
 const PAGE_KIND_TO_FACET_SLUG: Partial<Record<ProjectPageKind, string>> = {
   slides: 'deck',
   prototype: 'prototype',
   image: 'image',
-  video: 'video',
 };
 type TabDropEdge = 'before' | 'after';
 type BrowserWorkspaceTab = ProjectBrowserWorkspaceTab;
@@ -3522,7 +3353,6 @@ export function FileWorkspace({
       filesRefreshKey={filesRefreshKey}
       isDeck={isDeck}
       streaming={streaming}
-      motionPreviewMuted={runInFlight}
       commentQueueOnSend={commentQueueOnSend}
       commentSendDisabled={commentSendDisabled}
       previewComments={previewCommentsByFile.get(file.name) ?? NO_PREVIEW_COMMENTS}
@@ -6963,12 +6793,6 @@ function projectPageKindForCommunityPlugin(record: InstalledPluginRecord): Proje
       return 'slides';
     case 'image':
       return 'image';
-    case 'video':
-      return 'video';
-    case 'hyperframes':
-      return 'hyperframes';
-    case 'audio':
-      return 'audio';
     default:
       return null;
   }
@@ -6988,12 +6812,6 @@ function iconForPageKind(kind: ProjectPageKind): IconName {
       return 'file-text';
     case 'image':
       return 'image';
-    case 'video':
-      return 'play';
-    case 'hyperframes':
-      return 'sparkles';
-    case 'audio':
-      return 'volume';
     case 'liveArtifact':
       return 'kanban';
   }
@@ -7155,12 +6973,6 @@ function initialHtmlPage(path: string, preset: ProjectPagePreset, t: TranslateFn
       return initialMobilePage(title, communityDescription);
     case 'image':
       return initialImagePage(title, communityDescription);
-    case 'video':
-      return initialVideoPage(title, communityDescription);
-    case 'hyperframes':
-      return initialHyperframesPage(title, communityDescription);
-    case 'audio':
-      return initialAudioPage(title, communityDescription);
     case 'liveArtifact':
       return initialLiveArtifactPage(title, communityDescription);
     case 'prototype':
@@ -7249,22 +7061,6 @@ function initialImagePage(title: string, body = 'Collect image direction, compos
     .replace('1. Promise', '1. Subject')
     .replace('2. Interaction', '2. Composition')
     .replace('3. Proof', '3. Style');
-}
-
-function initialVideoPage(title: string, body = 'Draft scenes, timing, captions, motion, and export requirements before rendering video.'): string {
-  return initialPrototypePage(title, body)
-    .replace('Prototype outline', 'Video storyboard')
-    .replace('1. Promise', '1. Hook')
-    .replace('2. Interaction', '2. Sequence')
-    .replace('3. Proof', '3. Output');
-}
-
-function initialHyperframesPage(title: string, body = 'Author an HTML motion piece with scenes, transitions, audio-reactive moments, and capture notes.'): string {
-  return initialVideoPage(title, body);
-}
-
-function initialAudioPage(title: string, body = 'Use this page for voice, music, sound design, pronunciation, pacing, and final-use notes.'): string {
-  return initialDocumentPage(title, body);
 }
 
 function initialLiveArtifactPage(title: string, body = 'Plan data sources, widgets, filters, refresh cadence, and empty/loading/error states.'): string {
@@ -7533,12 +7329,6 @@ function documentTemplateScenarioKey(projectKind: TrackingProjectKind): keyof Di
       return 'designFiles.documentTemplate.scenario.document';
     case 'image':
       return 'designFiles.documentTemplate.scenario.image';
-    case 'video':
-      return 'designFiles.documentTemplate.scenario.video';
-    case 'hyperframes':
-      return 'designFiles.documentTemplate.scenario.hyperframes';
-    case 'audio':
-      return 'designFiles.documentTemplate.scenario.audio';
     case 'live_artifact':
       return 'designFiles.documentTemplate.scenario.liveArtifact';
     case 'brand':

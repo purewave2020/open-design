@@ -448,11 +448,7 @@ import {
 import { mediaExecutionPolicyForProjectMetadata } from '../media/execution-policy';
 import { mediaModelProviderId } from '../media/models';
 import { byokProviderRequiresApiKey } from '../utils/byokProvider';
-import {
-  useByokImageModelOptions,
-  useByokVideoModelOptions,
-  useByokSpeechModelOptions,
-} from '../media/aihubmix-image-models';
+import { useByokImageModelOptions } from '../media/aihubmix-image-models';
 import {
   buildFinalizeCredentialsMissingToast,
   buildFinalizeRequest,
@@ -1939,26 +1935,11 @@ function applySplitChatPanelWidth(
 // against the active provider's registry, so a mismatched pick is safely ignored.
 function projectMediaModelSeed(
   metadata: ProjectMetadata | null | undefined,
-  surface: 'image' | 'video' | 'speech',
+  surface: 'image',
 ): string | undefined {
   if (!metadata) return undefined;
   if (surface === 'image' && metadata.kind === 'image') {
     return metadata.imageModel?.trim() || undefined;
-  }
-  if (surface === 'video' && metadata.kind === 'video') {
-    return metadata.videoModel?.trim() || undefined;
-  }
-  if (surface === 'speech' && metadata.kind === 'audio' && metadata.audioKind === 'speech') {
-    return metadata.audioModel?.trim() || undefined;
-  }
-  return undefined;
-}
-
-function projectMediaVoiceSeed(
-  metadata: ProjectMetadata | null | undefined,
-): string | undefined {
-  if (metadata?.kind === 'audio' && metadata.audioKind === 'speech') {
-    return metadata.voice?.trim() || undefined;
   }
   return undefined;
 }
@@ -1972,7 +1953,7 @@ function projectMediaVoiceSeed(
 // without waiting on the async catalogue, so the AIHubMix path still seeds.
 function byokModelSeedForProtocol(
   metadata: ProjectMetadata | null | undefined,
-  surface: 'image' | 'video' | 'speech',
+  surface: 'image',
   protocol: string | undefined,
 ): string | undefined {
   const picked = projectMediaModelSeed(metadata, surface);
@@ -1986,38 +1967,16 @@ function firstNonBlank(...values: Array<string | null | undefined>): string {
 
 function byokMediaDefaultsForRun(input: {
   imageModelOverride: string;
-  videoModelOverride: string;
-  speechModelOverride: string;
-  speechVoiceOverride: string;
-  config: Pick<AppConfig, 'byokImageModel' | 'byokVideoModel' | 'byokSpeechModel' | 'byokSpeechVoice'>;
+  config: Pick<AppConfig, 'byokImageModel'>;
   imageModelOptions: readonly { id: string }[];
-  videoModelOptions: readonly { id: string }[];
-  speechModelOptions: readonly { id: string }[];
 }): ByokMediaDefaults {
   const imageModel = firstNonBlank(
     input.imageModelOverride,
     input.config.byokImageModel,
     input.imageModelOptions[0]?.id,
   );
-  const videoModel = firstNonBlank(
-    input.videoModelOverride,
-    input.config.byokVideoModel,
-    input.videoModelOptions[0]?.id,
-  );
-  const speechModel = firstNonBlank(
-    input.speechModelOverride,
-    input.config.byokSpeechModel,
-    input.speechModelOptions[0]?.id,
-  );
-  const speechVoice = firstNonBlank(
-    input.speechVoiceOverride,
-    input.config.byokSpeechVoice,
-  );
   return {
     ...(imageModel ? { imageModel } : {}),
-    ...(videoModel ? { videoModel } : {}),
-    ...(speechModel ? { speechModel } : {}),
-    ...(speechVoice ? { speechVoice } : {}),
   };
 }
 
@@ -2901,30 +2860,11 @@ export function ProjectView({
   const [byokImageModelOverride, setByokImageModelOverride] = useState<string>(
     () => byokModelSeedForProtocol(project.metadata, 'image', config.apiProtocol) ?? config.byokImageModel ?? '',
   );
-  // Same per-session override for the BYOK chat's generate_video tool, seeded
-  // from the project's videoModel pick (provider-gated), then Settings.
-  const [byokVideoModelOverride, setByokVideoModelOverride] = useState<string>(
-    () => byokModelSeedForProtocol(project.metadata, 'video', config.apiProtocol) ?? config.byokVideoModel ?? '',
-  );
-  // Same per-session overrides for the BYOK chat's generate_speech tool (model +
-  // voice), seeded from the project's speech pick (provider-gated), then Settings.
-  const [byokSpeechModelOverride, setByokSpeechModelOverride] = useState<string>(
-    () => byokModelSeedForProtocol(project.metadata, 'speech', config.apiProtocol) ?? config.byokSpeechModel ?? '',
-  );
-  // Voice only carries when the speech model itself is carried (same provider),
-  // so a cross-provider voice id never leaks into the request.
-  const [byokSpeechVoiceOverride, setByokSpeechVoiceOverride] = useState<string>(
-    () => (byokModelSeedForProtocol(project.metadata, 'speech', config.apiProtocol)
-      ? projectMediaVoiceSeed(project.metadata)
-      : undefined) ?? config.byokSpeechVoice ?? '',
-  );
   // Live model option lists (same hooks the composer/Settings pickers use) so
   // the chat "default" (no explicit pick) resolves to the FIRST catalogue model
   // shown in the dropdown — not a hardcoded id. The daemon keeps its own
   // fallback for when the catalogue hasn't loaded.
   const byokImageModelOptionsPV = useByokImageModelOptions(config.apiProtocol);
-  const byokVideoModelOptionsPV = useByokVideoModelOptions(config.apiProtocol);
-  const byokSpeechModelOptionsPV = useByokSpeechModelOptions(config.apiProtocol);
   // PR #974 round 7 (mrcfps @ useDesignMdState.ts:131): counter that
   // bumps on file-changed SSE events, live_artifact* events, and the
   // chat streaming-completion edge so the staleness chip stays in sync
@@ -11115,13 +11055,8 @@ export function ProjectView({
             ? {
                 byokMediaDefaults: byokMediaDefaultsForRun({
                   imageModelOverride: byokImageModelOverride,
-                  videoModelOverride: byokVideoModelOverride,
-                  speechModelOverride: byokSpeechModelOverride,
-                  speechVoiceOverride: byokSpeechVoiceOverride,
                   config,
                   imageModelOptions: byokImageModelOptionsPV,
-                  videoModelOptions: byokVideoModelOptionsPV,
-                  speechModelOptions: byokSpeechModelOptionsPV,
                 }),
               }
             : {}),
@@ -11367,13 +11302,8 @@ export function ProjectView({
           ...(byokOpenCodeProvider ? { byokProvider: byokOpenCodeProvider } : {}),
           byokMediaDefaults: byokMediaDefaultsForRun({
             imageModelOverride: byokImageModelOverride,
-            videoModelOverride: byokVideoModelOverride,
-            speechModelOverride: byokSpeechModelOverride,
-            speechVoiceOverride: byokSpeechVoiceOverride,
             config,
             imageModelOptions: byokImageModelOptionsPV,
-            videoModelOptions: byokVideoModelOptionsPV,
-            speechModelOptions: byokSpeechModelOptionsPV,
           }),
           titleGeneration: isFirstTurn ? { enabled: true } : undefined,
           locale,
@@ -11540,12 +11470,7 @@ export function ProjectView({
       onProjectChange,
       onOpenSettings,
       byokImageModelOverride,
-      byokVideoModelOverride,
-      byokSpeechModelOverride,
-      byokSpeechVoiceOverride,
       byokImageModelOptionsPV,
-      byokVideoModelOptionsPV,
-      byokSpeechModelOptionsPV,
       projectRunAuthorityKey,
       registerManualFileWrites,
       projectRunPreflightContext,
@@ -13139,7 +13064,7 @@ export function ProjectView({
         // so a Home-created Wireframe/Mobile/Document project never emits a
         // value outside this field's schema. The fine-grained split only
         // belongs on `project_kind` (create/run events).
-        (projectKindToTracking(project.metadata?.kind ?? null, project.metadata?.videoModel) ?? 'unknown') as TrackingDesignSystemApplyTargetKind;
+        (projectKindToTracking(project.metadata?.kind ?? null) ?? 'unknown') as TrackingDesignSystemApplyTargetKind;
       const picked = nextId
         ? designSystems.find((d) => d.id === nextId)
         : null;
@@ -15065,12 +14990,6 @@ export function ProjectView({
               byokApiProtocol={config.apiProtocol}
               byokImageModel={byokImageModelOverride}
               onChangeByokImageModel={setByokImageModelOverride}
-              byokVideoModel={byokVideoModelOverride}
-              onChangeByokVideoModel={setByokVideoModelOverride}
-              byokSpeechModel={byokSpeechModelOverride}
-              onChangeByokSpeechModel={setByokSpeechModelOverride}
-              byokSpeechVoice={byokSpeechVoiceOverride}
-              onChangeByokSpeechVoice={setByokSpeechVoiceOverride}
               projectMetadata={currentProject.metadata}
               onProjectMetadataChange={onProjectChange}
               activeWorkspaceContext={activeWorkspaceContext}

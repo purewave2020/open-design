@@ -153,12 +153,6 @@ type LocalizedContentBundle = {
 };
 
 const DE_SKILL_COPY: Record<string, LocalizedSkillCopy> = {
-  'audio-jingle': {
-    examplePrompt:
-      'Ein fröhlicher 30-Sekunden-Indie-Pop-Jingle für den Launch eines Coffee Shops — warmes E-Piano, Besen-Drums, sanfter Bass und ein einzelner sonniger „ahhh“-Chor im Refrain. Ohne Gesang. Loop-freundliches Ende.',
-    description:
-      'Audio-Generierung für Jingles, Musikbetten, Voiceover und Soundeffekte. Musik-Anfragen werden an Suno V5 / Udio / Lyria geleitet, Sprache an MiniMax TTS / FishAudio / ElevenLabs V3 und SFX an ElevenLabs SFX oder AudioCraft. Die Ausgabe ist eine MP3/WAV-Datei im Projektordner.',
-  },
   'agent-browser': {
     examplePrompt:
       'Verifizieren Sie die lokale Open-Design-Vorschau mit agent-browser: starten oder verbinden Sie CDP Chrome, öffnen Sie http://127.0.0.1:17573/, melden Sie Titel, URL, sichtbare Texte und speichern Sie einen Screenshot.',
@@ -248,12 +242,6 @@ const DE_SKILL_COPY: Record<string, LocalizedSkillCopy> = {
   'html-ppt-weekly-report': {},
   'html-ppt-xhs-pastel-card': {},
   'html-ppt-xhs-white-editorial': {},
-  'hyperframes': {
-    examplePrompt:
-      'Ein 5-Sekunden-Product-Reveal: ein minimalistisches High-End-Produkt auf einer sauberen cremefarbenen Fläche, weiches Seitenlicht, langsamer Kamera-Push-in, zurückhaltende Bewegung, keine Text-Overlays.',
-    description:
-      'Erstellt Videokompositionen, Animationen, Title Cards, Overlays, Untertitel, Voiceovers, audio-reaktive Visuals und Szenenübergänge in HyperFrames HTML.',
-  },
   'image-poster': {
     examplePrompt:
       'Editorial-Poster für ein Indie-Filmfestival — eine kräftige abstrakte Silhouette auf warmem, leicht körnigem Papier; handgesetzter Sans-Serif-Titel oben, Festivaldaten und Ort unten in Monospace. Gedämpfte Ocker- und Tintenpalette.',
@@ -300,10 +288,6 @@ const DE_SKILL_COPY: Record<string, LocalizedSkillCopy> = {
     examplePrompt:
       'Entwerfen Sie einen 3-Screen-Mobile-Onboarding-Flow für eine Meditations-App — Welcome, Value Props, Sign-in.',
   },
-  'motion-frames': {
-    examplePrompt:
-      'Entwerfen Sie einen animierten Hero — ein rotierender Type-Ring um einen Wireframe-Globus, mit der Headline ‚Reach every country.‘ Loop bei 12s, bereit für HyperFrames-Export.',
-  },
   'pm-spec': {
     examplePrompt:
       'Schreiben Sie mir eine PRD für Two-Factor Auth in unserer SaaS-App — Problem, Scope, Meilensteine, offene Fragen.',
@@ -343,12 +327,6 @@ const DE_SKILL_COPY: Record<string, LocalizedSkillCopy> = {
   'tweaks': {
     examplePrompt:
       'Ergänzen Sie diese Landingpage um ein Tweak Panel — Accent Color, Type Scale, Density, Light/Dark — und persistieren Sie in localStorage, damit die Auswahl nach Refresh erhalten bleibt.',
-  },
-  'video-shortform': {
-    examplePrompt:
-      '5-Sekunden-Product-Reveal — eine Keramik-Kaffeetasse rotiert auf einem weichen Papierhintergrund, warmes Seitenlicht von links, feine Staubpartikel schweben im Lichtstrahl. Filmisch, 16:9, langsamer Kamera-Drift.',
-    description:
-      'Short-form-Video-Generierung für 3-10-Sekunden-Clips wie Product Reveals, Motion Teasers und Ambient Loops.',
   },
   'web-prototype': {
     examplePrompt:
@@ -547,7 +525,6 @@ const DE_PROMPT_TEMPLATE_TAGS: Record<string, string> = {
   hud: 'HUD',
   'hud-safe': 'HUD-safe',
   hype: 'Hype',
-  hyperframes: 'HyperFrames',
   idol: 'Idol',
   illustration: 'Illustration',
   'image-to-image': 'Bild-zu-Bild',
@@ -804,253 +781,10 @@ const DE_PROMPT_TEMPLATE_COPY: Record<string, LocalizedPromptTemplateCopy> = {
     summary:
       'Erzeugt ein Hightech-Explosionsdiagramm eines VR-Headsets mit detaillierten Komponenten-Callouts und Promotion-Text.',
   },
-  '3d-animated-boy-building-lego': {
-    title: '3D-animierter Junge baut Lego',
-    summary:
-      'Multi-Shot-Video-Prompt im 3D-Animationsstil über einen Jungen, der in einem Zimmer vorsichtig Lego-Steine zusammensetzt, inklusive Time-Lapse-Effekten.',
-  },
-  'a-decade-of-refinement-glow-up': {
-    title: 'Ein Jahrzehnt Verfeinerung: Glow-Up',
-    summary:
-      'Transformation-Prompt für Seedance 2.0, der einen Mann von einem lockeren 2016-Setting zu einem luxuriösen Dubai-Lifestyle 2026 führt.',
-  },
-  'ancient-guardian-dragon-rescue': {
-    title: 'Rettung durch einen uralten Wächterdrachen',
-    summary:
-      'Detaillierter filmischer Multi-Shot-Prompt über ein Mädchen in einem regnerischen Dorf, das von einem auftauchenden Drachen gerettet wird.',
-  },
-  'ancient-indian-kingdom-fpv-video': {
-    title: 'FPV-Video eines alten indischen Königreichs',
-    summary:
-      'Schneller filmischer FPV-Drohnenprompt, der ein mystisches indisches Königreich mit Tempeln und Dschungeln zeigt.',
-  },
-  'animation-transfer-and-camera-tracking-prompt': {
-    title: 'Prompt für Animation Transfer und Camera Tracking',
-    summary:
-      'Technischer Prompt für Seedance 2.0, der eine bestimmte Bewegungsreferenz auf eine Figur anwendet und zugleich festes Camera Tracking hält.',
-  },
-  'beat-synced-outfit-transformation-dance': {
-    title: 'Beat-synchroner Outfit-Transformationstanz',
-    summary:
-      'Seedance-2.0-Prompt, der eine Figur anhand von Breakdown-Frames tanzen lässt und einen beat-synchronen Outfitwechsel ausführt.',
-  },
-  'character-intro-motion-graphics-sequence': {
-    title: 'Character-Intro-Motion-Graphics-Sequenz',
-    summary:
-      'Komplexer mehrstufiger Motion-Graphics-Prompt zur Vorstellung eines Character-Teams mit UI-Overlays und Übergängen.',
-  },
-  'cinematic-birthday-celebration-sequence': {
-    title: 'Filmische Geburtstagsfeier-Sequenz',
-    summary:
-      'Hochdetaillierter Multi-Shot-Video-Prompt für eine Geburtstagssequenz mit Fokus auf Charakterkonsistenz und emotionalem Storytelling.',
-  },
-  'cinematic-dragon-interaction-flight': {
-    title: 'Filmische Dracheninteraktion und Flug',
-    summary:
-      'Detaillierter Storyboard-Prompt für ein Video mit emotionaler Interaktion zwischen einer Frau und einem Drachen, gefolgt von einem filmischen Flug.',
-  },
-  'cinematic-east-asian-woman-hand-dance': {
-    title: 'Filmischer Handtanz einer ostasiatischen Frau',
-    summary:
-      'Hochdetaillierter filmischer Multi-Shot-Video-Prompt für einen stilisierten Handtanz mit time-coded Kamera- und Handlungsanweisungen.',
-  },
-  'cinematic-emotional-face-close-up': {
-    title: 'Filmisches emotionales Face-Close-up',
-    summary:
-      'Hochdetaillierter technischer Seedance-2.0-Prompt mit Fokus auf realistische Hauttexturen und komplexe emotionale Gesichtstransitionen.',
-  },
-  'cinematic-marine-biologist-exploration': {
-    title: 'Filmische Erkundung einer Meeresbiologin',
-    summary:
-      'Detaillierter filmischer Video-Prompt für eine Unterwasserszene, in der eine Meeresbiologin ein altes Schiffswrack in einem Korallenriff entdeckt.',
-  },
-  'cinematic-music-podcast-and-guitar-technique': {
-    title: 'Filmischer Musik-Podcast und Gitarrentechnik',
-    summary:
-      'Fortgeschrittener filmischer Prompt für ein 4K-Musikpodcast-Video mit Fokus auf Gitarrentechnik, Pinch Harmonics und Studioästhetik.',
-  },
-  'cinematic-route-navigation-guide': {
-    title: 'Filmischer Routen-Navigationsguide',
-    summary:
-      'Strukturierter Multi-Scene-Prompt für Seedance, um ein konsistentes Walking-Navigation-Video mit wiederkehrendem Tour-Guide zu erstellen.',
-  },
-  'cinematic-street-racing-sequence-for-seedance-2': {
-    title: 'Filmische Street-Racing-Sequenz für Seedance 2',
-    summary:
-      'Detaillierter Multi-Shot-Prompt für eine nächtliche Street-Racing-Sequenz mit intensivem Fahrerfokus, dynamischer Kameraarbeit und explosiver Beschleunigung.',
-  },
-  'cinematic-vampire-alley-fight-sequence': {
-    title: 'Filmische Vampir-Kampfszene in einer Gasse',
-    summary:
-      'Umfassender Action-Prompt für eine Kurzfilmszene mit dynamischer Kamera und Hochgeschwindigkeitskampf in einer neonbeleuchteten Gasse.',
-  },
-  'crimson-horizon-sci-fi-cinematic-sequence': {
-    title: 'Crimson Horizon Sci-Fi-Filmsequenz',
-    summary:
-      'Umfassende 9-Shot-Filmsequenz für einen Sci-Fi-Film namens „Crimson Horizon“, vom Raketenstart bis zur unheimlichen Alien-Begegnung auf dem Mars.',
-  },
-  'cyberpunk-game-trailer-script': {
-    title: 'Cyberpunk-Game-Trailer-Script',
-    summary:
-      'Ausführlicher Video-Prompt für einen Cyberpunk-Game-Trailer mit Charakterdesign, UI-Animationen und Umgebungswechsel vom weißen Void zur Favela.',
-  },
-  'forbidden-city-cat-satire': {
-    title: 'Satire mit Katze in der Verbotenen Stadt',
-    summary:
-      'Komplexer Dark-Comedy-Prompt für Seedance 2.0 mit einem orangefarbenen Katzenbeamten und einem Hyänenkaiser in einer satirischen Qing-Dynastie-Szene.',
-  },
   'game-screenshot-anime-fighting-game-captain-ryuuga-vs-kaze-renshin': {},
   'game-screenshot-three-kingdoms-guanyu-slaying-yanliang': {},
   'game-screenshot-three-kingdoms-lyubu-yuanmen-archery': {},
   'game-screenshot-three-kingdoms-zhaoyun-cradle-escape': {},
-  'hollywood-haute-couture-fantasy-video-prompt': {
-    title: 'Hollywood-Haute-Couture-Fantasy-Video-Prompt',
-    summary:
-      'Detaillierter Multi-Scene-Video-Prompt für Seedance 2.0, ausgelegt auf einen Hollywood-Haute-Couture-Fantasy-Film mit 8K/Unreal-Engine-Ästhetik.',
-  },
-  'hyperframes-app-showcase-three-phones': {
-    title: 'HyperFrames: 12-Sekunden-App-Showcase – drei schwebende Phones',
-    summary:
-      'Eine 12-sekündige 16:9-App-Showcase-Komposition – drei schwebende iPhone-Screens schweben im 3D-Raum, jedes rotiert nacheinander, um ein anderes Feature zu zeigen, beat-synchrone Label-Callouts, End-Logo-Lockup. Direkt auf dem HyperFrames-`app-showcase`-Catalog-Block aufgebaut.',
-  },
-  'hyperframes-brand-sizzle-reel': {
-    title: 'HyperFrames: 30-Sekunden-Brand-Sizzle-Reel',
-    summary:
-      'Ein 30-sekündiges 16:9-HyperFrames-Sizzle-Reel – schnelle Schnitte, beat-synchrone kinetische Typografie, audio-reaktive Skalierung auf Display-Wörtern, Shader-Übergänge zwischen fünf Szenen, End-Card mit Logo-Bloom. Modelliert nach dem aisoc-hype-Archetyp aus dem Student-Kit.',
-  },
-  'hyperframes-data-bar-chart-race': {
-    title: 'HyperFrames: Animiertes Bar-Chart-Race (NYT-Stil)',
-    summary:
-      'Eine 12-sekündige 16:9-Daten-Infografik – animiertes Balken- und Liniendiagramm mit gestaffeltem Kategorie-Reveal, NYT-artiger Serif-Headline, Quellen-Footnote, kinetische Wert-Labels. Direkt auf dem HyperFrames-`data-chart`-Catalog-Block aufgebaut.',
-  },
-  'hyperframes-flight-map-route': {
-    title: 'HyperFrames: Apple-Style-Flugkarte (Origin → Destination)',
-    summary:
-      'Eine 8-sekündige filmische 16:9-Flugrouten-Karte – realistischer Terrain-Zoom, animiertes Flugzeug, das auf einer geschwungenen Route von Start- zu Zielort gleitet, beschriftete Städte, kinetischer Distanzzähler. Direkt auf dem HyperFrames-`nyc-paris-flight`-Catalog-Block aufgebaut, für jedes Städtepaar wiederverwendbar.',
-  },
-  'hyperframes-logo-outro-cinematic': {
-    title: 'HyperFrames: 4-Sekunden filmisches Logo-Outro',
-    summary:
-      'Ein 4-sekündiges 16:9-Logo-Outro – stückweise Wordmark-Aufbau mit Bloom, Shimmer-Sweep über das finale Lockup, weiches Grain-Overlay, einzeilige CTA. Aufgebaut auf den HyperFrames-Blöcken `logo-outro`, `shimmer-sweep` und `grain-overlay`.',
-  },
-  'hyperframes-money-counter-hype': {
-    title: 'HyperFrames: $0 → $10K Money-Counter-Hype (9:16)',
-    summary:
-      'Ein 6-sekündiger vertikaler 1080×1920-HyperFrames-Hype-Clip – Apple-artiger $0 → $10.000-Counter mit grünem Flash, Money-Burst-Partikeln, Cash-Stack-Icon, Kicker-Headline. Aufgebaut auf dem HyperFrames-`apple-money-count`-Catalog-Block.',
-  },
-  'weread-year-in-review-video-template': {
-    title: 'WeRead Year in Review Video Template',
-    summary:
-      'A 9:16 HyperFrames video template for WeRead-style annual reading reports: warm paper texture, editorial Chinese typography, book-page transitions, reading stats, note traces, interest keywords, and a final reading persona card.',
-  },
-  'hyperframes-product-reveal-minimal': {
-    title: 'HyperFrames: 5-Sekunden minimaler Product Reveal',
-    summary:
-      'Eine 5-sekündige HyperFrames-Komposition für einen High-End-Product-Reveal – dunkle Leinwand, einzelner warmer Akzent, langsamer Push-in-Title-Card, kinetische Kicker-Zeile, zurückhaltende Bewegung. Der Agent rendert MP4 aus HTML+GSAP via Puppeteer; kein Stock Footage nötig.',
-  },
-  'hyperframes-saas-product-promo-30s': {
-    title: 'HyperFrames: 30-Sekunden-SaaS-Product-Promo (Linear-Stil)',
-    summary:
-      'Eine 30-sekündige HyperFrames-Komposition modelliert nach Linear/ClickUp-artigen Produktfilmen – UI-3D-Reveals, beat-synchrone kinetische Typografie, animierte UI-Screenshots, End-Card mit Logo-Outro. Aus HF-Catalog-Blöcken (ui-3d-reveal, app-showcase, logo-outro) plus Shader-Übergängen zwischen Szenen aufgebaut.',
-  },
-  'hyperframes-social-overlay-stack': {
-    title: 'HyperFrames: 9:16 Social-Overlay-Stack (X · Reddit · Spotify · Instagram)',
-    summary:
-      'Eine 15-sekündige vertikale 1080×1920-HyperFrames-Komposition, die vier animierte Social-Cards über einen Face-Cam-Loop stapelt – einen X-Post, eine Reddit-Reaktion, eine Spotify-Now-Playing-Card und am Ende eine Instagram-Follow-CTA. Jede Karte ist ein HyperFrames-Catalog-Block; die Choreografie ist das Value-Add.',
-  },
-  'hyperframes-tiktok-karaoke-talking-head': {
-    title: 'HyperFrames: 9:16 TikTok-Talking-Head mit Karaoke-Untertiteln',
-    summary:
-      'Ein vertikaler 1080×1920-HyperFrames-Short – TTS-narrierter Talking-Head über einem Face-Cam-Loop, mit karaoke-artigen wort-synchronen Untertiteln, animiertem Lower Third und einem TikTok-Follow-Overlay am Ende. Spiegelt den may-shorts-19-Archetyp aus dem HyperFrames-Student-Kit.',
-  },
-  'hyperframes-website-to-video-promo': {
-    title: 'HyperFrames: Website-zu-Video-Pipeline (15-Sekunden-Marketing-Cut)',
-    summary:
-      'Eine 15-sekündige 16:9-HyperFrames-Komposition, die eine Live-Website in drei Viewport-Größen erfasst und dann mit einem chromatischen Radial-Split zwischen Szenen animiert. Spiegelt den hyperframes-sizzle-Student-Kit-Archetyp wider, bei dem die Site das Quell-Asset ist.',
-  },
-  'hunched-character-animation': {
-    title: 'Animation einer gebeugten Figur',
-    summary:
-      'Anweisung für Seedance 2, eine In-place-Walking-Animation für eine bestimmte Charakterreferenz zu erstellen.',
-  },
-  'live-action-anime-adaptation-water-vs-thunder-breathing-duel': {
-    title: 'Live-Action-Anime-Adaption: Wasser- vs. Donner-Atmungsduell',
-    summary:
-      'Hochdetaillierter 15-Sekunden-Prompt für eine Live-Action-Adaption eines Anime-Duells mit blauen Wasser- und goldenen Blitzeffekten.',
-  },
-  'luxury-supercar-cinematic-narrative': {
-    title: 'Filmische Luxus-Supercar-Erzählung',
-    summary:
-      'Hochdetaillierter filmischer Multi-Shot-Prompt für Seedance 2.0 mit stilvollem Mann, Dobermännern und Vintage-Supercar in nebliger Bergszene.',
-  },
-  'magical-academy-storyboard-sequence': {
-    title: 'Storyboard-Sequenz einer magischen Akademie',
-    summary:
-      'Detaillierter Storyboard-Prompt für eine filmische Sequenz über ein Magical Girl an einer Akademie, von Ankunft bis magischem Duell.',
-  },
-  'modern-rural-aesthetics-healing-short-film-video-prompt': {
-    title: 'Healing-Kurzfilm im modernen Rural-Aesthetic-Stil',
-    summary:
-      'Detaillierter Three-Shot-Prompt für Seedance 2.0, der einen heilenden filmischen Kurzfilm im modernen Rural-Aesthetic-Stil erzeugt.',
-  },
-  'nightclub-flyer-atmospheric-animation': {
-    title: 'Atmosphärische Animation eines Nightclub-Flyers',
-    summary:
-      'Subtiler Seedance-2.0-Animationsprompt, der Hintergrund- und Lichtelemente zum Leben erweckt, während das Motiv fixiert bleibt.',
-  },
-  'retro-hk-wuxia-film-aesthetic': {
-    title: 'Retro-HK-Wuxia-Filmästhetik',
-    summary:
-      'Komplexer mehrteiliger Video-Prompt, der die 80er-/90er-Hongkong-Wuxia-Filmästhetik mit einer Verwandlung von Katze zu Mensch nachbildet.',
-  },
-  'seedance-2-0-15-second-cinematic-japanese-romance-short-film': {
-    title: 'Seedance 2.0: 15-Sekunden-filmischer japanischer Romance-Kurzfilm',
-    summary:
-      'Hochdetaillierter 15-Sekunden-Multi-Scene-Prompt für einen filmischen, ultrarealistischen japanischen High-School-Romance-Kurzfilm.',
-  },
-  'seedance-2-0-80-year-old-rapper-mv': {
-    title: 'Seedance 2.0: 80-jährige Rapperin im Musikvideo',
-    summary:
-      'Detaillierter 15-Sekunden-Prompt für ein horizontales Street-Rap-MV in 16:9 mit einer 80-jährigen Frau und kühlen Neonviolett-/Blautönen.',
-  },
-  'sequence-and-movement-instruction-for-martial-arts-video': {
-    title: 'Sequenz- und Bewegungsanweisung für Kampfsportvideo',
-    summary:
-      'Video-Prompt für Seedance 2.0, der eine Sequenz anhand eines Character Sheets animiert und spezifische Bewegungen und Schritte betont.',
-  },
-  'soul-switching-mirror-magic-sequence': {
-    title: 'Magische Spiegel-Sequenz mit Seelentausch',
-    summary:
-      'Narrativer Video-Prompt über ein magisches Seelentausch-Ereignis an einem Spiegel, mit Kameraanweisungen und emotionalen Cues.',
-  },
-  'toaster-rocket-jumpscare': {
-    title: 'Toaster-Raketen-Jumpscare',
-    summary:
-      'Prompt für eine realistische Home-Video-Aufnahme eines alten Mannes, der erschrickt, als ein Toaster Brot wie eine Rakete abschießt.',
-  },
-  'traditional-dance-performance': {
-    title: 'Traditionelle Tanzperformance',
-    summary:
-      'Umfassender Seedance-2.0-Video-Prompt für einen anmutigen traditionellen Tanz auf Basis von Choreografie- und Identitätsreferenzbildern.',
-  },
-  'video-seedance-three-kingdoms-guanyu-slaying-yanliang': {},
-  'video-seedance-three-kingdoms-lyubu-yuanmen-archery': {},
-  'video-seedance-three-kingdoms-zhaoyun-cradle-escape': {},
-  'vintage-disney-style-pirate-crocodile-animation': {
-    title: 'Piraten-Krokodil-Animation im Vintage-Disney-Stil',
-    summary:
-      'Mehrszeniger narrativer Prompt für eine klassische Vintage-Disney-Animation mit einem Krokodilpiraten und Vogelpiraten auf einem Schiff.',
-  },
-  'viral-k-pop-dance-choreography': {
-    title: 'Virale K-Pop-Dance-Choreografie',
-    summary:
-      'Detaillierter Seedance-2.0-Prompt, der eine Figur eine Choreografie auf Basis eines 16-Panel-Storyboard-Referenzbilds tanzen lässt.',
-  },
-  'wasteland-factory-chase': {
-    title: 'Wasteland-Factory-Chase',
-    summary:
-      'Filmischer Prompt für eine High-Speed-Wüsten-Wasteland-Szene mit einer laufenden Industriefabrik auf Beinen und einer Verfolgung per Rebel Bike.',
-  },
   'game-ui-ancient-china-open-world-mmo-hud': {
     title: 'Spiel-UI - Altes China, Open-World-MMO-HUD',
     summary:

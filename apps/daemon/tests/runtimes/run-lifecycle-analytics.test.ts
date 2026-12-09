@@ -54,24 +54,6 @@ describe('run lifecycle analytics', () => {
     ).toBe('design_system');
   });
 
-  it('splits HyperFrames out of generic video via videoModel', () => {
-    expect(
-      resolveRunProjectKindForAnalytics({
-        hintProjectKind: null,
-        projectMetadata: { kind: 'video', videoModel: 'hyperframes-html' },
-      }),
-    ).toBe('hyperframes');
-  });
-
-  it('keeps AI video projects as video when videoModel is not HyperFrames', () => {
-    expect(
-      resolveRunProjectKindForAnalytics({
-        hintProjectKind: null,
-        projectMetadata: { kind: 'video', videoModel: 'kling-v2' },
-      }),
-    ).toBe('video');
-  });
-
   it('returns null when project metadata is missing or unrecognized', () => {
     expect(
       resolveRunProjectKindForAnalytics({

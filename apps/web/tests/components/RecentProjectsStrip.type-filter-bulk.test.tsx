@@ -124,12 +124,6 @@ const WEB_CLONE = project({
   updatedAt: 2.5,
   metadata: { kind: 'prototype', intent: 'web-clone' },
 });
-const MEDIA = project({
-  id: 'p-media',
-  name: 'Media project',
-  updatedAt: 2,
-  metadata: { kind: 'video' },
-});
 // OPEND-3107: a Document project is what the Home "Document" chip creates —
 // `kind: 'other'` with `intent: 'document'` (home-hero/chips.ts).
 const DOCUMENT = project({
@@ -152,26 +146,12 @@ const DESIGN_SYSTEM = project({
   metadata: { kind: 'other', importedFrom: 'design-system' },
 });
 // OPEND-3107 (2026-09-16 定稿): the filter names every creation type on its
-// own. A HyperFrames project stores `kind: 'video'` plus `intent:
-// 'hyperframes'` (home-hero/chips.ts), so it must file under HyperFrames, not
-// Video; WebGL is `kind: 'prototype'` + `intent: 'webgl-experience'`.
-const HYPERFRAMES = project({
-  id: 'p-hyperframes',
-  name: 'HyperFrames project',
-  updatedAt: 0.9,
-  metadata: { kind: 'video', intent: 'hyperframes' },
-});
+// own. WebGL is `kind: 'prototype'` + `intent: 'webgl-experience'`.
 const WEBGL = project({
   id: 'p-webgl',
   name: 'WebGL project',
   updatedAt: 0.8,
   metadata: { kind: 'prototype', intent: 'webgl-experience' },
-});
-const AUDIO = project({
-  id: 'p-audio',
-  name: 'Audio project',
-  updatedAt: 0.7,
-  metadata: { kind: 'audio' },
 });
 
 const ALL_PROJECTS = [
@@ -179,13 +159,10 @@ const ALL_PROJECTS = [
   DECK,
   LIVE,
   WEB_CLONE,
-  MEDIA,
   DOCUMENT,
   IMAGE,
   DESIGN_SYSTEM,
-  HYPERFRAMES,
   WEBGL,
-  AUDIO,
 ];
 
 function renderGrid(props: Partial<React.ComponentProps<typeof RecentProjectsStrip>> = {}) {
@@ -223,7 +200,7 @@ describe('projectCardCategory', () => {
     expect(projectCardCategory(DECK)).toBe('slide');
     expect(projectCardCategory(LIVE)).toBe('live-artifact');
     expect(projectCardCategory(WEB_CLONE)).toBe('web-clone');
-    expect(projectCardCategory(MEDIA)).toBe('media');
+    expect(projectCardCategory(IMAGE)).toBe('media');
     expect(projectCardCategory(DESIGN_SYSTEM)).toBe('design-system');
   });
 
@@ -251,17 +228,14 @@ describe('projectCardCategory', () => {
 });
 
 describe('projectKindFilterCategory (OPEND-3107)', () => {
-  // The dropdown offers eleven creation types; every project resolves to
+  // The dropdown offers eight creation types; every project resolves to
   // exactly one of them, bucketed by its creation metadata.
   it('maps each project to the filter bucket the dropdown offers', () => {
     expect(projectKindFilterCategory(PROTOTYPE)).toBe('prototype');
     expect(projectKindFilterCategory(DECK)).toBe('slide');
     expect(projectKindFilterCategory(DOCUMENT)).toBe('document');
     expect(projectKindFilterCategory(IMAGE)).toBe('image');
-    expect(projectKindFilterCategory(HYPERFRAMES)).toBe('hyperframes');
     expect(projectKindFilterCategory(WEB_CLONE)).toBe('web-clone');
-    expect(projectKindFilterCategory(MEDIA)).toBe('video');
-    expect(projectKindFilterCategory(AUDIO)).toBe('audio');
     expect(projectKindFilterCategory(LIVE)).toBe('live-artifact');
     expect(projectKindFilterCategory(WEBGL)).toBe('webgl');
     expect(projectKindFilterCategory(DESIGN_SYSTEM)).toBe('design-system');
@@ -284,10 +258,8 @@ describe('projectKindFilterCategory (OPEND-3107)', () => {
   });
 
   it('lets the creation intent outrank the storage kind', () => {
-    // HyperFrames is stored as a video project and WebGL as a prototype; the
-    // intent is what the user picked on Home, so it names the bucket.
-    expect(projectCardCategory(HYPERFRAMES)).toBe('media');
-    expect(projectKindFilterCategory(HYPERFRAMES)).toBe('hyperframes');
+    // WebGL is stored as a prototype; the intent is what the user picked on
+    // Home, so it names the bucket.
     expect(projectCardCategory(WEBGL)).toBe('prototype');
     expect(projectKindFilterCategory(WEBGL)).toBe('webgl');
   });
@@ -320,30 +292,27 @@ describe('RecentProjectsStrip type filter (#77)', () => {
     expect(filters).toEqual(['All', 'Any type']);
   });
 
-  it('offers the twelve entries in the product order, labelled with the Home chip copy (OPEND-3107)', () => {
+  it('offers the nine entries in the product order, labelled with the Home chip copy (OPEND-3107)', () => {
     const { container } = renderGrid();
 
     const menu = openKindMenu(container);
     const options = [...menu.querySelectorAll('button')].map((node) => node.textContent);
 
-    // 2026-09-16 定稿: 任何类型、原型、幻灯片、文档、图片、HyperFrames、网站克隆、
-    // 视频、音频、实时产物、WebGL、设计体系 — one entry per creation type, in
-    // this order, each reusing the Home type chip's own label key.
+    // 任何类型、原型、幻灯片、文档、图片、网站克隆、实时产物、WebGL、设计体系 —
+    // one entry per creation type, in this order, each reusing the Home type
+    // chip's own label key.
     expect(options).toEqual([
       'Any type',
       'Prototype',
       'Slide deck',
       'Document',
       'Image',
-      'HyperFrames',
       'Website clone',
-      'Video',
-      'Audio',
       'Live artifact',
       'WebGL',
       'Design system',
     ]);
-    // Media (the merged video / audio bucket) and Other stay gone.
+    // Media and Other stay gone.
     expect(options).not.toContain('Media');
     expect(options).not.toContain('Other');
   });
@@ -366,20 +335,10 @@ describe('RecentProjectsStrip type filter (#77)', () => {
     expect(cardNames(container)).toEqual(['Image project']);
     expect(kindTrigger().textContent?.trim()).toBe('Image');
 
-    fireEvent.click(within(openKindMenu(container)).getByText('HyperFrames'));
-    expect(cardNames(container)).toEqual(['HyperFrames project']);
-
     // recvpZbvupSr1o: Website clone must be its own filter bucket, separate
     // from the blank Prototype bucket it used to hide in.
     fireEvent.click(within(openKindMenu(container)).getByText('Website clone'));
     expect(cardNames(container)).toEqual(['Web clone project']);
-
-    // Video no longer swallows the HyperFrames project that shares its kind.
-    fireEvent.click(within(openKindMenu(container)).getByText('Video'));
-    expect(cardNames(container)).toEqual(['Media project']);
-
-    fireEvent.click(within(openKindMenu(container)).getByText('Audio'));
-    expect(cardNames(container)).toEqual(['Audio project']);
 
     fireEvent.click(within(openKindMenu(container)).getByText('Live artifact'));
     expect(cardNames(container)).toEqual(['Live project']);
@@ -458,7 +417,7 @@ describe('RecentProjectsStrip bulk selection bar (#75)', () => {
       onProjectShared,
     });
 
-    const bar = enterSelectionMode(container, ['Deck project', 'Media project']);
+    const bar = enterSelectionMode(container, ['Deck project', 'Image project']);
     expect(within(bar).getByText('2 selected')).toBeTruthy();
 
     fireEvent.click(within(bar).getByText('Move to team space'));
@@ -474,10 +433,10 @@ describe('RecentProjectsStrip bulk selection bar (#75)', () => {
       ]),
     ).toEqual([
       ['p-deck', 'team'],
-      ['p-media', 'team'],
+      ['p-image', 'team'],
     ]);
     await waitFor(() => {
-      expect(onProjectShared.mock.calls.map(([project]) => project.id)).toEqual(['p-deck', 'p-media']);
+      expect(onProjectShared.mock.calls.map(([project]) => project.id)).toEqual(['p-deck', 'p-image']);
     });
     // Selection mode closes once the batch is dispatched.
     expect(container.querySelector('.recent-projects__bulkbar')).toBeNull();
@@ -493,7 +452,7 @@ describe('RecentProjectsStrip bulk selection bar (#75)', () => {
       collaborationEnabled: true,
       onDelete,
     });
-    const bar = enterSelectionMode(container, ['Deck project', 'Media project']);
+    const bar = enterSelectionMode(container, ['Deck project', 'Image project']);
     fireEvent.click(within(bar).getByText('Delete selected'));
     const dialog = screen.getByRole('alertdialog');
     await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Delete selected' })).toBeEnabled());
@@ -516,7 +475,7 @@ describe('RecentProjectsStrip bulk selection bar (#75)', () => {
       onDelete,
     });
 
-    const bar = enterSelectionMode(container, ['Deck project', 'Media project']);
+    const bar = enterSelectionMode(container, ['Deck project', 'Image project']);
     fireEvent.click(within(bar).getByText('Delete selected'));
 
     const dialog = screen.getByRole('alertdialog');
@@ -527,7 +486,7 @@ describe('RecentProjectsStrip bulk selection bar (#75)', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Delete selected' }));
 
     await waitFor(() => {
-      expect(onDelete.mock.calls.map(([id]) => id)).toEqual(['p-deck', 'p-media']);
+      expect(onDelete.mock.calls.map(([id]) => id)).toEqual(['p-deck', 'p-image']);
     });
   });
 

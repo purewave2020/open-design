@@ -62,16 +62,6 @@ describe('active skill clarification policy', () => {
       forbidden: ['ALWAYS ask or recommend', 'Only after those are clear'],
     },
     {
-      path: 'plugins/_official/examples/audio-jingle/SKILL.md',
-      required: 'Missing metadata is not\nan instruction to ask',
-      forbidden: ['(unknown — ask)'],
-    },
-    {
-      path: 'design-templates/audio-jingle/SKILL.md',
-      required: 'Missing metadata is not\nan instruction to ask',
-      forbidden: ['(unknown — ask)'],
-    },
-    {
       path: 'design-templates/image-poster/SKILL.md',
       required: 'Ask only when the choice would materially change',
       forbidden: ['(unknown\n— ask)'],
@@ -124,7 +114,7 @@ describe('active skill clarification policy', () => {
       ],
     },
   ])('$path does not restore a fixed clarification gate', ({ path, required, forbidden }) => {
-    const source = readFileSync(resolve(repoRoot, path), 'utf8');
+    const source = readFileSync(resolve(repoRoot, path), 'utf8').replace(/\r\n/g, '\n');
     expect(source).toContain(required);
     for (const phrase of forbidden) {
       expect(source).not.toContain(phrase);

@@ -1530,16 +1530,6 @@ describe('AssistantMessage question forms', () => {
       title: 'Editorial photo',
       src: 'https://repo-assets.open-design.ai/style-catalog/v1/image-photo-editorial-v1.webp',
     },
-    {
-      projectKind: 'video' as const,
-      title: 'Swiss Pulse',
-      src: 'https://repo-assets.open-design.ai/style-catalog/v1/video-swiss-pulse-v1.webp',
-    },
-    {
-      projectKind: 'hyperframes' as const,
-      title: 'Swiss Pulse',
-      src: 'https://repo-assets.open-design.ai/style-catalog/v1/video-swiss-pulse-v1.webp',
-    },
   ])('keeps selected $projectKind style previews in the answered summary', ({
     projectKind,
     title,

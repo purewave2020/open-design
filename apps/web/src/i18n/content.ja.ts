@@ -1,35 +1,17 @@
 import type { PromptTemplateSummary } from '../types';
 
 export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt?: string }> = {
-  '8-bit-orbit-video-template': {
-    description:
-      'レトロなピクセルデッキのモーションデザイン向けの Hyperframes ベース動画テンプレート。\n高度なトランジション、インタラクティブなプレビュー操作、すぐにレンダリングできる\nデフォルトスタイルを備えた、高精細なマルチシーン HTML-to-video コンポジションを\nユーザーが求める場合に使用します。',
-    examplePrompt:
-      '高度なトランジション、リッチなモーションを備え、各ページを3秒以内に収めた、8ビットレトロスタイルの3ページ構成 Hyperframes 動画デッキを作成してください。',
-  },
   'ad-creative': {
     description:
       '見出し、説明文、メインテキストを含む広告クリエイティブを生成・反復します。有料ソーシャル広告や検索広告の反復改善に役立ちます。',
     examplePrompt:
       '見出し、説明文、メインテキストを含む広告クリエイティブを生成・反復します。',
   },
-  'after-hours-editorial-template': {
-    description:
-      'オートクチュールのタイトルカードや雑誌の章扉スプレッドに着想を得た、3ページ構成の\nシネマティックなストーリーボード向けの高級ダークエディトリアル HyperFrames テンプレート。\nプレミアムなファッションスタイルのモーションページ、ムーディーでセリフ体主体の\nストーリーテリング、リッチなトランジションを備えたハイエンドなダークプレゼンテーションの\n美学をユーザーが求める場合に使用します。',
-    examplePrompt:
-      'ダークなオートクチュールスタイルの3ページ構成 HyperFrames エディトリアルシーケンスを作成してください。プレミアムなセリフ体タイポグラフィ、マゼンタのアクセント、エレガントな章のトランジション、シネマティックなグレインを使用し、各ページは3秒以内に収めてください。',
-  },
   'agent-browser': {
     description:
       'AI エージェント向けのブラウザ自動化 CLI。ページの遷移、フォーム入力、\nボタンのクリック、スクリーンショット取得、ページデータの抽出、選択された\nOpenDesign ブラウザタブのコンテキスト読み取り、Web アプリのテスト、OpenDesign\nプレビューのドッグフーディング、QA、バグ調査、アプリ品質のレビューなど、ブラウザの\n挙動を検査・テスト・自動化したい場合に使用します。ユーザーが外部ブラウジングを明示的に\n要求しない限り、ローカルの OpenDesign プレビュー URL を優先します。',
     examplePrompt:
       'AI エージェント向けのブラウザ自動化 CLI。',
-  },
-  'ai-music-album': {
-    description:
-      'AI 音楽アルバム制作のフルライフサイクル — コンセプト立案、作詞、トラック構成、エクスポート。インディーアルバムの実験やブランドサウンドトラックに役立ちます。',
-    examplePrompt:
-      'AI 音楽アルバム制作のフルライフサイクル — コンセプト立案、作詞、トラック構成、エクスポート。',
   },
   'algorithmic-art': {
     description:
@@ -175,12 +157,6 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'コードを書くデザイナー：ビジュアル監査を行い、アトミックなコミットとビフォーアフターのスクリーンショットとともに修正します。',
   },
-  'digits-fintech-swiss-template': {
-    description:
-      'ブラック / ウォームペーパー / ネオンライムのコントラストを用いた Swiss グリッドのフィンテックデッキテンプレート。\n厳格なモジュラーレイアウト、大胆な数値カード、抑制されたモーション、キーボード／クリックナビゲーションを\n1 つの HTML ファイルにまとめたプレミアムなデータストーリースライドを求められたときに使用します。',
-    examplePrompt:
-      'モジュラーなデータカード、ライムのアクセント、すっきりしたキーボードナビゲーションを備えた Swiss グリッドのフィンテック戦略デッキを作成します。',
-  },
   'doc': {
     description:
       'OpenAI のドキュメントスキルを介して、書式とレイアウトの忠実性を保ちながら .docx ドキュメントを読み込み、作成、編集します。',
@@ -210,12 +186,6 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
       '実際の製品のリファレンス写真から、製品に忠実なメイン、機能、ライフスタイルの画像をコンパクトにまとめて生成する、リファレンス製品ベースの EC 画像ワークフローです。V1 ではアップロードされた製品画像が必須で、ブリーフのみからのコンセプト生成やプラットフォーム別の一括エクスポートは意図的に後回しにしています。',
     examplePrompt:
       'Ecommerce Image Workflow を使って、私がアップロードした製品のリファレンス写真を、メインのパックショット 1 枚、機能ハイライト画像 1 枚、ライフスタイルシーン 1 枚からなるコンパクトな EC 画像セットに変換してください。製品のアイデンティティ、色、素材、ロゴの配置、構造、プロポーションを正確に保ってください。',
-  },
-  'editorial-burgundy-principles-template': {
-    description:
-      'バーガンディ / ブラッシュ / くすんだゴールドのパレットを用いたエディトリアルスタジオのデッキテンプレート。\nピル型タグ、大きなタイポグラフィのステートメント、原則カード、ガイド付きのキーボード／クリックナビゲーションを備えた\nプレミアムなマニフェストやカルチャースライドを求められたときに使用します。',
-    examplePrompt:
-      'タグクラウドのスライドと 8 つの原則のカードグリッドを備えた、バーガンディとブラッシュのプレミアムなエディトリアルデッキを作成します。',
   },
   'emilkowalski-motion': {
     description:
@@ -253,18 +223,6 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'fal.ai でホストされているモデルを使った AI 画像編集。スタイル変換、背景除去、オブジェクト除去、インペインティングに対応します。',
   },
-  'fal-kling-o3': {
-    description:
-      'Kling の最も強力なモデルファミリーである Kling O3 を fal.ai 経由で使い、画像と動画を生成します。',
-    examplePrompt:
-      'Kling の最も強力なモデルファミリーである Kling O3 を fal.ai 経由で使い、画像と動画を生成します。',
-  },
-  'fal-lip-sync': {
-    description:
-      'fal.ai 経由でトーキングヘッド動画を作成し、音声を動画にリップシンクします。解説用アバター、多言語の吹き替えプレビュー、ソーシャル向けの切り抜きに役立ちます。',
-    examplePrompt:
-      'fal.ai 経由でトーキングヘッド動画を作成し、音声を動画にリップシンクします。',
-  },
   'fal-realtime': {
     description:
       'fal.ai 経由のリアルタイム・ストリーミング AI 画像生成。ムードボードの探索、ドラフトのバリエーション作成、素早いクリエイティブのイテレーションに適しています。',
@@ -295,12 +253,6 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'fal.ai でホストされている AI 超解像モデルを使って、画像と動画の解像度をアップスケール・向上させます。',
   },
-  'fal-video-edit': {
-    description:
-      'AI を使って既存の動画を編集します。fal.ai でホストされている動画モデルを使い、スタイルのリミックス、アップスケール、背景除去、音声追加を行います。',
-    examplePrompt:
-      'AI を使って既存の動画を編集します。fal.ai でホストされている動画モデルを使い、スタイルのリミックス、アップスケール、背景除去、音声追加を行います。',
-  },
   'fal-vision': {
     description:
       '画像を解析します。fal.ai のビジョンモデルを使い、オブジェクトのセグメンテーション、検出、OCR、説明生成、視覚的な質問への回答を行います。',
@@ -312,12 +264,6 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
       '折りたたみ可能なアコーディオンセクション、検索機能、カテゴリフィルタリングを備えた\nよくある質問（FAQ）ページ。ブリーフに\n「FAQ」「ヘルプセンター」「質問」「サポートページ」が求められたときに使用します。',
     examplePrompt:
       '折りたたみ可能なアコーディオンセクション、検索機能、カテゴリフィルタリングを備えたよくある質問（FAQ）ページ。',
-  },
-  'field-notes-editorial-template': {
-    description:
-      '柔らかな紙の背景、セリフ体のヒーロータイポグラフィ、角丸のパステル調インサイトカード、\nリテンションチャートパネルを備えた、エディトリアルな「Field Notes」レポートテンプレート。\nプレミアムな雑誌風ビジネスレポート、役員向けメモの 1 ページ資料、\nエレガントなデータストーリーテリングのレイアウトが求められたときに使用します。',
-    examplePrompt:
-      '3 つのインサイトカード、主要指標ブロック、リテンションの折れ線グラフを備えた、洗練された単一ファイルの HTML ページとして、エディトリアルな Field Notes スタイルのレポートを作成します。',
   },
   'figma-code-connect-components': {
     description:
@@ -366,48 +312,6 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Flutter アプリにアニメーション効果、トランジション、モーションを実装します。ネイティブの iOS/Android モーションデザインに役立ちます。',
     examplePrompt:
       'Flutter アプリにアニメーション効果、トランジション、モーションを実装します。',
-  },
-  'frame-data-chart-nyt': {
-    description:
-      'NYT 編集部スタイルのタイポグラフィ、ずらしながら表示されるアニメーション、編集レベルのチャート（折れ線、棒、レンジバンド）。',
-    examplePrompt:
-      'NYT-Style Data Chart Frame テンプレートを使って、私のコンテンツを NYT 編集部スタイルのタイポグラフィ、ずらしながら表示されるアニメーション、編集レベルのチャートを備えたフレームに変換してください。テンプレートのビジュアル上の特徴を維持し、実際のコンテンツとデータを使用し、lorem ipsum やプレースホルダー画像は避けてください。',
-  },
-  'frame-flowchart-sticky': {
-    description:
-      'SVG 曲線コネクタ、付箋ノード、カーソルインタラクションによるホワイトボード・ブレインストーミングの雰囲気。',
-    examplePrompt:
-      'Sticky Flowchart Frame テンプレートを使って、私のコンテンツを SVG 曲線コネクタ、付箋ノード、カーソルインタラクションを備えたホワイトボード・ブレインストーミング風のフレームに変換してください。テンプレートのビジュアル上の特徴を維持し、実際のコンテンツとデータを使用し、lorem ipsum やプレースホルダー画像は避けてください。',
-  },
-  'frame-glitch-title': {
-    description:
-      'デジタルグリッチ、色収差オフセット、データ破損を表現したタイトルフレーム。動画のトランジションやサイバーパンク風のヒーローに最適です。',
-    examplePrompt:
-      'Glitch Title Frame テンプレートを使って、私のコンテンツを動画のトランジションやサイバーパンク風ヒーロー向けの、デジタルグリッチ・色収差オフセット・データ破損のタイトルフレームに変換してください。テンプレートのビジュアル上の特徴を維持し、実際のコンテンツとデータを使用し、lorem ipsum やプレースホルダー画像は避けてください。',
-  },
-  'frame-light-leak-cinema': {
-    description:
-      'フィルムのライトリーク、グレイン、16:9 のレターボックス、大きなセリフ書体。映画的なオープニングやチャプターカードに最適です。',
-    examplePrompt:
-      'Light-Leak Cinematic Frame テンプレートを使って、私のコンテンツをフィルムのライトリーク、グレイン、レターボックス、大きなセリフ書体を備えた映画的なオープニングやチャプターカードに変換してください。テンプレートのビジュアル上の特徴を維持し、実際のコンテンツとデータを使用し、lorem ipsum やプレースホルダー画像は避けてください。',
-  },
-  'frame-liquid-bg-hero': {
-    description:
-      '引用句のオーバーレイを重ねた WebGL スタイルの流体ディスプレイスメント背景。動画のイントロ、ランディングのヒーロー、ポスターに適しています。',
-    examplePrompt:
-      'Liquid Background Hero テンプレートを使って、私のコンテンツを動画イントロ、ランディングのヒーロー、ポスター向けに、引用句のオーバーレイを重ねた WebGL スタイルの流体ディスプレイスメント背景に変換してください。テンプレートのビジュアル上の特徴を維持し、実際のコンテンツとデータを使用し、lorem ipsum やプレースホルダー画像は避けてください。',
-  },
-  'frame-logo-outro': {
-    description:
-      '分割されたロゴの組み立て、グローブルーム、タグラインの表示。動画のアウトロやブランドのクロージングフレームに最適です。',
-    examplePrompt:
-      'Logo Outro Frame テンプレートを使って、私のコンテンツを、分割されたロゴの組み立て、グローブルーム、タグラインの表示を備えた動画アウトロやブランドのクロージングフレームに変換してください。テンプレートのビジュアル上の特徴を維持し、実際のコンテンツとデータを使用し、lorem ipsum やプレースホルダー画像は避けてください。',
-  },
-  'frame-macos-notification': {
-    description:
-      'アプリアイコン、タイトル、本文を備えたリアルな macOS 通知バナー。動画のオーバーレイや製品ティーザーに適しています。',
-    examplePrompt:
-      'macOS Notification Banner テンプレートを使って、私のコンテンツを動画オーバーレイや製品ティーザー向けのリアルな macOS 通知バナーに変換してください。テンプレートのビジュアル上の特徴を維持し、実際のコンテンツとデータを使用し、lorem ipsum やプレースホルダー画像は避けてください。',
   },
   'frontend-design': {
     description:
@@ -510,12 +414,6 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'キャラクターアート、スクリーンショット、生成画像、またはビジュアルリファレンスから、Codex 対応のアニメーションペットスプライトシートを作成、修復、検証、プレビュー、パッケージ化します。ユーザーが Codex ペットを孵化させたい、カスタムアニメーションペットを作成したい、または 8x9 アトラス、未使用セルの透過、行ごとのアニメーションプロンプト、QA コンタクトシート、プレビュー動画、pet.json パッケージングを備えた組み込みペットアセットを構築したい際に使用します。このスキルはビジュアル生成のためにインストール済みの $imagegen システムスキルを組み合わせ、決定論的なスプライトシート組み立てにバンドルされたスクリプトを使用します。',
     examplePrompt:
       '小さなピクセルアートの柴犬ペットを孵化させて — フレンドリーで、上体を起こして座っており、小さなザクロの小道具付き。hatch-pet スキルを最初から最後まで使ってください。',
-  },
-  'html-ppt-retro-quarterly-review': {
-    description:
-      '大胆なブルー + オレンジのエディトリアル言語によるレトロな四半期レビュープレゼンテーションテンプレート。\nユーザーが、重厚なスラブ書体の見出し、清潔なクリーム色の紙面セクション、構造化されたグリッド、\n素早くプレミアムなモーションのテンポを備えた、インパクトの強い四半期レビュー / ロードマップデッキ\nを求めた際に使用します（3 スライド、動画モードでは各スライド 3 秒未満で保持）。',
-    examplePrompt:
-      '大胆なブルー + オレンジのエディトリアル言語によるレトロな四半期レビュープレゼンテーションテンプレート。',
   },
   'image-enhancer': {
     description:
@@ -691,12 +589,6 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'v2.3.1のリリースノートを、追加、修正、破壊的変更、既知の問題、アップグレード注記とともに書いてください。',
   },
-  'remotion': {
-    description:
-      'Reactによるプログラム的な動画作成。ブランド化された解説動画、ソーシャル向けカット、ダッシュボードの動画化、再現可能なモーショングラフィックスに役立ちます。',
-    examplePrompt:
-      'Reactによるプログラム的な動画作成。',
-  },
   'replicate': {
     description:
       'ReplicateのAPIを使ってAIモデルを発見、比較、実行します。モデルを頻繁に切り替える画像、音声、動画の生成パイプラインに最適です。',
@@ -775,18 +667,6 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       '洗練されたタイポグラフィ、柔らかいコントラスト、上質な余白、繊細な奥行き、抑制されたモーションを備えた、落ち着いたハイエンドなランディングページを作成してください。',
   },
-  'sora': {
-    description:
-      'OpenAI の Sora API を介してショート動画クリップを生成、リミックス、管理します。シネマティックなショット、B ロール、迅速なコンセプト動画のイテレーションに便利です。',
-    examplePrompt:
-      'OpenAI の Sora API を介してショート動画クリップを生成、リミックス、管理します。',
-  },
-  'speech': {
-    description:
-      'OpenAI の API と組み込み音声を使って、テキストから音声を生成します。ナレーション付き解説、講義音声、迅速なボイスオーバートラックに便利です。',
-    examplePrompt:
-      'OpenAI の API と組み込み音声を使って、テキストから音声を生成します。',
-  },
   'stitch-loop': {
     description:
       '反復的なデザインからコードへのフィードバックループ。ブリーフと構築済み UI の間でビジュアル忠実度を高めるための、批評 → 調整 → 出荷のサイクルです。',
@@ -804,18 +684,6 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'SwiftUI フロントエンドデザイン skill — AI スロップ防止ルール、デザイン方針アドバイザー、ブランドアセットプロトコル、5 次元レビュー。Claude Code、Cursor、Codex、OpenCode で動作します。',
     examplePrompt:
       'SwiftUI フロントエンドデザイン skill — AI スロップ防止ルール、デザイン方針アドバイザー、ブランドアセットプロトコル、5 次元レビュー。',
-  },
-  'swiss-creative-mode-template': {
-    description:
-      'スイススタイルにインスパイアされたクリエイティブモードのプレゼンテーションテンプレート skill。大胆なエディトリアルタイポグラフィ、\nハイコントラストな幾何学カード、インタラクティブなスライドナビゲーション、\nテーマ切り替え、ホットスポットオーバーレイ、パレットの振り付けを単一ファイルの\nHTML アーティファクトに収めています。プレミアムなプレゼンテーション風ランディング、\nスイス/ブルータリスト風の資料の見た目、リッチなインタラクションを備えたクリエイティブな\nローンチページをユーザーが求めるときに使用してください。',
-    examplePrompt:
-      'スイススタイルにインスパイアされたクリエイティブモードのプレゼンテーションテンプレート skill。大胆なエディトリアルタイポグラフィ、ハイコントラストな幾何学カード、インタラクティブなスライドナビゲーション、テーマ切り替え、ホットスポットオーバーレイ、パレットの振り付けを単一ファイルの HTML アーティファクトに収めています。',
-  },
-  'swiss-user-research-video-template': {
-    description:
-      '温かみのある紙のようなエディトリアル美学を持つスイススタイルのユーザーリサーチ・ナラティブテンプレート。\nミニマリストなタイポグラフィ、高い視認性のレイアウト、繊細なモーション、ドーナツチャートによる内訳、\n単一の HTML ファイル内でのスライド間のキーボード/クリックナビゲーションを備えた、\nプレミアムなリサーチ資料やストーリー優先のライブアーティファクトをユーザーが求めるときに使用してください。',
-    examplePrompt:
-      'プレミアムでミニマリストなタイポグラフィ、温かみのある紙のトーン、参加者のドーナツチャートによる内訳、繊細なエディトリアルインタラクションを備えた、スイススタイルのユーザーリサーチ統合資料を作成してください。',
   },
   'design-taste-frontend': {
     description:
@@ -853,18 +721,6 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'カタログのみの UI/UX Pro Max エントリー。',
   },
-  'venice-audio-music': {
-    description:
-      'Venice.ai 経由の音楽生成のキューイング、取得、完了エンドポイント。ジングル、バックグラウンドループ、プロトタイプの劇伴に適しています。',
-    examplePrompt:
-      'Venice.ai 経由の音楽生成のキューイング、取得、完了エンドポイント。',
-  },
-  'venice-audio-speech': {
-    description:
-      'Venice.ai 経由のテキスト読み上げモデル、音声、フォーマット、ストリーミング。ナレーション、ボイスオーバー、対話型エージェントの音声に役立ちます。',
-    examplePrompt:
-      'Venice.ai 経由のテキスト読み上げモデル、音声、フォーマット、ストリーミング。',
-  },
   'venice-image-edit': {
     description:
       'Venice.ai API による画像編集、アップスケーリング、背景除去。',
@@ -876,30 +732,6 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Venice.ai API による画像生成エンドポイントと利用可能なスタイル。',
     examplePrompt:
       'Venice.ai API による画像生成エンドポイントと利用可能なスタイル。',
-  },
-  'venice-video': {
-    description:
-      'Venice.ai API による動画生成と文字起こしのワークフロー。',
-    examplePrompt:
-      'Venice.ai API による動画生成と文字起こしのワークフロー。',
-  },
-  'vfx-text-cursor': {
-    description:
-      '動画のイントロで単語ごとに表示される引用の演出向けの、カーソルライトトレイル、色収差レイ、方向性のあるフレア。',
-    examplePrompt:
-      'VFX Text Cursor テンプレートを使って、私のコンテンツを、カーソルライトトレイル、色収差レイ、方向性のあるフレアを備えた動画イントロの引用演出に変換してください。テンプレートのビジュアルの特徴を保持し、実際のコンテンツとデータを使用し、lorem ipsum やプレースホルダー画像は使わないでください。',
-  },
-  'video-downloader': {
-    description:
-      'YouTube やその他のプラットフォームから動画をダウンロードし、オフライン視聴、編集、アーカイブに利用できます。さまざまなフォーマットと品質オプションに対応。',
-    examplePrompt:
-      'YouTube やその他のプラットフォームから動画をダウンロードし、オフライン視聴、編集、アーカイブに利用できます。さまざまなフォーマットと品質オプションに対応。',
-  },
-  'video-hyperframes': {
-    description:
-      '自動再生対応の Hyperframes / Remotion 互換の連続フレームアニメーション。',
-    examplePrompt:
-      'Hyperframes Video テンプレートを使って、私のコンテンツを、自動再生対応の Hyperframes / Remotion 互換の連続フレームアニメーションに変換してください。テンプレートのビジュアルの特徴を保持し、実際のコンテンツとデータを使用し、lorem ipsum やプレースホルダー画像は使わないでください。',
   },
   'web-artifacts-builder': {
     description:
@@ -913,23 +745,11 @@ export const JA_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Vercel エンジニアリングチームによる Web デザインのガイドラインと標準。',
   },
-  'weread-year-in-review-video-template': {
-    description:
-      'WeRead にインスパイアされた HyperFrames 動画テンプレート。縦型の年間読書レポート、\n個人の読書ダッシュボード、読書メモのまとめ、共有可能な年間振り返り\nストーリー向けです。温かみのある紙の質感、エディトリアルな中国語タイポグラフィ、\n本のページのメタファー、データのハイライト、決定論的なモーションを備えた\n9:16 の HTML-to-MP4 読書レポートが必要なときに使用してください。',
-    examplePrompt:
-      'WeRead スタイルの 9:16 HyperFrames 年間読書レポート動画を作成します。12 のシーン、温かみのある紙の質感、本のページの遷移、読書統計、メモ、キーワード、そして最後に読書ペルソナカードを含みます。',
-  },
   'wpds': {
     description:
       'WordPress デザインシステム。WordPress 公式のデザイントークン、タイポグラフィ、コンポーネントパターンをテーマやサイトに適用します。',
     examplePrompt:
       'WordPress デザインシステム。',
-  },
-  'youtube-clipper': {
-    description:
-      '自動化ワークフローによる YouTube クリップの生成と編集 — ソース動画を取得し、ハイライトを切り出し、字幕を追加してエクスポートします。',
-    examplePrompt:
-      '自動化ワークフローによる YouTube クリップの生成と編集 — ソース動画を取得し、ハイライトを切り出し、字幕を追加してエクスポートします。',
   },
 };
 
@@ -1188,7 +1008,6 @@ export const JA_PROMPT_TEMPLATE_TAGS: Record<string, string> = {
   'hud': 'HUD',
   'hud-safe': 'HUDセーフ',
   'hype': 'ハイプ',
-  'hyperframes': 'HyperFrames',
   'idol': 'アイドル',
   'illustration': 'イラストレーション',
   'image-to-image': '画像から画像へ',
@@ -1482,290 +1301,5 @@ export const JA_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplate
     title: 'VRヘッドセット分解図ポスター',
     summary:
       '詳細な部品の説明と宣伝テキストを備えた、VRヘッドセットのハイテクな分解図ダイアグラムを生成します。',
-  },
-  '3d-animated-boy-building-lego': {
-    title: 'レゴを組み立てる3Dアニメーションの少年',
-    summary:
-      '部屋でレゴのパーツを丁寧に組み立てる少年を描いた、タイムラプス効果を特徴とする3Dアニメーションスタイルのマルチショット動画プロンプト。',
-  },
-  'a-decade-of-refinement-glow-up': {
-    title: '10年の磨き上げによるグローアップ',
-    summary:
-      'キャラクターの一貫性を保ちながら、男性が2016年のカジュアルな設定から2026年の豪華なドバイのライフスタイルへと変貌する様子を描いた、Seedance 2.0向けのトランスフォーメーションプロンプト。',
-  },
-  'ancient-guardian-dragon-rescue': {
-    title: '古代の守護竜による救出',
-    summary:
-      '雨の村で、現れた竜に救われる少女の物語を描いた、VFXと雰囲気のあるサウンドに焦点を当てた、詳細なマルチショットの映画的プロンプト。',
-  },
-  'ancient-indian-kingdom-fpv-video': {
-    title: '古代インド王国FPV動画',
-    summary:
-      '寺院やジャングルのある神秘的なインド王国を描いた、テンポの速いFPVドローン風の映画的プロンプト。',
-  },
-  'animation-transfer-and-camera-tracking-prompt': {
-    title: 'アニメーション転送とカメラトラッキングのプロンプト',
-    summary:
-      '固定カメラトラッキングを維持しながら、特定のモーションリファレンスをキャラクターに適用する Seedance 2.0 向けの技術的なプロンプト。',
-  },
-  'beat-synced-outfit-transformation-dance': {
-    title: 'ビート同期の衣装チェンジダンス',
-    summary:
-      'ブレイクダウンフレームに沿ったキャラクターダンスを、ビート同期の衣装チェンジと連動させて演出する Seedance 2.0 向けプロンプト。',
-  },
-  'character-intro-motion-graphics-sequence': {
-    title: 'キャラクター紹介モーショングラフィックスシーケンス',
-    summary:
-      'Seedance 2.0 モデル向けに設計された、特定の UI オーバーレイとトランジションを用いてキャラクターチームを紹介する、複雑で多段階のモーショングラフィックスプロンプト。',
-  },
-  'cinematic-birthday-celebration-sequence': {
-    title: 'シネマティックなバースデー祝賀シーケンス',
-    summary:
-      'キャラクターの一貫性と感情的なストーリーテリングに焦点を当てた、バースデーシーケンス向けの非常に詳細なマルチショット動画プロンプト。',
-  },
-  'cinematic-dragon-interaction-flight': {
-    title: 'シネマティックなドラゴンとの交流＆飛行',
-    summary:
-      '女性がドラゴンと感情的に交流し、その後にシネマティックな飛行シーンが続く動画のための、詳細なストーリーボード形式のプロンプト。',
-  },
-  'cinematic-east-asian-woman-hand-dance': {
-    title: 'シネマティックな東アジア人女性のハンドダンス',
-    summary:
-      'カメラの動きとキャラクターのアクションをタイムコードで指示する、様式化されたハンドダンス向けの非常に詳細なマルチショットシネマティック動画プロンプト。',
-  },
-  'cinematic-emotional-face-close-up': {
-    title: 'シネマティックで感情的な顔のクローズアップ',
-    summary:
-      'リアルな肌の質感と、一連の複雑な感情的表情の変化に焦点を当てた Seedance 2.0 向けの非常に詳細な技術プロンプト。',
-  },
-  'cinematic-marine-biologist-exploration': {
-    title: 'シネマティックな海洋生物学者の探検',
-    summary:
-      'サンゴ礁の中で古代の難破船を発見する海洋生物学者を描いた水中シーン向けの、詳細なシネマティック動画プロンプト。',
-  },
-  'cinematic-music-podcast-and-guitar-technique': {
-    title: 'シネマティックな音楽ポッドキャストとギターテクニック',
-    summary:
-      'ギターテクニック、ピンチハーモニクス、スタジオの美学に重点を置いた、4K 音楽ポッドキャスト動画を生成するための高度なシネマティックプロンプト。',
-  },
-  'cinematic-route-navigation-guide': {
-    title: 'シネマティックなルートナビゲーションガイド',
-    summary:
-      '繰り返し登場するツアーガイドのキャラクターと、現実世界のロケーション間のスムーズなトランジションを特徴とする、一貫したウォーキングナビゲーション動画を作成するために Seedance 向けに設計された、構造化されたマルチシーンプロンプト。',
-  },
-  'cinematic-street-racing-sequence-for-seedance-2': {
-    title: 'Seedance 2 向けのシネマティックなストリートレースシーケンス',
-    summary:
-      '夜のシネマティックなストリートレースシーケンスを生成するために Seedance 2 向けに設計された、ドライバーの集中、ダイナミックなカメラワーク、爆発的な加速に焦点を当てた、詳細でマルチショットのプロンプト。構造',
-  },
-  'cinematic-vampire-alley-fight-sequence': {
-    title: 'シネマティックな吸血鬼の路地戦闘シーケンス',
-    summary:
-      'ネオンに照らされた路地でのダイナミックなカメラの動きと高速戦闘を含む短編映画シーン向けの、包括的なアクションプロンプト。',
-  },
-  'crimson-horizon-sci-fi-cinematic-sequence': {
-    title: 'クリムゾン・ホライズン SF シネマティックシーケンス',
-    summary:
-      'ロケットの打ち上げから火星での不気味なエイリアンとの遭遇まで、あらゆる場面を詳細に描いた、SF 映画『Crimson Horizon』向けの包括的な 9 ショットのシネマティック動画シーケンス。',
-  },
-  'cyberpunk-game-trailer-script': {
-    title: 'サイバーパンクゲームトレーラースクリプト',
-    summary:
-      'キャラクターデザイン、UI アニメーション、そして白いボイドからファベーラへの環境トランジションを詳細に描いた、サイバーパンクゲームトレーラー向けの広範な動画生成プロンプト。',
-  },
-  'forbidden-city-cat-satire': {
-    title: '紫禁城の猫風刺',
-    summary:
-      '風刺的な清王朝の舞台でオレンジの猫の役人とハイエナの皇帝を登場させる、Seedance 2.0 向けの複雑なブラックコメディプロンプト。',
-  },
-  'hollywood-haute-couture-fantasy-video-prompt': {
-    title: 'ハリウッド・オートクチュール・ファンタジー動画プロンプト',
-    summary:
-      'ハリウッド・オートクチュール・ファンタジー映画を作成するために設計された、Seedance 2.0 向けの詳細なマルチシーン動画生成プロンプト。このプロンプトはスタイル、解像度（8K）、レンダリングエンジン（Unreal Engin）を指定する。',
-  },
-  'hunched-character-animation': {
-    title: '前かがみのキャラクターアニメーション',
-    summary:
-      '特定のキャラクターリファレンスに対してその場で歩くアニメーションを作成するための Seedance 2 向けの指示。',
-  },
-  'hyperframes-html-in-canvas-iphone-device': {
-    title: 'HyperFrames HTML-in-Canvas: 3D iPhone + MacBook プロダクトデモ',
-    summary:
-      '実物の GLTF iPhone 15 Pro Max と MacBook Pro がクリーンなステージに浮かび、その画面上には drawElementImage を介して実際のアプリ UI がライブでレンダリングされる 15 秒のプロダクトデモ。モーフィングするガラスのレンズフレア + 360° ターンテーブル。vfx-iphone-device カタログブロックをベースに構築。',
-  },
-  'hyperframes-html-in-canvas-text-cursor': {
-    title: 'HyperFrames HTML-in-Canvas: シネマティックなテキストカーソルリビール',
-    summary:
-      '黒いステージ上で、カーソルのグロー、色収差のシャドウレイ、指向性ライティングを伴う 8 秒のドラマチックなテキストリビール。ライブシェーダーのポストプロセッシング下にある実物の DOM タイポグラフィ。vfx-text-cursor カタログブロックをベースに構築。',
-  },
-  'hyperframes-html-in-canvas-shatter': {
-    title: 'HyperFrames HTML-in-Canvas: ガラスシャッターアウトロ',
-    summary:
-      '12 秒の HTML シャッターアウトロ — 実物のプロダクトページや料金カードが一拍静止した後、深度ブラーと色分散を伴って屈折するガラスの破片へと爆発する。vfx-shatter カタログブロックをベースに構築。長尺コンポジションの後のエンドカードとして組み合わせられる。',
-  },
-  'hyperframes-html-in-canvas-liquid-background': {
-    title: 'HyperFrames HTML-in-Canvas: リキッドバックグラウンドヒーロー',
-    summary:
-      'オーガニックな液体表面の上に HTML コンテンツが浮かぶ12秒のヒーロー映像 — 頂点変位を加えた細分化平面、リアルタイムの波動、キャプチャした DOM が上面で鮮明かつ読みやすく動きます。vfx-liquid-background カタログブロックをベースに構築。',
-  },
-  'hyperframes-html-in-canvas-liquid-glass': {
-    title: 'HyperFrames HTML-in-Canvas: リキッドグラスのランディングリビール',
-    summary:
-      '実際のプロダクトのランディングページを20秒のボロノイ・リキッドグラスで演出するリビール — DOM を drawElementImage でライブキャプチャし、屈折するガラスセルに砕いた後、クリーンなヒーローショットへと収束します。vfx-liquid-glass カタログブロックをベースに構築。',
-  },
-  'hyperframes-html-in-canvas-magnetic': {
-    title: 'HyperFrames HTML-in-Canvas: 磁場ビジュアライゼーション',
-    summary:
-      'ライブな DOM ヒートマップやチャートに反応する15秒の磁場パーティクルビジュアライゼーション — パーティクルがキャプチャした HTML を回り込む磁力線を描き、ML/データ系プロダクトに最適です。vfx-magnetic カタログブロックをベースに構築。',
-  },
-  'hyperframes-html-in-canvas-portal-reveal': {
-    title: 'HyperFrames HTML-in-Canvas: ポータルリビールダッシュボード',
-    summary:
-      '次元ポータルが10秒でライブデータダッシュボードへと開く — DOM をリアルタイムにキャプチャし、ボリュメトリックな光のあふれとポータルエッジのパーティクルを表現。vfx-portal カタログブロックをベースに構築。キーノート風のデータヒーローショット向けに設計されています。',
-  },
-  'hyperframes-money-counter-hype': {
-    title: 'HyperFrames: $0 → $10K マネーカウンター・ハイプ (9:16)',
-    summary:
-      '6秒の縦型 1080×1920 HyperFrames ハイプクリップ — Apple 風の $0 → $10,000 カウンターに、グリーンフラッシュ、紙幣が弾けるパーティクル、札束アイコン、キャッチコピー見出しを添えて。HyperFrames の `apple-money-count` カタログブロックをベースに構築。',
-  },
-  'hyperframes-app-showcase-three-phones': {
-    title: 'HyperFrames: 12秒のアプリショーケース — 浮遊する3台のフォン',
-    summary:
-      '12秒の 16:9 アプリショーケース構成 — 3台の iPhone 画面が3D空間に浮遊し、それぞれ順番に回転して異なる機能を見せ、ビートに同期したラベルコールアウトとエンドロゴのロックアップを表現。HyperFrames の `app-showcase` カタログブロックをそのままベースに構築。',
-  },
-  'hyperframes-brand-sizzle-reel': {
-    title: 'HyperFrames: 30秒のブランドシズルリール',
-    summary:
-      '30秒の 16:9 HyperFrames シズルリール — 高速カット、ビート同期のキネティックタイポグラフィ、ディスプレイワードへのオーディオ反応スケール、5つのシーン間のシェーダートランジション、ロゴブルームのエンドカード。スチューデントキットの aisoc-hype アーキタイプをモデルに構築。',
-  },
-  'hyperframes-saas-product-promo-30s': {
-    title: 'HyperFrames: 30秒の SaaS プロダクトプロモ (Linear 風)',
-    summary:
-      'Linear/ClickUp 風のプロダクトフィルムをモデルにした30秒の HyperFrames 構成 — UI の3Dリビール、ビート同期のキネティックタイポグラフィ、アニメーションする UI スクリーンショット、ロゴアウトロのエンドカード。HF カタログブロック (ui-3d-reveal、app-showcase、logo-outro) とシーン間のシェーダートランジションで構築。',
-  },
-  'hyperframes-logo-outro-cinematic': {
-    title: 'HyperFrames: 4秒のシネマティックロゴアウトロ',
-    summary:
-      '4秒の 16:9 ロゴアウトロ — ブルームを伴うピースごとのワードマーク組み立て、最終ロックアップを横切るシマースイープ、ソフトなグレインオーバーレイ、1行の CTA。HyperFrames の `logo-outro`、`shimmer-sweep`、`grain-overlay` ブロックをベースに構築。',
-  },
-  'hyperframes-product-reveal-minimal': {
-    title: 'HyperFrames: 5秒のミニマルなプロダクトリビール',
-    summary:
-      'ハイエンドなプロダクトリビールのための5秒の HyperFrames 構成 — 暗いキャンバス、単一のウォームアクセント、ゆっくりとプッシュインするタイトルカード、キネティックなキャッチコピー、抑制されたモーション。エージェントは puppeteer 経由で HTML+GSAP から MP4 をレンダリングし、ストック素材は不要です。',
-  },
-  'hyperframes-social-overlay-stack': {
-    title: 'HyperFrames: 9:16 ソーシャルオーバーレイスタック (X · Reddit · Spotify · Instagram)',
-    summary:
-      'フェイスカムループの上に4枚のアニメーションするソーシャルカードを重ねる15秒の縦型 1080×1920 HyperFrames 構成 — X の投稿、Reddit のリアクション、Spotify の再生中カード、そして最後に Instagram フォローの CTA。各カードは HyperFrames のカタログブロックで、その演出構成が付加価値です。',
-  },
-  'hyperframes-tiktok-karaoke-talking-head': {
-    title: 'HyperFrames: 9:16 TikTok トーキングヘッド + カラオケ字幕',
-    summary:
-      '縦型 1080×1920 の HyperFrames ショート — フェイスカムループの上に TTS ナレーションのトーキングヘッドを重ね、カラオケ風の単語同期字幕、アニメーションする下三分の一テロップ、最後に tiktok-follow オーバーレイを表示。HyperFrames スチューデントキットの may-shorts-19 アーキタイプを踏襲しています。',
-  },
-  'hyperframes-data-bar-chart-race': {
-    title: 'HyperFrames: アニメーション棒グラフレース (NYT 風)',
-    summary:
-      '12秒の 16:9 データインフォグラフィック — カテゴリーが段階的に現れるアニメーション棒グラフ＋折れ線グラフ、NYT 風のセリフ見出し、脚注の出典、キネティックな数値ラベル。HyperFrames の `data-chart` カタログブロックをそのままベースに構築。',
-  },
-  'hyperframes-flight-map-route': {
-    title: 'HyperFrames: Apple 風フライトマップ (出発地 → 目的地)',
-    summary:
-      '8秒の 16:9 シネマティックなフライトルートマップ — リアルな地形ズーム、曲線パスに沿って出発地から目的地へ滑空するアニメーションの飛行機、ラベル付きの都市、キネティックな距離カウンター。HyperFrames の `nyc-paris-flight` カタログブロックをそのままベースに構築し、任意の都市ペアに転用可能です。',
-  },
-  'hyperframes-website-to-video-promo': {
-    title: 'HyperFrames: ウェブサイトから動画へのパイプライン (15秒のマーケティングカット)',
-    summary:
-      'ライブのウェブサイトを3種類のビューポートサイズでキャプチャし、シーン間をクロマチックな放射状スプリットでアニメーションさせる15秒の 16:9 HyperFrames 構成。サイトをソースアセットとする hyperframes-sizzle スチューデントキットのアーキタイプを踏襲しています。',
-  },
-  'live-action-anime-adaptation-water-vs-thunder-breathing-duel': {
-    title: '実写アニメ化: 水の呼吸 vs 雷の呼吸の決闘',
-    summary:
-      'アニメ風の決闘を実写化するための、非常に詳細な15秒のプロンプト。「水の呼吸」(青い水の龍) 対「雷の呼吸」(黄金の稲妻) をフィーチャーしています。p',
-  },
-  'luxury-supercar-cinematic-narrative': {
-    title: '高級スーパーカーのシネマティックなナラティブ',
-    summary:
-      'スタイリッシュな男性、ドーベルマン、そして霧深い山中のヴィンテージスーパーカーを盛り込んだ、Seedance 2.0 向けの非常に詳細なマルチショットのシネマティックプロンプト。',
-  },
-  'magical-academy-storyboard-sequence': {
-    title: '魔法学園のストーリーボードシーケンス',
-    summary:
-      '学園の魔法少女を描くシネマティックなシーケンスのための詳細なストーリーボード形式のプロンプト。到着、力の発見、そして魔法の決闘までをカバーします。',
-  },
-  'modern-rural-aesthetics-healing-short-film-video-prompt': {
-    title: 'モダンな田園美学のヒーリングショートフィルム動画プロンプト',
-    summary:
-      'モダンな田園美学スタイルのヒーリングでシネマティックなショートフィルムを生成するための、Seedance 2.0 向けの詳細な3ショットプロンプト。スタイル (シネマティックコマーシャル、4K/8K、極端なマクロ、ナチュラル) を指定します。',
-  },
-  'nightclub-flyer-atmospheric-animation': {
-    title: 'ナイトクラブのフライヤー風アトモスフェリックアニメーション',
-    summary:
-      '被写体を固定したまま背景とライティングの要素に命を吹き込む、Seedance 2.0 向けの繊細なアニメーションプロンプト。',
-  },
-  'retro-hk-wuxia-film-aesthetic': {
-    title: 'レトロな香港武侠映画の美学',
-    summary:
-      '80〜90年代の香港武侠映画の美学を再現する、複数パートから成る複雑な動画プロンプト。スタイライズされたショットで、猫から人間へのキャラクター変身を描く。',
-  },
-  'seedance-2-0-15-second-cinematic-japanese-romance-short-film': {
-    title: 'Seedance 2.0：15秒のシネマティックな日本の恋愛ショートフィルム',
-    summary:
-      'シネマティックで超リアルな日本の高校純愛ショートフィルムを生成するために設計された、Seedance 2.0向けの詳細な15秒マルチシーンプロンプト。プロンプトはシーン設定（誰もいない',
-  },
-  'seedance-2-0-80-year-old-rapper-mv': {
-    title: 'Seedance 2.0：80歳のラッパーのMV',
-    summary:
-      '80歳の女性を主役にした16:9横型ストリートラップミュージックビデオ（MV）を生成するための、Seedance 2.0向けの詳細な15秒プロンプト。プロンプトはスタイル（ネオンパープル/ブルーのクールトーン、exp',
-  },
-  'sequence-and-movement-instruction-for-martial-arts-video': {
-    title: '武術動画のためのシーケンスと動作の指示',
-    summary:
-      'キャラクターシートに基づいてシーケンスをアニメーション化するようモデルに指示する、Seedance 2.0向けの動画プロンプト。特定の動きとステップに焦点を当てる。',
-  },
-  'soul-switching-mirror-magic-sequence': {
-    title: '魂が入れ替わる鏡のマジックシーケンス',
-    summary:
-      '鏡の前で魂が入れ替わる魔法のような出来事を描いたナラティブ動画プロンプト。各セグメントに特定のカメラ指示と感情的なキューを盛り込む。',
-  },
-  'toaster-rocket-jumpscare': {
-    title: 'トースターロケットのびっくり演出',
-    summary:
-      'トースターがパンをロケットのように発射し、老人が驚かされるリアルなホームビデオ風ショットのプロンプト。',
-  },
-  'traditional-dance-performance': {
-    title: '伝統舞踊のパフォーマンス',
-    summary:
-      '振付とアイデンティティのリファレンス画像に基づいて優雅な伝統舞踊を生成するための、Seedance 2.0向けの包括的な動画プロンプト。',
-  },
-  'video-seedance-three-kingdoms-guanyu-slaying-yanliang': {
-    title: '動画 - 三国志ARPG - 関羽が顔良を斬る（Seedance 2.0）',
-    summary:
-      'コンパニオン画像テンプレート game-screenshot-three-kingdoms-guanyu-slaying-yanliang を映像化する、約10秒のインエンジン・シネマティックアクションシーケンス。関羽（关羽）が赤兎馬に乗って敵の戦列へ真っ直ぐ突進し、青龍偃月刀を振り上げ、敵将・顔良を一閃で斬り捨てる。Seedance 2.0向けに調整 — 厳格なカメラ制御、決定的な一撃、クリーンな馬と刀の物理表現、フォトリアルなライティング、画面上に流血表現は一切なし（一撃は金色の気のフラッシュで暗示し、血では表現しない）。対応する画像テンプレートの直接的な動画コンパニオンとして設計されており、静止画とクリップをペアとして提供できる。リファレンス画像：関羽が顔良を斬るスクリーンショットテンプレート。',
-  },
-  'video-seedance-three-kingdoms-lyubu-yuanmen-archery': {
-    title: '動画 - 三国志ARPG - 呂布の轅門射戟（Seedance 2.0）',
-    summary:
-      'コンパニオン画像テンプレート game-screenshot-three-kingdoms-lyubu-yuanmen-archery を映像化する、約10秒のインエンジン・シネマティックアクションシーケンス。呂布（吕布）が対峙する二つの軍勢の間、砂塵舞う軍営の中央に立ち、赤漆塗りの長弓を引き、満を持して構え、地面に立てられた遠くの戟に向けて金色に輝く気を込めた一矢を放つ。Seedance 2.0向けに調整 — 厳格なカメラ制御、決定的な一拍、HUDセーフでくっきりとしたフレーミング、クリーンな弓矢の物理表現、風・砂塵・軍旗の動き、ゲーム内スクリーンショット風のカラーグレーディング。対応する画像テンプレートの直接的な動画コンパニオンとして設計されており、静止画とクリップをペアとして提供できる。リファレンス画像：呂布の轅門射戟スクリーンショットテンプレート。',
-  },
-  'video-seedance-three-kingdoms-zhaoyun-cradle-escape': {
-    title: '動画 - 三国志ARPG - 趙雲の幼子救出（Seedance 2.0）',
-    summary:
-      'コンパニオン画像テンプレート game-screenshot-three-kingdoms-zhaoyun-cradle-escape を映像化する、約12秒のインエンジン・シネマティックアクションシーケンス。趙雲（赵云）が荒廃した長坂の戦場を軍馬で駆け抜け、左腕に幼い世継ぎ阿斗を抱え、右手に槍を構え、襲い来る一撃を一度の完璧な回避（PERFECT DODGE）でかわし、倒れた戦車を飛び越えて活路を切り開く。Seedance 2.0向けに調整 — 厳格なカメラ制御、途切れのない一拍、説得力のある片手槍術、クリーンな馬の物理表現、幼子には一切危害が及ぶ描写なし。対応する画像テンプレートの直接的な動画コンパニオンとして設計されており、静止画とクリップをペアとして提供できる。リファレンス画像：趙雲の幼子救出スクリーンショットテンプレート。',
-  },
-  'vintage-disney-style-pirate-crocodile-animation': {
-    title: 'ヴィンテージDisney風の海賊ワニのアニメーション',
-    summary:
-      '船上のワニの海賊と鳥の海賊たちを描いた、クラシックなヴィンテージDisney風アニメーションのためのマルチシーン・ナラティブプロンプト。',
-  },
-  'viral-k-pop-dance-choreography': {
-    title: 'バズるK-popダンスの振付',
-    summary:
-      '16コマのストーリーボードリファレンスに基づき、キャラクターがダンスを披露する様子をアニメーション化するための、Seedance 2.0向けの詳細なプロンプト。',
-  },
-  'wasteland-factory-chase': {
-    title: '荒廃した工場でのチェイス',
-    summary:
-      '脚で歩く移動式の工業工場と反乱軍のバイクチェイスを描いた、高速の砂漠荒野シーンのためのシネマティックプロンプト。',
   },
 };

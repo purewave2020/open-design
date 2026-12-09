@@ -241,34 +241,4 @@ describe('aihubmix media generation', () => {
     const bytes = await readFile(path.join(projectsRoot, 'project-1', 'koi-gemini.png'));
     expect(bytes.length).toBeGreaterThan(0);
   });
-
-  it('renders speech via /v1/audio/speech with the stripped wire model', async () => {
-    const fetchMock = vi.fn().mockResolvedValueOnce(
-      new Response(FAKE_MP3, { status: 200, headers: { 'content-type': 'audio/mpeg' } }),
-    );
-    vi.stubGlobal('fetch', fetchMock);
-
-    const result = await generateMedia({
-      surface: 'audio',
-      audioKind: 'speech',
-      model: 'aihubmix-tts-1',
-      prompt: 'Hello from AIHubMix.',
-      output: 'vo.mp3',
-      projectRoot,
-      projectsRoot,
-      projectId: 'project-1',
-    });
-
-    expect(result.providerId).toBe('aihubmix');
-
-    const [url, opts] = fetchMock.mock.calls[0]!;
-    expect(String(url)).toBe('https://aihubmix.com/v1/audio/speech');
-    const body = JSON.parse(opts.body);
-    expect(body.model).toBe('tts-1');
-    expect(body.input).toBe('Hello from AIHubMix.');
-    expect(opts.headers.authorization).toBe('Bearer sk-aihubmix-test-1234');
-
-    const bytes = await readFile(path.join(projectsRoot, 'project-1', 'vo.mp3'));
-    expect(bytes.length).toBeGreaterThan(0);
-  });
 });

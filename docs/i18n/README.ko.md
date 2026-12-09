@@ -79,10 +79,6 @@ OpenDesign은 **최초의 협업형 AI 디자인 에이전트 워크스페이스
 <img src="../../docs/screenshots/product-tour/studio-image-2026.webp" alt="Image — 대화에서 시각 자료를 생성하고 결과를 확인한 뒤 다운로드하거나 여세요." /><br/>
 <sub><b>Image</b> — 대화에서 시각 자료를 생성하고 결과를 확인한 뒤 다운로드하거나 여세요.</sub>
 </td>
-<td width="50%" valign="top">
-<a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4"><img src="../../docs/screenshots/product-tour/studio-hyperframes-poster-2026.png" alt="HyperFrames — 에이전트와 모션 그래픽을 만들고 MP4로 내보내세요." /></a><br/>
-<sub><b>HyperFrames</b> — 에이전트와 모션 그래픽을 만들고 MP4로 내보내세요. <a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4">동영상 보기</a>.</sub>
-</td>
 </tr>
 </table>
 

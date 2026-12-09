@@ -243,25 +243,11 @@ const ZH_DISPLAY_VALUES: Record<string, string> = {
   'include speaker notes': '包含演讲者备注',
   'no speaker notes': '不包含演讲者备注',
   'a polished product concept': '一个精致的产品概念',
-  'a short product reveal': '一支简短的产品揭幕短片',
-  'an HTML-driven motion composition': '一段由 HTML 驱动的动态构图',
-  'a concise audio identity for a product': '一段简洁的产品音频识别',
-  'a crisp product notification sound': '清脆的产品提示音',
   'cinematic, high-quality, on-brand': '电影感、高质量、符合品牌调性',
-  'polished, kinetic, on-brand': '精致、有动势、符合品牌调性',
   'clear, polished, modern': '清晰、精致、现代',
-  speech: '语音',
-  sfx: '音效',
-  Speech: '语音',
-  'Sound effect': '音效',
   'No template': '无模板',
   'product reveal': '产品揭幕',
-  'captioned short': '带字幕短片',
   'logo outro': '标志片尾',
-  'audio-reactive visual': '音频响应视觉',
-  'scene transition sequence': '场景转场序列',
-  'minimal premium motion': '极简高级动效',
-  'no audio or captions unless requested': '除非特别要求，否则不添加音频或字幕',
   '5 seconds': '5 秒',
   '3s': '3 秒',
   '5s': '5 秒',
@@ -271,9 +257,7 @@ const ZH_DISPLAY_VALUES: Record<string, string> = {
   '30s': '30 秒',
   '60s': '60 秒',
   '120s': '120 秒',
-  'minimal reveal': '极简揭幕',
   'kinetic typography': '动态字体',
-  'data pulse': '数据脉冲',
 };
 
 const ZH_PLACEHOLDERS: Record<string, string> = {
@@ -288,10 +272,6 @@ const ZH_PLACEHOLDERS: Record<string, string> = {
   'cinematic, soft volumetric light': '电影感、柔和体积光',
   'a premium AI note-taking app': '一款高端 AI 笔记应用',
   'minimal premium, soft side light, restrained motion': '极简高级、柔和侧光、克制动效',
-  'muted, TTS narration, captions from transcript': '静音、TTS 旁白，或根据转写生成字幕',
-  'Describe the sound effect': '描述这个音效',
-  'Text to turn into audio': '要转成音频的文本',
-  'Loading configured ElevenLabs voices...': '正在加载已配置的 ElevenLabs 声音...',
 };
 
 export function localizePluginInputLabel(locale: Locale, field: InputFieldSpec): string {

@@ -18,10 +18,10 @@ import {
   type FacetOption,
 } from '../plugins-home/facets';
 
-// Parent chips that carry a second-level rail. Media chips (image/video/
-// audio/hyperframes) own their own inline composer form and are excluded;
-// the facet table only defines children for prototype/deck/image/video, and
-// we surface the rail for prototype + deck.
+// Parent chips that carry a second-level rail. The image media chip owns its
+// own inline composer form and is excluded; the facet table only defines
+// children for prototype/deck/image, and we surface the rail for prototype +
+// deck.
 export type SubChipParentId = 'prototype' | 'deck';
 
 /**

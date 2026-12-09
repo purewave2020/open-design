@@ -12,15 +12,9 @@ import {
   BYOK_SENSEAUDIO_TOOLS,
   BYOK_AIHUBMIX_TOOLS,
   executeGenerateImage,
-  executeGenerateSpeech,
-  executeGenerateVideo,
   executeAIHubMixGenerateImage,
-  executeAIHubMixGenerateSpeech,
-  executeAIHubMixGenerateVideo,
   isSenseAudioImageModel,
   isAIHubMixImageModel,
-  isAIHubMixVideoModel,
-  isAIHubMixSpeechModel,
   type BYOKToolContext,
   type ImageToolResult,
 } from '../byok-tools.js';
@@ -725,7 +719,7 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
 
   // A BYOK proxy stream must unwind when the client disconnects (Stop or a
   // closed tab); otherwise the upstream completion — and any tool loop that
-  // would fire further paid image/video/speech rounds — keeps streaming and
+  // would fire further paid image rounds — keeps streaming and
   // billing after the user is gone. Every upstream fetch below carries this
   // signal. Mirrors the AbortController wiring already used by
   // `/api/provider/models` and `/api/test/connection`.
@@ -901,31 +895,23 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
   // The daemon authors ONE OpenAI-shaped tool array (BYOK_AIHUBMIX_TOOLS) and
   // ONE tool-result content vocabulary. These helpers adapt both to the
   // Anthropic Messages and Gemini generateContent native wires so an aihubmix
-  // claude/gemini chat model gets the same in-chat generate_image/video/speech
-  // tools the OpenAI family already has. They are pure (no request state), so
+  // claude/gemini chat model gets the same in-chat generate_image
+  // tool the OpenAI family already has. They are pure (no request state), so
   // they live at registerChatRoutes scope and are reused across requests.
 
   // Tool-result content fed back to the model after a media tool runs. Same
   // hints across all three wire protocols (OpenAI `tool` role, Anthropic
   // `tool_result` block, Gemini `functionResponse`): tell the model the URL
-  // and exactly how to embed it (markdown image for PNG, link for MP4/MP3).
+  // and exactly how to embed it (markdown image for PNG).
   const buildToolResultContent = (result: {
     ok: boolean;
     url?: string;
     error?: string;
-    kind?: 'image' | 'video' | 'speech';
+    kind?: 'image';
   }): string => {
     if (result.ok) {
-      if (result.kind === 'video')
-        return `Video generated successfully. URL: ${result.url}. Reply to the user with a clickable markdown link, e.g. [▶ Play video](${result.url}). Do NOT use markdown image syntax — the chat renderer does not embed <video> tags.`;
-      if (result.kind === 'speech')
-        return `Speech generated successfully. URL: ${result.url}. Reply to the user with a clickable markdown link to the MP3, e.g. [▶ Play voiceover](${result.url}).`;
       return `Image generated successfully. URL: ${result.url}. Reply to the user with: ![generated image](${result.url})`;
     }
-    if (result.kind === 'video')
-      return `Video generation failed: ${result.error}. Apologize briefly and suggest a retry with a more specific prompt or a shorter duration.`;
-    if (result.kind === 'speech')
-      return `Speech generation failed: ${result.error}. Apologize briefly and suggest a retry with a shorter script or a valid voice id.`;
     return `Image generation failed: ${result.error}. Apologize briefly and suggest a retry with a more specific prompt.`;
   };
 
@@ -1526,15 +1512,7 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
     tools: any[];
     buildHeaders: (apiKey: string) => Record<string, string>;
     isImageModel: (value: unknown) => boolean;
-    /** Validates the per-request `byokVideoModel` default before it is fed to
-     *  the `generate_video` tool. Omitted when the provider has no video tool. */
-    isVideoModel?: (value: unknown) => boolean;
-    /** Validates the per-request `byokSpeechModel` default for the speech tool. */
-    isSpeechModel?: (value: unknown) => boolean;
     runImage: ByokToolRunner;
-    runSpeech: ByokToolRunner;
-    /** Omitted when the provider has no video endpoint (AIHubMix). */
-    runVideo?: ByokToolRunner;
     /**
      * AIHubMix only: route by model name to the native protocol wire
      * (claude → Anthropic /v1/messages, gemini or imagen → Gemini
@@ -1562,9 +1540,6 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
       maxTokens,
       projectId,
       byokImageModel,
-      byokVideoModel,
-      byokSpeechModel,
-      byokSpeechVoice,
     } = proxyBody;
     if (!apiKey || !model) {
       return sendApiError(
@@ -1647,20 +1622,6 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
     const validDefaultImageModel = opts.isImageModel(byokImageModel)
       ? byokImageModel
       : undefined;
-    // Same treatment for the BYOK default video model (only providers with a
-    // `generate_video` tool supply `isVideoModel`).
-    const validDefaultVideoModel = opts.isVideoModel?.(byokVideoModel)
-      ? byokVideoModel
-      : undefined;
-    // Speech model is validated like image/video; the voice is a free string
-    // (a voice id), so it is passed through as-is when present.
-    const validDefaultSpeechModel = opts.isSpeechModel?.(byokSpeechModel)
-      ? byokSpeechModel
-      : undefined;
-    const validDefaultSpeechVoice =
-      typeof byokSpeechVoice === 'string' && byokSpeechVoice.trim()
-        ? byokSpeechVoice.trim()
-        : undefined;
 
     let proxyDispatcher: ReturnType<typeof proxyDispatcherRequestInit> | null = null;
 
@@ -1677,15 +1638,6 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
       // allowlist anyway, so a missing key and an undefined value behave the same.
       ...(validDefaultImageModel
         ? { defaultImageModel: validDefaultImageModel }
-        : {}),
-      ...(validDefaultVideoModel
-        ? { defaultVideoModel: validDefaultVideoModel }
-        : {}),
-      ...(validDefaultSpeechModel
-        ? { defaultSpeechModel: validDefaultSpeechModel }
-        : {}),
-      ...(validDefaultSpeechVoice
-        ? { defaultSpeechVoice: validDefaultSpeechVoice }
         : {}),
     };
 
@@ -1828,37 +1780,23 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
     const executeOneTool = async (call: {
       id: string;
       function: { name: string; arguments: string };
-    }): Promise<{ ok: boolean; url?: string; error?: string; kind?: 'image' | 'video' | 'speech' }> => {
+    }): Promise<{ ok: boolean; url?: string; error?: string; kind?: 'image' }> => {
       const fnName = call?.function?.name ?? '';
-      if (fnName !== 'generate_image' && fnName !== 'generate_video' && fnName !== 'generate_speech') {
+      if (fnName !== 'generate_image') {
         return {
           ok: false,
           error: `unknown tool: ${fnName || 'unnamed'}`,
         };
       }
-      const toolKind = fnName === 'generate_image' ? 'image' : fnName === 'generate_video' ? 'video' : 'speech';
+      const toolKind = 'image' as const;
       let args: any = {};
       try {
         args = JSON.parse(call.function.arguments || '{}');
       } catch {
         return { ok: false, error: 'tool arguments were not valid JSON', kind: toolKind };
       }
-      if (fnName === 'generate_image') {
-        const result = await opts.runImage(args, toolCtx);
-        return { ...result, kind: 'image' };
-      }
-      if (fnName === 'generate_speech') {
-        const result = await opts.runSpeech(args, toolCtx);
-        return { ...result, kind: 'speech' };
-      }
-      // generate_video — longer (up to 5 min), async-with-polling. Only some
-      // providers expose it (SenseAudio yes, AIHubMix no); without a runner
-      // we surface a clear unsupported error the model can relay.
-      if (!opts.runVideo) {
-        return { ok: false, error: 'video generation is not supported for this provider', kind: 'video' };
-      }
-      const result = await opts.runVideo(args, toolCtx);
-      return { ...result, kind: 'video' };
+      const result = await opts.runImage(args, toolCtx);
+      return { ...result, kind: 'image' };
     };
 
     // ---- Anthropic native tool loop (aihubmix claude models) --------------
@@ -2241,7 +2179,7 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
 
     const sse = createSseResponse(res);
     // These gateways issue one API key that works for both
-    // /v1/chat/completions and the image / TTS surfaces. Mirror the
+    // /v1/chat/completions and the image surface. Mirror the
     // BYOK key into media-config so the CLI agent path (`od media
     // generate`) picks it up automatically — fire-and-forget; the
     // chat stream must not block on the disk write. seedProviderIfMissing
@@ -2286,11 +2224,7 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
           // The tool result is delivered to the model as a `tool` role
           // message — a structured payload the model can interpret. We
           // also surface a daemon-side log line so a user reporting "no
-          // image showed up" can grep for the call id. The kind field
-          // distinguishes image vs video so the daemon picks the right
-          // embedding hint for the model (markdown image syntax for
-          // PNG, markdown link for MP4 since the chat renderer doesn't
-          // currently render <video> tags).
+          // image showed up" can grep for the call id.
           const toolName = call?.function?.name ?? 'unknown';
           if (result.ok) {
             console.log(
@@ -2326,8 +2260,7 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
    });
   };
 
-  // SenseAudio: proprietary image (/v1/image/sync) + TTS (/v1/t2a_v2) + video
-  // (/v1/video/create) executors, Bearer auth.
+  // SenseAudio: proprietary image (/v1/image/sync) executor, Bearer auth.
   registerByokToolChatProxy('/api/proxy/senseaudio/stream', {
     providerId: 'senseaudio',
     logTag: 'proxy:senseaudio',
@@ -2336,8 +2269,6 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
     buildHeaders: (apiKey) => ({ Authorization: `Bearer ${apiKey}` }),
     isImageModel: isSenseAudioImageModel,
     runImage: executeGenerateImage,
-    runSpeech: executeGenerateSpeech,
-    runVideo: executeGenerateVideo,
   });
 
   // AIHubMix: routes by model name to the native protocol wire —
@@ -2345,8 +2276,7 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
   //   gemini*/imagen*→ Gemini :streamGenerateContent (base chat, no tools yet)
   //   everything else→ OpenAI /v1/chat/completions WITH the tool loop below
   // All on the AIHubMix origin + APP-Code. The OpenAI family keeps in-chat
-  // generate_image (/v1/images/generations) + TTS (/v1/audio/speech) + video
-  // (async /v1/videos submit→poll→download).
+  // generate_image (/v1/images/generations).
   registerByokToolChatProxy('/api/proxy/aihubmix/stream', {
     providerId: 'aihubmix',
     logTag: 'proxy:aihubmix',
@@ -2354,11 +2284,7 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
     tools: BYOK_AIHUBMIX_TOOLS,
     buildHeaders: (apiKey) => aihubmixHeaders(apiKey),
     isImageModel: isAIHubMixImageModel,
-    isVideoModel: isAIHubMixVideoModel,
-    isSpeechModel: isAIHubMixSpeechModel,
     runImage: executeAIHubMixGenerateImage,
-    runSpeech: executeAIHubMixGenerateSpeech,
-    runVideo: executeAIHubMixGenerateVideo,
     routeByModel: true,
   });
 

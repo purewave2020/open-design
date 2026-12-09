@@ -37,7 +37,7 @@ describe('HomeHero footer select theme styles', () => {
   });
 
   it('inverts monochrome model logos in dark dropdown panels', () => {
-    for (const icon of ['openai', 'dalle', 'grok', 'elevenlabs', 'suno']) {
+    for (const icon of ['openai', 'dalle', 'grok']) {
       const selector = `[data-theme="dark"] .home-hero__model-option-icon--${icon} img`;
       expect(ruleValue(cssDeclarations(selector), 'filter'), selector)
         .toBe('invert(1) brightness(1.2)');

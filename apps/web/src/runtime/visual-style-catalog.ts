@@ -53,7 +53,7 @@
  * `tests/components/chat/w75-visual-direction-card.test.tsx` 等一律**保留**:
  * 它们测的是休眠件**本身**,是找回来那天的保障,不是这次断掉的那条接线。
  */
-export type VisualStyleContext = 'deck' | 'prototype' | 'document' | 'image' | 'video';
+export type VisualStyleContext = 'deck' | 'prototype' | 'document' | 'image';
 export type VisualStyleCategory = 'business' | 'editorial' | 'creative' | 'minimal';
 
 export type VisualStyleVariant =
@@ -736,100 +736,11 @@ const IMAGE_STYLE_CATALOG: VisualStyleCatalogEntry[] = [
   },
 ];
 
-const VIDEO_STYLE_CATALOG: VisualStyleCatalogEntry[] = [
-  {
-    slug: 'swiss-pulse',
-    title: 'Swiss Pulse',
-    description: 'Precise modernist motion, bold forms, and controlled momentum.',
-    variant: 'minimal',
-    category: 'minimal',
-    recommended: true,
-  },
-  {
-    slug: 'velvet-standard',
-    title: 'Velvet Standard',
-    description: 'Luxurious pace, rich material, and cinematic golden light.',
-    variant: 'luxury',
-    category: 'business',
-  },
-  {
-    slug: 'deconstructed',
-    title: 'Deconstructed',
-    description: 'Fragmented collage, exposed grids, and energetic editorial cuts.',
-    variant: 'brutalist',
-    category: 'creative',
-  },
-  {
-    slug: 'maximalist-type',
-    title: 'Maximalist Type',
-    description: 'Saturated layered forms and exuberant kinetic composition.',
-    variant: 'playful',
-    category: 'creative',
-  },
-  {
-    slug: 'data-drift',
-    title: 'Data Drift',
-    description: 'Fluid information graphics that turn data into movement.',
-    variant: 'utility',
-    category: 'business',
-  },
-  {
-    slug: 'soft-signal',
-    title: 'Soft Signal',
-    description: 'Translucent gradients, slow ripples, and calm contemporary motion.',
-    variant: 'minimal',
-    category: 'minimal',
-  },
-  {
-    slug: 'folk-frequency',
-    title: 'Folk Frequency',
-    description: 'Handcrafted texture, rhythmic motifs, and warm visual storytelling.',
-    variant: 'human',
-    category: 'editorial',
-  },
-  {
-    slug: 'shadow-cut',
-    title: 'Shadow Cut',
-    description: 'Hard-edged silhouettes, theatrical contrast, and graphic depth.',
-    variant: 'brutalist',
-    category: 'creative',
-  },
-  {
-    slug: 'product-demo',
-    title: 'Product demo',
-    description: 'Crisp UI reveals and feature motion that explain value clearly.',
-    variant: 'utility',
-    category: 'business',
-  },
-  {
-    slug: 'kinetic-type',
-    title: 'Kinetic type',
-    description: 'Rhythmic type-like forms and bold transitions that carry the message.',
-    variant: 'brutalist',
-    category: 'creative',
-  },
-  {
-    slug: 'paper-stopmotion',
-    title: 'Paper stop motion',
-    description: 'Hand-cut layers and physical frame-by-frame charm.',
-    variant: 'human',
-    category: 'editorial',
-  },
-  {
-    slug: 'chrome-3d',
-    title: 'Chrome 3D',
-    description: 'Liquid metal, studio reflections, and slow dimensional motion.',
-    variant: 'luxury',
-    category: 'creative',
-  },
-];
-
 const STYLE_CATALOGS: Readonly<Record<VisualStyleContext, VisualStyleCatalogEntry[]>> = {
   deck: DECK_STYLE_CATALOG,
   prototype: PROTOTYPE_STYLE_CATALOG,
   document: DOCUMENT_STYLE_CATALOG,
   image: IMAGE_STYLE_CATALOG,
-  video: VIDEO_STYLE_CATALOG,
 };
 
 export function visualStyleCardsForContext(context: VisualStyleContext): VisualStyleCard[] {

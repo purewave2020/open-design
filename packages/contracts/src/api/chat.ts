@@ -108,9 +108,6 @@ export interface ByokChatProviderConfig {
 
 export interface ByokMediaDefaults {
   imageModel?: string;
-  videoModel?: string;
-  speechModel?: string;
-  speechVoice?: string;
 }
 
 export interface ChatRequest {
@@ -291,8 +288,6 @@ export interface ChatAnalyticsHints {
     | 'slide_deck'
     | 'template'
     | 'image'
-    | 'video'
-    | 'audio'
     | 'design_system'
     | 'other';
   designSystemRunContext?: ChatAnalyticsDesignSystemRunContext;

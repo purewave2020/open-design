@@ -499,7 +499,7 @@ describe('OD Next V2 prompt recipe', () => {
     expect(production).toContain('Do not narrate internal Skill IDs');
     expect(production).toContain('provide the requested plan and stop');
     expect(production).toContain('Use the already loaded deliverable Skills');
-    expect(production).toContain('Core-authorized bounded check');
+    expect(production).not.toContain('Core-authorized bounded check');
     expect(production).toContain('<od-done key="abc123"/>');
     expect(production).toContain('<od-next key="abc123"');
     expect(production).toContain('<od-focus key="abc123"');

@@ -27,17 +27,14 @@ import { CREATION_TYPE_ORDER as CREATE_RAIL_ORDER } from '../creation-type-order
 // Plugin ids the chip rail can dispatch to. Most chips route to a
 // `DefaultScenarioPluginId` so the same fallback table the daemon
 // uses for naked Home queries stays the source of truth. Specialised
-// chips (HyperFrames lives under `plugins/_official/examples/hyperframes/`
-// and surfaces as the `example-hyperframes` bundled plugin id) bypass
-// the default table by carrying their own plugin id directly. The
+// chips bypass the default table by carrying their own plugin id directly. The
 // curated union keeps typo safety while letting the rail evolve
 // independently of the default-binding mapping.
 export type ChipScenarioPluginId =
   | DefaultScenarioPluginId
-  | 'example-hyperframes'
   // Powered-preview scenarios: real-time GPU / off-main-thread artifacts that
   // render in the cross-origin-isolated "powered preview" iframe. Kept as
-  // explicit members — like example-hyperframes — so the rail can name a
+  // explicit members so the rail can name a
   // scenario the default table has not mapped yet; both are mapped today.
   | 'example-webgl-experience';
 
@@ -224,48 +221,6 @@ export const HOME_HERO_CHIPS: ReadonlyArray<HomeHeroChip> = [
     },
   },
   {
-    id: 'motion-design',
-    label: 'Motion design',
-    icon: 'video-ai',
-    group: 'create',
-    description: 'Animated stories, typography and product films',
-    hint: 'Describe the idea, style and duration of your motion film.',
-    action: {
-      kind: 'apply-scenario',
-      pluginId: 'od-new-generation',
-      projectKind: 'video',
-      automaticDefault: true,
-      projectMetadata: {
-        kind: 'video',
-        intent: 'motion-design',
-        videoModel: 'hyperframes-html',
-      },
-    },
-  },
-  {
-    id: 'hyperframes',
-    label: 'HyperFrames',
-    icon: 'orbit',
-    group: 'create',
-    description: 'Motion graphics & loops',
-    hint: 'Author HTML-based motion: captions, audio-reactive visuals, scene transitions.',
-    // HyperFrames is its own bundled scenario (motion-graphics
-    // specialisation of Video). It surfaces in PluginsHomeSection's
-    // primary category list, so the rail picks it up too rather than
-    // hiding the specialised bucket behind the generic Video chip.
-    action: {
-      kind: 'apply-scenario',
-      pluginId: 'example-hyperframes',
-      projectKind: 'video',
-      automaticDefault: true,
-      projectMetadata: {
-        kind: 'video',
-        intent: 'hyperframes',
-        videoModel: 'hyperframes-html',
-      },
-    },
-  },
-  {
     id: 'webgl',
     label: 'WebGL experience',
     icon: 'sparkles',
@@ -326,44 +281,6 @@ export const HOME_HERO_CHIPS: ReadonlyArray<HomeHeroChip> = [
     },
   },
   {
-    id: 'video',
-    label: 'Video',
-    icon: 'video-ai',
-    group: 'create',
-    description: 'Clips, reels & promos',
-    action: {
-      kind: 'apply-scenario',
-      pluginId: 'od-media-generation',
-      projectKind: 'video',
-      automaticDefault: true,
-      inputs: {
-        mediaKind: 'video',
-        subject: 'a short product reveal',
-        style: 'cinematic, high-quality, on-brand',
-        aspect: '16:9',
-      },
-    },
-  },
-  {
-    id: 'audio',
-    label: 'Audio',
-    icon: 'mic',
-    group: 'create',
-    description: 'Voiceovers, music & SFX',
-    action: {
-      kind: 'apply-scenario',
-      pluginId: 'od-media-generation',
-      projectKind: 'audio',
-      automaticDefault: true,
-      inputs: {
-        mediaKind: 'audio',
-        subject: 'a concise audio identity for a product',
-        style: 'clear, polished, modern',
-        aspect: '16:9',
-      },
-    },
-  },
-  {
     id: 'create-plugin',
     label: 'Create plugin',
     icon: 'edit',
@@ -410,26 +327,19 @@ export { CREATION_TYPE_ORDER as CREATE_RAIL_ORDER } from '../creation-type-order
 // other create type in this exact order, so no artifact kind loses its
 // discoverable entry to the fold. The two lists together cover
 // `CREATE_RAIL_ORDER`; `TypePillRow.more-order.test.tsx` pins both.
-export const HOME_TYPE_ROW_IDS: readonly string[] = ['prototype', 'motion-design', 'deck'];
+export const HOME_TYPE_ROW_IDS: readonly string[] = ['prototype', 'deck', 'image'];
 export const HOME_TYPE_ROW_MORE_IDS: readonly string[] = [
-  'image',
   'document',
-  'hyperframes',
   'web-clone',
-  'video',
-  'audio',
   'live-artifact',
   'webgl',
 ];
 
 // Chip ids the onboarding "build a design system" teaser intentionally omits.
-// Video and Audio are pure-media outputs and the least central to the
-// design-system story. Motion design is a separate film-creation entry, so
-// it also stays off this curated teaser to preserve its single tidy row.
 // Website clone starts
 // from someone else's site rather than the user's design system, so it stays
 // off the design-system teaser too.
-const ONBOARDING_ARTIFACT_OMIT = new Set<string>(['web-clone', 'motion-design', 'video', 'audio']);
+const ONBOARDING_ARTIFACT_OMIT = new Set<string>(['web-clone']);
 
 // The artifact chips shown on the onboarding "build a design system" step — a
 // curated single-row subset of the create rail. Derived from CREATE_RAIL_ORDER

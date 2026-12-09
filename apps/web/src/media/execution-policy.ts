@@ -1,4 +1,4 @@
-import { HYPERFRAMES_VIDEO_MODEL, type MediaExecutionPolicy } from '@open-design/contracts';
+import type { MediaExecutionPolicy } from '@open-design/contracts';
 import type { ProjectMetadata } from '../types';
 
 function cleanModel(model: unknown): string {
@@ -10,16 +10,11 @@ export function mediaExecutionPolicyForProjectMetadata(
 ): MediaExecutionPolicy | undefined {
   if (!metadata) return undefined;
   const automaticRoute = metadata.strategyBinding?.provenance === 'automatic_default';
-  const automaticMotionRenderer = automaticRoute
-    && metadata.intent === 'motion-design'
-    && metadata.videoModel === HYPERFRAMES_VIDEO_MODEL
-    && metadata.strategyBinding?.taskProfile === 'motion-design';
-  const hasSelectedModel = cleanModel(metadata.imageModel)
-    || cleanModel(metadata.videoModel) || cleanModel(metadata.audioModel);
+  const hasSelectedModel = cleanModel(metadata.imageModel);
   // A creation type is a preference, not media authorization. On the automatic
   // Discovery route, a Query can request another medium or several outputs.
   // Preserve explicit model policies and let the host enforce real access.
-  if (automaticRoute && (!hasSelectedModel || automaticMotionRenderer)) {
+  if (automaticRoute && !hasSelectedModel) {
     return { mode: 'enabled' };
   }
   if (metadata.kind === 'image') {
@@ -27,18 +22,6 @@ export function mediaExecutionPolicyForProjectMetadata(
     return model
       ? { mode: 'enabled', allowedSurfaces: ['image'], allowedModels: [model] }
       : { mode: 'enabled', allowedSurfaces: ['image'] };
-  }
-  if (metadata.kind === 'video') {
-    const model = cleanModel(metadata.videoModel);
-    return model
-      ? { mode: 'enabled', allowedSurfaces: ['video'], allowedModels: [model] }
-      : { mode: 'enabled', allowedSurfaces: ['video'] };
-  }
-  if (metadata.kind === 'audio') {
-    const model = cleanModel(metadata.audioModel);
-    return model
-      ? { mode: 'enabled', allowedSurfaces: ['audio'], allowedModels: [model] }
-      : { mode: 'enabled', allowedSurfaces: ['audio'] };
   }
   return undefined;
 }

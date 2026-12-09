@@ -37,7 +37,6 @@ const EXAMPLES_DIR = path.join(REPO_ROOT, 'plugins', '_official', 'examples');
 const DEFAULT_EXAMPLE_CARDS = [
   { route: 'prototype', folder: 'web-prototype', pluginId: 'example-web-prototype' },
   { route: 'ppt', folder: 'simple-deck', pluginId: 'example-simple-deck' },
-  { route: 'hyperframes', folder: 'hyperframes', pluginId: 'example-hyperframes' },
 ] as const;
 
 const temporaryRoots: string[] = [];

@@ -15,7 +15,7 @@ it('loads the deck framework lazily for Discovery while preserving the existing 
   expect(resolveOdNextDeckFrameworkMode({ taskType: 'ppt', hasExistingDeckArtifact: true })).toBe('legacy_compatible');
 });
 
-it('ships ten loadable main Skills without restoring the retired machine protocol', async () => {
+it('ships seven loadable main Skills without restoring the retired machine protocol', async () => {
   const resolved = await resolvePluginFolder({ folder, folderId: 'od-next-strategy', sourceKind: 'bundled', source: folder, trust: 'bundled' });
   if (!resolved.ok) throw Error(resolved.errors.join(';'));
   const binding = createBundledStrategyBindingV2({ plugin: resolved.record, taskType: 'discovery' });
@@ -26,15 +26,15 @@ it('ships ten loadable main Skills without restoring the retired machine protoco
   }
   expect(assets.taskSkill).toContain('Query');
   // The loaded prompt must gate native reads before presenting catalog choices.
-  const opening = assets.taskSkill.split('\n\n')[1];
+  const opening = assets.taskSkill.split(/\r?\n\r?\n/)[1];
   expect(opening).toContain('Before choosing a deliverable type or calling a tool');
   expect(opening).toContain('text-only planning');
   expect(assets.taskSkill).toContain('Only for a request that authorizes producing or editing an artifact');
   expect(assets.taskSkill).toContain('production-ready');
   expect(assets.taskSkill).not.toMatch(/requiredDeliverables|runtime-state|planContractHash/);
-  expect(DELIVERABLE_SKILLS).toHaveLength(11);
+  expect(DELIVERABLE_SKILLS).toHaveLength(7);
   for (const skill of DELIVERABLE_SKILLS) {
-    expect(assets.taskSkill).toContain(`${folder}/assets/task-profiles/${skill.id}.md`);
+    expect(assets.taskSkill).toContain(`${assets.taskProfileRoot}/${skill.id}.md`);
     const body = await readFile(path.join(folder, `assets/task-profiles/${skill.id}.md`), 'utf8');
     expect(body).not.toMatch(/requiredDeliverables|resultRef=|outcome=completed/);
     expect(assets.taskResources.some(r => r.path.endsWith(`/${skill.id}.md`))).toBe(true);
@@ -70,7 +70,7 @@ it('exposes source-based recreation and fresh-design boundaries in the loaded Di
 });
 
 // These assertions cover prompt delivery; frozen evals separately assess adherence.
-it('keeps output selection independent of shared HTML implementation and exposes video failure boundaries', async () => {
+it('keeps output selection independent of shared HTML implementation', async () => {
   const resolved = await resolvePluginFolder({ folder, folderId: 'od-next-strategy', sourceKind: 'bundled', source: folder, trust: 'bundled' });
   if (!resolved.ok) throw Error(resolved.errors.join(';'));
   const binding = createBundledStrategyBindingV2({ plugin: resolved.record, taskType: 'discovery' });
@@ -78,43 +78,23 @@ it('keeps output selection independent of shared HTML implementation and exposes
   expect(taskSkill).toContain('For authorized production, choose the smallest set of production Skills that covers the independently requested outputs before issuing any Skill reads');
   expect(taskSkill).toContain('An HTML presentation, including its layout and navigation, is one ppt output');
   expect(taskSkill).toContain('A separately requested website still needs prototype');
-  const video = await readFile(path.join(folder, 'assets/task-profiles/video.md'), 'utf8');
-  expect(video).toContain('An internal HTML composition for this renderer is part of the video task, not an independently requested HyperFrames deliverable');
-  expect(taskSkill).toContain('not an internal renderer composition for MP4');
-  expect(video).toContain('A failed render leaves the video undelivered');
-  expect(video).toContain('Do not substitute an ad-hoc shell or ffmpeg animation');
-  expect(video).toContain('A decodable container or successful encoder exit does not establish that the requested subject or motion is present');
 });
 
-it('keeps Motion export checks out of the planning protocol and exposes unsupported local refresh limits', async () => {
-  const core = await readFile(path.join(folder, 'assets/core-system-prompt.md'), 'utf8');
-  const motion = await readFile(path.join(folder, 'assets/task-profiles/motion-design.md'), 'utf8');
-  expect(core).toContain('actual video-motion film requested');
-  expect(motion).toContain('not a model-output planning contract');
-  expect(motion).not.toContain('media declare-motion');
+it('exposes unsupported local refresh limits in live-artifact', async () => {
   const live = await readFile(path.join(folder, 'assets/task-profiles/live-artifact.md'), 'utf8');
   expect(live).toContain('ask before converting or substituting the format');
 });
 
-it('stops opaque media request failures without unrelated diagnostic generations', async () => {
-  const video = await readFile(path.join(folder, 'assets/task-profiles/video.md'), 'utf8');
-  expect(video).toContain('HTTP 400 invalid_request');
-  expect(video).toContain('do not probe another media surface for connectivity');
-});
-
 // Prompt transport only: adherence is checked separately on frozen live cases.
-it('delivers local-state, explicit-renderer and prototype action safeguards through Discovery', async () => {
+it('delivers local-state and prototype action safeguards through Discovery', async () => {
   const resolved = await resolvePluginFolder({ folder, folderId: 'od-next-strategy', sourceKind: 'bundled', source: folder, trust: 'bundled' });
   if (!resolved.ok) throw Error(resolved.errors.join(';'));
   const binding = createBundledStrategyBindingV2({ plugin: resolved.record, taskType: 'discovery' });
   const assets = loadBundledStrategyPromptAssetsV2({ plugin: resolved.record, binding });
   expect(assets.taskSkill).toContain('Saving user edits or deriving totals from in-memory or browser-local state does not make a prototype a live-artifact');
-  expect(assets.taskSkill).toContain('For explicitly requested HyperFrames source, read hyperframes only');
   const resources = await loadOdNextTaskResourcesForSnapshot({ bundledPluginsDir, snapshot: { pluginId: 'od-next-strategy', strategy: binding } });
   const prototype = resources.find(resource => resource.path.endsWith('/prototype.md'));
-  const audio = resources.find(resource => resource.path.endsWith('/audio.md'));
   expect(prototype).toBeDefined();
-  expect(audio).toBeDefined();
   const prototypeBody = prototype!.text;
   expect(prototypeBody).toContain('Commit each local mutation to the same state that renders the interface');
   expect(prototypeBody).toContain('Hot-search suggestions and typed searches use the same matching rules');
@@ -122,6 +102,4 @@ it('delivers local-state, explicit-renderer and prototype action safeguards thro
   expect(prototypeBody).toContain('do not relabel an unrelated image as the requested place or object');
   expect(prototypeBody).toContain('keep DOM lookup cardinality explicit');
   expect(prototypeBody).toMatch(/Results and their\s+empty state must never appear at the same time/);
-  const audioBody = audio!.text;
-  expect(audioBody).toContain('A request for an audio file alone does not authorize a local synthesis fallback');
 });

@@ -130,7 +130,7 @@ export interface HomeChatComposerClickProps {
     // (offline .fig decode). Mirrors the chat_panel composer's `figma_import`.
     | 'figma_import'
     // Local-storage / working-dir picker under the home composer; `task_chip`
-    // is the task-type rail (原型 / 幻灯片 / HyperFrames / 视频 / …).
+    // is the task-type rail (原型 / 幻灯片 / 图片 / …).
     | 'working_dir'
     | 'working_dir_clear'
     // The × on the active plugin chip above the composer (mirrors
@@ -195,7 +195,7 @@ export interface HomeChatComposerClickProps {
   resource_kind?: 'connector' | 'plugin' | 'skill' | 'mcp' | 'workspace';
   resource_id?: string;
   // For plugin / action / task chips, the specific id (e.g. `prototype`,
-  // `from_figma`, `hyperframes`).
+  // `from_figma`, `image`).
   chip_id?: string;
   // For `subcategory_chip`: the picked sub-category slug ('all' on 全部).
   subcategory?: string;
@@ -898,7 +898,7 @@ export interface NextStepActionClickProps {
 // its originating assistant message). The form body is model-generated JSON,
 // so chips are question options, not fixed UI:
 //   - `task_type_chip`: a pick on the `taskType` radio (Prototype / Live
-//     artifact / Slide deck / Image / Video / HyperFrames / Audio / Other).
+//     artifact / Slide deck / Image / Other).
 //   - `brand_bg_chip`: a pick on the `brand` radio (pick_direction /
 //     brand_spec / reference_match).
 //   - `skip`: the Skip button or an optional-only auto-continue countdown

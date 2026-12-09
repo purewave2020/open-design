@@ -1,13 +1,6 @@
 {
   "generatedAt": null,
   "previews": {
-    "example-audio-jingle": {
-      "video": "example-audio-jingle/f80b45355bb5ab7d/preview.mp4",
-      "poster": "example-audio-jingle/f80b45355bb5ab7d/poster.jpg",
-      "durationMs": 5133,
-      "holdMs": 2500,
-      "hash": "f80b45355bb5ab7d"
-    },
     "example-blog-post": {
       "video": "example-blog-post/0939cb09ae63c28c/preview.mp4",
       "poster": "example-blog-post/0939cb09ae63c28c/poster.jpg",
@@ -91,13 +84,6 @@
       "durationMs": 4733,
       "holdMs": 2500,
       "hash": "943c886cefed513e"
-    },
-    "example-frame-glitch-title": {
-      "video": "example-frame-glitch-title/dd7f58cc133bdf90/preview.mp4",
-      "poster": "example-frame-glitch-title/dd7f58cc133bdf90/poster.jpg",
-      "durationMs": 4267,
-      "holdMs": 2500,
-      "hash": "dd7f58cc133bdf90"
     },
     "example-deck-guizang-editorial": {
       "video": "example-deck-guizang-editorial/f2944876bd9464b1/preview.mp4",
@@ -239,13 +225,6 @@
       "holdMs": 2500,
       "hash": "ad5fab170abf9c6b"
     },
-    "example-video-hyperframes": {
-      "video": "example-video-hyperframes/408a4efe858b15c2/preview.mp4",
-      "poster": "example-video-hyperframes/408a4efe858b15c2/poster.jpg",
-      "durationMs": 3800,
-      "holdMs": 2500,
-      "hash": "408a4efe858b15c2"
-    },
     "example-invoice": {
       "video": "example-invoice/dbd65b890ba9c395/preview.mp4",
       "poster": "example-invoice/dbd65b890ba9c395/poster.jpg",
@@ -267,26 +246,12 @@
       "holdMs": 2500,
       "hash": "172d32af4203ceef"
     },
-    "example-frame-liquid-bg-hero": {
-      "video": "example-frame-liquid-bg-hero/472e444bb8e29aad/preview.mp4",
-      "poster": "example-frame-liquid-bg-hero/472e444bb8e29aad/poster.jpg",
-      "durationMs": 4667,
-      "holdMs": 2500,
-      "hash": "472e444bb8e29aad"
-    },
     "example-live-dashboard": {
       "video": "example-live-dashboard/5ec9ea322fc3ecd8/preview.mp4",
       "poster": "example-live-dashboard/5ec9ea322fc3ecd8/poster.jpg",
       "durationMs": 4033,
       "holdMs": 2500,
       "hash": "5ec9ea322fc3ecd8"
-    },
-    "example-frame-logo-outro": {
-      "video": "example-frame-logo-outro/68862d785637c11e/preview.mp4",
-      "poster": "example-frame-logo-outro/68862d785637c11e/poster.jpg",
-      "durationMs": 1333,
-      "holdMs": 1333,
-      "hash": "68862d785637c11e"
     },
     "example-article-magazine": {
       "video": "example-article-magazine/df21c541cb2ccd05/preview.mp4",
@@ -322,13 +287,6 @@
       "durationMs": 3400,
       "holdMs": 2500,
       "hash": "332f5aab1a814529"
-    },
-    "example-motion-frames": {
-      "video": "example-motion-frames/539fe5df0b4f6bec/preview.mp4",
-      "poster": "example-motion-frames/539fe5df0b4f6bec/poster.jpg",
-      "durationMs": 4967,
-      "holdMs": 2500,
-      "hash": "539fe5df0b4f6bec"
     },
     "od-new-generation": {
       "video": "od-new-generation/71f0f250589bdda3/preview.mp4",
@@ -449,26 +407,12 @@
       "holdMs": 2500,
       "hash": "a1c05b1692d91ffd"
     },
-    "example-vfx-text-cursor": {
-      "video": "example-vfx-text-cursor/473ddea4f7c3f8c9/preview.mp4",
-      "poster": "example-vfx-text-cursor/473ddea4f7c3f8c9/poster.jpg",
-      "durationMs": 5000,
-      "holdMs": 2500,
-      "hash": "473ddea4f7c3f8c9"
-    },
     "example-velar-luxury-real-estate": {
       "video": "example-velar-luxury-real-estate/de76b21b02c38a6c/preview.mp4",
       "poster": "example-velar-luxury-real-estate/de76b21b02c38a6c/poster.jpg",
       "durationMs": 9867,
       "holdMs": 2500,
       "hash": "de76b21b02c38a6c"
-    },
-    "example-video-shortform": {
-      "video": "example-video-shortform/70e593ee60926c43/preview.mp4",
-      "poster": "example-video-shortform/70e593ee60926c43/poster.jpg",
-      "durationMs": 5167,
-      "holdMs": 2500,
-      "hash": "70e593ee60926c43"
     },
     "example-waitlist-page": {
       "video": "example-waitlist-page/17c18426d69ba2ac/preview.mp4",
@@ -1030,13 +974,6 @@
       "holdMs": 1267,
       "hash": "53e38c769108d551"
     },
-    "example-frame-light-leak-cinema": {
-      "video": "example-frame-light-leak-cinema/7c44b48d16a67ca6/preview.mp4",
-      "poster": "example-frame-light-leak-cinema/7c44b48d16a67ca6/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "7c44b48d16a67ca6"
-    },
     "example-webgl-liquid-iridescence": {
       "video": "example-webgl-liquid-iridescence/d0cbf20059321aa1/preview.mp4",
       "poster": "example-webgl-liquid-iridescence/d0cbf20059321aa1/poster.jpg",
@@ -1064,13 +1001,6 @@
       "durationMs": 1267,
       "holdMs": 1267,
       "hash": "5cdab33639f3767d"
-    },
-    "example-frame-data-chart-nyt": {
-      "video": "example-frame-data-chart-nyt/00bbf8f9912c7966/preview.mp4",
-      "poster": "example-frame-data-chart-nyt/00bbf8f9912c7966/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "00bbf8f9912c7966"
     },
     "example-webgl-neon-grid": {
       "video": "example-webgl-neon-grid/9ae4994a0283eed2/preview.mp4",
@@ -1135,13 +1065,6 @@
       "holdMs": 1267,
       "hash": "ecdf2926d18ee6e1"
     },
-    "example-frame-flowchart-sticky": {
-      "video": "example-frame-flowchart-sticky/340d1afeb582992e/preview.mp4",
-      "poster": "example-frame-flowchart-sticky/340d1afeb582992e/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "340d1afeb582992e"
-    },
     "od-tune-collab": {
       "video": "od-tune-collab/9d96f934c5651ada/preview.mp4",
       "poster": "od-tune-collab/9d96f934c5651ada/poster.jpg",
@@ -1198,13 +1121,6 @@
       "holdMs": 2500,
       "hash": "1a0510402eaad92d"
     },
-    "example-frame-macos-notification": {
-      "video": "example-frame-macos-notification/5b696651c648c9d4/preview.mp4",
-      "poster": "example-frame-macos-notification/5b696651c648c9d4/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "5b696651c648c9d4"
-    },
     "example-open-design-homepage": {
       "video": "example-open-design-homepage/ce8445d7abf68fc1/preview.mp4",
       "poster": "example-open-design-homepage/ce8445d7abf68fc1/poster.jpg",
@@ -1226,131 +1142,12 @@
       "holdMs": 2500,
       "hash": "d996408b477582fa"
     },
-    "example-motion-visual-lesson": {
-      "video": "example-motion-visual-lesson/098d335ed6910dce/preview.mp4",
-      "poster": "example-motion-visual-lesson/098d335ed6910dce/poster.jpg",
-      "durationMs": 5033,
-      "holdMs": 2500,
-      "hash": "098d335ed6910dce"
-    },
-    "example-motion-claude-agent-lab": {
-      "video": "example-motion-claude-agent-lab/d8454d7f8a26c1ba/preview.mp4",
-      "poster": "example-motion-claude-agent-lab/d8454d7f8a26c1ba/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "d8454d7f8a26c1ba"
-    },
-    "example-motion-claude-design-team": {
-      "video": "example-motion-claude-design-team/48a8fda19f5ea7c2/preview.mp4",
-      "poster": "example-motion-claude-design-team/48a8fda19f5ea7c2/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "48a8fda19f5ea7c2"
-    },
     "example-webgl-depth-gallery": {
       "video": "example-webgl-depth-gallery/eb2d536aa9694339/preview.mp4",
       "poster": "example-webgl-depth-gallery/eb2d536aa9694339/poster.jpg",
       "durationMs": 5033,
       "holdMs": 2500,
       "hash": "eb2d536aa9694339"
-    },
-    "example-motion-distilbook-explainer": {
-      "video": "example-motion-distilbook-explainer/368d40bc9e0d40b5/preview.mp4",
-      "poster": "example-motion-distilbook-explainer/368d40bc9e0d40b5/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "368d40bc9e0d40b5"
-    },
-    "example-motion-flowdrive-motion-reel": {
-      "video": "example-motion-flowdrive-motion-reel/950ed84451e5ad8b/preview.mp4",
-      "poster": "example-motion-flowdrive-motion-reel/950ed84451e5ad8b/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "950ed84451e5ad8b"
-    },
-    "example-motion-kinetic-motion-designer": {
-      "video": "example-motion-kinetic-motion-designer/330e64a1a5504476/preview.mp4",
-      "poster": "example-motion-kinetic-motion-designer/330e64a1a5504476/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "330e64a1a5504476"
-    },
-    "example-motion-mind-clarity-journey": {
-      "video": "example-motion-mind-clarity-journey/b45d4176ced8aa7d/preview.mp4",
-      "poster": "example-motion-mind-clarity-journey/b45d4176ced8aa7d/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "b45d4176ced8aa7d"
-    },
-    "example-motion-showreel": {
-      "video": "example-motion-showreel/32eac33af882a89d/preview.mp4",
-      "poster": "example-motion-showreel/32eac33af882a89d/poster.jpg",
-      "durationMs": 5067,
-      "holdMs": 2500,
-      "hash": "32eac33af882a89d"
-    },
-    "example-motion-ui-morph": {
-      "video": "example-motion-ui-morph/dbd00baedde06e1b/preview.mp4",
-      "poster": "example-motion-ui-morph/dbd00baedde06e1b/poster.jpg",
-      "durationMs": 5033,
-      "holdMs": 2500,
-      "hash": "dbd00baedde06e1b"
-    },
-    "example-motion-opus-design-lab": {
-      "video": "example-motion-opus-design-lab/022c5402997dc073/preview.mp4",
-      "poster": "example-motion-opus-design-lab/022c5402997dc073/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "022c5402997dc073"
-    },
-    "example-motion-product-promo": {
-      "video": "example-motion-product-promo/e5a9dcb23e107800/preview.mp4",
-      "poster": "example-motion-product-promo/e5a9dcb23e107800/poster.jpg",
-      "durationMs": 5067,
-      "holdMs": 2500,
-      "hash": "e5a9dcb23e107800"
-    },
-    "example-motion-prompt-motion-gallery": {
-      "video": "example-motion-prompt-motion-gallery/963277001b447610/preview.mp4",
-      "poster": "example-motion-prompt-motion-gallery/963277001b447610/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "963277001b447610"
-    },
-    "example-motion-semantic-color-stripes": {
-      "video": "example-motion-semantic-color-stripes/02a788ea5a2fa571/preview.mp4",
-      "poster": "example-motion-semantic-color-stripes/02a788ea5a2fa571/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "02a788ea5a2fa571"
-    },
-    "example-motion-sky-water-tessellation": {
-      "video": "example-motion-sky-water-tessellation/8eff9c46fa48dba4/preview.mp4",
-      "poster": "example-motion-sky-water-tessellation/8eff9c46fa48dba4/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "8eff9c46fa48dba4"
-    },
-    "example-motion-tixfox-ticket-promo": {
-      "video": "example-motion-tixfox-ticket-promo/61ed7f9181782630/preview.mp4",
-      "poster": "example-motion-tixfox-ticket-promo/61ed7f9181782630/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "61ed7f9181782630"
-    },
-    "example-motion-future": {
-      "video": "example-motion-future/864aaf71507a7e9a/preview.mp4",
-      "poster": "example-motion-future/864aaf71507a7e9a/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "864aaf71507a7e9a"
-    },
-    "example-motion-windows-studio-launch": {
-      "video": "example-motion-windows-studio-launch/57139c6526c57deb/preview.mp4",
-      "poster": "example-motion-windows-studio-launch/57139c6526c57deb/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "57139c6526c57deb"
     }
   }
 }

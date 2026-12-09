@@ -37,7 +37,6 @@ import { homeHeroPromptText, setHomeHeroPrompt } from '../helpers/home-hero-lexi
 
 const MEDIA_PLUGIN = pluginRecord('od-media-generation', 'Media generation');
 const PROTOTYPE_PLUGIN = pluginRecord('example-web-prototype', 'Web prototype');
-const HYPERFRAMES_PLUGIN = pluginRecord('example-hyperframes', 'HyperFrames');
 
 const PROMPT_TEMPLATES: PromptTemplateSummary[] = [
   {
@@ -49,26 +48,6 @@ const PROMPT_TEMPLATES: PromptTemplateSummary[] = [
     model: 'gpt-image-2',
     aspect: '16:9',
     source: { repo: 'open-design/image-prompts', license: 'MIT' },
-  },
-  {
-    id: 'video-reveal',
-    surface: 'video',
-    title: 'Video reveal',
-    summary: 'A short reveal video prompt.',
-    category: 'product',
-    model: 'doubao-seedance-2-0-260128',
-    aspect: '16:9',
-    source: { repo: 'open-design/video-prompts', license: 'MIT' },
-  },
-  {
-    id: 'hyperframes-caption',
-    surface: 'video',
-    title: 'HyperFrames captions',
-    summary: 'A caption-led HyperFrames prompt.',
-    category: 'motion',
-    model: 'hyperframes-html',
-    aspect: '16:9',
-    source: { repo: 'heygen-com/hyperframes', license: 'MIT' },
   },
 ];
 
@@ -138,12 +117,12 @@ describe('HomeView media composer options', () => {
     expect(document.body.contains(popover)).toBe(true);
   });
 
-  it('surfaces the persistent design-system picker and no footer pills for Image/Video or HyperFrames/Audio', async () => {
+  it('surfaces the persistent design-system picker and no footer pills for Image', async () => {
     stubFetch();
     renderHome();
 
     // The design-system picker is now the persistent row below the composer, so
-    // it is present for every kind and no longer a footer pill. Image/Video add
+    // it is present for every kind and no longer a footer pill. Image adds
     // no inline footer pills either; ratio / duration / model / resolution are
     // asked for during the run (mirroring prototype/deck).
     expect(screen.getByTestId('home-hero-design-system-trigger')).toBeTruthy();
@@ -157,29 +136,6 @@ describe('HomeView media composer options', () => {
     expect(screen.queryByTestId('home-hero-footer-option-resolution')).toBeNull();
     expect(screen.queryByTestId('home-hero-footer-option-duration')).toBeNull();
 
-    await clickHomeRailChip('video');
-    await waitFor(() => expect(screen.getByTestId('home-hero-template-trigger').textContent).not.toContain('None'));
-    expect(promptIsEmpty()).toBe(true);
-    expect(screen.queryByTestId('home-hero-footer-option-designSystem')).toBeNull();
-    expect(screen.queryByTestId('home-hero-footer-option-model')).toBeNull();
-    expect(screen.queryByTestId('home-hero-footer-option-ratio')).toBeNull();
-    expect(screen.queryByTestId('home-hero-footer-option-duration')).toBeNull();
-    expect(screen.queryByTestId('home-hero-footer-option-resolution')).toBeNull();
-
-    // HyperFrames / Audio keep no pre-flight pills at all.
-    await clickHomeRailChip('hyperframes');
-    await waitFor(() => expect(screen.getByTestId('home-hero-template-trigger').textContent).not.toContain('None'));
-    expect(promptIsEmpty()).toBe(true);
-    expect(screen.queryByTestId('home-hero-footer-option-ratio')).toBeNull();
-    expect(screen.queryByTestId('home-hero-footer-option-duration')).toBeNull();
-    expect(screen.queryByTestId('home-hero-footer-option-model')).toBeNull();
-
-    await clickHomeRailChip('audio');
-    await waitFor(() => expect(screen.getByTestId('home-hero-template-trigger').textContent).not.toContain('None'));
-    expect(promptIsEmpty()).toBe(true);
-    expect(screen.queryByTestId('home-hero-footer-option-audioType')).toBeNull();
-    expect(screen.queryByTestId('home-hero-footer-option-model')).toBeNull();
-    expect(screen.queryByTestId('home-hero-footer-option-duration')).toBeNull();
     // Inline `{{slot}}` prompt widgets are gone too; nothing is injected into
     // the prompt body.
     expect(screen.queryByTestId('home-hero-prompt-slot-text')).toBeNull();
@@ -230,35 +186,6 @@ describe('HomeView media composer options', () => {
     }
   });
 
-  it('switches media chips without opening the replacement dialog', async () => {
-    stubFetch();
-    renderHome();
-
-    await clickHomeRailChip('image');
-    await waitFor(() => expect(screen.getByTestId('home-hero-template-trigger').textContent).not.toContain('None'));
-    expect(screen.queryByRole('dialog', { name: /replace current prompt/i })).toBeNull();
-
-    await setHomePrompt('Make this prompt personally tuned.');
-    await clickHomeRailChip('video');
-    await waitFor(() => expect(screen.getByTestId('home-hero-template-trigger').textContent).not.toContain('None'));
-    expect(screen.queryByRole('dialog', { name: /replace current prompt/i })).toBeNull();
-  });
-
-  it('keeps the prompt empty for Audio and never injects inline slot widgets', async () => {
-    stubFetch();
-    renderHome();
-
-    // Audio type / model / duration / voice are no longer footer pills — the
-    // agent asks for them during the run. The composer just stays empty.
-    await clickHomeRailChip('audio');
-    await waitFor(() => expect(screen.getByTestId('home-hero-template-trigger').textContent).not.toContain('None'));
-    expect(promptIsEmpty()).toBe(true);
-    expect(screen.queryByTestId('home-hero-footer-option-audioType')).toBeNull();
-    expect(screen.queryByTestId('home-hero-footer-option-duration')).toBeNull();
-    expect(screen.queryByTestId('home-hero-prompt-slot-prompt')).toBeNull();
-    expect(screen.queryByTestId('home-hero-prompt-slot-text')).toBeNull();
-  });
-
   it('hides the full selector grid for media surfaces', async () => {
     stubFetch();
     renderHome();
@@ -269,51 +196,10 @@ describe('HomeView media composer options', () => {
     expect(screen.queryByRole('combobox', { name: 'Model' })).toBeNull();
     expect(screen.queryByRole('combobox', { name: 'Ratio' })).toBeNull();
 
-    await clickHomeRailChip('video');
-    await waitFor(() => expect(screen.getByTestId('home-hero-template-trigger').textContent).not.toContain('None'));
-    expect(screen.queryByRole('combobox', { name: 'Duration' })).toBeNull();
-    expect(screen.queryByRole('combobox', { name: 'Template' })).toBeNull();
-    expect(screen.queryByRole('combobox', { name: 'Model' })).toBeNull();
-    expect(screen.queryByRole('combobox', { name: 'Ratio' })).toBeNull();
-
-    await clickHomeRailChip('audio');
-    await waitFor(() => expect(screen.getByTestId('home-hero-template-trigger').textContent).not.toContain('None'));
-    // No audio pills/combobox at all now — those questions moved to the agent.
-    expect(screen.queryByTestId('home-hero-footer-option-audioType')).toBeNull();
-    expect(screen.queryByRole('combobox', { name: 'Audio type' })).toBeNull();
     // The inline plugin inputs form was removed from the Home composer, so the
     // non-footer "Text" input no longer renders as a free-standing control.
     expect(screen.queryByRole('textbox', { name: 'Text' })).toBeNull();
     expect(promptIsEmpty()).toBe(true);
-  });
-
-  it('splits Video and HyperFrames templates into separate submitted metadata', async () => {
-    stubFetch();
-    const onSubmit = vi.fn();
-    renderHome({ onSubmit });
-
-    await clickHomeRailChip('video');
-    await setHomePrompt('Make a product reveal video.');
-    await submitHome();
-    await waitFor(() => {
-      expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
-        projectMetadata: expect.objectContaining({
-          promptTemplate: expect.objectContaining({ id: 'video-reveal' }),
-        }),
-      }));
-    });
-
-    onSubmit.mockClear();
-    await clickHomeRailChip('hyperframes');
-    await setHomePrompt('Make a HyperFrames motion video.');
-    await submitHome();
-    await waitFor(() => {
-      expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
-        projectMetadata: expect.objectContaining({
-          promptTemplate: expect.objectContaining({ id: 'hyperframes-caption' }),
-        }),
-      }));
-    });
   });
 
   it('updates submitted template metadata after media templates load', async () => {
@@ -358,7 +244,7 @@ describe('HomeView media composer options', () => {
       ],
     });
 
-    await clickHomeRailChip('video');
+    await clickHomeRailChip('image');
     await waitFor(() => expect(screen.getByTestId('home-hero-template-trigger').textContent).not.toContain('None'));
     await chooseOption('designSystem', 'brand-alpha', 'Brand Alpha');
     setHomePrompt('Create a launch teaser.');
@@ -370,13 +256,12 @@ describe('HomeView media composer options', () => {
         designSystemId: 'brand-alpha',
         // ratio / duration are no longer seeded into metadata — the agent asks.
         projectMetadata: expect.not.objectContaining({
-          videoAspect: expect.anything(),
-          videoLength: expect.anything(),
+          imageAspect: expect.anything(),
         }),
       }));
     });
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
-      projectMetadata: expect.objectContaining({ kind: 'video' }),
+      projectMetadata: expect.objectContaining({ kind: 'image' }),
     }));
   });
 
@@ -391,7 +276,7 @@ describe('HomeView media composer options', () => {
     const onSubmit = vi.fn();
     renderHome({ onSubmit });
 
-    await clickHomeRailChip('video');
+    await clickHomeRailChip('image');
     await waitFor(() => expect(screen.getByTestId('home-hero-template-trigger').textContent).not.toContain('None'));
     await setHomePrompt('Create a launch teaser.');
     await submitHome();
@@ -417,7 +302,7 @@ describe('HomeView media composer options', () => {
     const onSubmit = vi.fn();
     renderHome({ onSubmit });
 
-    await clickHomeRailChip('video');
+    await clickHomeRailChip('image');
     await waitFor(() => expect(screen.getByTestId('home-hero-template-trigger').textContent).not.toContain('None'));
     await setHomePrompt('Create a launch teaser.');
     await submitHome();
@@ -441,33 +326,13 @@ describe('HomeView media composer options', () => {
     expect(snapshotInputs).toHaveProperty('subject');
   });
 
-  it('submits HyperFrames as a video project with the hyperframes-html model', async () => {
-    stubFetch();
-    const onSubmit = vi.fn();
-    renderHome({ onSubmit });
-
-    await clickHomeRailChip('hyperframes');
-    await setHomePrompt('Create a HyperFrames launch bumper.');
-    // submit() re-applies the plugin from the deferral-stripped inputs before
-    // forwarding, so onSubmit fires after the apply round-trip resolves.
-    await submitHome();
-
-    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
-      projectKind: 'video',
-      projectMetadata: expect.objectContaining({
-        kind: 'video',
-        videoModel: 'hyperframes-html',
-      }),
-    })));
-  });
-
   it('does not wait for rich Workspace context after a directory-scoped plugin was selected', async () => {
     const fetchMock = stubFetch({ teamMediaPlugin: true });
     const onSubmit = vi.fn();
     const props = homeProps({ onSubmit });
     const view = render(<HomeView {...props} />);
 
-    await clickHomeRailChip('video');
+    await clickHomeRailChip('image');
     await setHomePrompt('Create a directory-scoped launch teaser.');
     workspaceContextMock.state = {
       context: null,
@@ -494,7 +359,7 @@ describe('HomeView media composer options', () => {
     const props = homeProps({ onSubmit });
     const view = render(<HomeView {...props} />);
 
-    await clickHomeRailChip('video');
+    await clickHomeRailChip('image');
     await setHomePrompt('Create a launch teaser after signing out.');
     const applyCountBeforeSubmit = fetchMock.mock.calls.filter(([url]) => (
       typeof url === 'string' && url.includes('/api/plugins/od-media-generation/apply')
@@ -526,7 +391,7 @@ describe('HomeView media composer options', () => {
     const props = homeProps({ onSubmit });
     const view = render(<HomeView {...props} />);
 
-    await clickHomeRailChip('video');
+    await clickHomeRailChip('image');
     await setHomePrompt('Create a local launch teaser while identity is unavailable.');
     workspaceContextMock.state = {
       context: null,
@@ -590,7 +455,7 @@ describe('HomeView media composer options', () => {
     };
     renderHome({ onSubmit });
 
-    await clickHomeRailChip('video');
+    await clickHomeRailChip('image');
     await setHomePrompt('Create a launch teaser.');
     await submitHome();
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
@@ -660,7 +525,7 @@ function stubFetch(options: {
     : MEDIA_PLUGIN;
   const fetchMock = vi.fn<typeof fetch>(async (url, init) => {
     if (typeof url === 'string' && url === '/api/plugins') {
-      return json({ plugins: [mediaPlugin, PROTOTYPE_PLUGIN, HYPERFRAMES_PLUGIN] });
+      return json({ plugins: [mediaPlugin, PROTOTYPE_PLUGIN] });
     }
     if (typeof url === 'string' && url === '/api/mcp/servers') {
       return json({ servers: [], templates: [] });

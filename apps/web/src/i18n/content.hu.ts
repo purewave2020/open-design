@@ -1,35 +1,17 @@
 import type { PromptTemplateSummary } from '../types';
 
 export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt?: string }> = {
-  '8-bit-orbit-video-template': {
-    description:
-      'HyperFrames-alapú videósablon retró pixeles deck mozgástervezéshez.\nAkkor használd, ha a felhasználók nagy felbontású, többjelenetes HTML-ből videó kompozíciót szeretnének\nfejlett átmenetekkel, interaktív előnézeti vezérlőkkel és azonnal renderelhető\nalapértelmezett stílussal.',
-    examplePrompt:
-      'Hozz létre egy 3 oldalas HyperFrames videó decket 8-bites retró stílusban, fejlett átmenetekkel, gazdag mozgással, és minden oldal legyen 3 másodpercnél rövidebb.',
-  },
   'ad-creative': {
     description:
       'Hirdetési kreatívok generálása és iterálása, beleértve a címsorokat, leírásokat és az elsődleges szöveget. Hasznos a fizetett közösségi és keresőhirdetések iterálásához.',
     examplePrompt:
       'Hirdetési kreatívok generálása és iterálása, beleértve a címsorokat, leírásokat és az elsődleges szöveget.',
   },
-  'after-hours-editorial-template': {
-    description:
-      'Luxus, sötét szerkesztőségi HyperFrames sablon háromoldalas, filmszerű storyboardokhoz,\nmelyet a haute couture cím-kártyák és a magazinfejezetek tördelései ihlettek. Akkor használd, ha a\nfelhasználó prémium, divat-stílusú mozgásoldalakat, hangulatos, talpas betűtípusra épülő történetmesélést\nvagy gazdag átmenetekkel rendelkező, csúcskategóriás sötét prezentációs esztétikát kér.',
-    examplePrompt:
-      'Hozz létre egy háromoldalas HyperFrames szerkesztőségi szekvenciát sötét haute-couture stílusban: prémium talpas tipográfia, magenta kiemelés, elegáns fejezetátmenetek és filmszerű szemcsézettség. Minden oldal legyen 3 másodpercnél rövidebb.',
-  },
   'agent-browser': {
     description:
       'Böngészőautomatizálási CLI AI-ügynököknek. Akkor használd, ha a felhasználónak böngészőviselkedést kell\nvizsgálnia, tesztelnie vagy automatizálnia: oldalak navigálása, űrlapok kitöltése,\ngombok kattintása, képernyőképek készítése, oldaladatok kinyerése, a kiválasztott\nOpenDesign böngészőfül-kontextus olvasása, webalkalmazások tesztelése, OpenDesign\nelőnézetek dogfoodingja, QA, hibavadászat vagy alkalmazásminőség áttekintése. Részesítsd előnyben a helyi OpenDesign\nelőnézeti URL-eket, hacsak a felhasználó kifejezetten nem kér külső böngészést.',
     examplePrompt:
       'Böngészőautomatizálási CLI AI-ügynököknek.',
-  },
-  'ai-music-album': {
-    description:
-      'Teljes életciklusú AI zenei albumgyártás — koncepció, szövegírás, számok sorrendbe rendezése és exportálás. Hasznos indie album kísérletekhez és márka-soundtrackekhez.',
-    examplePrompt:
-      'Teljes életciklusú AI zenei albumgyártás — koncepció, szövegírás, számok sorrendbe rendezése és exportálás.',
   },
   'algorithmic-art': {
     description:
@@ -175,12 +157,6 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Designer Who Codes: vizuális audit, majd javítások atomi commitokkal és előtte/utána képernyőképekkel.',
   },
-  'digits-fintech-swiss-template': {
-    description:
-      'Svájci rácsos fintech prezentációsablon fekete / meleg papír / neon-lime kontrasztban.\nHasználd, amikor a felhasználók prémium adattörténetet bemutató diákat kérnek szigorú moduláris elrendezéssel,\nmarkáns numerikus kártyákkal, visszafogott mozgással, valamint billentyűzetes/kattintásos navigációval egyetlen HTML-fájlban.',
-    examplePrompt:
-      'Készíts svájci rácsos fintech stratégiai prezentációt moduláris adatkártyákkal, lime kiemelésekkel és letisztult billentyűzetes navigációval.',
-  },
   'doc': {
     description:
       '.docx dokumentumok olvasása, létrehozása és szerkesztése formázási és elrendezési hűséggel, az OpenAI dokumentum-skilljén keresztül.',
@@ -210,12 +186,6 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Referenciatermék-alapú e-kereskedelmi képmunkafolyamat egy kompakt,\ntermékhű fő-, jellemző- és életstílusképekből álló készlet generálásához valós termék-\nreferenciafotók alapján. A V1 feltöltött termékképeket igényel, és szándékosan\nelhalasztja a kizárólag briefre épülő koncepciógenerálást és a platformspecifikus kötegelt exportokat.',
     examplePrompt:
       'Használd az Ecommerce Image Workflow-t, hogy a feltöltött termékreferencia-\nfotómat kompakt e-kereskedelmi képkészletté alakítsd: egy fő packshot,\negy jellemzőt kiemelő kép és egy életstílusjelenet. Őrizd meg a termék pontos\nidentitását, színét, anyagát, logóelhelyezését, szerkezetét és arányait.',
-  },
-  'editorial-burgundy-principles-template': {
-    description:
-      'Szerkesztőségi stúdió prezentációsablon burgundi / púderrózsaszín / tompított arany palettában.\nHasználd, amikor a felhasználók prémium manifesztó- vagy kultúradiákat kérnek pill címkékkel,\nnagy tipográfiai kijelentésekkel, alapelvkártyákkal és vezetett billentyűzetes/kattintásos navigációval.',
-    examplePrompt:
-      'Készíts prémium szerkesztőségi prezentációt burgundi és púderrózsaszín színben egy címkefelhő-diával és egy nyolc alapelvet bemutató kártyaráccsal.',
   },
   'emilkowalski-motion': {
     description:
@@ -253,18 +223,6 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'AI-alapú képszerkesztés stílusátvitellel, háttér-eltávolítással, objektum-eltávolítással és inpaintinggel a fal.ai által üzemeltetett modellekkel.',
   },
-  'fal-kling-o3': {
-    description:
-      'Képek és videók generálása a Kling O3 modellel — a Kling legerősebb modellcsaládjával — a fal.ai-on keresztül.',
-    examplePrompt:
-      'Képek és videók generálása a Kling O3 modellel — a Kling legerősebb modellcsaládjával — a fal.ai-on keresztül.',
-  },
-  'fal-lip-sync': {
-    description:
-      'Beszélő fejes videók készítése és hang ajakszinkronizálása videóra a fal.ai-on keresztül. Hasznos magyarázó avatarokhoz, többnyelvű szinkronelőnézetekhez és közösségi vágatokhoz.',
-    examplePrompt:
-      'Beszélő fejes videók készítése és hang ajakszinkronizálása videóra a fal.ai-on keresztül.',
-  },
   'fal-realtime': {
     description:
       'Valós idejű és streamelt AI-képgenerálás a fal.ai-on keresztül. Ideális hangulattáblák feltérképezéséhez, vázlatváltozatokhoz és gyors kreatív iterációhoz.',
@@ -295,12 +253,6 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Kép- és videófelbontás felskálázása és javítása a fal.ai-on üzemeltetett AI szuperfelbontású modellekkel.',
   },
-  'fal-video-edit': {
-    description:
-      'Meglévő videók szerkesztése AI-val — stílus remixelése, felskálázás, háttér-eltávolítás és hang hozzáadása a fal.ai által üzemeltetett videómodellekkel.',
-    examplePrompt:
-      'Meglévő videók szerkesztése AI-val — stílus remixelése, felskálázás, háttér-eltávolítás és hang hozzáadása a fal.ai által üzemeltetett videómodellekkel.',
-  },
   'fal-vision': {
     description:
       'Képek elemzése — objektumok szegmentálása, felismerés, OCR futtatása, leírás és vizuális kérdések megválaszolása a fal.ai vízió modelljeivel.',
@@ -312,12 +264,6 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Gyakran Ismételt Kérdések (GYIK) oldal összecsukható harmonikaszekciókkal,\nkeresési funkcióval és kategóriaszűréssel. Akkor használd, ha a brief\n"GYIK", "súgóközpont", "kérdések" vagy "támogatási oldal" elemet kér.',
     examplePrompt:
       'Gyakran Ismételt Kérdések (GYIK) oldal összecsukható harmonikaszekciókkal, keresési funkcióval és kategóriaszűréssel.',
-  },
-  'field-notes-editorial-template': {
-    description:
-      'Szerkesztői "Field Notes" jelentéssablon lágy papírháttérrel, talpas\ncímbetűtípussal, lekerekített pasztell betekintő kártyákkal és egy megtartási diagrampanellel.\nAkkor használd, ha a felhasználók prémium, magazinstílusú üzleti jelentést,\nigazgatótanácsi feljegyzés egyoldalast vagy elegáns adatmesélő elrendezést kérnek.',
-    examplePrompt:
-      'Készíts szerkesztői Field Notes stílusú jelentést három betekintő kártyával, kulcsmutató blokkokkal és egy megtartási vonaldiagrammal, egyetlen kidolgozott, egyfájlos HTML-oldalon.',
   },
   'figma-code-connect-components': {
     description:
@@ -366,48 +312,6 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Animált effektek, átmenetek és mozgás megvalósítása Flutter alkalmazásokban. Hasznos natív iOS/Android mozgástervezéshez.',
     examplePrompt:
       'Animált effektek, átmenetek és mozgás megvalósítása Flutter alkalmazásokban.',
-  },
-  'frame-data-chart-nyt': {
-    description:
-      'NYT-szerkesztőségi tipográfia, lépcsőzetes felfedő animáció és szerkesztőségi minőségű diagramok (vonal, oszlop vagy tartománysáv).',
-    examplePrompt:
-      'Használd az NYT-stílusú adatdiagram-keret sablont, hogy a tartalmamat NYT-szerkesztőségi tipográfiával, lépcsőzetes felfedő animációval és szerkesztőségi minőségű diagramokkal rendelkező keretté alakítsd. Őrizd meg a sablon vizuális jellegzetességét, használj valós tartalmat és adatokat, és kerüld a lorem ipsumot vagy a helykitöltő képeket.',
-  },
-  'frame-flowchart-sticky': {
-    description:
-      'SVG-görbe összekötők, öntapadós cetli csomópontok és kurzoros interakció whiteboard-ötletelős hangulattal.',
-    examplePrompt:
-      'Használd az öntapadós folyamatábra-keret sablont, hogy a tartalmamat SVG-görbe összekötőkkel, öntapadós cetli csomópontokkal és kurzoros interakcióval rendelkező whiteboard-ötletelős keretté alakítsd. Őrizd meg a sablon vizuális jellegzetességét, használj valós tartalmat és adatokat, és kerüld a lorem ipsumot vagy a helykitöltő képeket.',
-  },
-  'frame-glitch-title': {
-    description:
-      'Digitális glitch, kromatikus eltolás és adatsérülés címkeret videóátmenetekhez vagy cyberpunk hero elemekhez.',
-    examplePrompt:
-      'Használd a Glitch címkeret sablont, hogy a tartalmamat digitális glitch, kromatikus eltolás és adatsérülés címkeretté alakítsd egy videóátmenethez vagy cyberpunk hero elemhez. Őrizd meg a sablon vizuális jellegzetességét, használj valós tartalmat és adatokat, és kerüld a lorem ipsumot vagy a helykitöltő képeket.',
-  },
-  'frame-light-leak-cinema': {
-    description:
-      'Filmes fényszivárgás, szemcsézettség, 16:9 letterbox és nagy talpas betűtípus filmes nyitányokhoz vagy fejezetkártyákhoz.',
-    examplePrompt:
-      'Használd a fényszivárgásos filmes keret sablont, hogy a tartalmamat filmes fényszivárgással, szemcsézettséggel, letterbox kerettel és nagy talpas betűtípussal rendelkező filmes nyitánnyá vagy fejezetkártyává alakítsd. Őrizd meg a sablon vizuális jellegzetességét, használj valós tartalmat és adatokat, és kerüld a lorem ipsumot vagy a helykitöltő képeket.',
-  },
-  'frame-liquid-bg-hero': {
-    description:
-      'WebGL-stílusú folyékony elmozdulásos háttér idézet-rátéttel, amely videóbevezetőkhöz, landing hero elemekhez vagy plakátokhoz illik.',
-    examplePrompt:
-      'Használd a folyékony háttér hero sablont, hogy a tartalmamat WebGL-stílusú folyékony elmozdulásos háttérré alakítsd idézet-rátéttel egy videóbevezetőhöz, landing hero elemhez vagy plakáthoz. Őrizd meg a sablon vizuális jellegzetességét, használj valós tartalmat és adatokat, és kerüld a lorem ipsumot vagy a helykitöltő képeket.',
-  },
-  'frame-logo-outro': {
-    description:
-      'Szegmentált logóösszeállítás, fényfelragyogás és szlogen-felfedés videós kimenetekhez vagy márkazáró keretekhez.',
-    examplePrompt:
-      'Használd a logó-kimeneti keret sablont, hogy a tartalmamat szegmentált logóösszeállítással, fényfelragyogással és szlogen-felfedéssel rendelkező videós kimenetté vagy márkazáró keretté alakítsd. Őrizd meg a sablon vizuális jellegzetességét, használj valós tartalmat és adatokat, és kerüld a lorem ipsumot vagy a helykitöltő képeket.',
-  },
-  'frame-macos-notification': {
-    description:
-      'Valósághű macOS értesítési sáv alkalmazásikonnal, címmel és törzsszöveggel, amely videós rátétekhez vagy termék-előzetesekhez illik.',
-    examplePrompt:
-      'Használd a macOS értesítési sáv sablont, hogy a tartalmamat valósághű macOS értesítési sávvá alakítsd egy videós rátéthez vagy termék-előzeteshez. Őrizd meg a sablon vizuális jellegzetességét, használj valós tartalmat és adatokat, és kerüld a lorem ipsumot vagy a helykitöltő képeket.',
   },
   'frontend-design': {
     description:
@@ -510,12 +414,6 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Codex-kompatibilis animált háziállat-spritesheetek létrehozása, javítása, validálása, előnézete és csomagolása karakterművészet, képernyőképek, generált képek vagy vizuális referenciák alapján. Akkor használd, amikor a felhasználó Codex-háziállatot szeretne kikelteni, egyedi animált háziállatot létrehozni, vagy beépített háziállat-elemet építeni 8x9-es atlasszal, átlátszó nem használt cellákkal, soronkénti animációs promptokkal, QA-kontaktlapokkal, előnézeti videókkal és pet.json-csomagolással. Ez a skill a telepített $imagegen rendszerskillt használja a vizuális generáláshoz, és mellékelt szkripteket alkalmaz a determinisztikus spritesheet-összeállításhoz.',
     examplePrompt:
       'Keltess ki nekem egy apró pixelart shiba háziállatot — barátságos, egyenesen ülő, egy kis gránátalma kellékkel. Használd a hatch-pet skillt elejétől a végéig.',
-  },
-  'html-ppt-retro-quarterly-review': {
-    description:
-      'Retró negyedéves áttekintő prezentációsablon merész kék + narancssárga szerkesztőségi\nnyelvezetben. Akkor használd, amikor a felhasználók nagy hatású negyedéves áttekintő / útiterv\nbemutatót kérnek vastag, masszív címsorokkal, tiszta krémszínű papírszakaszokkal, strukturált rácsokkal\nés gyors, prémium mozgástempóval (3 dia, mindegyik 3 mp alatt videómódban).',
-    examplePrompt:
-      'Retró negyedéves áttekintő prezentációsablon merész kék + narancssárga szerkesztőségi nyelvezetben.',
   },
   'image-enhancer': {
     description:
@@ -691,12 +589,6 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Írj kiadási jegyzeteket a v2.3.1 verzióhoz Hozzáadva, Javítva, Visszafelé nem kompatibilis változtatások, Ismert problémák és egy Frissítési megjegyzés szakaszokkal.',
   },
-  'remotion': {
-    description:
-      'Programozott videókészítés React segítségével. Hasznos márkázott magyarázó videókhoz, közösségi vágásokhoz, dashboard-ból-videó konverzióhoz és reprodukálható mozgóképekhez.',
-    examplePrompt:
-      'Programozott videókészítés React segítségével.',
-  },
   'replicate': {
     description:
       'AI-modellek felfedezése, összehasonlítása és futtatása a Replicate API-ján keresztül. Kiválóan illik kép-, hang- és videógenerálási folyamatokhoz, amelyek gyakran cserélik a modelleket.',
@@ -775,18 +667,6 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Hozz létre egy nyugodt, csúcskategóriás landing page-et kifinomult tipográfiával, lágy kontraszttal, prémium térközökkel, finom mélységgel és visszafogott mozgással.',
   },
-  'sora': {
-    description:
-      'Rövid videoklipek generálása, remixelése és kezelése az OpenAI Sora API-ján keresztül. Hasznos filmes beállításokhoz, b-rollhoz és gyors koncepcióvideó-iterációhoz.',
-    examplePrompt:
-      'Rövid videoklipek generálása, remixelése és kezelése az OpenAI Sora API-ján keresztül.',
-  },
-  'speech': {
-    description:
-      'Beszédhang generálása szövegből az OpenAI API-jával, beépített hangokkal. Hasznos narrált magyarázó videókhoz, előadás-hanganyagokhoz és gyors voiceover-sávokhoz.',
-    examplePrompt:
-      'Beszédhang generálása szövegből az OpenAI API-jával, beépített hangokkal.',
-  },
   'stitch-loop': {
     description:
       'Iteratív design-to-code visszacsatolási hurok. Kritika → igazítás → szállítás ciklus a brief és a megépített UI közötti vizuális hűség pontosításához.',
@@ -804,18 +684,6 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'SwiftUI 前端设计 skill — AI-slop elleni szabályok, designirány-tanácsadó, márkaeszköz-protokoll és ötdimenziós felülvizsgálat. Működik a Claude Code-dal, Cursorral, Codex-szel és OpenCode-dal.',
     examplePrompt:
       'SwiftUI 前端设计 skill — AI-slop elleni szabályok, designirány-tanácsadó, márkaeszköz-protokoll és ötdimenziós felülvizsgálat.',
-  },
-  'swiss-creative-mode-template': {
-    description:
-      'Svájci ihletésű kreatív módú prezentációs sablon-skill merész szerkesztőségi\ntipográfiával, nagy kontrasztú geometrikus kártyákkal, interaktív dianavigációval,\ntémaváltással, hotspot-overlayekkel és palettakoreográfiával egyetlen fájlból álló\nHTML-artifaktban. Akkor használd, amikor a felhasználók prémium prezentációstílusú landinget,\nsvájci/brutalista diasor-megjelenést vagy gazdag interakciókkal rendelkező kreatív launch-oldalt kérnek.',
-    examplePrompt:
-      'Svájci ihletésű kreatív módú prezentációs sablon-skill merész szerkesztőségi tipográfiával, nagy kontrasztú geometrikus kártyákkal, interaktív dianavigációval, témaváltással, hotspot-overlayekkel és palettakoreográfiával egyetlen fájlból álló HTML-artifaktban.',
-  },
-  'swiss-user-research-video-template': {
-    description:
-      'Svájci stílusú felhasználókutatási narratíva-sablon meleg papír hatású szerkesztőségi esztétikában.\nAkkor használd, amikor a felhasználók prémium kutatási diasort vagy sztori-központú élő artifaktot kérnek\nminimalista tipográfiával, nagy átláthatóságú elrendezéssel, finom mozgással, fánkdiagramos bontásokkal\nés diák közötti billentyűzetes/kattintásos navigációval egyetlen HTML-fájlban.',
-    examplePrompt:
-      'Hozz létre egy svájci stílusú felhasználókutatási szintézis-diasort prémium minimalista tipográfiával, meleg papír tónussal, résztvevőket bemutató fánkdiagramos bontással és finom szerkesztőségi interakciókkal.',
   },
   'design-taste-frontend': {
     description:
@@ -853,18 +721,6 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Csak katalógusos UI/UX Pro Max bejegyzés.',
   },
-  'venice-audio-music': {
-    description:
-      'Zenegenerálási sorba állítási, lekérési és befejezési végpontok a Venice.ai segítségével. Alkalmas jinglekhez, háttérhurkokhoz és prototípus-aláfestéshez.',
-    examplePrompt:
-      'Zenegenerálási sorba állítási, lekérési és befejezési végpontok a Venice.ai segítségével.',
-  },
-  'venice-audio-speech': {
-    description:
-      'Szövegfelolvasó modellek, hangok, formátumok és streaming a Venice.ai segítségével. Hasznos narrációhoz, hangalámondáshoz és társalgási ügynökhangokhoz.',
-    examplePrompt:
-      'Szövegfelolvasó modellek, hangok, formátumok és streaming a Venice.ai segítségével.',
-  },
   'venice-image-edit': {
     description:
       'Képszerkesztés, felskálázás és háttéreltávolítás a Venice.ai API-n keresztül.',
@@ -876,30 +732,6 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Képgenerálási végpontok és elérhető stílusok a Venice.ai API-n keresztül.',
     examplePrompt:
       'Képgenerálási végpontok és elérhető stílusok a Venice.ai API-n keresztül.',
-  },
-  'venice-video': {
-    description:
-      'Videógenerálási és átírási munkafolyamatok a Venice.ai API-n keresztül.',
-    examplePrompt:
-      'Videógenerálási és átírási munkafolyamatok a Venice.ai API-n keresztül.',
-  },
-  'vfx-text-cursor': {
-    description:
-      'Kurzor fénycsóva, kromatikus sugarak és irányított felvillanások szóról szóra történő idézetmegjelenítéshez a videóbevezetőkben.',
-    examplePrompt:
-      'Használd a VFX Text Cursor sablont, hogy a tartalmamat videóbevezető idézetmegjelenítéssé alakítsd kurzor fénycsóvákkal, kromatikus sugarakkal és irányított felvillanásokkal. Őrizd meg a sablon vizuális jegyeit, használj valós tartalmat és adatokat, és kerüld a lorem ipsumot vagy a helykitöltő képeket.',
-  },
-  'video-downloader': {
-    description:
-      'Videók letöltése a YouTube-ról és más platformokról offline megtekintéshez, szerkesztéshez vagy archiváláshoz, különféle formátumok és minőségi beállítások támogatásával.',
-    examplePrompt:
-      'Videók letöltése a YouTube-ról és más platformokról offline megtekintéshez, szerkesztéshez vagy archiváláshoz, különféle formátumok és minőségi beállítások támogatásával.',
-  },
-  'video-hyperframes': {
-    description:
-      'Hyperframes / Remotion-kompatibilis folyamatos képkockás animáció automatikus lejátszás támogatásával.',
-    examplePrompt:
-      'Használd a Hyperframes Video sablont, hogy a tartalmamat Hyperframes / Remotion-kompatibilis folyamatos képkockás animációvá alakítsd automatikus lejátszás támogatásával. Őrizd meg a sablon vizuális jegyeit, használj valós tartalmat és adatokat, és kerüld a lorem ipsumot vagy a helykitöltő képeket.',
   },
   'web-artifacts-builder': {
     description:
@@ -913,23 +745,11 @@ export const HU_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'A Vercel mérnöki csapatának webdesign-irányelvei és -szabványai.',
   },
-  'weread-year-in-review-video-template': {
-    description:
-      'WeRead által inspirált HyperFrames videósablon függőleges éves olvasási jelentésekhez,\nszemélyes olvasási irányítópultokhoz, könyvjegyzet-összefoglalókhoz és megosztható év-végi\ntörténetekhez. Akkor használd, ha a felhasználók 9:16-os HTML-MP4 olvasási jelentést szeretnének meleg papír-\ntextúrával, szerkesztői kínai tipográfiával, könyvoldal-metaforákkal, adatkiemelésekkel\nés determinisztikus mozgással.',
-    examplePrompt:
-      'Készíts WeRead-stílusú 9:16-os HyperFrames éves olvasási jelentésvideót 12 jelenettel, meleg papírtextúrával, könyvoldal-átmenetekkel, olvasási statisztikákkal, jegyzetekkel, kulcsszavakkal és egy záró olvasói karakterkártyával.',
-  },
   'wpds': {
     description:
       'WordPress Design System. Alkalmazd a WordPress hivatalos design tokenjeit, tipográfiáját és komponensmintáit a témákra és webhelyekre.',
     examplePrompt:
       'WordPress Design System.',
-  },
-  'youtube-clipper': {
-    description:
-      'YouTube-klipek generálása és szerkesztése automatizált munkafolyamatokkal — forrásvideó behúzása, kiemelések kivágása, feliratok hozzáadása és exportálás.',
-    examplePrompt:
-      'YouTube-klipek generálása és szerkesztése automatizált munkafolyamatokkal — forrásvideó behúzása, kiemelések kivágása, feliratok hozzáadása és exportálás.',
   },
 };
 
@@ -1188,7 +1008,6 @@ export const HU_PROMPT_TEMPLATE_TAGS: Record<string, string> = {
   'hud': 'hud',
   'hud-safe': 'hud-biztos',
   'hype': 'hype',
-  'hyperframes': 'hyperframes',
   'idol': 'idol',
   'illustration': 'illusztráció',
   'image-to-image': 'képből-képpé',
@@ -1482,290 +1301,5 @@ export const HU_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplate
     title: 'VR headset robbantott nézet poszter',
     summary:
       'Egy VR headset csúcstechnológiás robbantott nézetű diagramját generálja részletes komponens-jelölésekkel és promóciós szöveggel.',
-  },
-  '3d-animated-boy-building-lego': {
-    title: '3D animált fiú legózik',
-    summary:
-      'Több felvételből álló videoprompt 3D animációs stílusban, amely egy fiút ír le, aki gondosan illeszti össze a Lego-darabokat egy szobában, time-lapse effektekkel.',
-  },
-  'a-decade-of-refinement-glow-up': {
-    title: 'Egy évtizednyi tökéletesedés - Glow-up',
-    summary:
-      'Átalakulási prompt a Seedance 2.0-hoz, amely egy férfi átmenetét mutatja be egy 2016-os hétköznapi környezetből egy 2026-os, luxus dubaji életstílusba, miközben megőrzi a karakter következetességét.',
-  },
-  'ancient-guardian-dragon-rescue': {
-    title: 'Ősi őrző sárkány mentés',
-    summary:
-      'Részletes, több felvételből álló filmszerű prompt egy történethez egy esős faluban élő lányról, akit egy felbukkanó sárkány ment meg, a VFX-re és a hangulatos hangzásra összpontosítva.',
-  },
-  'ancient-indian-kingdom-fpv-video': {
-    title: 'Ősi indiai királyság FPV videó',
-    summary:
-      'Pörgős, FPV drónstílusú filmszerű prompt, amely egy misztikus indiai királyságot ábrázol templomokkal és dzsungelekkel.',
-  },
-  'animation-transfer-and-camera-tracking-prompt': {
-    title: 'Animációátvitel és kameranyomon-követés prompt',
-    summary:
-      'Technikai prompt a Seedance 2.0-hoz, amely egy adott mozgásreferenciát alkalmaz egy karakterre, miközben fenntartja a rögzített kameramozgás-követést.',
-  },
-  'beat-synced-outfit-transformation-dance': {
-    title: 'Ütemre szinkronizált öltözékátalakító tánc',
-    summary:
-      'Prompt a Seedance 2.0-hoz, amely egy karakter táncát koordinálja a bontási képkockák alapján, miközben ütemre szinkronizált öltözékváltást hajt végre.',
-  },
-  'character-intro-motion-graphics-sequence': {
-    title: 'Karakterbemutató motion graphics szekvencia',
-    summary:
-      'Összetett, többlépcsős motion graphics prompt egy karaktercsapat bemutatásához, specifikus UI-rétegekkel és átmenetekkel, a Seedance 2.0 modellhez tervezve.',
-  },
-  'cinematic-birthday-celebration-sequence': {
-    title: 'Filmes születésnapi ünnepség szekvencia',
-    summary:
-      'Rendkívül részletes, többfelvételes videoprompt egy születésnapi szekvenciához, a karakter következetességére és az érzelmi történetmesélésre összpontosítva.',
-  },
-  'cinematic-dragon-interaction-flight': {
-    title: 'Filmes sárkányinterakció és repülés',
-    summary:
-      'Részletes, storyboard-stílusú prompt egy videóhoz, amely egy nő érzelmi interakcióját mutatja be egy sárkánnyal, majd egy filmes repülési szekvenciát követ.',
-  },
-  'cinematic-east-asian-woman-hand-dance': {
-    title: 'Filmes kelet-ázsiai női kéztánc',
-    summary:
-      'Rendkívül részletes, többfelvételes filmes videoprompt egy stilizált kéztánchoz, időkódolt utasításokkal a kameramozgáshoz és a karakter cselekvéseihez.',
-  },
-  'cinematic-emotional-face-close-up': {
-    title: 'Filmes érzelmi arc közelkép',
-    summary:
-      'Rendkívül részletes technikai prompt a Seedance 2.0-hoz, amely a valósághű bőrtextúrákra és összetett érzelmi arckifejezés-átmenetek sorozatára összpontosít.',
-  },
-  'cinematic-marine-biologist-exploration': {
-    title: 'Filmes tengerbiológus felfedezés',
-    summary:
-      'Részletes filmes videoprompt egy víz alatti jelenethez, amelyben egy tengerbiológus egy ősi hajóroncsot fedez fel egy korallzátonyban.',
-  },
-  'cinematic-music-podcast-and-guitar-technique': {
-    title: 'Filmes zenei podcast és gitártechnika',
-    summary:
-      'Haladó filmes prompt egy 4K-s zenei podcast videó generálásához, különös tekintettel a gitártechnikára, a pinch harmonikákra és a stúdió esztétikájára.',
-  },
-  'cinematic-route-navigation-guide': {
-    title: 'Filmes útvonal-navigációs útmutató',
-    summary:
-      'Strukturált, többjelenetes prompt, amelyet a Seedance számára terveztek, hogy következetes gyalogos navigációs videót hozzon létre egy visszatérő idegenvezető karakterrel és zökkenőmentes átmenetekkel a valós helyszínek között.',
-  },
-  'cinematic-street-racing-sequence-for-seedance-2': {
-    title: 'Filmes utcai autóverseny szekvencia a Seedance 2-höz',
-    summary:
-      'Részletes, többfelvételes prompt, amelyet a Seedance 2 számára terveztek, hogy filmes éjszakai utcai autóverseny szekvenciát generáljon, az intenzív sofőri koncentrációra, a dinamikus kameramunkára és a robbanásszerű gyorsulásra összpontosítva, struktúr',
-  },
-  'cinematic-vampire-alley-fight-sequence': {
-    title: 'Filmes vámpír sikátorharc szekvencia',
-    summary:
-      'Átfogó akcióprompt egy rövidfilm-jelenethez, amely dinamikus kameramozgásokat és nagy sebességű küzdelmet tartalmaz egy neonfényű sikátorban.',
-  },
-  'crimson-horizon-sci-fi-cinematic-sequence': {
-    title: 'Crimson Horizon sci-fi filmes szekvencia',
-    summary:
-      'Átfogó, 9 felvételből álló filmes videoszekvencia a „Crimson Horizon” című sci-fi filmhez, amely mindent részletez a rakétaindítástól a Marson zajló hátborzongató idegen találkozásig.',
-  },
-  'cyberpunk-game-trailer-script': {
-    title: 'Cyberpunk játék előzetes forgatókönyve',
-    summary:
-      'Kiterjedt videogeneráló prompt egy cyberpunk játék előzeteséhez, amely részletezi a karaktertervezést, a UI-animációkat és a környezeti átmeneteket egy fehér ürességtől egy favelláig.',
-  },
-  'forbidden-city-cat-satire': {
-    title: 'Tiltott Város macskaszatíra',
-    summary:
-      'Összetett, sötét komédia prompt a Seedance 2.0-hoz, amelyben egy narancssárga macskahivatalnok és egy hiénacsászár szerepel egy szatirikus Csing-dinasztia korabeli környezetben.',
-  },
-  'hollywood-haute-couture-fantasy-video-prompt': {
-    title: 'Hollywoodi haute couture fantasy videoprompt',
-    summary:
-      'Részletes, többjelenetes videogeneráló prompt a Seedance 2.0-hoz, amelyet egy hollywoodi haute couture fantasy film létrehozására terveztek. A prompt meghatározza a stílust, a felbontást (8K) és a renderelő motort (Unreal Engin',
-  },
-  'hunched-character-animation': {
-    title: 'Görnyedt karakteranimáció',
-    summary:
-      'Utasítás a Seedance 2 számára egy helyben járó animáció létrehozásához egy adott karakterreferenciához.',
-  },
-  'hyperframes-html-in-canvas-iphone-device': {
-    title: 'HyperFrames HTML-in-Canvas: 3D iPhone + MacBook termékbemutató',
-    summary:
-      '15 másodperces termékbemutató, amelyben egy valódi GLTF iPhone 15 Pro Max és MacBook Pro lebeg egy tiszta színpadon, miközben a tényleges app UI élőben renderelődik a képernyőikön a drawElementImage segítségével. Morfondírozó üveglencse-fényfolt + 360°-os forgóasztal. A vfx-iphone-device katalógusblokkra épül.',
-  },
-  'hyperframes-html-in-canvas-text-cursor': {
-    title: 'HyperFrames HTML-in-Canvas: filmes szövegkurzor-megjelenés',
-    summary:
-      '8 másodperces drámai szövegmegjelenés kurzorragyogással, kromatikus árnyéksugarakkal és irányított megvilágítással egy fekete színpadon. Valódi DOM-tipográfia élő shader-utófeldolgozás alatt. A vfx-text-cursor katalógusblokkra épül.',
-  },
-  'hyperframes-html-in-canvas-shatter': {
-    title: 'HyperFrames HTML-in-Canvas: üvegszilánkos kifutó',
-    summary:
-      '12 másodperces HTML-szilánkos kifutó – egy valódi termékoldal vagy árazási kártya egy pillanatra megáll, majd fénytörő üvegszilánkokra robban mélységélességi elmosással és kromatikus diszperzióval. A vfx-shatter katalógusblokkra épül. Egy hosszabb kompozíció utáni zárókártyaként illeszkedik.',
-  },
-  'hyperframes-html-in-canvas-liquid-background': {
-    title: 'HyperFrames HTML-in-Canvas: folyékony háttér hero',
-    summary:
-      'Egy 12 másodperces hero, ahol HTML-tartalom lebeg egy organikus folyékony felület felett — vertex-eltolt, felosztott sík, valós idejű hullámdinamika, a rögzített DOM élesen és olvashatóan ül a tetején. A vfx-liquid-background katalógusblokkra építve.',
-  },
-  'hyperframes-html-in-canvas-liquid-glass': {
-    title: 'HyperFrames HTML-in-Canvas: Liquid Glass landing felfedés',
-    summary:
-      'Egy 20 másodperces voronoi liquid-glass felfedés egy valódi termék landing oldaláról — a DOM élőben rögzül a drawElementImage segítségével, fénytörő üvegcellákra szilánkolódik, majd letisztult hero felvétellé rendeződik. A vfx-liquid-glass katalógusblokkra építve.',
-  },
-  'hyperframes-html-in-canvas-magnetic': {
-    title: 'HyperFrames HTML-in-Canvas: Mágneses mező vizualizáció',
-    summary:
-      'Egy 15 másodperces mágneses mező részecske-vizualizáció, amely egy élő DOM-hőtérképre vagy diagramra reagál — a részecskék mezővonalakat rajzolnak, amelyek a rögzített HTML köré hajlanak, ideális ML-/adattermékekhez. A vfx-magnetic katalógusblokkra építve.',
-  },
-  'hyperframes-html-in-canvas-portal-reveal': {
-    title: 'HyperFrames HTML-in-Canvas: Portál felfedés dashboard',
-    summary:
-      'Egy 10 másodperces dimenziós portál nyílik meg egy élő adat-dashboardra — a DOM valós időben rögzül, volumetrikus fényszivárgás, portálszél-részecskék. A vfx-portal katalógusblokkra építve. Keynote-stílusú adat hero felvételekhez tervezve.',
-  },
-  'hyperframes-money-counter-hype': {
-    title: 'HyperFrames: $0 → $10K pénzszámláló hype (9:16)',
-    summary:
-      'Egy 6 másodperces, függőleges 1080×1920 HyperFrames hype-klip — Apple-stílusú $0 → $10,000 számláló zöld villanással, pénzrobbanás-részecskékkel, készpénzköteg-ikonnal, kicker főcímmel. A HyperFrames `apple-money-count` katalógusblokkra építve.',
-  },
-  'hyperframes-app-showcase-three-phones': {
-    title: 'HyperFrames: 12 másodperces alkalmazás-bemutató — három lebegő telefon',
-    summary:
-      'Egy 12 másodperces 16:9 alkalmazás-bemutató kompozíció — három lebegő iPhone-képernyő lebeg a 3D térben, mindegyik sorra elfordul, hogy egy-egy másik funkciót mutasson meg, beat-szinkronizált címke-kiemelésekkel, záró logó-lockuppal. Közvetlenül a HyperFrames `app-showcase` katalógusblokkra építve.',
-  },
-  'hyperframes-brand-sizzle-reel': {
-    title: 'HyperFrames: 30 másodperces márka sizzle reel',
-    summary:
-      'Egy 30 másodperces 16:9 HyperFrames sizzle reel — gyors vágások, beat-szinkronizált kinetikus tipográfia, audio-reaktív méretezés a kijelzett szavakon, shader-átmenetek öt jelenet között, záró kártya logó-bloommal. Az aisoc-hype archetípusra mintázva a hallgatói kitből.',
-  },
-  'hyperframes-saas-product-promo-30s': {
-    title: 'HyperFrames: 30 másodperces SaaS termékpromó (Linear-stílus)',
-    summary:
-      'Egy 30 másodperces HyperFrames kompozíció, a Linear/ClickUp-stílusú termékfilmekre mintázva — UI 3D felfedések, beat-szinkronizált kinetikus tipográfia, animált UI-képernyőképek, záró kártya logó-outróval. HF katalógusblokkokból építve (ui-3d-reveal, app-showcase, logo-outro) plusz shader-átmenetekkel a jelenetek között.',
-  },
-  'hyperframes-logo-outro-cinematic': {
-    title: 'HyperFrames: 4 másodperces filmes logó-outro',
-    summary:
-      'Egy 4 másodperces 16:9 logó-outro — darabonkénti wordmark-összeállítás bloommal, csillámsöprés a végső lockup felett, lágy szemcse-overlay, egysoros CTA. A HyperFrames `logo-outro`, `shimmer-sweep` és `grain-overlay` blokkokra építve.',
-  },
-  'hyperframes-product-reveal-minimal': {
-    title: 'HyperFrames: 5 másodperces minimál termékfelfedés',
-    summary:
-      'Egy 5 másodperces HyperFrames kompozíció prémium termékfelfedéshez — sötét vászon, egyetlen meleg kiemelőszín, lassú push-in címkártya, kinetikus kicker sor, visszafogott mozgás. Az ügynök MP4-et renderel HTML+GSAP-ból puppeteer segítségével; nincs szükség stock felvételre.',
-  },
-  'hyperframes-social-overlay-stack': {
-    title: 'HyperFrames: 9:16 közösségi overlay stack (X · Reddit · Spotify · Instagram)',
-    summary:
-      'Egy 15 másodperces, függőleges 1080×1920 HyperFrames kompozíció, amely négy animált közösségi kártyát rétegez egy face-cam loop fölé — egy X-poszt, egy Reddit-reakció, egy Spotify now-playing kártya, és a végén egy Instagram-követés CTA. Minden kártya egy HyperFrames katalógusblokk; a koreográfia adja a hozzáadott értéket.',
-  },
-  'hyperframes-tiktok-karaoke-talking-head': {
-    title: 'HyperFrames: 9:16 TikTok beszélőfej karaoke-feliratokkal',
-    summary:
-      'Egy függőleges 1080×1920 HyperFrames short — TTS-narrált beszélőfej egy face-cam loop felett, karaoke-stílusú szó-szinkronizált feliratokkal, animált lower thirddel és egy tiktok-követés overlay-jel a végén. A HyperFrames hallgatói kit may-shorts-19 archetípusát tükrözi.',
-  },
-  'hyperframes-data-bar-chart-race': {
-    title: 'HyperFrames: animált oszlopdiagram-verseny (NYT-stílus)',
-    summary:
-      'Egy 12 másodperces 16:9 adat-infografika — animált oszlop- + vonaldiagram lépcsőzetes kategória-felfedéssel, NYT-stílusú serif főcímmel, lábjegyzet-forrással, kinetikus értékcímkékkel. Közvetlenül a HyperFrames `data-chart` katalógusblokkra építve.',
-  },
-  'hyperframes-flight-map-route': {
-    title: 'HyperFrames: Apple-stílusú repülési térkép (kiindulás → célállomás)',
-    summary:
-      'Egy 8 másodperces 16:9 filmes repülési útvonal-térkép — realisztikus terep-zoom, animált repülőgép, amely a kiindulástól a célállomásig siklik egy ívelt útvonalon, feliratozott városokkal, kinetikus távolságszámlálóval. Közvetlenül a HyperFrames `nyc-paris-flight` katalógusblokkra építve, bármely várospárra átalakítható.',
-  },
-  'hyperframes-website-to-video-promo': {
-    title: 'HyperFrames: weboldal-videó pipeline (15 másodperces marketingvágás)',
-    summary:
-      'Egy 15 másodperces 16:9 HyperFrames kompozíció, amely egy élő weboldalt rögzít három viewport-méretben, majd animál közöttük kromatikus radiális hasítással a jelenetek között. A hyperframes-sizzle hallgatói kit archetípusát tükrözi, ahol a webhely a forrásanyag.',
-  },
-  'live-action-anime-adaptation-water-vs-thunder-breathing-duel': {
-    title: 'Élőszereplős anime-adaptáció: Víz vs. Villám lélegzés párbaj',
-    summary:
-      'Egy rendkívül részletes, 15 másodperces prompt egy anime-stílusú párbaj élőszereplős adaptációjának generálásához, amely a \'Víz lélegzést\' (kék vízisárkány) állítja szembe a \'Villám lélegzéssel\' (arany villámlás). A p',
-  },
-  'luxury-supercar-cinematic-narrative': {
-    title: 'Luxus szupersportautó filmes narratíva',
-    summary:
-      'Egy rendkívül részletes, több beállításos filmes prompt a Seedance 2.0-hoz, amelyben egy stílusos férfi, dobermannok és egy veterán szupersportautó szerepel ködös hegyi környezetben.',
-  },
-  'magical-academy-storyboard-sequence': {
-    title: 'Mágikus akadémia storyboard-szekvencia',
-    summary:
-      'Egy részletes storyboard-stílusú prompt egy filmes szekvenciához, amely egy varázslólányt ábrázol egy akadémián, lefedve az érkezést, az erő felfedezését és egy mágikus párbajt.',
-  },
-  'modern-rural-aesthetics-healing-short-film-video-prompt': {
-    title: 'Modern vidéki esztétika gyógyító rövidfilm videó-prompt',
-    summary:
-      'Egy részletes, három beállításos prompt a Seedance 2.0-hoz egy gyógyító, filmes rövidfilm generálásához Modern vidéki esztétika stílusban. Megadja a stílust (Filmes reklám, 4K/8K, Extrém makró, nat',
-  },
-  'nightclub-flyer-atmospheric-animation': {
-    title: 'Éjszakai klub szórólap hangulati animáció',
-    summary:
-      'Egy finom animációs prompt a Seedance 2.0-hoz, amely életre kelti a háttér- és világítási elemeket, miközben a témát rögzítve tartja',
-  },
-  'retro-hk-wuxia-film-aesthetic': {
-    title: 'Retró HK wuxia film esztétika',
-    summary:
-      'Egy összetett, többrészes videó prompt, amely a 80-as és 90-es évek hongkongi vuhsia-filmjeinek esztétikáját idézi fel, és egy szereplő macskából emberré való átalakulását mutatja be stilizált beállításokkal.',
-  },
-  'seedance-2-0-15-second-cinematic-japanese-romance-short-film': {
-    title: 'Seedance 2.0: 15 másodperces filmes japán romantikus rövidfilm',
-    summary:
-      'Egy rendkívül részletes, 15 másodperces, többjelenetes prompt a Seedance 2.0-hoz, amelyet egy filmes, ultrarealisztikus japán középiskolai tiszta szerelmes rövidfilm létrehozására terveztek. A prompt megadja a jelenet helyszínét (üres',
-  },
-  'seedance-2-0-80-year-old-rapper-mv': {
-    title: 'Seedance 2.0: 80 éves rapper MV',
-    summary:
-      'Egy részletes, 15 másodperces prompt a Seedance 2.0-hoz, amely egy 16:9-es, fekvő formátumú utcai rap zenei videót (MV) hoz létre egy 80 éves nővel a főszerepben. A prompt megadja a stílust (neon lila/kék hideg tónusok, exp',
-  },
-  'sequence-and-movement-instruction-for-martial-arts-video': {
-    title: 'Mozdulatsor- és mozgásutasítás harcművészeti videóhoz',
-    summary:
-      'Egy videó prompt a Seedance 2.0-hoz, amely arra utasítja a modellt, hogy egy karakterlap alapján animáljon egy mozdulatsort, a konkrét mozdulatokra és lépésekre összpontosítva.',
-  },
-  'soul-switching-mirror-magic-sequence': {
-    title: 'Lélekcserélő tükörmágia-jelenetsor',
-    summary:
-      'Egy elbeszélő videó prompt, amely egy varázslatos lélekcserélő eseményt ír le egy tükörnél, minden szakaszhoz konkrét kameraurasításokkal és érzelmi jelzésekkel.',
-  },
-  'toaster-rocket-jumpscare': {
-    title: 'Kenyérpirító-rakéta ijesztgetés',
-    summary:
-      'Egy prompt egy realisztikus, otthoni videó stílusú felvételhez, amelyen egy idős férfit megijeszt egy kenyérpirító, amely rakétaként lövi ki a kenyeret.',
-  },
-  'traditional-dance-performance': {
-    title: 'Hagyományos táncelőadás',
-    summary:
-      'Egy átfogó videó prompt a Seedance 2.0-hoz, amely koreográfia és identitás-referenciaképek alapján egy kecses hagyományos táncot hoz létre.',
-  },
-  'video-seedance-three-kingdoms-guanyu-slaying-yanliang': {
-    title: 'Videó – Három királyság ARPG – Guan Yu legyőzi Yan Liangot (Seedance 2.0)',
-    summary:
-      'Egy körülbelül 10 másodperces, motoron belüli filmes akciójelenet, amely életre kelti a kísérő kép sablont, a game-screenshot-three-kingdoms-guanyu-slaying-yanliang-et. Guan Yu (关羽) Vörös Nyúl lován egyenesen az ellenséges csatasorba vágtat, felemeli a Zöld Sárkány Félhold Pengéjét, és egyetlen tiszta vágással lesújt Yan Liang ellenséges tábornokra. A Seedance 2.0-ra hangolva – feszes kamerafegyelem, egyetlen határozott csapás, tiszta ló- és pengefizika, fotórealisztikus megvilágítás, a képernyőn semmiféle vérengzés (a csapást egy arany csi-felvillanás jelzi, nem vér). Úgy tervezték, hogy a hozzá illő kép sablon közvetlen videós párja legyen, így az állókép és a klip párban tálalható. Referenciakép: a Guan Yu Yan Liangot legyőző képernyőkép-sablon.',
-  },
-  'video-seedance-three-kingdoms-lyubu-yuanmen-archery': {
-    title: 'Videó – Három királyság ARPG – Lyu Bu yuanmen íjászata (Seedance 2.0)',
-    summary:
-      'Egy körülbelül 10 másodperces, motoron belüli filmes akciójelenet, amely életre kelti a kísérő kép sablont, a game-screenshot-three-kingdoms-lyubu-yuanmen-archery-t. Lyu Bu (吕布) egy poros katonai tábor közepén áll két egymással szemben álló sereg között, megfeszít egy vörös lakkozott hosszúíjat, megtartja a feszítést, majd egyetlen aranyan izzó, csivel átitatott nyilat ereszt el a pálya mentén egy távoli, földbe szúrt alabárd felé. A Seedance 2.0-ra hangolva – feszes kamerafegyelem, egyetlen határozott ütem, tiszta, HUD-biztos képkivágás, tiszta íj-/nyílfizika, szél + por + zászlómozgás, és játékon belüli képernyőkép színkorrekció. Úgy tervezték, hogy a hozzá illő kép sablon közvetlen videós párja legyen, így az állókép és a klip párban tálalható. Referenciakép: a Lyu Bu yuanmen-íjászat képernyőkép-sablon.',
-  },
-  'video-seedance-three-kingdoms-zhaoyun-cradle-escape': {
-    title: 'Videó – Három királyság ARPG – Zhao Yun csecsemőmentő menekülése (Seedance 2.0)',
-    summary:
-      'Egy körülbelül 12 másodperces, motoron belüli filmes akciójelenet, amely életre kelti a kísérő kép sablont, a game-screenshot-three-kingdoms-zhaoyun-cradle-escape-et. Zhao Yun (赵云) harci lován vágtat át a feldúlt Changban csatamezőn, bal karja hajlatában tartva A Dou csecsemő örököst, jobbjában a lándzsáját forgatva, egyetlen TÖKÉLETES KITÉRÉSSEL hárít egy bejövő csapást, és átugratva egy felborult harci szekéren utat tör magának. A Seedance 2.0-ra hangolva – feszes kamerafegyelem, egyetlen folyamatos ütem, hihető egykezes lándzsaforgatás, tiszta lófizika, és a csecsemőnek semmiféle látható sérülése. Úgy tervezték, hogy a hozzá illő kép sablon közvetlen videós párja legyen, így az állókép és a klip párban tálalható. Referenciakép: a Zhao Yun csecsemőmentő menekülés képernyőkép-sablon.',
-  },
-  'vintage-disney-style-pirate-crocodile-animation': {
-    title: 'Vintage Disney stílusú kalóz krokodil animáció',
-    summary:
-      'Egy többjelenetes elbeszélő prompt egy klasszikus, vintage Disney stílusú animációhoz, amelyben egy krokodil kalóz és madár kalózok szerepelnek egy hajón.',
-  },
-  'viral-k-pop-dance-choreography': {
-    title: 'Vírusos K-pop tánckoreográfia',
-    summary:
-      'Egy részletes prompt a Seedance 2.0-hoz, amely egy 16 paneles storyboard-referencia alapján animál egy táncot előadó szereplőt.',
-  },
-  'wasteland-factory-chase': {
-    title: 'Pusztaság gyári üldözés',
-    summary:
-      'Egy filmes prompt egy nagy sebességű sivatagi pusztaság-jelenethez, amelyben egy lábakon mozgó ipari gyár és egy lázadó motoros üldözés szerepel.',
   },
 };

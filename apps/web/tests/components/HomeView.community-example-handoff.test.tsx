@@ -153,26 +153,6 @@ describe('HomeView — Community template hand-off', () => {
     window.sessionStorage.clear();
   });
 
-  it('routes a motion design template exactly like its Home example card', async () => {
-    stubFetch();
-    const payload = await handOffAndSubmit(
-      { action: 'use-with-query', chipId: 'motion-design', projectKind: 'video', asExample: true, useTracked: true },
-      'example-motion-showreel',
-    );
-    expect(payload).toMatchObject({
-      pluginId: null,
-      automaticStrategyTaskProfile: 'motion-design',
-      appliedPluginSnapshotId: null,
-      exampleReference: { pluginId: 'example-motion-showreel', source: '/tmp/example-motion-showreel' },
-      projectKind: 'video',
-    });
-    // The daemon re-derives the route from this metadata; without the type's
-    // own intent the run silently falls back to a plain video task.
-    expect(payload.projectMetadata).toMatchObject({ kind: 'video', intent: 'motion-design' });
-    // Community already recorded this click.
-    expect(homeUseClicks()).toHaveLength(0);
-  });
-
   it('keeps pinning the plugin for Community templates of other types', async () => {
     stubFetch();
     const payload = await handOffAndSubmit(

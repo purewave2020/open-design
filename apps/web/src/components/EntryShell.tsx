@@ -446,7 +446,7 @@ function defaultPluginInputsForCreate(
   }
 
   if (pluginId !== 'od-media-generation') return null;
-  if (kind !== 'image' && kind !== 'video' && kind !== 'audio') return null;
+  if (kind !== 'image') return null;
 
   const promptTemplate = input.metadata.promptTemplate;
   const subject =
@@ -457,12 +457,7 @@ function defaultPluginInputsForCreate(
   const style =
     promptTemplate?.summary?.trim()
     || 'cinematic, high-quality, on-brand';
-  const aspect =
-    kind === 'image'
-      ? input.metadata.imageAspect
-      : kind === 'video'
-        ? input.metadata.videoAspect
-        : undefined;
+  const aspect = input.metadata.imageAspect;
 
   return {
     mediaKind: kind,
