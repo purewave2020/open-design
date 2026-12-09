@@ -16,6 +16,7 @@ import { runLiveArtifactsToolCli } from './tools-live-artifacts-cli.js';
 import { runDeliverableSyntaxToolCli } from './tools-deliverable-syntax-cli.js';
 import { splitResearchSubcommand } from './research/cli-args.js';
 import { resolveDaemonUrl } from './daemon-url.js';
+import { runPlatform } from './platform-agent-cli.js';
 import { byokProviderFromCliOptions } from './runtimes/byok-cli.js';
 import { BYOK_OPENCODE_AGENT_ID } from './runtimes/byok-opencode.js';
 import { redactSecrets } from './connectionTest.js';
@@ -412,6 +413,7 @@ const SUBCOMMAND_MAP = {
   workspace: runWorkspace,
   automation: runAutomation,
   automations: runAutomation,
+  platform: runPlatform,
   memory: runMemory,
   run: runRun,
   files: runFiles,
@@ -1197,6 +1199,11 @@ function printRootHelp() {
       Automations tab, so an external agent (hermes, openclaw, ...) can
       schedule, trigger, or harvest results from a routine without
       opening the web UI.
+
+  od platform <status|endpoints|config|tasks|test> [args]
+      Manage the AIMIX platform partner-Agent integration (Settings →
+      平台能力): the endpoints to register, the inbound credential, recent
+      platform runs, and a connectivity self-test.
 
   od message-center <list|read|read-all> [args]
       Read and acknowledge message-center inbox items through the same
