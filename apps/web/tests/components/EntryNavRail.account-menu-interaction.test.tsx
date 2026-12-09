@@ -88,10 +88,11 @@ describe('EntryNavRail account menu interaction state', () => {
     renderRail();
 
     await act(async () => {});
-    // The chrome's no-drag host carries the cluster (GitHub chip, credits
-    // pill); the identity row itself lives at the foot of the rail's nav
-    // column (per product: 账户移到左栏底部).
-    expect(screen.getByTestId('entry-top-right-github').closest('#workspace-chrome-account-actions'))
+    // The chrome's no-drag host carries the cluster (credits pill); the
+    // GitHub external link is removed, and the identity row itself lives at
+    // the foot of the rail's nav column (per product: 账户移到左栏底部).
+    expect(screen.queryByTestId('entry-top-right-github')).toBeNull();
+    expect(screen.getByTestId('entry-top-right-credits').closest('#workspace-chrome-account-actions'))
       .toBe(chromeActionsHost);
     const trigger = screen.getByTestId('entry-nav-account');
     expect(trigger.closest('#workspace-chrome-account-actions')).toBeNull();

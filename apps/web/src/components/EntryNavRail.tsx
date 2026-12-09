@@ -1,4 +1,3 @@
-import { ReferralEntry } from './ReferralEntry';
 import { openExternalUrl } from "../providers/registry";
 import { CodingPlanUsage } from './CodingPlanUsage';
 import { WorkspaceQuotaPopover } from './WorkspaceQuotaPopover';
@@ -72,7 +71,6 @@ import { resetCloudSignInTipDismissal } from './CloudSignInTip';
 import { SignOutConfirmDialog } from './SignOutConfirmDialog';
 import { notifyAmrLoginStatusChanged } from './amrLoginPolling';
 import { Icon } from './Icon';
-import { GITHUB_STARS_FALLBACK_LABEL, formatStars, useGithubStars } from './useGithubStars';
 import { PlanWordmark, planBadgeTierForWorkspace } from './PlanWordmark';
 import { MarqueeLabel } from './MarqueeLabel';
 import { RemixIcon } from './RemixIcon';
@@ -93,9 +91,7 @@ import { acknowledgeProjectCompletion, useProjectRunStatuses } from '../hooks/us
 import { MessageCenter } from './MessageCenter';
 import type { EntrySettingsSection } from './EntrySettingsMenu';
 import type { Project } from '../types';
-import { isRtlLocale, useI18n } from '../i18n';
-import { communityForLocale } from '../lib/community-links';
-import { FeishuIcon } from './chat/support-brand-icons';
+import { useI18n } from '../i18n';
 import { useDismissOnOutsideInteraction } from '../hooks/useDismissOnOutsideInteraction';
 import {
   beginWorkspaceScopedRead,
@@ -117,8 +113,6 @@ import {
   amrWorkspaceUrl,
 } from '../runtime/amr-guidance';
 import { useWorkspaceInvalidation } from '../collab/workspace-events';
-import { resolveDeepSeekV4FlashCampaignAudience } from '../campaigns/deepseek-v4-flash';
-import { useDeepSeekV4FlashCampaignVisibility } from '../campaigns/use-deepseek-v4-flash-campaign';
 import type { EntryHomeView } from '../router';
 import type {
   AccountMenuClickProps,
@@ -138,7 +132,6 @@ import {
   stableAnalyticsErrorCode,
   workspaceAnalyticsDimensions,
 } from '../analytics/workspace';
-import { WorkbenchCampaignBadge } from './WorkbenchCampaignBadge';
 import { workspaceChromeAccountActionsHost } from './workspaceChromeActions';
 
 /** Gap the account menu keeps from the rail card's top edge — the same inset
@@ -149,11 +142,6 @@ const ACCOUNT_MENU_CARD_INSET = 11;
  *  instead of collapsing the menu into a sliver. */
 const ACCOUNT_MENU_MIN_HEIGHT = 200;
 
-const REPO_URL = 'https://github.com/nexu-io/open-design';
-const GITHUB_HELP_URL = `${REPO_URL}/issues/new`;
-const GITHUB_FEATURE_URL = `${REPO_URL}/pulls`;
-const X_URL = 'https://x.com/OpenDesignHQ';
-const CONTACT_EMAIL_URL = 'mailto:support@open-design.ai';
 const externalLinkProps = { target: '_blank', rel: 'noreferrer noopener' } as const;
 
 // Last directory this shell successfully read. `coalescedGet` only collapses
@@ -1044,7 +1032,7 @@ export function EntryTopRightCluster({
   workspaceQuotaStatus,
   priorityAnnouncementMetricsConsent,
 }: EntryTopRightClusterProps) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const analytics = useAnalytics();
   const workspaceDimensions = workspaceAnalyticsDimensions(context);
   const [chromeActionsHost, setChromeActionsHost] = useState<HTMLElement | null>(
@@ -1178,7 +1166,6 @@ export function EntryTopRightCluster({
   const [logoutSnapshot,setLogoutSnapshot] = useState<VelaLoginStatus | null>(null);
   const [logoutBusy,setLogoutBusy] = useState(false);
   const [accountStatus,setAccountStatus] = useState<VelaLoginStatus | null>(null);
-  const githubStars = useGithubStars();
   // Signed-in account email for the menu head (#5517 shows it under the
   // display name). The workspace context carries no email, so lazily read the
   // vela login-status projection the first time the menu opens — never on
@@ -1386,27 +1373,6 @@ export function EntryTopRightCluster({
       {createPortal(
         <div className={clusterVisible ? 'entry-top-right-cluster' : undefined}>
           {leadingSlot}
-          {/* GitHub star chip: its own option in the cluster, right after the
-              campaign badge (per product) — it used to live in the account
-              menu's social row. */}
-          {clusterVisible ? (
-            <a
-              className="entry-top-right-github"
-              href={REPO_URL}
-              {...externalLinkProps}
-              aria-label={`GitHub · ${githubStars == null ? GITHUB_STARS_FALLBACK_LABEL : formatStars(githubStars)} stars`}
-              title={`GitHub · ${githubStars == null ? GITHUB_STARS_FALLBACK_LABEL : formatStars(githubStars)} stars`}
-              data-testid="entry-top-right-github"
-              onClick={() => trackAccountAction('github')}
-            >
-              {/* 15, not the wordmark's 14: the octocat only fills 81% of its
-                  24-unit viewBox while the plan wordmark fills 90% of its own, so
-                  equal box heights drew an optically smaller mark. 15 puts the
-                  two drawn glyphs on the same ~12.5px height. */}
-              <Icon name="github-filled" size={15} />
-              <span>{githubStars == null ? GITHUB_STARS_FALLBACK_LABEL : formatStars(githubStars)}</span>
-            </a>
-          ) : null}
           {inviteSlot}
           {/* The capsule holds the credits segment alone — the avatar moved
               to the rail, and with it the account menu's hover region. The
@@ -1523,14 +1489,10 @@ export function EntryTopRightCluster({
         chromeActionsHost,
       )}
       {/* The account module renders into the rail's foot, not the top-right
-          corner — see `accountHost`. Discord / X / mail sit ABOVE the identity
-          row rather than inside the menu: they are outbound links to the
-          project, not account actions, and behind a hover menu nobody found
-          them. */}
+          corner — see `accountHost`. */}
       {accountInRail
         ? createPortal(
             <div className="entry-nav-rail__account-dock">
-              <RailSocialRow page={page} dimensions={workspaceDimensions} />
               <div
                 ref={accountContainerRef}
                 className={`entry-nav-rail__account${accountOpen ? ' is-menu-open' : ''}`}
@@ -1655,39 +1617,9 @@ export function EntryTopRightCluster({
                           <RemixIcon name="wallet-line" size={15} /> {t('entry.accountBilling')}
                         </a>
                       ) : null}
-                      {/* #5517's account menu went 设置 → GitHub 帮助 → 功能建议 →
-                          社交行, with no theme row, no language submenu, and no
-                          divider in between. Both of those controls still have
-                          a home in 设置·通用 (theme segmented control + language
-                          picker), so dropping the duplicates here costs no
-                          capability. 设置 itself left too: it is a rail item
-                          under 插件 on this branch, and repeating it here would
-                          be the same dialog twice in one column. */}
-                      <a
-                        className="entry-nav-rail__menu-item"
-                        role="menuitem"
-                        href={GITHUB_HELP_URL}
-                        {...externalLinkProps}
-                        onClick={() => {
-                          trackAccountAction('github_help');
-                          closeAccountMenu();
-                        }}
-                      >
-                        <Icon name="comment" size={15} /> {t('entry.accountGithubHelp')}
-                      </a>
-                      <a
-                        className="entry-nav-rail__menu-item"
-                        role="menuitem"
-                        href={GITHUB_FEATURE_URL}
-                        {...externalLinkProps}
-                        onClick={() => {
-                          trackAccountAction('feature_request');
-                          closeAccountMenu();
-                        }}
-                      >
-                        <Icon name="sparkles" size={15} /> {t('entry.accountFeatureRequest')}
-                      </a>
-                      <div className="entry-nav-rail__menu-divider" />
+                      {accountBillingUrl ? (
+                        <div className="entry-nav-rail__menu-divider" />
+                      ) : null}
                       <button
                         type="button"
                         className="entry-nav-rail__menu-item"
@@ -1754,7 +1686,7 @@ export function EntryTopRightCluster({
           onOpenChange={setMessageCenterOpen}
           onUnreadCountChange={setMessageUnreadCount}
           onOpenNotificationSettings={onOpenSettings ? () => onOpenSettings('notifications') : undefined}
-          priorityAnnouncementActive={priorityAnnouncementActive}
+          priorityAnnouncementActive={false}
           onPriorityAnnouncementPendingChange={onPriorityAnnouncementPendingChange}
           priorityAnnouncementCurrentPlanId={priorityAnnouncementCurrentPlanId}
           priorityAnnouncementAmrProfile={priorityAnnouncementAmrProfile}
@@ -1813,24 +1745,6 @@ export function WorkspaceTopRightAccountCluster({
   // ACCOUNT read (`workspaceId: null` by contract). Same rule as EntryShell.
   const billing = workspaceBillingSummaryForContext(billingResponse, context);
   const balanceUsd = workspaceBillingBalanceUsd(billingResponse, context);
-  const deepSeekCampaignVisibility = useDeepSeekV4FlashCampaignVisibility();
-  const campaignPlan = resolvePlanLabelTier({
-    billing,
-    context,
-    accountPlan:
-      contextLoading || context?.workspaceType === 'team'
-        ? null
-        : amrAccountPlan,
-  });
-  const deepSeekCampaignAudience = resolveDeepSeekV4FlashCampaignAudience({
-    plan: campaignPlan,
-    loggedIn: amrLoggedIn,
-    now: deepSeekCampaignVisibility.now,
-  });
-  const campaignAudience =
-    deepSeekCampaignAudience === 'unknown'
-      ? null
-      : deepSeekCampaignAudience;
   return (
     <EntryTopRightCluster
       amrProfile={amrProfile}
@@ -1840,138 +1754,10 @@ export function WorkspaceTopRightAccountCluster({
       billing={billing}
       billingResponse={billingResponse}
       balanceUsd={balanceUsd}
-      // No CMS touchpoint here: every placement the app authorizes is a home
-      // placement (`opend.home.*`), and a project workbench is not home. The
-      // built-in campaign pill is product chrome, not a CMS host, and stays.
-      leadingSlot={campaignAudience ? (
-        <WorkbenchCampaignBadge
-          audience={campaignAudience}
-          page="project"
-          metricsConsent={metricsConsent}
-          installationId={installationId}
-          loggedIn={amrLoggedIn}
-        />
-      ) : null}
       updaterSlot={updaterSlot}
       onOpenSettings={onOpenSettings}
       onSignedOut={onSignedOut}
     />
-  );
-}
-
-/**
- * Community/contact links pinned to the bottom of the nav rail.
- *
- * The row's first slot is the Discord invite for every locale (the Chinese
- * Feishu group entry was retired so there is one community to point at).
- * All three labels are translated and surface through the shared
- * `.od-tooltip` layer. Analytics keeps reporting these
- * under `area: 'account_menu'` so the existing funnel stays comparable across
- * the move out of that menu.
- */
-/** X's own mark (inline SVG — it is not in the Remix set the Icon component
- *  draws from). Sized like its Discord / mail neighbours; the colour rides
- *  the link so hover moves all three together. */
-function XMark({ size }: { size: number }) {
-  return (
-    <svg
-      className="entry-nav-rail__menu-x"
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      width={size}
-      height={size}
-      fill="currentColor"
-      aria-hidden
-      focusable="false"
-    >
-      <path d="M10.4883 14.651L15.25 21H22.25L14.3917 10.5223L20.9308 3H18.2808L13.1643 8.88578L8.75 3H1.75L9.26086 13.0145L2.31915 21H4.96917L10.4883 14.651ZM16.25 19L5.75 5H7.75L18.25 19H16.25Z" />
-    </svg>
-  );
-}
-
-/**
- * Community / contact links (Discord / X / mail), icon only (OPEND-3180).
- *
- * One row, two homes: the signed-in account dock stacks it directly above
- * the identity row, and the signed-out rail renders the same row in its local
- * dock. The glyph is all a sighted user sees — the name lives on
- * `aria-label` and rides the shared `.od-tooltip` layer on hover, so the icon
- * still explains itself without a label beside it.
- */
-function RailSocialRow({
-  page,
-  dimensions,
-}: {
-  page: TrackingWorkspacePage;
-  dimensions: ReturnType<typeof workspaceAnalyticsDimensions>;
-}) {
-  const { t, locale } = useI18n();
-  const analytics = useAnalytics();
-  // The rail sits on the leading edge, so tooltips open away from it —
-  // right in LTR, left once RTL moves the whole rail to the right edge.
-  // Without the flip the bubble would be clamped against the viewport
-  // and land back on top of the icons it describes.
-  const tooltipPlacement = isRtlLocale(locale) ? 'left' : 'right';
-  // One string per link doubles as the accessible name and the hover
-  // tooltip: the bubble is the only place the icons say what they do, so
-  // the copy leads with the payoff (Discord hands out credits) rather
-  // than naming the destination.
-  const community = communityForLocale(locale);
-  const communityLabel = t('entry.communityAria');
-  const xLabel = t('entry.xAria');
-  const mailLabel = t('entry.mailAria');
-  const btnClass = 'entry-nav-rail__menu-social-btn od-tooltip';
-  const hint = (label: string) => ({
-    'data-tooltip': label,
-    'data-tooltip-placement': tooltipPlacement,
-  });
-  const glyph = 16;
-
-  function track(element: AccountMenuClickProps['element']) {
-    trackAccountMenuClick(analytics.track, {
-      page_name: page,
-      area: 'account_menu',
-      element,
-      ...dimensions,
-    });
-  }
-
-  return (
-    <div className="entry-nav-rail__menu-social" data-testid="entry-nav-rail-social">
-      <a
-        className={btnClass}
-        href={community.href}
-        {...externalLinkProps}
-        aria-label={communityLabel}
-        {...hint(communityLabel)}
-        data-testid="entry-nav-rail-discord"
-        data-community-platform={community.platform}
-        onClick={() => track(community.platform)}
-      >
-        {community.platform === 'feishu'
-          ? <FeishuIcon monochrome width={glyph} height={glyph} />
-          : <Icon name="discord" size={glyph} />}
-      </a>
-      <a
-        className={btnClass}
-        href={X_URL}
-        {...externalLinkProps}
-        aria-label={xLabel}
-        {...hint(xLabel)}
-        onClick={() => track('twitter')}
-      >
-        <XMark size={glyph} />
-      </a>
-      <a
-        className={btnClass}
-        href={CONTACT_EMAIL_URL}
-        aria-label={mailLabel}
-        {...hint(mailLabel)}
-        onClick={() => track('email')}
-      >
-        <Icon name="mail" size={glyph} />
-      </a>
-    </div>
   );
 }
 
@@ -2016,7 +1802,6 @@ export function EntryNavRail({
   // but renders down here. State, not a ref: the cluster has to re-render once
   // the node exists or the portal would have nowhere to land on first paint.
   const [accountHost, setAccountHost] = useState<HTMLDivElement | null>(null);
-  const communityLabel = t('pluginsHome.title');
   // #5517 renamed the rail's first item from 最近 (Recents) to 首页 (Home) —
   // the key keeps its historical name, the VALUE now reads Home in every
   // locale (polish round 2, ref 1db2d00c2).
@@ -2027,10 +1812,6 @@ export function EntryNavRail({
   const canAccessInviteFlow = canAccessWorkspaceInviteFlow(context);
   const workspaceSettingsUrl = context?.workspaceSettingsUrl?.trim() || null;
 
-  // Keep signed-out announcement delivery mounted without adding a local
-  // identity or bell to A01. The signed-in inbox and unread badge live in
-  // `EntryTopRightCluster` with the account menu.
-  const [messageCenterOpen, setMessageCenterOpen] = useState(false);
   const [teamOpen, setTeamOpen] = useState(false);
   useEffect(() => {
     if (!teamOpen) return;
@@ -2223,7 +2004,6 @@ export function EntryNavRail({
   // While collapsed the rail is visually hidden but its controls stay mounted;
   // mark it `inert` so they leave the tab order and pointer flow entirely.
   const railRef = useRef<HTMLElement | null>(null);
-  const referralCompact = useRailAutoCollapsed() || !open;
   useEffect(() => {
     const node = railRef.current;
     if (!node) return;
@@ -2463,15 +2243,6 @@ export function EntryNavRail({
         >
           <Icon name="home" size={16} />
         </NavButton>
-        <NavButton
-          active={view === 'community'}
-          ariaLabel={communityLabel}
-          label={communityLabel}
-          onClick={() => selectView('community')}
-          testId="entry-nav-community"
-        >
-          <Icon name="globe" size={16} />
-        </NavButton>
 
         {context ? (
           <div className="entry-nav-rail__team-section">
@@ -2498,22 +2269,9 @@ export function EntryNavRail({
             >
               <Icon name="palette" size={16} />
             </NavButton>
-            <NavButton
-              active={view === 'plugins'}
-              ariaLabel={t('entry.navPlugins')}
-              label={t('entry.navPlugins')}
-              onClick={() => selectView('plugins')}
-              testId="entry-nav-plugins"
-            >
-              <Icon name="puzzle" size={16} />
-            </NavButton>
-            {/* 设置 is a rail destination on BOTH branches (product: 设置的按钮
-                在插件下边). Signed-in used to keep it only in the account hover
-                menu — two interactions deep, and invisible until you found the
-                avatar. It sits directly under 插件 so the destination list ends
-                the same way in either state, above 最近项目 (content, not a
-                place to go). `entry-settings-button` stays UNIQUE: this branch
-                and the signed-out one below are mutually exclusive. */}
+            {/* 设置 is a rail destination on BOTH branches. `entry-settings-button`
+                stays UNIQUE: this branch and the signed-out one below are
+                mutually exclusive. */}
             <NavButton
               ariaLabel={t('entry.accountSettings')}
               label={t('entry.accountSettings')}
@@ -2580,23 +2338,7 @@ export function EntryNavRail({
             >
               <Icon name="palette" size={16} />
             </NavButton>
-            <NavButton
-              active={view === 'plugins'}
-              ariaLabel={t('entry.navPlugins')}
-              label={t('entry.navPlugins')}
-              onClick={() => selectView('plugins')}
-              testId="entry-nav-plugins"
-            >
-              <Icon name="puzzle" size={16} />
-            </NavButton>
-            {/* recvq4hGF7BJkI removed this entry while the rail footer still
-                carried EntryShell's `entry-settings-chip` for the signed-out
-                case. #5517 then dropped that chip (the footer only hosts the
-                updater popup now), and a signed-out rail has no account menu
-                either — leaving no settings entry at all. This item is the
-                signed-out half of the pair (testId `entry-settings-button` is
-                the e2e contract); the signed-in branch above renders the same
-                item in the same slot under 插件, and the two never coexist. */}
+            {/* Signed-out half of the unique `entry-settings-button` pair. */}
             <NavButton
               ariaLabel={t('entry.accountSettings')}
               label={t('entry.accountSettings')}
@@ -2637,49 +2379,10 @@ export function EntryNavRail({
             the account module into. `display: contents` keeps the account
             dock itself a flex child of this group, so its own `order: 99` +
             `margin-top: auto` still push it below the nav items. */}
-        {isHome && !referralCompact ? <ReferralEntry /> : null}
         {context ? <div ref={setAccountHost} className="entry-nav-rail__account-host" /> : null}
       </div>
-      {/* Signed in, the social links ride the account dock above the identity
-          row (see `EntryTopRightCluster`), so the footer only renders when it
-          has a notice to show — an empty shell here read as a dead white
-          strip under the account row. Signed out keeps the sign-in card and
-          existing community links without a second identity row. */}
-      {context ? (
-        footerNotice ? <div className="entry-nav-rail__footer">{footerNotice}</div> : null
-      ) : (
-        <div className="entry-nav-rail__footer">
-          {footerNotice}
-          {/* A01 keeps the signed-out footer focused on its sign-in card.
-              Settings already has a navigation entry; do not add a duplicate
-              local identity or message-centre row above the card. Existing
-              community links remain outside this local-row correction. */}
-          <div
-            className="entry-nav-rail__account-dock entry-nav-rail__account-dock--local"
-            data-testid="entry-nav-local-account-dock"
-          >
-            <RailSocialRow page={analyticsPage} dimensions={workspaceDimensions} />
-          </div>
-        </div>
-      )}
+      {footerNotice ? <div className="entry-nav-rail__footer">{footerNotice}</div> : null}
       </div>
-
-      {/* Keep signed-out announcement delivery and unread polling mounted.
-          Signed-in mounts move into `EntryTopRightCluster`; context-gating
-          both sides keeps exactly one panel (and one poller) alive. */}
-      {context ? null : (
-        <MessageCenter
-          hideTrigger
-          open={messageCenterOpen}
-          onOpenChange={setMessageCenterOpen}
-          onOpenNotificationSettings={onOpenSettings ? () => onOpenSettings('notifications') : undefined}
-          priorityAnnouncementActive={priorityAnnouncementActive}
-          onPriorityAnnouncementPendingChange={onPriorityAnnouncementPendingChange}
-          priorityAnnouncementCurrentPlanId={priorityAnnouncementCurrentPlanId}
-          priorityAnnouncementAmrProfile={priorityAnnouncementAmrProfile}
-          priorityAnnouncementMetricsConsent={priorityAnnouncementMetricsConsent}
-        />
-      )}
 
       <InviteDialog
         open={inviteOpen}

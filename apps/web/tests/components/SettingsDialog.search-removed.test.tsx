@@ -53,5 +53,6 @@ describe('SettingsDialog settings-nav (search box removed)', () => {
     for (const item of navItems) {
       expect(item.hasAttribute('hidden')).toBe(false);
     }
+    expect(screen.queryByRole('button', { name: /Media providers|媒体生成提供商/i })).toBeNull();
   });
 });

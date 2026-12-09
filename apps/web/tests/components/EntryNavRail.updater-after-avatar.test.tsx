@@ -148,7 +148,7 @@ async function renderWithDownloadedUpdate(context: WorkspaceCollabContext | null
 }
 
 describe('updater rocket placement after the account avatar', () => {
-  it('shows the shared DeepSeek campaign badge on an unpaid project detail route', () => {
+  it('omits the DeepSeek campaign badge on an unpaid project detail route', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-08-20T10:00:00.000Z'));
 
@@ -163,9 +163,7 @@ describe('updater rocket placement after the account avatar', () => {
       </I18nProvider>,
     );
 
-    expect(screen.getByTestId('deepseek-campaign-pricing-badge').textContent).toContain(
-      'DeepSeek V4 Pro + V4 Flash 无限免费用',
-    );
+    expect(screen.queryByTestId('deepseek-campaign-pricing-badge')).toBeNull();
   });
 
   it('keeps the project-detail updater slot outside the shared account capsule', () => {

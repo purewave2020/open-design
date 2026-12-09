@@ -95,7 +95,7 @@ for (const direction of ['ltr', 'rtl'] as const) {
     await page.setViewportSize({ width: 700, height: 600 });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.getByText('Loading OpenDesign…').waitFor({ state: 'hidden', timeout: T.long });
-    await expect(page.getByTestId('entry-top-right-github')).toBeVisible();
+    await expect(page.getByTestId('entry-top-right-credits')).toBeVisible();
     await page.locator('html').evaluate((element, dir) => element.setAttribute('dir', dir), direction);
 
     const updaterButton = page.getByTestId('entry-nav-updater');
