@@ -14,6 +14,7 @@ import {
   type DeckFrameworkMode,
 } from './deck-framework.js';
 import type { OdNextDeviceFrameContextV2 } from './od-next-device-frame.js';
+import { renderPrototypeSourceLayoutDirective } from './prototype-source-layout.js';
 
 import type {
   OdNextPromptBundleHeadV2,
@@ -138,6 +139,15 @@ export interface OdNextStrategyStableRequestContextV2 {
    * that ship none.
    */
   layoutPrimitivesCss?: string | undefined;
+  /**
+   * Quote the host prototype source layout (app-shell `index.html` plus
+   * feature modules under `src/`) as an instruction. The daemon sets it for
+   * prototype runs; Discovery reads the staged
+   * `.od-frames/prototype-source-layout.md` only when it selects the
+   * prototype Skill. Ignored for text-artifact execution, which cannot write
+   * a multi-file project.
+   */
+  prototypeSourceLayout?: boolean | undefined;
   craftBody?: string | undefined;
   craftSections?: string[] | undefined;
   memoryBody?: string | undefined;
@@ -557,6 +567,14 @@ export function composeOdNextStrategyStableRequestContextV2(
       : renderDeckFrameworkDirective(executionProfile);
     blocks.push(
       `<od-next-context kind="instruction" name="deck-framework">\n${escaped("Apply this host protocol only when creating or editing an HTML deck. Its presence does not request a deck or override the user's requested deliverable.\n\n" + directive)}\n</od-next-context>`,
+    );
+  }
+  if (context.prototypeSourceLayout && executionProfile === 'filesystem') {
+    // Static, host-owned layout convention shared with the legacy prompt
+    // paths and the web workspace's fragment rule; like the deck protocol it
+    // is not plugin or user input.
+    blocks.push(
+      `<od-next-context kind="instruction" name="prototype-source-layout">\n${escaped("Apply this host layout when creating a new prototype or adding modules to one. Its presence does not request a prototype or override the user's requested deliverable.\n\n" + renderPrototypeSourceLayoutDirective())}\n</od-next-context>`,
     );
   }
   if (context.metadata) {

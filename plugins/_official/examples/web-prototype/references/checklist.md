@@ -1,10 +1,11 @@
 # Web prototype checklist
 
-Run this before emitting `<artifact>`. P0 = must pass; P1 = should pass; P2 = nice to have.
+Run this before delivering the project files. P0 = must pass; P1 = should pass; P2 = nice to have.
 
 ## P0 — must pass
 
-- [ ] **No raw hex outside `:root` token block.** Every color is `var(--bg)` / `var(--fg)` / `var(--muted)` / `var(--border)` / `var(--accent)` / `var(--surface)` (or a `color-mix()` of those). Grep `#[0-9a-fA-F]{3,8}` outside `:root{}` should return nothing.
+- [ ] **Front-end project layout.** `index.html` is the app shell only (stylesheet links, topnav, empty `<main id="content">`, pagefoot, one `<script type="module">`); every section lives in `src/modules/<name>/` with its own `.html` fragment, `.css`, and `.js`; no inline `<style>` or product `<script>` blocks; all paths relative.
+- [ ] **No raw hex outside the `:root` token block in `src/styles/tokens.css`.** Every color is `var(--bg)` / `var(--fg)` / `var(--muted)` / `var(--border)` / `var(--accent)` / `var(--surface)` (or a `color-mix()` of those). Grep `#[0-9a-fA-F]{3,8}` outside `:root{}` should return nothing.
 - [ ] **All headings use `var(--font-display)`.** No sans-serif `<h1>` / `<h2>`. Inter / Roboto / system-sans never serve as a display face.
 - [ ] **Accent appears at most twice per screen.** Count: eyebrow color, primary CTA fill, anything else? If three or more, demote one to `var(--fg)` or `var(--muted)`.
 - [ ] **No purple/violet gradient backgrounds.** No `linear-gradient(... #a855f7 / #8b5cf6 / purple ...)`. The seed template has no gradients on backgrounds — keep it that way.
@@ -12,7 +13,7 @@ Run this before emitting `<artifact>`. P0 = must pass; P1 = should pass; P2 = ni
 - [ ] **No invented metrics.** Every number on the page came from the user, the brief, or is clearly labelled as a placeholder (e.g. `[REPLACE] · 38×`). "10× faster", "99.9% uptime" without source = remove.
 - [ ] **No filler copy.** Zero "Feature One / Feature Two", lorem ipsum, "Lorem ipsum dolor". If a section feels empty, delete it; do not pad.
 - [ ] **Named real-world referents use the correct real images.** Search/fetch and verify the intended person, product, brand mark, cover, artwork, event, landmark, or place. Never use generated, drawn, generic, look-alike, or fictional substitutes.
-- [ ] **No remote image dependencies.** Every used image is embedded as a data URI in the artifact HTML. No hotlinks, expiring URLs, broken sources, or unlabeled `.ph-img` scaffolds remain.
+- [ ] **No remote image dependencies.** Every used image is saved under `assets/images/` and referenced by a relative path. No hotlinks, expiring URLs, broken sources, or unlabeled `.ph-img` scaffolds remain.
 - [ ] **Content images preserve their intrinsic ratio and full frame.** Inspect source width and height; replace the entire `.ph-img` scaffold with `<img class="content-img" width="…" height="…">`. Do not retain `.ph-img`, `.wide`, `.portrait`, or `.square`, do not fix both rendered axes, and do not use `cover` for content. Unusually tall or wide images must be bounded on one axis with the other left automatic so they neither crop nor create an excessive page-height column.
 - [ ] **`data-od-id` on every top-level `<section>`.** Used by comment mode to target sections.
 - [ ] **Mobile reflow works.** All `grid-2`, `grid-3`, `grid-4`, `grid-2-1`, `grid-1-2` collapse to one column at ≤920px (the default media query in `template.html` does this). Verify by mentally narrowing — no horizontal scroll.

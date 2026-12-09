@@ -578,7 +578,7 @@ describe('HomeView prompt handoff', () => {
     expect(screen.getByTestId('home-hero-submit').querySelector('svg')).not.toHaveClass('icon-spin');
   });
 
-  it('leaves a fresh Home unselected without applying a plugin or changing the draft', async () => {
+  it('defaults a fresh Home to Prototype without applying a plugin or changing the draft', async () => {
     const fetchMock = vi.fn<typeof fetch>(async (url) => {
       if (url === '/api/plugins') return new Response(JSON.stringify({ plugins: [WEB_PROTOTYPE_PLUGIN, SIMPLE_DECK_PLUGIN] }));
       throw new Error(`unexpected fetch ${url}`);
@@ -588,16 +588,28 @@ describe('HomeView prompt handoff', () => {
     window.localStorage.setItem('open-design:home-composer:prompt', 'Keep my draft');
     const onSubmit = vi.fn();
     render(<HomeView projects={[]} onSubmit={onSubmit} onOpenProject={() => undefined} />);
-    await waitFor(() => expect(screen.getByTestId('home-hero-type-pills-more')).not.toBeDisabled());
-    expect(screen.queryByTestId('home-hero-template-picker')).toBeNull();
+    await waitFor(() => expect(screen.getByTestId('home-hero-template-picker').getAttribute('data-type')).toBe('prototype'));
     expect(homeHeroPromptValue()).toBe('Keep my draft');
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/apply'))).toBe(false);
     expect(onSubmit).not.toHaveBeenCalled();
     fireEvent.click(screen.getByTestId('home-hero-submit'));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
-      prompt: 'Keep my draft', projectKind: 'other', pluginSelectionProvenance: 'automatic-default',
+      prompt: 'Keep my draft', projectKind: 'prototype', automaticStrategyTaskProfile: 'prototype',
     })));
-    expect(onSubmit.mock.calls[0]?.[0]).not.toHaveProperty('automaticStrategyTaskProfile');
+  });
+
+  it('keeps a cleared fresh-home default cleared', async () => {
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>(async (url) => {
+      if (url === '/api/plugins') return new Response(JSON.stringify({ plugins: [WEB_PROTOTYPE_PLUGIN, SIMPLE_DECK_PLUGIN] }));
+      throw new Error(`unexpected fetch ${url}`);
+    }));
+    stubAnimationFrame();
+    render(<HomeView projects={[]} onSubmit={() => undefined} onOpenProject={() => undefined} />);
+    await waitFor(() => expect(screen.getByTestId('home-hero-template-picker').getAttribute('data-type')).toBe('prototype'));
+    fireEvent.click(screen.getByTestId('home-hero-template-clear'));
+    await waitFor(() => expect(screen.queryByTestId('home-hero-template-picker')).toBeNull());
+    await waitFor(() => expect(screen.getByTestId('home-hero-type-pills-more')).not.toBeDisabled());
+    expect(screen.queryByTestId('home-hero-template-picker')).toBeNull();
   });
 
   it('waits for the initial catalog before enabling type choices while preserving a restored draft', async () => {
@@ -611,6 +623,7 @@ describe('HomeView prompt handoff', () => {
     const onSubmit = vi.fn();
     render(<HomeView projects={[]} onSubmit={onSubmit} onOpenProject={() => undefined} />);
     expect(screen.getByTestId('home-hero-type-pills-more')).toBeDisabled();
+    expect((screen.getByTestId('home-hero-submit') as HTMLButtonElement).disabled).toBe(true);
     expect(homeHeroPromptValue()).toBe('My first prototype');
     expect(onSubmit).not.toHaveBeenCalled();
     await act(async () => {
@@ -618,8 +631,7 @@ describe('HomeView prompt handoff', () => {
       await catalog;
     });
     await waitFor(() => expect((screen.getByTestId('home-hero-submit') as HTMLButtonElement).disabled).toBe(false));
-    expect(screen.queryByTestId('home-hero-template-picker')).toBeNull();
-    expect(screen.getByTestId('home-hero-type-pills-more')).not.toBeDisabled();
+    expect(screen.getByTestId('home-hero-template-picker').getAttribute('data-type')).toBe('prototype');
     expect(homeHeroPromptValue()).toBe('My first prototype');
   });
 
@@ -681,8 +693,7 @@ describe('HomeView prompt handoff', () => {
         onOpenProject={() => undefined}
       />,
     );
-    const firstTrigger = screen.getByTestId('home-hero-type-pills-more');
-    await waitFor(() => expect((firstTrigger as HTMLButtonElement).disabled).toBe(false));
+    await waitFor(() => expect(homeTemplateTrigger().disabled).toBe(false));
     firstHome.unmount();
 
     // Project pages commonly stay open longer than the plugin cache TTL. Model
@@ -700,9 +711,7 @@ describe('HomeView prompt handoff', () => {
       );
 
       expect(pluginListReads).toBe(2);
-      expect(
-        (screen.getByTestId('home-hero-type-pills-more') as HTMLButtonElement).disabled,
-      ).toBe(false);
+      await waitFor(() => expect(homeTemplateTrigger().disabled).toBe(false));
 
       await act(async () => {
         resolveRefresh(pluginResponse());

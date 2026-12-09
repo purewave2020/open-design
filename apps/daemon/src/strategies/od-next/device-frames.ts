@@ -11,6 +11,8 @@ import {
   detectOdNextLayoutPrimitives,
   hasOdNextDeviceShell,
   odNextManagedResourceName,
+  PROTOTYPE_SOURCE_LAYOUT_RESOURCE_FILE,
+  renderPrototypeSourceLayoutDirective,
   type OdNextLayoutPrimitivesPresenceV1,
   type AppliedPluginSnapshot,
   type OdNextDevicePlatformResolutionV1,
@@ -116,7 +118,16 @@ export async function loadOdNextTaskAssetsForSnapshot(input: {
   }
   const assets = loadBundledStrategyPromptAssetsV2({ plugin: resolved.record, binding });
   const resources = assets.taskResources.map((resource) => ({ path: resource.path, text: resource.text }));
-  if (binding.selectedTaskProfile.taskType === 'discovery') {
+  const selectedTaskType = binding.selectedTaskProfile.taskType;
+  if (selectedTaskType === 'discovery' || selectedTaskType === 'prototype') {
+    // Host-owned prototype source layout, staged so the prototype Skill can
+    // read it on demand (Discovery) or reopen it after context loss.
+    resources.push({
+      path: PROTOTYPE_SOURCE_LAYOUT_RESOURCE_FILE,
+      text: `# Prototype source layout (host convention)\n\nApply only to prototype outputs. Do not create a prototype solely because this file exists.\n\n${renderPrototypeSourceLayoutDirective()}\n`,
+    });
+  }
+  if (selectedTaskType === 'discovery') {
     // Same host-owned source as explicitly selected PPT; load only when needed.
     resources.push({ path: 'deck-framework.md', text: [
       '# HTML deck host protocol',
