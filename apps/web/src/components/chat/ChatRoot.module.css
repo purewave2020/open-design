@@ -59,7 +59,7 @@
   --chat-amber-border: color-mix(in srgb, var(--amber) 24%, var(--border));
   --chat-brand: var(--brand);
   /* 设计稿覆盖值:「这件事过了」的底色,产品指定 #00ff04(原 --brand-weak 淡绿) */
-  --chat-brand-weak: #00ff04;
+  --chat-brand-weak: #10b0b0;
   --chat-brand-soft: var(--brand-soft);
   --chat-brand-text: var(--brand-text);
   /*
@@ -84,7 +84,7 @@
    */
   --chat-banner-ground: #082f69;
   /* 选项控件选中色、记忆图标 */
-  --chat-pick: #00ff04;
+  --chat-pick: #10b0b0;
   /* 所有动效统一墨色:上传流光、呼吸点、文字流光、步骤转圈、光标 */
   --chat-anim-ink: #353535;
   /* Plan 卡「当前这一步」/ 收起药丸的字色。稿子把它单独立成一枚变量,
@@ -125,18 +125,18 @@
   /* 选中那一行的字色 */
   --chat-select-ink: var(--select-ink);
   /* 升级按钮的字和闪光 */
-  --chat-upgrade-ink: #00ff08;
+  --chat-upgrade-ink: #10b0b0;
   /* 稿子 `.up .h .amt b { color: #f8672f }` —— 余额那串数字的暖橙;
      归零那一档换成 `--chat-red`(`.amt.is-out b`)。 */
   --chat-upgrade-amount: #f8672f;
   /* 进行中那颗球的八层锥形渐变色板 */
-  --chat-orb-c1: #00ff08;
-  --chat-orb-c2: #00ffae;
+  --chat-orb-c1: #10b0b0;
+  --chat-orb-c2: #22d3ee;
   --chat-orb-c3: #202020;
-  --chat-orb-c4: oklch(48% 0.13 152);
-  --chat-orb-c5: #eaffeb;
+  --chat-orb-c4: oklch(48% 0.08 194);
+  --chat-orb-c5: #e7f7f7;
   --chat-orb-bg: #202020;
-  --chat-orb-fill: oklch(48% 0.12 158);
+  --chat-orb-fill: oklch(48% 0.075 202);
   /* 「过了」那枚勾:产品给的整图,盘绿勾挖空,两套主题不用各挑勾色。
      ⚠ 相对交付稿改了一个数(D40,设计 2026-08-22 报「完成的 icon 有黑边」):
      稿子里这张图是两枚**一样大**的圆叠出来的(底 #202020 + 上 #00FF08 镂空出勾),
@@ -282,7 +282,7 @@
   --chat-amber-border: color-mix(in srgb, var(--amber) 24%, var(--border));
   --chat-brand: var(--brand);
   /* 设计稿:暗色里明暗关系是反的,保持深绿,不刷成荧光绿 */
-  --chat-brand-weak: #2f781d;
+  --chat-brand-weak: #0b7a7a;
   --chat-brand-soft: var(--brand-soft);
   --chat-brand-text: var(--brand-text);
   /* 映射到全局 token,暗色里 `--accent` 自己会翻成 #ededed —— 写法不变。 */
@@ -292,7 +292,7 @@
   /* 插画横幅的垫底色,和亮色作用域同值(被图片盖住,稿子也没给暗色覆盖)。 */
   --chat-banner-ground: #082f69;
 
-  --chat-pick: #00ff04;
+  --chat-pick: #10b0b0;
   /* 设计稿按明度镜像补的值,不是产品给的 */
   --chat-anim-ink: #dbdbdb;
   /* 稿子的 `--plan-current-text: #353535` 没有暗色覆盖,按接缝约定同值。
@@ -310,17 +310,17 @@
   /* 同上:稿子的 `.tool` 字面 `#A3A3A3` 没有暗色覆盖,两个作用域同值 */
   --chat-tool-ink: #a3a3a3;
   --chat-select-ink: var(--select-ink);
-  --chat-upgrade-ink: #00ff08;
+  --chat-upgrade-ink: #10b0b0;
   /* 稿子 `.up .h .amt b { color: #f8672f }` —— 余额那串数字的暖橙;
      归零那一档换成 `--chat-red`(`.amt.is-out b`)。 */
   --chat-upgrade-amount: #f8672f;
-  --chat-orb-c1: #00ff08;
-  --chat-orb-c2: #00ffae;
+  --chat-orb-c1: #10b0b0;
+  --chat-orb-c2: #22d3ee;
   --chat-orb-c3: #202020;
-  --chat-orb-c4: oklch(48% 0.13 152);
-  --chat-orb-c5: #eaffeb;
+  --chat-orb-c4: oklch(48% 0.08 194);
+  --chat-orb-c5: #e7f7f7;
   --chat-orb-bg: #202020;
-  --chat-orb-fill: oklch(48% 0.12 158);
+  --chat-orb-fill: oklch(48% 0.075 202);
   --chat-tick-img: var(--tick-img);
 
   --chat-font-sans: var(--sans);

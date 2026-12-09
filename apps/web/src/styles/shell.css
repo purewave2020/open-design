@@ -173,7 +173,7 @@ html.od-radial-open .workspace-shell {
 .workspace-radial-sector-path:hover,
 .workspace-radial-sector-path.is-hover {
   /* Whisper brand tint — same as the composer picker's hovered wedge. */
-  fill: #f9fff4;
+  fill: var(--brand-surface);
 }
 /* Template icons ride each wedge's mid-radius/mid-angle as HTML spans (the Icon
    component renders a Remix font glyph, which SVG <text> can't host). Inert, so
@@ -190,8 +190,8 @@ html.od-radial-open .workspace-shell {
   transition: color 120ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .workspace-radial-icon-btn.is-hover {
-  /* Deep brand green — mirrors the composer picker's hovered icon. */
-  color: #2f781d;
+  /* Deep brand ink — mirrors the composer picker's hovered icon. */
+  color: var(--brand-ink);
 }
 /* The "+" re-appears over the fan's anchor rotated 45° (reads as ×);
    clicking it closes the menu. */
@@ -215,7 +215,7 @@ html.od-radial-open .workspace-shell {
 .workspace-radial-close:hover:not(:disabled) {
   background: transparent;
   border-color: transparent;
-  color: #2f781d;
+  color: var(--brand-ink);
   box-shadow: none;
 }
 /* Keep the centering transform under the global button:active translateY —
@@ -917,14 +917,14 @@ html.od-radial-open .workspace-shell {
   border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
 }
 .chrome-action-primary {
-  background: var(--text-strong);
-  border-color: var(--text-strong);
-  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast, #fff);
 }
 .chrome-action-primary:hover:not(:disabled) {
-  background: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-contrast, #fff);
 }
 .chrome-action-export {
   background: var(--accent);
@@ -1458,7 +1458,7 @@ body:has(.artifact-version-panel) .ws-tabs-file-actions-before {
   border-color: var(--text-strong);
   background: var(--text-strong);
   box-shadow: none;
-  color: var(--brand, #87ea5c);
+  color: var(--brand, #10b0b0);
 }
 .artifact-version-card__body {
   min-width: 0;

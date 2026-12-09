@@ -9,13 +9,13 @@ const ACCENT_VARS = [
   '--accent-hover',
 ] as const;
 
-export const DEFAULT_ACCENT_COLOR = '#353535';
+export const DEFAULT_ACCENT_COLOR = '#10b0b0';
 export const ACCENT_SWATCHES = [
   DEFAULT_ACCENT_COLOR,
+  '#0b7a7a',
+  '#353535',
   '#202020',
   '#848484',
-  '#87ea5c',
-  '#0d5400',
   '#1A74FF',
   '#FFBA12',
   '#FF7528',

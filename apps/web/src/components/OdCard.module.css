@@ -91,7 +91,7 @@
  */
 .appliedIcon {
   display: inline-flex;
-  color: #00ff04;
+  color: var(--brand, #10b0b0);
 }
 
 /* 稿子的 summary 没有 font-weight,也就是 400 —— 原来这里写了 500,标题比稿子粗一档 */

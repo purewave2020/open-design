@@ -1189,9 +1189,9 @@
   justify-content: space-between;
   gap: 18px;
   padding: 14px 16px;
-  border: 1px solid color-mix(in srgb, var(--brand, #87ea5c) 22%, var(--border-soft));
+  border: 1px solid color-mix(in srgb, var(--brand, #10b0b0) 22%, var(--border-soft));
   border-radius: 14px;
-  background: var(--brand-soft, #ebffde);
+  background: var(--brand-soft, #e7f7f7);
 }
 .settings-cloud-signin-callout strong {
   display: block;
@@ -1234,15 +1234,15 @@
   padding: 0 14px;
   border: 1px solid transparent;
   border-radius: var(--radius-large, 8px);
-  background: var(--text-strong);
-  color: var(--brand, #87ea5c);
+  background: var(--accent);
+  color: var(--accent-contrast, #fff);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
 .settings-cloud-signin-callout__button:hover {
-  background: color-mix(in srgb, var(--text-strong) 88%, var(--brand, #87ea5c));
+  background: var(--accent-hover);
 }
 /* The pill wrapper (AmrLoginPill's .amr-account-control root) carries the
    callout button's border + fill; the inner action <button> would otherwise
@@ -2237,9 +2237,9 @@ button.agent-group-rescan-btn:hover:not(:disabled) {
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: var(--accent);
-  /* 品牌主色 #00ff04 (opendesign spec), not the theme --green: the label and
-     its sparkle icon share currentColor on the ink fill. */
-  color: #00ff04;
+  /* Teal theme: the pill is the accent fill itself, so the label and its
+     sparkle icon (currentColor) take the accent's contrast ink. */
+  color: var(--accent-contrast, #fff);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -2247,7 +2247,7 @@ button.agent-group-rescan-btn:hover:not(:disabled) {
   transition: background-color 120ms var(--ease-out), transform 120ms var(--ease-out);
 }
 .agent-card-amr-upgrade:hover:not(:disabled) {
-  background: var(--accent-strong, var(--accent));
+  background: var(--accent-hover, var(--accent));
   transform: translateY(-1px);
 }
 .agent-card-amr-auth .amr-account-control__status {

@@ -148,13 +148,13 @@
 }
 
 .primaryAction {
-  border-color: var(--chat-text-strong);
-  background: var(--chat-text-strong);
-  color: var(--chat-bg);
+  border-color: var(--chat-accent);
+  background: var(--chat-accent);
+  color: var(--accent-contrast, #fff);
 }
 
 .primaryAction:hover:not(:disabled) {
-  border-color: var(--chat-text);
-  background: var(--chat-text);
-  color: var(--chat-bg);
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: var(--accent-contrast, #fff);
 }

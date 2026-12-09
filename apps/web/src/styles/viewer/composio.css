@@ -159,7 +159,7 @@
 }
 .deploy-result-block.protected,
 .deploy-result-block.failed {
-  border-color: color-mix(in srgb, #87ea5c 38%, var(--border));
+  border-color: color-mix(in srgb, var(--red) 38%, var(--border));
 }
 .deploy-result-summary {
   display: flex;
@@ -210,8 +210,8 @@
 .deploy-result-link-state.protected,
 .deploy-result-link-state.failed {
   color: #a34828;
-  background: color-mix(in srgb, #87ea5c 14%, transparent);
-  border: 1px solid color-mix(in srgb, #87ea5c 30%, var(--border));
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--red) 30%, var(--border));
 }
 .deploy-result-label {
   font-size: 12px;

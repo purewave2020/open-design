@@ -38,8 +38,8 @@ function BlankMark() {
           y2="46.4"
         >
           <stop offset="0" stopColor="#01220b" />
-          <stop offset="0.5" stopColor="#016a21" />
-          <stop offset="1" stopColor="#00b238" />
+          <stop offset="0.5" stopColor="#095e5e" />
+          <stop offset="1" stopColor="#10b0b0" />
         </linearGradient>
       </defs>
       <g

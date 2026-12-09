@@ -28,13 +28,13 @@
      dropped — it bridges 24% lightness to 87% and without it `contrast()`
      bites a hard-edged chunk out of the sphere. Recolouring goes through
      `--c1` (and `--c2` if the bloom needs to follow). */
-  --c1: #00ff08;
-  --c2: #00ffae;
+  --c1: #10b0b0;
+  --c2: #22d3ee;
   --c3: #202020;
-  --c4: oklch(48% 0.13 152);
-  --c5: #eaffeb;
+  --c4: oklch(48% 0.08 194);
+  --c5: #e7f7f7;
   --bg: #202020;
-  --fill: oklch(48% 0.12 158);
+  --fill: oklch(48% 0.075 202);
 
   --sat: 1.12;
   --duration: 20s;
@@ -141,7 +141,7 @@
    computed-value time, so these mixes follow whatever colour it was given. */
 .isTiny {
   --c3: color-mix(in srgb, var(--c1) 42%, #101010);
-  --c4: color-mix(in srgb, var(--c1) 62%, #123018);
+  --c4: color-mix(in srgb, var(--c1) 62%, #0f2c2c);
   --bg: color-mix(in srgb, var(--c1) 24%, #101010);
 }
 

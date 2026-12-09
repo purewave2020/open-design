@@ -1032,8 +1032,8 @@ describe('loadConfig', () => {
     expect(config.baseUrl).toBe('https://api.deepseek.com');
     expect(config.model).toBe('deepseek-v4-flash');
     expect(config.apiProtocol).toBe('openai');
-    expect(config.configMigrationVersion).toBe(3);
-    expect(config.configMigrationVersion).toBe(3);
+    expect(config.configMigrationVersion).toBe(4);
+    expect(config.configMigrationVersion).toBe(4);
   });
 
   it('migrates retired provider defaults in active, protocol, and provider-draft configs', () => {
@@ -1074,7 +1074,7 @@ describe('loadConfig', () => {
     expect(
       config.byokProviderConfigDrafts?.[`openai:${moonshotBaseUrl}`]?.apiConfig.model,
     ).toBe('kimi-k2.6');
-    expect(config.configMigrationVersion).toBe(3);
+    expect(config.configMigrationVersion).toBe(4);
   });
 
   it('migrates the retired OpenRouter default from migration version 3', () => {
@@ -1086,14 +1086,14 @@ describe('loadConfig', () => {
       baseUrl: openRouterBaseUrl,
       model: 'anthropic/claude-3.7-sonnet',
       apiProviderBaseUrl: openRouterBaseUrl,
-      configMigrationVersion: 3,
+      configMigrationVersion: 4,
     };
     store.set('open-design:config', JSON.stringify(persisted));
 
     const config = loadConfig();
 
     expect(config.model).toBe('anthropic/claude-sonnet-4.6');
-    expect(config.configMigrationVersion).toBe(3);
+    expect(config.configMigrationVersion).toBe(4);
   });
 
   it('migrates legacy SiliconFlow Global configs to the known OpenAI preset', () => {
@@ -1112,7 +1112,7 @@ describe('loadConfig', () => {
 
     expect(config.apiProtocol).toBe('openai');
     expect(config.apiProviderBaseUrl).toBe('https://api.siliconflow.com/v1');
-    expect(config.configMigrationVersion).toBe(3);
+    expect(config.configMigrationVersion).toBe(4);
   });
 
   it('keeps the parsed config when re-persisting a downgraded protocol fails', () => {
@@ -1327,8 +1327,8 @@ describe('loadConfig', () => {
 
     expect(config.mode).toBe('daemon');
     expect(config.apiProtocol).toBe('openai');
-    expect(config.configMigrationVersion).toBe(3);
-    expect(config.configMigrationVersion).toBe(3);
+    expect(config.configMigrationVersion).toBe(4);
+    expect(config.configMigrationVersion).toBe(4);
   });
 
   it('migrates legacy Ollama Cloud configs to an explicit ollama apiProtocol', () => {
@@ -1350,8 +1350,8 @@ describe('loadConfig', () => {
     expect(config.model).toBe('gpt-oss:120b');
     expect(config.apiProtocol).toBe('ollama');
     expect(config.apiProviderBaseUrl).toBe('https://ollama.com');
-    expect(config.configMigrationVersion).toBe(3);
-    expect(config.configMigrationVersion).toBe(3);
+    expect(config.configMigrationVersion).toBe(4);
+    expect(config.configMigrationVersion).toBe(4);
   });
 
   it('migrates legacy ollama.com configs with a custom base URL path', () => {
@@ -1476,15 +1476,15 @@ describe('loadConfig', () => {
 
   it('sets an explicit apiProtocol for new default configs', () => {
     expect(DEFAULT_CONFIG.apiProtocol).toBe('anthropic');
-    expect(DEFAULT_CONFIG.configMigrationVersion).toBe(3);
-    expect(DEFAULT_CONFIG.accentColor).toBe('#353535');
+    expect(DEFAULT_CONFIG.configMigrationVersion).toBe(4);
+    expect(DEFAULT_CONFIG.accentColor).toBe('#10b0b0');
   });
 
   // Long-lived installs carry whatever accent shipped as the default when they
   // were first run. Those values are no longer offered in the swatches, so a
   // config still holding one is a stale default, not a user choice — it kept
   // old installs off the current accent everywhere it is used.
-  it.each(['#87ea5c', '#c96442'])(
+  it.each(['#87ea5c', '#c96442', '#353535'])(
     'resets the legacy default accent %s to the current default',
     (legacy) => {
       store.set(
@@ -1495,7 +1495,7 @@ describe('loadConfig', () => {
       const config = loadConfig();
 
       expect(config.accentColor).toBe(DEFAULT_CONFIG.accentColor);
-      expect(config.configMigrationVersion).toBe(3);
+      expect(config.configMigrationVersion).toBe(4);
     },
   );
 
@@ -1506,9 +1506,10 @@ describe('loadConfig', () => {
     );
 
     expect(loadConfig().accentColor).toBe('#1a74ff');
-    expect(DEFAULT_CONFIG.configMigrationVersion).toBe(3);
-    // #5517 把默认强调色改成中性灰,#c96442 随之进了 LEGACY_DEFAULT_ACCENT_COLORS。
-    expect(DEFAULT_CONFIG.accentColor).toBe('#353535');
+    expect(DEFAULT_CONFIG.configMigrationVersion).toBe(4);
+    // #5517 把默认强调色改成中性灰,#c96442 随之进了 LEGACY_DEFAULT_ACCENT_COLORS;
+    // 青色主题(v4)又把默认换成 #10b0b0,旧默认 #353535 也进了这张表。
+    expect(DEFAULT_CONFIG.accentColor).toBe('#10b0b0');
   });
 });
 

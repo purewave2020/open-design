@@ -65,7 +65,7 @@
   overflow: hidden;
   background:
     radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .22), transparent 25%),
-    linear-gradient(145deg, #82e969 0%, #b9f3a8 68%, #d7f6cd 100%);
+    linear-gradient(145deg, #33bdbd 0%, #a8e2e2 68%, #cdeeee 100%);
 }
 
 .goWelcomeVisual::before {
@@ -75,8 +75,8 @@
   pointer-events: none;
   content: '';
   background-image:
-    linear-gradient(rgba(35, 101, 28, .1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(35, 101, 28, .1) 1px, transparent 1px);
+    linear-gradient(rgba(11, 122, 122, .1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 122, 122, .1) 1px, transparent 1px);
   background-size: 30px 30px;
   mask-image: radial-gradient(44% 34% at 38% 31%, #000 0%, rgba(0, 0, 0, .88) 34%, rgba(0, 0, 0, .4) 66%, rgba(0, 0, 0, .18) 100%);
 }
@@ -85,7 +85,7 @@
   align-self: flex-start;
   margin-bottom: auto;
   padding: 6px 9px;
-  color: #78ea57;
+  color: #10b0b0;
   font-size: 8px;
   font-weight: 700;
   line-height: 1;
@@ -102,7 +102,7 @@
 
 .goWelcomeLockup > strong,
 .goWelcomeLockup > b {
-  color: #15220f;
+  color: #062a2a;
   font-family: Inter, Arial, sans-serif;
   font-size: 78px;
   font-weight: 600;
@@ -211,7 +211,7 @@
 
 .goWelcomePlanBenefit {
   padding: 12px 16px;
-  background: #f2f8ef;
+  background: #f3fbfb;
   border-radius: 12px;
 }
 
@@ -284,11 +284,11 @@
 .goWelcomePlanBenefit li small {
   flex: none;
   padding: 4px 7px;
-  color: #287f23;
+  color: #0b7a7a;
   font-size: 8px;
   font-weight: 700;
   line-height: 1;
-  background: #dff4d9;
+  background: #cdeeee;
   border-radius: 999px;
 }
 
@@ -309,18 +309,18 @@
   min-height: 48px;
   margin-top: 14px;
   padding: 0 18px;
-  color: #14210f;
+  color: #062a2a;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  background: #78ea57;
+  background: #10b0b0;
   border: 0;
   border-radius: 12px;
 }
 
 .goWelcomeModal .goWelcomePrimary:hover {
-  color: #14210f;
-  background: #86f066;
+  color: #062a2a;
+  background: #33bdbd;
 }
 
 .goWelcomeModal .goWelcomePrimary svg { transition: transform .2s; }
@@ -520,7 +520,7 @@
 .panel .primaryAction {
   min-width: 180px;
   border-color: var(--accent);
-  color: var(--brand);
+  color: var(--accent-contrast, #fff);
   background: var(--accent);
   font-weight: 700;
 }

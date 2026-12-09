@@ -268,8 +268,8 @@ export function FileTypeIcon({ name, size = 16 }: Props) {
               gradientUnits="userSpaceOnUse"
               gradientTransform="translate(4.5 3.5) rotate(50.1944) scale(19.5256 17.5731)"
             >
-              <stop stopColor="#00FF08" />
-              <stop offset="0.509615" stopColor="#00FFEA" />
+              <stop stopColor="#10B0B0" />
+              <stop offset="0.509615" stopColor="#22D3EE" />
               <stop offset="1" stopColor="#121212" />
             </radialGradient>
           </defs>

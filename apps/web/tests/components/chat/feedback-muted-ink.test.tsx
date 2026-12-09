@@ -358,7 +358,7 @@ describe('回合末尾这一排 · 选中态保住语义色', () => {
     const all = cascade();
     expect(up(root)!.getAttribute('data-selected')).toBe('true');
     const color = ink(up(root)!, all);
-    expect(color).toBe('#0d5400');
+    expect(color).toBe('#095e5e');
     expect(color).not.toBe(MUTED_INK);
     expect(ink(down(root)!, all)).toBe(MUTED_INK);
   });
@@ -378,7 +378,7 @@ describe('回合末尾这一排 · 选中态保住语义色', () => {
   it('选中 + hover · 赞仍然是绿', () => {
     const root = renderTurn(turn({ feedback: { rating: 'positive', createdAt: 1 } }));
     const all = cascade();
-    expect(ink(up(root)!, all, { hover: true })).toBe('#0d5400');
+    expect(ink(up(root)!, all, { hover: true })).toBe('#095e5e');
   });
 
   /*

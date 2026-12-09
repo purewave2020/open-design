@@ -2413,8 +2413,8 @@
   flex-shrink: 0;
 }
 .comment-side-check.checked {
-  background: #202020;
-  border-color: #202020;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 .comment-side-body {
   padding-left: 28px;
@@ -2497,8 +2497,8 @@
   gap: 4px;
   height: 28px;
   padding: 0 9px;
-  background: #202020;
-  color: #FFFFFF;
+  background: var(--accent);
+  color: var(--accent-contrast, #fff);
   border: 0;
   border-radius: 6px;
   font-size: 12px;
@@ -2512,8 +2512,8 @@
   cursor: not-allowed;
 }
 .comment-side-selectbar .primary:hover:not(:disabled) {
-  background: #202020;
-  border-color: #202020;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 .comment-side-new-comment {
   flex: 0 0 auto;

@@ -866,13 +866,13 @@
   100% { transform: translate(7%, 6%) scale(1.12); }
 }
 .mark.run {
-  --c1: #00ff08;
-  --c2: #00ffae;
+  --c1: #10b0b0;
+  --c2: #22d3ee;
   --c3: #202020;
-  --c4: oklch(48% 0.13 152);
-  --c5: #eaffeb;
+  --c4: oklch(48% 0.08 194);
+  --c5: #e7f7f7;
   --orb-bg: #202020;
-  --orb-fill: oklch(48% 0.12 158);
+  --orb-fill: oklch(48% 0.075 202);
   --orb-blur: 1px;
   --orb-contrast: 1.1;
   --orb-sat: 1.12;

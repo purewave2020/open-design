@@ -24,15 +24,17 @@ import {
 import { randomUUID } from '../utils/uuid';
 
 const STORAGE_KEY = 'open-design:config';
-const CONFIG_MIGRATION_VERSION = 3;
+const CONFIG_MIGRATION_VERSION = 4;
 // Accent values that were the SHIPPED DEFAULT in an earlier build and were
 // persisted verbatim into every install's config. None of them is offered in
 // ACCENT_SWATCHES anymore, so a config still carrying one is a leftover
 // default rather than a deliberate choice — the migration resets it to the
 // current default. (v2 covered the green era; v3 adds the older brick one,
-// which kept long-lived installs off the #5517 accent.) Keep this list in
+// which kept long-lived installs off the #5517 accent; v4 retires the ink
+// #353535 default for the teal #10b0b0 theme — #353535 is still offered as a
+// swatch, so only the one-time migration resets it.) Keep this list in
 // sync with the pre-hydration script in app/layout.tsx.
-const LEGACY_DEFAULT_ACCENT_COLORS = ['#87ea5c', '#c96442'];
+const LEGACY_DEFAULT_ACCENT_COLORS = ['#87ea5c', '#c96442', '#353535'];
 const RETIRED_SECURE_BYOK_KEYS = [
   'byokProfileId',
   'byokCredentialConfigured',
@@ -59,7 +61,7 @@ export const DEFAULT_PET: PetConfig = {
   custom: {
     name: 'Buddy',
     glyph: '🦄',
-    accent: '#353535',
+    accent: '#10b0b0',
     greeting: 'Hi! I am here whenever you need me.',
   },
 };
