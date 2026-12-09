@@ -33,6 +33,13 @@ platform targets, fidelity, optional OS-widget or landing-page options, a
 design system, and optionally a rendering template from
 `/api/design-templates`.
 
+A new prototype is delivered as a build-free front-end project: an app-shell
+`index.html` plus one folder per functional module under `src/modules/`, each
+with its own HTML fragment, CSS, and JS. The single source for that layout is
+`packages/contracts/src/prompts/prototype-source-layout.ts`. The Home composer
+selects Prototype by default, and OD Next Discovery falls back to prototype
+when a production request names no other deliverable.
+
 A selected Start from template replaces the tab's default skill as the
 project's primary `skillId`. At run time the daemon resolves that id across the
 functional-skill and design-template roots and injects the selected template's

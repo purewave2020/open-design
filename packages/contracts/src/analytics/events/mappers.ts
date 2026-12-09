@@ -342,6 +342,8 @@ export function settingsSectionToTracking(
       return 'privacy';
     case 'labs':
       return 'labs';
+    case 'platform':
+      return 'platform_capabilities';
     case 'notifications':
       return 'notifications';
     case 'externalMcp':

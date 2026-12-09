@@ -1,0 +1,464 @@
+/* Settings → 平台能力.
+ *
+ * The global `.settings-section` supplies the flex column, block gap and
+ * entrance animation; this module only styles what sits inside it. Colours
+ * come from the shared tokens so the page follows the rest of Settings. */
+
+.pageDesc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.muted {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.hint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.card,
+.statusCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+}
+
+.statusCard {
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.statusText {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statusTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.cardHead {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cardHeadRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-strong, var(--text));
+}
+
+.warn {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  background: var(--amber-bg);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.errorCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--red-bg);
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.errorText {
+  margin: 0;
+  font-size: 12px;
+  color: var(--red);
+}
+
+.okText {
+  font-size: 12px;
+  color: var(--green);
+}
+
+/* Status pills (health, run status). */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.pillOk {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.pillWarn {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.pillBad {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.pillMuted {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+/* Enable switch — same geometry as the Labs switch. */
+.switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+
+.switch:hover:not([aria-disabled='true']) {
+  background: color-mix(in srgb, var(--text-muted) 42%, var(--border-strong));
+}
+
+.switch:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 45%, transparent);
+}
+
+.switchOn {
+  background: var(--brand);
+}
+
+.switchOn:hover:not([aria-disabled='true']) {
+  background: color-mix(in srgb, var(--text) 14%, var(--brand));
+}
+
+.switch[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.switchKnob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 200ms var(--ease-out);
+}
+
+.switchOn .switchKnob {
+  transform: translateX(16px);
+}
+
+/* One-time credential banner. */
+.secretBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--green-border, var(--border));
+  border-radius: var(--radius);
+  background: var(--green-bg);
+  color: var(--text);
+  font-size: 12.5px;
+  animation: platformIn 200ms var(--ease-out);
+}
+
+.secretValue {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+/* Registration key/value list. */
+.kv {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.kvRow {
+  display: grid;
+  grid-template-columns: minmax(110px, 140px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--border);
+}
+
+.kvRow:first-child {
+  border-top: 0;
+}
+
+.kvLabel {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.kvValue {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.code {
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.copyButton {
+  flex: none;
+}
+
+/* Endpoint list. */
+.endpoints,
+.checks,
+.tasks {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.endpointRow,
+.taskRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+}
+
+.endpointRow:first-child,
+.taskRow:first-child {
+  border-top: 0;
+}
+
+.method {
+  flex: none;
+  width: 44px;
+  padding: 2px 0;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.methodGet {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.methodPost {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.endpointMain,
+.taskMain {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.endpointTags {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.tag {
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tagStrong {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+/* Configuration form. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fieldWide {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.inlineRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Self-test results. */
+.checkRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+}
+
+.checkName {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transform: translateY(-1px);
+}
+
+.dotOk {
+  background: var(--green);
+}
+
+.dotBad {
+  background: var(--red);
+}
+
+/* Recent tasks. */
+.taskPrompt {
+  overflow: hidden;
+  font-size: 12.5px;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link {
+  flex: none;
+  font-size: 12px;
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kvRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .endpointRow {
+    flex-wrap: wrap;
+  }
+}
+
+@keyframes platformIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secretBanner { animation: none; }
+  .switch,
+  .switchKnob { transition: none; }
+}

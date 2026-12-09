@@ -207,7 +207,7 @@ import {
 } from '../runtime/amr-balance-branch';
 import { AmrBalanceDialog } from './AmrBalanceDialog';
 import { AmrConcurrencyDialog } from './AmrConcurrencyDialog';
-import { isMembershipConcurrencyLimitFailure } from '@open-design/contracts';
+import { isMembershipConcurrencyLimitFailure, isPrototypeHtmlFragmentPath } from '@open-design/contracts';
 import { AmrOwnerTopUpDialog } from './chat/AmrOwnerTopUpDialog';
 import { markHistoryReplayLanded } from './chat/useCharReveal';
 import { workspaceAutoRechargeUrl, workspaceUpgradeUrl } from './EntryNavRail';
@@ -15538,7 +15538,11 @@ function isProcessArtifactFile(name: string): boolean {
 function primaryProjectFileRank(file: ProjectFile): number {
   if (manifestDeclaresPrimary(file)) return 0;
   if (file.artifactManifest && file.artifactManifest.metadata?.inferred !== true) return 1;
-  if (file.kind === 'html') return 2;
+  // A prototype module fragment is mounted by its app shell; it is never the
+  // project's primary page.
+  if (file.kind === 'html') {
+    return isPrototypeHtmlFragmentPath(file.path ?? file.name) ? Number.POSITIVE_INFINITY : 2;
+  }
   if (file.kind === 'image') return 3;
   if (file.kind === 'video') return 4;
   if (file.kind === 'sketch') return 5;

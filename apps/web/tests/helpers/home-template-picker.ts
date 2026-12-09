@@ -9,14 +9,23 @@ export function homeTemplateTrigger(): HTMLButtonElement {
     ?? screen.getByTestId('home-hero-type-pills-more') as HTMLButtonElement;
 }
 
+function currentTypeEntry(): HTMLButtonElement | null {
+  if (screen.queryByTestId('home-hero-type-pills')) {
+    return screen.queryByTestId('home-hero-type-pills-more') as HTMLButtonElement | null;
+  }
+  return screen.queryByTestId('home-hero-template-trigger')
+    ?.querySelector<HTMLButtonElement>('button[aria-haspopup="listbox"]') ?? null;
+}
+
 export async function pickHomeTemplate(id: string): Promise<void> {
-  await waitFor(() => expect(
-    screen.queryByTestId('home-hero-type-pills') ?? screen.queryByTestId('home-hero-template-trigger'),
-  ).not.toBeNull());
-  const trigger = screen.queryByTestId('home-hero-type-pills')
-    ? screen.getByTestId('home-hero-type-pills-more') as HTMLButtonElement
-    : homeTemplateTrigger();
-  await waitFor(() => expect(trigger.disabled).toBe(false));
+  // A fresh Home seeds Prototype once its catalog loads, which swaps the
+  // disabled entry pills for the selected-type trigger. Re-query on every
+  // attempt so the wait never holds on to the pill row that was replaced.
+  await waitFor(() => {
+    const entry = currentTypeEntry();
+    expect(entry).not.toBeNull();
+    expect(entry!.disabled).toBe(false);
+  });
   if (id === 'mobile' || id === 'wireframe') {
     await act(async () => {
       window.dispatchEvent(new CustomEvent(HOME_APPLY_TEMPLATE_EVENT, { detail: { chipId: id } }));

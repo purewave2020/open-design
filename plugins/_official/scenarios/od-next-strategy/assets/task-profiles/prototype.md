@@ -1,4 +1,4 @@
-# OD Next Prototype Task Profile v3.1.9
+# OD Next Prototype Task Profile v3.2.0
 
 > Rollout: active
 
@@ -36,13 +36,20 @@ visual consistency, responsive behavior, and reference adherence.
 
 ## Artifact contract
 
-For prototype work, deliver editable HTML source with a stable runnable
-entry. Prefer root `index.html` for a new prototype, or preserve the existing
-entry when editing one. This requirement does not apply to independent media
-files requested within a prototype project. Required deliverables
-name the source entry and any user-requested derived package. Buttons,
-navigation, forms, and primary controls implement the declared flow rather
-than acting as decoration.
+For prototype work, deliver editable source as a build-free front-end
+project with a stable runnable entry: root `index.html` is the app shell, and
+every functional module lives in its own folder under `src/modules/<name>/`
+with its own HTML fragment, CSS, and JS, following the host prototype source
+layout. Use the `prototype-source-layout` instruction when it is in context;
+otherwise read `.od-frames/prototype-source-layout.md` before writing any
+file. Never deliver a new prototype as one HTML file with every screen,
+style, and script inlined, unless the user explicitly asks for a single file.
+When editing an existing prototype, preserve its entry and structure; modules
+you add follow the layout. This requirement does not apply to independent
+media files requested within a prototype project. Required deliverables name
+the source entry, the modules, and any user-requested derived package.
+Buttons, navigation, forms, and primary controls implement the declared flow
+rather than acting as decoration.
 
 The default delivery is a prototype that opens, runs, and remains editable:
 core flows genuinely work end-to-end from the entry point, and buttons,
@@ -69,7 +76,7 @@ ancestor or bind after insertion. An initialization-time lookup cannot bind a
 detail or cart action that does not exist yet. Reopening a view must retain a
 working handler without accumulating duplicate actions.
 
-Writing the primary HTML deliverable to disk IS the delivery: no opening, no
+Writing the prototype's source files to disk IS the delivery: no opening, no
 previewing, no walkthroughs, no second pass of any kind after the write. Meet
 the quality floor below in one pass, while writing the source. Report
 completed when the required deliverables exist and match the contract;
@@ -208,19 +215,24 @@ fact and quotes its source in `device-frame-shell`.
 | A phone / mobile app with no platform named | `.od-frames/neutral.html` |
 | Web app, landing page, responsive site, desktop app, tablet | no shell — the page is the product |
 
-- Use the selected shell's markup and CSS as the document skeleton and put
-  the product inside the `APP CONTENT START` / `APP CONTENT END` slot; the
-  app mounts in `.phone-content` and nowhere else.
+- Use the selected shell's markup and CSS as the app-shell skeleton: the
+  shell markup stays in `index.html`, and the product's mount point (for
+  example `<main id="app"></main>`) goes inside the `APP CONTENT START` /
+  `APP CONTENT END` slot. The app mounts in `.phone-content` and nowhere
+  else; feature modules render into that mount point.
 - Keep the shell's `--phone-*` declarations in a separate `:root` block from
   product tokens. Preserve the bundled `var(--phone-*, fallback)` values in
   the shell CSS: replacing product tokens must never collapse the handset's
   width, height, bezel, or safe areas. Do not depend on the preview host to
   supply these values.
-- Start a new handheld output by copying the entire selected shell file to the
-  requested HTML entry, then replace its APP CONTENT slot and add scoped product
-  styles and behavior. Do not reconstruct the shell from memory or copy only
-  its body: its head styles, safe-area variables, system chrome, and responsive
-  fallback are required together. Keep them intact when adding layout.css.
+- Start a new handheld output by copying the entire selected shell file to
+  `index.html`, then move its `<style>` block unchanged into
+  `src/styles/device-frame.css` (linked before the product stylesheets),
+  replace its APP CONTENT slot with the app mount point, and put product
+  styles and behavior in the module files. Do not reconstruct the shell from
+  memory or copy only its body: its styles, safe-area variables, system
+  chrome, and responsive fallback are required together. Keep them intact
+  when adding layout.css.
 - One handset persists across the whole prototype. Screen navigation and hash
   routes swap the content inside the screen; a new handset per route appears
   only when the user asks for a side-by-side board.
@@ -247,9 +259,10 @@ fact and quotes its source in `device-frame-shell`.
 Open Design stages `.od-frames/layout.css` beside the handset shells and
 quotes it in the `layout-primitives` context fact. It is structure only —
 display, flex/grid, overflow, wrapping, ratio, and opt-in icon geometry — and
-sets no palette, type, spacing scale, or component look. Put the whole block
-into the document's own `<style>` as its first rule set (`@layer od-layout`
-must come first so the product's ordinary layout CSS wins). Its native hidden
+sets no palette, type, spacing scale, or component look. Copy the whole block
+verbatim into `src/styles/layout.css` and link it before every product
+stylesheet other than the device frame (`@layer od-layout` must come first so
+the product's ordinary layout CSS wins). Its native hidden
 and closed-dialog rules deliberately take precedence over component display
 declarations; keep those rules intact along with the
 `OD-LAYOUT-PRIMITIVES v1` marker comments, and compose the shapes below from it
@@ -444,4 +457,4 @@ Spec are frozen. Do not split one interaction loop across Children.
 
 Apply these requirements only to this output. Reuse the complete same-version Skill already in context; read it when absent. Companion deliverables follow their own Skills. Keep the requested output scope and ordinary prose plan; no machine contract is required.
 
-For handheld prototypes, use the appropriate existing shell in .od-frames/ (iphone.html, android.html, neutral.html) and read .od-frames/layout.css for layout primitives. Preserve existing artifacts and user-edited shells.
+For every new prototype, follow the prototype source layout (the `prototype-source-layout` instruction, or .od-frames/prototype-source-layout.md): app-shell index.html plus one folder per functional module under src/modules/, each with its own HTML fragment, CSS, and JS. For handheld prototypes, use the appropriate existing shell in .od-frames/ (iphone.html, android.html, neutral.html) and read .od-frames/layout.css for layout primitives. Preserve existing artifacts and user-edited shells.

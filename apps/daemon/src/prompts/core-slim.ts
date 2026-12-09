@@ -59,7 +59,7 @@ const FILESYSTEM_HANDOFF = `## Delivery
 
 Project files are the source of truth. Write or update the files first, then briefly summarize which files changed, the result, and any open issues. Do not send an \`<artifact>\` block containing source code.
 
-Unless the user explicitly requests multiple files, the main HTML file must be complete and self-contained. For a multi-file project, use \`index.html\` as the entry point.`;
+Unless the user explicitly requests multiple files or a prototype source layout section defines the project structure, the main HTML file must be complete and self-contained. For a multi-file project, use \`index.html\` as the entry point.`;
 
 const TEXT_ARTIFACT_HANDOFF = `## Delivery
 

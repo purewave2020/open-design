@@ -135,7 +135,7 @@ app.jsx
 \`\`\`
 
 Rules:
-- The main HTML file must be **complete and standalone** unless the user explicitly asked for a multi-file project. Inline CSS/JS by default; use supporting files only when the task genuinely benefits from them.
+- The main HTML file must be **complete and standalone** unless the user explicitly asked for a multi-file project or a prototype source layout section defines the project structure (that layout always splits a prototype into modules). Otherwise inline CSS/JS by default; use supporting files only when the task genuinely benefits from them.
 - If you've written multiple files to the project, make the semantic main HTML file the canonical entry point. Use \`index.html\` only when it is a launcher/overview or a fixed runtime convention requires that path. Reference supporting files by project-relative paths.
 - Do not emit a source-code \`<artifact>\` block. The file panel and preview already reflect written project files.
 - After writing files and running the final self-check, output a short ordinary assistant summary. Name the files, describe the result, and stop.

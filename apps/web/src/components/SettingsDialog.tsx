@@ -169,6 +169,7 @@ import { DesignSystemsSection } from './DesignSystemsSection';
 import { PrivacySection } from './PrivacySection';
 import { ProjectLocationsSection } from './ProjectLocationsSection';
 import { RoutinesSection } from './RoutinesSection';
+import { PlatformCapabilitiesSection } from './PlatformCapabilitiesSection';
 import { SettingsWorkspaceSection } from './SettingsWorkspaceSection';
 import {
   useWorkspaceBillingResponse,
@@ -233,6 +234,8 @@ export type SettingsSection =
   | 'orbit'
   | 'routines'
   | 'integrations'
+  // AIMIX platform partner-Agent integration (平台能力).
+  | 'platform'
   | 'mcpClient'
   | 'language'
   | 'appearance'
@@ -3912,6 +3915,7 @@ export function SettingsDialog({
       subtitle: t('routines.subtitle'),
     },
     integrations: { title: t('settings.mcpServerTitle'), subtitle: t('settings.mcpServerHint') },
+    platform: { title: t('platform.navTitle'), subtitle: t('platform.navHint') },
     mcpClient: { title: t('settings.externalMcpTitle'), subtitle: t('settings.externalMcpHint') },
     language: { title: t('settings.language'), subtitle: t('settings.languageHint') },
     // The theme setting is gone (the app ships light-only), so `appearance` has
@@ -4434,6 +4438,18 @@ export function SettingsDialog({
               <span>
                 <strong>{t('settings.mcpServerTitle')}</strong>
                 <small>{t('settings.mcpServerHint')}</small>
+              </span>
+            </button>
+            <button
+              type="button"
+              className={`settings-nav-item${activeSection === 'platform' ? ' active' : ''}`}
+              onClick={() => setActiveSection('platform')}
+              data-testid="settings-nav-platform"
+            >
+              <Icon name="nodes" size={18} />
+              <span>
+                <strong>{t('platform.navTitle')}</strong>
+                <small>{t('platform.navHint')}</small>
               </span>
             </button>
             <button
@@ -5845,6 +5861,8 @@ export function SettingsDialog({
             />
           ) : null}
           {activeSection === 'integrations' ? <IntegrationsSection /> : null}
+
+          {activeSection === 'platform' ? <PlatformCapabilitiesSection agents={agents} /> : null}
 
           {activeSection === 'mcpClient' ? <McpClientSection surface="settings" /> : null}
 

@@ -1563,6 +1563,7 @@ export type TrackingSettingsArea =
   | 'project_locations'
   | 'privacy'
   | 'labs'
+  | 'platform_capabilities'
   | 'about';
 
 export interface SettingsSidebarClickProps {

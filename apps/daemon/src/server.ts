@@ -871,6 +871,10 @@ import {
 import { registerConnectorRoutes } from './connectors/routes.js';
 import { registerActiveContextRoutes } from './routes/active-context.js';
 import { registerAutomationRoutes } from './routes/automation.js';
+import { registerPlatformAgentRoutes } from './routes/platform-agent.js';
+import { createLoopbackOdClient } from './platform-agent/od-client.js';
+import { PlatformAgentService } from './platform-agent/service.js';
+import { PlatformAgentStore } from './platform-agent/store.js';
 import { registerAttributionRoutes } from './routes/attribution.js';
 import { registerDaemonRoutes } from './routes/daemon.js';
 import { registerGenuiRoutes } from './routes/genui.js';
@@ -3307,6 +3311,13 @@ export async function startServer({
   // browser iframes can load HTML/CSS/JS without privileged headers.
   // Rich daemon status stays authenticated because it includes local
   // runtime paths.
+  //
+  // The AIMIX platform integration (Settings → 平台能力) is the one exception
+  // besides the open probes: while it is enabled, its partner-Agent endpoints
+  // under /api/platform/agent/ are reached by the platform scheduler, which
+  // presents the integration's own credential instead of OD_API_TOKEN. The
+  // service decides which paths qualify (`bypassesDaemonApiToken`).
+  let platformAgentService: PlatformAgentService | null = null;
   if (apiTokenAuthEnabled) {
     const openProbePaths = new Set([
       '/health',
@@ -3318,6 +3329,7 @@ export async function startServer({
     ]);
     app.use('/api', (req, res, next) => {
       if (openProbePaths.has(req.path)) return next();
+      if (platformAgentService?.bypassesDaemonApiToken(req.path)) return next();
       if (req.method === 'GET') {
         const previewAsset = parseProjectPreviewAssetPath(req.path);
         if (
@@ -8339,6 +8351,43 @@ export async function startServer({
     paths: { RUNTIME_DATA_DIR },
   });
 
+  // AIMIX platform partner-Agent integration (Settings → 平台能力, `od platform`).
+  // Platform runs execute through this daemon's own /api/projects + /api/runs
+  // surface over loopback, the same path `od run start` takes.
+  platformAgentService = new PlatformAgentService({
+    store: new PlatformAgentStore(RUNTIME_DATA_DIR),
+    odClient: createLoopbackOdClient({
+      baseUrl: () => daemonUrl,
+      authorization: () => (apiTokenAuthEnabled ? `Bearer ${apiToken}` : null),
+    }),
+    resolveExecutor: async (preferredAgentId) => {
+      const appConfig = await readAppConfig(RUNTIME_DATA_DIR);
+      const agents = await detectAgents(appConfig.agentCliEnv ?? {}).catch(() => []);
+      const nameOf = (agent) => agent?.name ?? getAgentDef(agent?.id)?.name ?? agent?.id ?? null;
+      if (preferredAgentId) {
+        const preferred = agents.find((agent) => agent.id === preferredAgentId);
+        return {
+          agentId: preferredAgentId,
+          agentName: nameOf(preferred) ?? getAgentDef(preferredAgentId)?.name ?? preferredAgentId,
+          available: Boolean(preferred?.available),
+        };
+      }
+      const configured = typeof appConfig.agentId === 'string' && appConfig.agentId
+        ? agents.find((agent) => agent.id === appConfig.agentId && agent.available)
+        : null;
+      const chosen = configured ?? agents.find((agent) => agent.available) ?? null;
+      return chosen
+        ? { agentId: chosen.id, agentName: nameOf(chosen), available: true }
+        : { agentId: null, agentName: null, available: false };
+    },
+    version: () => currentAppVersion(),
+    logger: console,
+  });
+  registerPlatformAgentRoutes(app, {
+    service: platformAgentService,
+    http: { createSseResponse },
+  });
+
   // Reconcile follow-up — the inline POST /api/projects body that lived
   // on garnet (with baseDir privilege check, linkedDirs validation,
   // template snapshot seeding, plugin snapshot resolution with default
@@ -11361,6 +11410,7 @@ export async function startServer({
           exampleReference: odNextExampleReference,
           ...(odNextDeviceFrame ? { deviceFrame: odNextDeviceFrame } : {}),
           ...(odNextLayoutPrimitivesCss ? { layoutPrimitivesCss: odNextLayoutPrimitivesCss } : {}),
+          prototypeSourceLayout: odNextStrategyRecipe.taskType === 'prototype',
           designSystemBody,
           designSystemTitle,
           designSystemUsageMd,
@@ -18785,6 +18835,7 @@ export async function startServer({
       composioConnectorProvider.stopCatalogRefreshLoop();
       orbitService.stop();
       routineService?.stop();
+      platformAgentService?.shutdown();
       clearInterval(teamResourcesPollTimer);
       // Disarms synchronously; the returned promise drains an in-flight pass.
       // Nothing here awaits it — the point is that no NEW pass can start once

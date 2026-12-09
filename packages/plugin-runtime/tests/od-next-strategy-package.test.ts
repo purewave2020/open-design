@@ -37,7 +37,7 @@ describe('bundled OD Next Strategy V2 package', () => {
   it('declares the active versioned asset set and exact planning recipe identity', () => {
     expect(manifest).toMatchObject({
       name: 'od-next-strategy',
-      version: '3.3.8',
+      version: '3.3.10',
       od: {
         kind: 'scenario',
         hidden: true,
@@ -134,9 +134,13 @@ describe('bundled OD Next Strategy V2 package', () => {
     const ruleCard = readFileSync(`${pluginRoot}/assets/task-profiles/prototype.md`, 'utf8');
     const primitives = readFileSync(`${pluginRoot}/assets/task-profiles/prototype/layout.css`, 'utf8');
 
-    expect(prototype?.version).toBe('3.1.9');
+    expect(prototype?.version).toBe('3.2.0');
     expect(prototype?.resources?.find((resource) => resource.path.endsWith('/layout.css'))?.version)
       .toBe('1.1.2');
+    // The prototype ships as a front-end project: app shell plus modules.
+    expect(ruleCard).toContain('.od-frames/prototype-source-layout.md');
+    expect(ruleCard).toContain('src/modules/<name>/');
+    expect(ruleCard).toContain('src/styles/layout.css');
     expect(ruleCard).toContain('### Bound functional icon geometry');
     expect(ruleCard).toContain('`.od-icon`');
     expect(ruleCard).toContain('`--od-icon-size`');
