@@ -81,10 +81,6 @@ OpenDesign **أول مساحة عمل تعاونية لوكلاء التصميم
 <img src="../../docs/screenshots/product-tour/studio-image-2026.webp" alt="Image — أنشئ عناصر مرئية من المحادثة وراجع النتيجة، ثم نزّلها أو افتحها." /><br/>
 <sub><b>Image</b> — أنشئ عناصر مرئية من المحادثة وراجع النتيجة، ثم نزّلها أو افتحها.</sub>
 </td>
-<td width="50%" valign="top">
-<a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4"><img src="../../docs/screenshots/product-tour/studio-hyperframes-poster-2026.png" alt="HyperFrames — أنشئ رسومات متحركة مع وكيلك وصدّرها بصيغة MP4." /></a><br/>
-<sub><b>HyperFrames</b> — أنشئ رسومات متحركة مع وكيلك وصدّرها بصيغة MP4. <a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4">شاهد الفيديو</a>.</sub>
-</td>
 </tr>
 </table>
 

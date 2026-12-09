@@ -55,7 +55,6 @@ import { parseTodoWriteInput } from '../../../src/runtime/todos';
 import { QuoteBarView } from '../../../src/components/chat/QuoteBar';
 import { QuotedRefs } from '../../../src/components/chat/QuotedRefs';
 import { Button } from '@open-design/components';
-import { AudioArtifact } from '../../../src/components/chat/AudioArtifact';
 import { RunErrorCard } from '../../../src/components/chat/RunErrorCard';
 import { SupportDialog } from '../../../src/components/chat/SupportDialog';
 import { DiscordIcon, FeishuIcon } from '../../../src/components/chat/support-brand-icons';
@@ -784,35 +783,11 @@ const CAGE_ACTION_CARD = 'cage-action-card';
 const CAGE_UPGRADE = 'cage-upgrade';
 const CAGE_QUOTE = 'cage-quote';
 const CAGE_ERR = 'cage-err';
-const CAGE_AUDIO = 'cage-audio';
 const CAGE_EDGE = 'cage-edge';
 const CAGE_PLAN = 'cage-plan';
 /** 设计系统状态卡的 module 类名是 `.card` / `.icon` / `.copy`,大路名字,同样关笼子 */
 const CAGE_STATUS = 'cage-status';
 
-/** 音频产物(组件 24)。静态页里放不出声,`previewCurrentSec` 直接摆出那一刻的样子 */
-/*
- * 采样逐字取自稿子那 **28** 根竖条的 `--h`(`<i style="--h:18;--i:0">` … `--i:27`)——
- * 夹具一变,比出来的就是「数据不一样」不是「画得不一样」。
- *
- * 原来这里把这 28 个值**抄了两遍凑成 56**,`bars` 又跟着写 `WAVE.length`,
- * 于是我们画 56 根、稿子画 28 根:每一格白白多出 28 个 onlyOurs 元素,
- * 每根竖条的宽度和 x 坐标也全部对不上 —— 43 / 44 两格的读数因此一直是假的。
- */
-const WAVE = [18, 31, 24, 39, 30, 43, 27, 18, 9, 29, 38, 24, 34, 18, 26, 37, 21, 14, 7, 11, 22, 35, 18, 26, 41, 29, 17, 33];
-const audio = (currentSec: number, playing: boolean) => (
-  <div className={CAGE_AUDIO} style={{ width: 406, maxWidth: '100%' }}>
-    <AudioArtifact
-      src="#"
-      name="配音-第一版.mp3"
-      durationSec={48}
-      samples={WAVE}
-      bars={WAVE.length}
-      previewCurrentSec={currentSec}
-      previewPlaying={playing}
-    />
-  </div>
-);
 const CAGE_SUPPORT = 'cage-support';
 
 /**
@@ -1129,24 +1104,6 @@ const OUTRO: Cell[] = [
       '**hover 照稿子**:`--bg-panel` 打底,字与箭头一起转 `--text-strong`,边框不动(本来就没有)。过渡是 `background-color / color × var(--duration-faster) var(--ease-out)`',
       '🐞 **这条只有在真客户端上才看得见,陈列页天生照不出来**:全局 `button:hover:not(:disabled) { background: var(--bg-subtle) }` 是 (0,2,1),裸写 `.suggestionRow:hover` 是 (0,2,0) —— **输了**,量出来会是 `rgb(237,237,237)` 而不是稿子的 `rgb(250,250,250)`。所以选择器带上 `.suggestions` 这个祖先凑到 (0,3,0),和稿子里 `.nexts` 承担的是同一份层叠职责。**这一页把 module 关进 `.cage-next-step` 的笼子,选择器凭空多一个祖先,这个坑正好被盖住**',
       '**detail 说明卡没了**:它服务的是「固定目录需要解释」这个前提,目录既然撤了,卡也跟着删了(品牌那一档还留着自己的那张)',
-    ],
-  },
-  {
-    gid: 43, sub: '24-1', cmp: '音频产物', state: '默认 · 停着,整条波形都还没播', family: '产出收尾',
-    node: () => audio(0, false),
-    notes: [
-      '**已建**:`components/chat/AudioArtifact.tsx` + 采样规则 `runtime/chat/audio-wave.ts`(有单测)。建之前 chat 面板里零音频 UI',
-      '⚠️ 波形采样契约里没有(T17),这里用**按时长生成的稳定伪采样** —— 同一段音频每次画出同一条,不用随机数',
-      '⚠️ 要让音频真的进产物列表,还要放开 `artifactCardKind()` 对 .mp3 / .wav 直接返回 null 的判断(T41)'
-    ],
-  },
-  {
-    gid: 44, sub: '24-2', cmp: '音频产物', state: '播放中 · 已播那截变实,波形跟着起伏', family: '产出收尾',
-    node: () => audio(12, true),
-    notes: [
-      '播放中:已播那截的竖条换成实色(`playedBars` 决定点亮到第几条,有单测)',
-      '**摆在第 12 秒**:稿子这一格的静态标记写的是 `data-at="12" data-play`(时间那处的 `0:00` 只是脚本跑起来之前的初值,`audio-wave.js` 一上来就按 `data-at` 点亮前 7 条)。原来这里摆 0:00,于是波形前 7 条**永远差一片颜色** —— 那是夹具对不上,不是画法对不上',
-      '静态页照不出「跟着起伏」的动画 —— 稿子那一档是 `wave-pulse` 动画,要看得起真实页面'
     ],
   },
 ];
@@ -2946,7 +2903,6 @@ function buildPage(): string {
   const upgradeCss = scope(read('src/components/chat/UpgradeCard.module.css'), CAGE_UPGRADE);
   // 正文取词的两份 module 同样关笼子(`.bar` / `.refs` / `.pop` 都是大路名字)
   const errCss = scope(read('src/components/chat/RunErrorCard.module.css'), CAGE_ERR);
-  const audioCss = scope(read('src/components/chat/AudioArtifact.module.css'), CAGE_AUDIO);
   const supportCss = scope(read('src/components/chat/SupportDialog.module.css'), CAGE_SUPPORT);
   const quoteCss = scope(read('src/components/chat/QuoteBar.module.css'), CAGE_QUOTE)
     + '\n' + scope(read('src/components/chat/QuotedRefs.module.css'), CAGE_QUOTE);
@@ -3082,7 +3038,7 @@ function buildPage(): string {
   const inlinedSelectors = tally(topLevelSelectors([
     tokens, seam, record, qform, odcard, primitives, buttonSizes, userMsg, forkCss,
     bareButtonCss, queueCss, amrCss, proseCss, artifactCss, footerBase, footerSkin, legacySkin,
-    nextStepCss, actionCardCss, upgradeCss, quoteCss, errCss, audioCss, supportCss, edge, planCss,
+    nextStepCss, actionCardCss, upgradeCss, quoteCss, errCss, supportCss, edge, planCss,
     statusCardCss, liveLogCss, liveFlowCss, liveProducedCss, liveCompletionCss, liveModuleCss, PAGE_CSS,
   ].join('\n')));
   const sourceSelectors = tally(topLevelSelectors(GLOBAL_SHEETS.map((p) => read(p)).join('\n')));
@@ -3207,7 +3163,6 @@ ${tokens}</style>
 <style>${upgradeCss}</style>
 <style>${quoteCss}</style>
 <style>${errCss}</style>
-<style>${audioCss}</style>
 <style>${supportCss}</style>
 <style>/* 稿子的 .sel:选中那截的高亮底(这段在模板串里,不能带反引号) */
 .quote-sel{background:var(--selected-soft);border-radius:var(--radius-xs)}</style>

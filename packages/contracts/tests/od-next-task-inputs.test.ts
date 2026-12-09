@@ -35,7 +35,6 @@ describe('OD Next task input facts', () => {
     'prototype',
     'ppt',
     'marketing',
-    'hyperframes',
   ])('canonically encodes the %s task configuration', (taskType) => {
     const serialized = serializeOdNextTaskConfigurationV1({
       schema: OD_NEXT_TASK_CONFIGURATION_SCHEMA_V1,

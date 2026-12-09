@@ -171,7 +171,7 @@ describe('destinations quoted to users', () => {
     // Sanity: the file really does still carry these errors, so an accidental
     // deletion cannot make the gate above vacuously pass.
     const routed = source.match(/\$\{SETTINGS_MEDIA_PROVIDERS_PATH\}/g) ?? [];
-    expect(routed.length).toBeGreaterThanOrEqual(25);
+    expect(routed.length).toBeGreaterThanOrEqual(15);
   });
 
   it.each([

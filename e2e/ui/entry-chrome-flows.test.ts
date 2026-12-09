@@ -446,9 +446,9 @@ test('[P1] entry top navigation matches the current home tab structure', async (
     page.locator('.workspace-tabs-rail-actions > [data-testid]').first(),
   ).toHaveAttribute('data-testid', 'entry-rail-collapse');
   await expect(page.getByTestId('entry-nav-home')).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByTestId('entry-nav-community')).toBeVisible();
+  await expect(page.getByTestId('entry-nav-community')).toHaveCount(0);
   await expect(page.locator('.entry-nav-rail__group').getByTestId('entry-nav-design-systems')).toBeVisible();
-  await expect(page.locator('.entry-nav-rail__group').getByTestId('entry-nav-plugins')).toBeVisible();
+  await expect(page.locator('.entry-nav-rail__group').getByTestId('entry-nav-plugins')).toHaveCount(0);
   // #5517's rail dropped the "+ New project", Projects, Automations and
   // Integrations destinations. New project is now the Projects view's own CTA;
   // the removed destinations must not reappear as rail controls.
@@ -1136,9 +1136,8 @@ test('[P0] signed-out Local setup can navigate the surviving rail destinations',
   await gotoEntryHome(page);
 
   const destinations = [
+    { nav: 'entry-nav-drafts', url: /\/drafts$/ },
     { nav: 'entry-nav-design-systems', url: /\/design-systems$/ },
-    { nav: 'entry-nav-plugins', url: /\/plugins$/ },
-    { nav: 'entry-nav-community', url: /\/community$/ },
   ];
 
   for (const destination of destinations) {

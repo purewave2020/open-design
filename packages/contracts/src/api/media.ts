@@ -7,17 +7,9 @@ export type MediaExecutionMode = (typeof MEDIA_EXECUTION_MODES)[number];
 
 export const MEDIA_SURFACES = [
   'image',
-  'video',
-  'audio',
 ] as const;
 
 export type MediaSurface = (typeof MEDIA_SURFACES)[number];
-
-/** Available supported Cloud video models for the authenticated project workspace. */
-export interface CloudVideoModelsResponse {
-  source: 'account_workspace_catalogue';
-  video: Array<{ id: string; label: string; hint: string; provider: string; caps: string[]; default?: boolean }>;
-}
 
 export const MEDIA_TASK_STATUSES = [
   'queued',
@@ -119,7 +111,7 @@ export interface ProjectMediaTaskError {
 export interface RunMediaTaskFailure {
   /** The media task's id, so a consumer can fetch its full record. */
   taskId: string;
-  /** `image` | `video` | `audio`, as requested. Absent if the request never named one. */
+  /** `image`, as requested. Absent if the request never named one. */
   surface?: string;
   /** The requested media model id. */
   model?: string;
@@ -361,16 +353,4 @@ export function mediaExecutionPolicyDenial(
     };
   }
   return null;
-}
-
-/** Request for Open Design's deterministic local HyperFrames scaffold. */
-export interface HyperFramesScaffoldRequest {
-  /** Project-relative path in the form `.hyperframes-cache/<id>` or visible `motion-source/<id>`. */
-  compositionDir: string;
-}
-
-/** Files created before the agent authors the composition HTML. */
-export interface HyperFramesScaffoldResponse {
-  compositionDir: string;
-  files: ['hyperframes.json', 'meta.json', 'index.html', ...string[]];
 }

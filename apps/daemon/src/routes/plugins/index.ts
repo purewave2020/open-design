@@ -289,8 +289,6 @@ function duplicatedProjectKind(plugin: InstalledPluginLike): ProjectMetadata['ki
   switch (mode) {
     case 'deck':
     case 'image':
-    case 'video':
-    case 'audio':
     case 'brand':
     case 'template':
     case 'prototype':

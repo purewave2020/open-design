@@ -25,7 +25,6 @@ const ROUTED_TASK_TYPES = [
   { taskType: 'prototype', folder: 'web-prototype', pluginId: 'example-web-prototype' },
   { taskType: 'ppt', folder: 'simple-deck', pluginId: 'example-simple-deck' },
   { taskType: 'marketing', folder: 'web-prototype', pluginId: 'example-web-prototype' },
-  { taskType: 'hyperframes', folder: 'hyperframes', pluginId: 'example-hyperframes' },
 ] as const;
 
 const temporaryRoots: string[] = [];

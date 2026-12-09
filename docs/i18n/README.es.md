@@ -79,10 +79,6 @@ Ese flujo de trabajo es abierto y ampliable. OpenDesign tiene licencia Apache 2.
 <img src="../../docs/screenshots/product-tour/studio-image-2026.webp" alt="Image — Genera recursos visuales desde la conversación, revisa el resultado y descárgalo o ábrelo." /><br/>
 <sub><b>Image</b> — Genera recursos visuales desde la conversación, revisa el resultado y descárgalo o ábrelo.</sub>
 </td>
-<td width="50%" valign="top">
-<a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4"><img src="../../docs/screenshots/product-tour/studio-hyperframes-poster-2026.png" alt="HyperFrames — Crea gráficos animados con tu agente y expórtalos a MP4." /></a><br/>
-<sub><b>HyperFrames</b> — Crea gráficos animados con tu agente y expórtalos a MP4. <a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4">Ver el vídeo</a>.</sub>
-</td>
 </tr>
 </table>
 

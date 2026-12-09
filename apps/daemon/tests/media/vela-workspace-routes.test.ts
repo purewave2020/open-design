@@ -6,10 +6,6 @@ import {
   mediaTaskErrorFromFailure,
   registerMediaRoutes,
 } from '../../src/routes/media.js';
-import { fetchVelaVideoModels } from '../../src/media/vela.js';
-import { VIDEO_MODELS } from '../../src/media/models.js';
-
-vi.mock('../../src/media/vela.js', () => ({ fetchVelaVideoModels: vi.fn() }));
 
 const servers: http.Server[] = [];
 
@@ -85,7 +81,6 @@ async function startRouteServer(options: {
       requestProjectOverride: (left: string, right: string) => left !== right,
     }),
     media: functionProxy({
-      VIDEO_MODELS,
       generateMedia: options.generateMedia,
       createMediaTask: task,
       persistMediaTask: noop,
@@ -123,7 +118,7 @@ async function startRouteServer(options: {
 async function postGenerate(
   url: string,
   route: string,
-  surface: 'image' | 'video' = 'image',
+  surface: 'image' = 'image',
 ) {
   const response = await fetch(`${url}${route}`, {
     method: 'POST',
@@ -144,30 +139,6 @@ async function postGenerate(
 }
 
 describe('Vela media route Workspace attribution', () => {
-  it('filters the static catalogue using the same workspace as generation, including an empty catalogue', async () => {
-    const catalogue = vi.mocked(fetchVelaVideoModels);
-    catalogue.mockResolvedValueOnce(['doubao-seedance-2-0-260128']).mockResolvedValueOnce([]);
-    const url = await startRouteServer({ generateMedia: vi.fn(), workspaceBinding: { workspaceId: 'workspace-from-database', visibility: 'personal' } });
-    const first = await fetch(`${url}/api/media/models?cloud=true&projectId=team-project`);
-    expect(first.status).toBe(200);
-    expect((await first.json() as { video: { id: string }[] }).video.map((m: { id: string }) => m.id)).toEqual(['vela/doubao-seedance-2-0-260128']);
-    expect(catalogue).toHaveBeenLastCalledWith('workspace-from-database');
-    const empty = await fetch(`${url}/api/media/models?cloud=true&projectId=team-project`);
-    expect((await empty.json() as { video: unknown[] }).video).toEqual([]);
-  });
-
-  it('reports a lookup failure separately from an empty catalogue and rejects denied project access', async () => {
-    const catalogue = vi.mocked(fetchVelaVideoModels);
-    catalogue.mockRejectedValueOnce(new Error('private upstream diagnostic'));
-    const url = await startRouteServer({ generateMedia: vi.fn(), workspaceBinding: null });
-    const failed = await fetch(`${url}/api/media/models?cloud=true&projectId=personal-project`);
-    expect(failed.status).toBe(503);
-    expect(await failed.text()).not.toContain('private upstream diagnostic');
-    const calls = catalogue.mock.calls.length;
-    const denied = await startRouteServer({ generateMedia: vi.fn(), workspaceBinding: null, denyAccess: true });
-    expect((await fetch(`${denied}/api/media/models?cloud=true&projectId=personal-project`)).status).toBe(403);
-    expect(catalogue).toHaveBeenCalledTimes(calls);
-  });
 	it('does not persist a numeric process exit code as a public media code', () => {
 		const error = mediaTaskErrorFromFailure(
 			Object.assign(new Error('renderer crashed'), { code: 1 }),
@@ -195,26 +166,6 @@ describe('Vela media route Workspace attribution', () => {
 
     expect(generateMedia.mock.calls[0]![0].workspaceId).toBe('workspace-from-database');
     expect(generateMedia.mock.calls[1]![0].workspaceId).toBe('workspace-from-database');
-  });
-
-  it('uses the same Workspace binding for Vela video generation', async () => {
-    const generateMedia = vi.fn(async (_args: { workspaceId?: string }) => ({
-      name: 'result.mp4',
-    }));
-    const url = await startRouteServer({
-      generateMedia,
-      workspaceBinding: {
-        workspaceId: 'workspace-from-database',
-        visibility: 'personal',
-      },
-    });
-
-    await postGenerate(url, '/api/projects/team-project/media/generate', 'video');
-    await vi.waitFor(() => expect(generateMedia).toHaveBeenCalledOnce());
-    expect(generateMedia.mock.calls[0]![0]).toMatchObject({
-      surface: 'video',
-      workspaceId: 'workspace-from-database',
-    });
   });
 
   it('does not fabricate a Vela workspace for an unbound project', async () => {

@@ -15,22 +15,7 @@ export type ProjectKind =
   | 'template'
   | 'other'
   | 'brand'
-  | 'image'
-  | 'video'
-  | 'audio';
-
-/**
- * `metadata.videoModel` value that marks a project as HyperFrames.
- *
- * HyperFrames is a local HTML-to-video renderer, so a HyperFrames project is
- * stored as `kind: 'video'` (the Home surface that offers it) even though the
- * artifact the user authors, edits and previews is an HTML composition. Every
- * surface that has to tell HyperFrames apart from a generative video provider
- * — analytics `project_kind`, the system prompt's media contract, the Home
- * starters, delivery validation — keys off this exact value, so it lives here
- * next to `ProjectMetadata` rather than being re-declared per consumer.
- */
-export const HYPERFRAMES_VIDEO_MODEL = 'hyperframes-html';
+  | 'image';
 
 export type MediaAspect = '1:1' | '16:9' | '9:16' | '4:3' | '3:4';
 
@@ -43,8 +28,6 @@ export type ProjectPlatform =
   | 'tablet'
   | 'desktop-app';
 
-export type AudioKind = 'music' | 'speech' | 'sfx';
-
 export type ProjectScenarioBindingProvenance =
   | 'automatic_default'
   | 'explicit_user'
@@ -53,9 +36,7 @@ export type ProjectScenarioBindingProvenance =
 export type ProjectScenarioTaskProfile =
   | 'prototype'
   | 'ppt'
-  | 'marketing'
-  | 'hyperframes'
-  | 'motion-design';
+  | 'marketing';
 
 /**
  * Daemon-owned identity for the scenario currently pinned to a project.
@@ -145,7 +126,7 @@ export interface PromptTemplateMetadataSource {
 // here and become authoritative for the system prompt.
 export interface PromptTemplateMetadata {
   id: string;
-  surface: 'image' | 'video';
+  surface: 'image';
   title: string;
   prompt: string;
   summary?: string;
@@ -213,9 +194,7 @@ export interface ProjectMetadata {
     | 'document'
     | 'webgl-experience'
     | 'worker-visualizer'
-    | 'marketing'
-    | 'hyperframes'
-    | 'motion-design';
+    | 'marketing';
   fidelity?: 'wireframe' | 'high-fidelity';
   speakerNotes?: boolean;
   slideCount?: string;
@@ -270,14 +249,7 @@ export interface ProjectMetadata {
   imageModel?: string;
   imageAspect?: MediaAspect;
   imageStyle?: string;
-  videoModel?: string;
-  videoLength?: number;
-  videoAspect?: MediaAspect;
-  audioKind?: AudioKind;
-  audioModel?: string;
-  audioDuration?: number;
-  voice?: string;
-  // Curated prompt template the user picked in the image/video tab of the
+  // Curated prompt template the user picked in the image tab of the
   // New Project panel. Treated by the system-prompt composer as a stylistic
   // and structural reference for the generation request.
   promptTemplate?: PromptTemplateMetadata;

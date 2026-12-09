@@ -484,51 +484,6 @@ describe('OpenAI-compatible media providers', () => {
     expect(result.providerNote).toContain('imagerouter/openai/gpt-image-2');
   });
 
-  it('renders ImageRouter videos through the OpenAI-compatible JSON endpoint', async () => {
-    process.env.OD_IMAGEROUTER_API_KEY = 'ir-test-key';
-
-    const fetchMock = vi.fn(async (input: unknown, init?: RequestInit) => {
-      expect(String(input)).toBe('https://api.imagerouter.io/v1/openai/videos/generations');
-      expect(init?.method).toBe('POST');
-      expect(init?.headers).toMatchObject({
-        authorization: 'Bearer ir-test-key',
-        'content-type': 'application/json',
-      });
-      expect(JSON.parse(String(init?.body))).toEqual({
-        prompt: 'A short cinematic camera push through a neon market',
-        model: 'xAI/grok-imagine-video',
-        size: '1024x576',
-        seconds: 8,
-        response_format: 'b64_json',
-      });
-      return new Response(JSON.stringify({
-        data: [{ b64_json: VIDEO_BASE64 }],
-      }), {
-        status: 200,
-        headers: { 'content-type': 'application/json' },
-      });
-    });
-    vi.stubGlobal('fetch', fetchMock);
-
-    const result = await generateMedia({
-      projectRoot,
-      projectsRoot,
-      projectId: 'project-1',
-      surface: 'video',
-      model: 'xAI/grok-imagine-video',
-      prompt: 'A short cinematic camera push through a neon market',
-      aspect: '16:9',
-      length: 8,
-      output: 'imagerouter.mp4',
-    });
-
-    expect(result.providerId).toBe('imagerouter');
-    expect(result.name).toBe('imagerouter.mp4');
-    expect(result.providerNote).toContain('imagerouter/xAI/grok-imagine-video');
-    const bytes = await readFile(path.join(projectsRoot, 'project-1', 'imagerouter.mp4'));
-    expect(bytes.length).toBeGreaterThan(0);
-  });
-
   it('keeps aliased gpt-image-2 on the explicit OpenAI API path', async () => {
     process.env.OPENAI_API_KEY = 'sk-openai-test-key';
     process.env.OD_MEDIA_MODEL_ALIASES = JSON.stringify({

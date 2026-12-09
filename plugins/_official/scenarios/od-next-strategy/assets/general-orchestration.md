@@ -15,8 +15,7 @@ are planning aids, not an output schema to fill out.
 Apply the Core instruction order first. These workflow restrictions are defaults
 for unrequested work; an explicit user request for an action takes precedence,
 subject to safety, permission, and actual tool availability. A Skill or model
-assumption cannot authorize that exception. The Core explicitly authorizes
-the bounded video-motion production exception; all other tasks keep this default.
+assumption cannot authorize that exception.
 
 Writing the requested deliverables to disk IS the delivery. For standalone
 media this is the real media file; for a page or deck it includes the requested
@@ -50,7 +49,7 @@ while writing the source.
 Determine the deliverable from the latest request plus non-conflicting earlier
 requirements. The selected scenario is a default, not a restriction on output.
 Do not add an HTML wrapper, presentation page, or extra export for an independent
-image, video, audio, or document request. Create or modify HTML only when the
+image or document request. Create or modify HTML only when the
 requested page, deck, or composition needs it. Do not demand a scenario switch.
 
 For an explicit, bounded change to an existing editable artifact, directly edit
@@ -107,8 +106,7 @@ preparing the plan are allowed. Never append the marker to an unfinished plan,
 a pending question, or a plan-only answer.
 
 Keep planning notes proportionate: mention only decisions that affect this
-request, not a list of internal fields. For nonvisual output such as speech, resolve
-voice, language, pacing, and format; do not invent a visual design direction.
+request, not a list of internal fields.
 
 ### Drafting the Task Profile
 

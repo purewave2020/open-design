@@ -95,12 +95,10 @@ const EMPTY_TEAM_SHARED_IDS: ReadonlySet<string> = new Set();
 const EMPTY_TEAM_SHARED_META: ReadonlyMap<string, { canUnshare?: boolean }> = new Map();
 type DesignSystemActionKind = 'edit' | 'publish' | 'default' | 'delete';
 
-const SURFACE_PILLS: { value: SurfaceFilter; labelKey: 'examples.modeAll' | 'ds.surfaceWeb' | 'ds.surfaceImage' | 'ds.surfaceVideo' | 'ds.surfaceAudio' }[] = [
+const SURFACE_PILLS: { value: SurfaceFilter; labelKey: 'examples.modeAll' | 'ds.surfaceWeb' | 'ds.surfaceImage' }[] = [
   { value: 'all', labelKey: 'examples.modeAll' },
   { value: 'web', labelKey: 'ds.surfaceWeb' },
   { value: 'image', labelKey: 'ds.surfaceImage' },
-  { value: 'video', labelKey: 'ds.surfaceVideo' },
-  { value: 'audio', labelKey: 'ds.surfaceAudio' },
 ];
 
 function surfaceOf(system: DesignSystemSummary): Surface {
@@ -324,7 +322,7 @@ export function DesignSystemsTab({
   // "this surface is now empty" fallback below — that guard must react to
   // the catalog itself, not to a transient style/search filter.
   const surfaceTotals = useMemo(() => {
-    const counts: Record<SurfaceFilter, number> = { all: librarySystems.length, web: 0, image: 0, video: 0, audio: 0 };
+    const counts: Record<SurfaceFilter, number> = { all: librarySystems.length, web: 0, image: 0 };
     for (const s of librarySystems) counts[surfaceOf(s)]++;
     return counts;
   }, [librarySystems]);
@@ -363,7 +361,7 @@ export function DesignSystemsTab({
 
   const surfaceCounts = useMemo(() => {
     const counts: Record<SurfaceFilter, number> = {
-      all: queryScoped.length, web: 0, image: 0, video: 0, audio: 0,
+      all: queryScoped.length, web: 0, image: 0,
     };
     for (const s of queryScoped) counts[surfaceOf(s)]++;
     return counts;

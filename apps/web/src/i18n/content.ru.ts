@@ -1,12 +1,6 @@
 import type { PromptTemplateSummary } from '../types';
 
 export const RU_SKILL_COPY: Record<string, { description?: string; examplePrompt?: string }> = {
-  'audio-jingle': {
-    examplePrompt:
-      'Жизнерадостный 30-секундный инди-поп-джингл для запуска кофейни — теплое электропиано, щетки по барабанам, мягкий бас и один солнечный хор "ahhh" в припеве. Без вокала. Финал, удобный для зацикливания.',
-    description:
-      'Генерация аудио для джинглов, музыкальных подложек, закадрового голоса и звуковых эффектов. Музыкальные запросы направляются в Suno V5 / Udio / Lyria, речь — в MiniMax TTS / FishAudio / ElevenLabs V3, а SFX — в ElevenLabs SFX или AudioCraft. На выходе — файл MP3/WAV в папке проекта.',
-  },
   'agent-browser': {
     examplePrompt:
       'Проверьте локальный предпросмотр OpenDesign через agent-browser: запустите или подключите CDP Chrome, откройте http://127.0.0.1:17573/, сообщите заголовок, URL, видимый текст и сохраните снимок экрана.',
@@ -96,12 +90,6 @@ export const RU_SKILL_COPY: Record<string, { description?: string; examplePrompt
   'html-ppt-weekly-report': {},
   'html-ppt-xhs-pastel-card': {},
   'html-ppt-xhs-white-editorial': {},
-  hyperframes: {
-    examplePrompt:
-      '5-секундный product reveal: минималистичный премиальный продукт на чистой кремовой поверхности, мягкий боковой свет, медленный наезд камеры, сдержанное движение, без текстовых оверлеев.',
-    description:
-      'Создает видеокомпозиции, анимации, заставки, оверлеи, субтитры, озвучку, аудиореактивную графику и переходы между сценами в HTML HyperFrames.',
-  },
   'image-poster': {
     examplePrompt:
       'Редакционный постер для инди-кинофестиваля — выразительный абстрактный силуэт на теплой, слегка зернистой бумаге; набранный вручную заголовок гротеском сверху, даты фестиваля и площадка снизу моноширинным шрифтом. Приглушенная охристо-чернильная палитра.',
@@ -148,10 +136,6 @@ export const RU_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Спроектируйте мобильный onboarding из 3 экранов для приложения по медитации — Welcome, Value Props, Sign-in.',
   },
-  'motion-frames': {
-    examplePrompt:
-      'Спроектируйте анимированный hero-блок — вращающееся типографическое кольцо вокруг каркасного глобуса, с заголовком "Reach every country." Зацикливание на 12 с, готово к экспорту в HyperFrames.',
-  },
   'pm-spec': {
     examplePrompt:
       'Напишите PRD для двухфакторной аутентификации в нашем SaaS-приложении: проблема, объем работ, этапы и открытые вопросы.',
@@ -191,12 +175,6 @@ export const RU_SKILL_COPY: Record<string, { description?: string; examplePrompt
   tweaks: {
     examplePrompt:
       'Добавьте к этому лендингу панель настроек — Accent Color, Type Scale, Density, Light/Dark — и сохраняйте выбор в localStorage, чтобы он не пропадал после обновления страницы.',
-  },
-  'video-shortform': {
-    examplePrompt:
-      '5-секундный product reveal — керамическая кофейная кружка вращается на мягком бумажном фоне, теплый боковой свет слева, мелкие пылинки парят в луче света. Кинематографично, 16:9, медленный дрейф камеры.',
-    description:
-      'Генерация коротких видео длительностью 3-10 секунд для product reveal, motion teasers и атмосферных зацикленных роликов.',
   },
   'web-prototype': {
     examplePrompt:
@@ -406,7 +384,6 @@ export const RU_PROMPT_TEMPLATE_TAGS: Record<string, string> = {
   hud: 'HUD',
   'hud-safe': 'Безопасная зона HUD',
   hype: 'Хайп',
-  hyperframes: 'HyperFrames',
   idol: 'Айдол',
   illustration: 'Иллюстрация',
   'image-to-image': 'Редактирование по изображению',
@@ -683,293 +660,10 @@ export const RU_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplate
     summary:
       'Генерирует 16:9 изображение в стиле игрового скриншота, вдохновленного Breath of the Wild / Tears of the Kingdom, где персонажи исследуют реальный ориентир вроде пекинского Запретного города.',
   },
-  '3d-animated-boy-building-lego': {
-    title: '3D-анимированный мальчик собирает Lego',
-    summary:
-      'Промпт для многокадрового видео в стиле 3D-анимации о мальчике, который аккуратно собирает Lego в комнате, включая эффекты time-lapse.',
-  },
-  'a-decade-of-refinement-glow-up': {
-    title: 'Десять лет шлифовки: glow-up',
-    summary:
-      'Трансформационный промпт для Seedance 2.0, который проводит мужчину от расслабленного сеттинга 2016 года к роскошному лайфстайлу Дубая 2026 года.',
-  },
-  'ancient-guardian-dragon-rescue': {
-    title: 'Спасение древним драконом-хранителем',
-    summary:
-      'Детализированный кинематографичный multi-shot-промпт о девочке в дождливой деревне, которую спасает появившийся дракон.',
-  },
-  'ancient-indian-kingdom-fpv-video': {
-    title: 'FPV-видео древнего индийского царства',
-    summary:
-      'Быстрый кинематографичный FPV-дрон-промпт, показывающий мистическое индийское царство с храмами и джунглями.',
-  },
-  'animation-transfer-and-camera-tracking-prompt': {
-    title: 'Промпт для animation transfer и camera tracking',
-    summary:
-      'Технический промпт для Seedance 2.0, который переносит заданный референс движения на персонажа и одновременно удерживает стабильный tracking камеры.',
-  },
-  'beat-synced-outfit-transformation-dance': {
-    title: 'Танец с beat-synced трансформацией костюма',
-    summary:
-      'Промпт для Seedance 2.0, где персонаж танцует по breakdown-кадрам и синхронно с битом меняет образ.',
-  },
-  'character-intro-motion-graphics-sequence': {
-    title: 'Motion-graphics-секвенция знакомства с персонажем',
-    summary:
-      'Сложный многосоставный motion-graphics-промпт для представления команды персонажей с UI-оверлеями и переходами.',
-  },
-  'cinematic-birthday-celebration-sequence': {
-    title: 'Кинематографичная секвенция празднования дня рождения',
-    summary:
-      'Высокодетализированный multi-shot-видеопромпт для сцены дня рождения с упором на консистентность персонажей и эмоциональный сторителлинг.',
-  },
-  'cinematic-dragon-interaction-flight': {
-    title: 'Кинематографичное взаимодействие с драконом и полет',
-    summary:
-      'Детализированный storyboard-промпт для видео с эмоциональным взаимодействием женщины и дракона, за которым следует кинематографичный полет.',
-  },
-  'cinematic-east-asian-woman-hand-dance': {
-    title: 'Кинематографичный танец рук восточноазиатской женщины',
-    summary:
-      'Высокодетализированный кинематографичный multi-shot-видеопромпт для стилизованного танца рук с поминутными указаниями по камере и действию.',
-  },
-  'cinematic-emotional-face-close-up': {
-    title: 'Кинематографичный эмоциональный крупный план лица',
-    summary:
-      'Высокодетализированный технический промпт для Seedance 2.0 с упором на реалистичные текстуры кожи и сложные эмоциональные переходы на лице.',
-  },
-  'cinematic-marine-biologist-exploration': {
-    title: 'Кинематографичное исследование морского биолога',
-    summary:
-      'Детализированный кинематографичный видеопромпт для подводной сцены, где морской биолог обнаруживает старый затонувший корабль в коралловом рифе.',
-  },
-  'cinematic-music-podcast-and-guitar-technique': {
-    title: 'Кинематографичный музыкальный подкаст и гитарная техника',
-    summary:
-      'Продвинутый кинематографичный промпт для 4K-видео музыкального подкаста с фокусом на гитарную технику, pinch harmonics и студийную эстетику.',
-  },
-  'cinematic-route-navigation-guide': {
-    title: 'Кинематографичный гид по маршруту',
-    summary:
-      'Структурированный multi-scene-промпт для Seedance, создающий консистентное walking-navigation-видео с повторяющимся гидом.',
-  },
-  'cinematic-street-racing-sequence-for-seedance-2': {
-    title: 'Кинематографичная street-racing-секвенция для Seedance 2',
-    summary:
-      'Детализированный multi-shot-промпт для ночной street-racing-сцены с интенсивным фокусом на водителе, динамичной камерой и взрывным разгоном.',
-  },
-  'cinematic-vampire-alley-fight-sequence': {
-    title: 'Кинематографичная вампирская драка в переулке',
-    summary:
-      'Развернутый экшен-промпт для сцены короткометражки с динамичной камерой и скоростным боем в неоновом переулке.',
-  },
-  'crimson-horizon-sci-fi-cinematic-sequence': {
-    title: 'Кинематографичная sci-fi-секвенция Crimson Horizon',
-    summary:
-      'Полноценная 9-shot-кинематографическая последовательность для sci-fi-фильма "Crimson Horizon" — от запуска ракеты до тревожной встречи с пришельцем на Марсе.',
-  },
-  'cyberpunk-game-trailer-script': {
-    title: 'Сценарий трейлера киберпанк-игры',
-    summary:
-      'Развернутый видеопромпт для трейлера киберпанк-игры с character design, UI-анимациями и сменой окружения от белого void к фавеле.',
-  },
-  'forbidden-city-cat-satire': {
-    title: 'Сатира с котом в Запретном городе',
-    summary:
-      'Сложный dark comedy-промпт для Seedance 2.0 с рыжим котом-чиновником и императором-гиеной в сатирической сцене времен Цин.',
-  },
   'game-screenshot-anime-fighting-game-captain-ryuuga-vs-kaze-renshin': {},
   'game-screenshot-three-kingdoms-guanyu-slaying-yanliang': {},
   'game-screenshot-three-kingdoms-lyubu-yuanmen-archery': {},
   'game-screenshot-three-kingdoms-zhaoyun-cradle-escape': {},
-  'hollywood-haute-couture-fantasy-video-prompt': {
-    title: 'Фэнтези-видеопромпт в духе Hollywood haute couture',
-    summary:
-      'Детализированный multi-scene-видеопромпт для Seedance 2.0, рассчитанный на фэнтези-фильм в эстетике Hollywood haute couture с 8K / Unreal Engine.',
-  },
-  'hyperframes-html-in-canvas-iphone-device': {
-    title: 'HyperFrames HTML-in-Canvas: 3D-демо продукта на iPhone и MacBook',
-    summary:
-      '15-секундный деморолик продукта, где GLTF-модели iPhone 15 Pro Max и MacBook Pro парят на чистой сцене, а реальные интерфейсы приложения рендерятся на экранах через drawElementImage.',
-  },
-  'hyperframes-html-in-canvas-liquid-background': {
-    title: 'HyperFrames HTML-in-Canvas: жидкий hero-фон',
-    summary:
-      '12-секундный hero-блок: HTML-контент парит над органичной жидкой поверхностью с волновой динамикой, а захваченный DOM остается четким и читаемым.',
-  },
-  'hyperframes-html-in-canvas-liquid-glass': {
-    title: 'HyperFrames HTML-in-Canvas: раскрытие лендинга через Liquid Glass',
-    summary:
-      '20-секундное раскрытие реального продуктового лендинга: DOM захватывается вживую, распадается на преломляющие glass-ячейки и собирается в чистый hero-кадр.',
-  },
-  'hyperframes-html-in-canvas-magnetic': {
-    title: 'HyperFrames HTML-in-Canvas: визуализация магнитного поля',
-    summary:
-      '15-секундная particle-визуализация магнитного поля, реагирующая на живую DOM-теплокарту или график; подходит для ML- и data-продуктов.',
-  },
-  'hyperframes-html-in-canvas-portal-reveal': {
-    title: 'HyperFrames HTML-in-Canvas: дашборд через портал',
-    summary:
-      '10-секундный dimensional portal открывается на живой дашборд: DOM захватывается в реальном времени, вокруг — объемный свет и частицы по краю портала.',
-  },
-  'hyperframes-html-in-canvas-shatter': {
-    title: 'HyperFrames HTML-in-Canvas: финал с разбивающимся стеклом',
-    summary:
-      '12-секундный HTML outro: продуктовая страница или pricing-card удерживается в кадре, затем взрывается на преломляющие стеклянные фрагменты с глубиной и chromatic dispersion.',
-  },
-  'hyperframes-html-in-canvas-text-cursor': {
-    title: 'HyperFrames HTML-in-Canvas: кинематографичное появление текста с курсором',
-    summary:
-      '8-секундное драматичное появление текста с сиянием курсора, хроматическими тенями и направленным светом на черной сцене.',
-  },
-  'hyperframes-app-showcase-three-phones': {
-    title: 'HyperFrames: 12-секундная демонстрация приложения — три парящих телефона',
-    summary:
-      '12-секундная композиция 16:9 для демонстрации приложения — три парящих экрана iPhone висят в 3D-пространстве и по очереди вращаются, показывая разные функции; есть beat-синхронные label-callout\'ы и финальный logo lockup. Напрямую построено на каталожном блоке HyperFrames `app-showcase`.',
-  },
-  'hyperframes-brand-sizzle-reel': {
-    title: 'HyperFrames: 30-секундный брендовый sizzle reel',
-    summary:
-      '30-секундный sizzle reel HyperFrames в формате 16:9 — быстрый монтаж, beat-синхронная кинетическая типографика, audio-reactive масштабирование ключевых слов, shader-переходы между пятью сценами и финальная end card с bloom-логотипом. Смоделировано по архетипу aisoc-hype из Student Kit.',
-  },
-  'hyperframes-data-bar-chart-race': {
-    title: 'HyperFrames: анимированная гонка столбчатых диаграмм в стиле NYT',
-    summary:
-      '12-секундная инфографика 16:9 — анимированные столбики и линейный график с поэтапным раскрытием категорий, serif-заголовком в духе NYT, сноской с источником и кинетическими метками значений. Напрямую построено на каталожном блоке HyperFrames `data-chart`.',
-  },
-  'hyperframes-flight-map-route': {
-    title: 'HyperFrames: карта перелета в стиле Apple (от точки отправления к точке назначения)',
-    summary:
-      '8-секундная кинематографичная карта маршрута 16:9 — реалистичный зум по рельефу, анимированный самолет, скользящий по изогнутому маршруту от отправления к прибытию, подписанные города и кинетический счетчик расстояния. Построено на каталожном блоке HyperFrames `nyc-paris-flight` и переиспользуемо для любой пары городов.',
-  },
-  'hyperframes-logo-outro-cinematic': {
-    title: 'HyperFrames: 4-секундное кинематографичное logo outro',
-    summary:
-      '4-секундное outro с логотипом в формате 16:9 — покомпонентная сборка wordmark, shimmer-sweep по финальному lockup, мягкий grain overlay и однострочный CTA. Основано на блоках HyperFrames `logo-outro`, `shimmer-sweep` и `grain-overlay`.',
-  },
-  'hyperframes-money-counter-hype': {
-    title: 'HyperFrames: hype-ролик со счетчиком от $0 до $10K (9:16)',
-    summary:
-      '6-секундный вертикальный HyperFrames-клип 1080x1920 — счетчик в духе Apple от $0 до $10 000 с зеленой вспышкой, денежными частицами, иконкой пачки наличных и заголовком-kicker. Основано на каталожном блоке HyperFrames `apple-money-count`.',
-  },
-  'weread-year-in-review-video-template': {
-    title: 'Видео-шаблон WeRead Year in Review',
-    summary:
-      'Вертикальный 9:16 HyperFrames-шаблон для годовых отчетов о чтении в стиле WeRead: теплая бумажная фактура, редакционная китайская типографика, переходы страниц, статистика чтения, следы заметок, ключевые интересы и финальная карточка читательского образа.',
-  },
-  'video-seedance-desk-hologram-ar-realdesk': {
-    title: 'AR-голограмма на рабочем столе',
-    summary:
-      'Двухэтапный процесс Seedance 2.0 для вирусного формата настольной голограммы: сначала фиксируется фотореалистичный ключевой кадр на реальном столе разработчика, затем он анимируется в вертикальный клип из изображения в видео.',
-  },
-  'hyperframes-product-reveal-minimal': {
-    title: 'HyperFrames: 5-секундный минималистичный product reveal',
-    summary:
-      '5-секундная композиция HyperFrames для премиального product reveal — темное полотно, один теплый акцент, медленный push-in титульной карточки, кинетическая kicker-строка и сдержанное движение. Агент рендерит MP4 из HTML + GSAP через Puppeteer; стоковое видео не требуется.',
-  },
-  'hyperframes-saas-product-promo-30s': {
-    title: 'HyperFrames: 30-секундное SaaS product promo в стиле Linear',
-    summary:
-      '30-секундная композиция HyperFrames, смоделированная по продуктовым роликам в духе Linear / ClickUp — 3D-reveal интерфейса, beat-синхронная кинетическая типографика, анимированные UI-скриншоты и финальная карточка с logo outro. Собирается из каталожных HF-блоков `ui-3d-reveal`, `app-showcase`, `logo-outro` и shader-переходов между сценами.',
-  },
-  'hyperframes-social-overlay-stack': {
-    title: 'HyperFrames: вертикальный стек соцоверлеев 9:16 (X · Reddit · Spotify · Instagram)',
-    summary:
-      '15-секундная вертикальная композиция HyperFrames 1080x1920, в которой поверх face-cam-loop по очереди наслаиваются четыре анимированные social card: пост X, реакция Reddit, карточка Spotify Now Playing и финальный Instagram follow CTA. Каждая карточка — каталожный блок HyperFrames; ценность в хореографии.',
-  },
-  'hyperframes-tiktok-karaoke-talking-head': {
-    title: 'HyperFrames: talking head для TikTok 9:16 с караоке-субтитрами',
-    summary:
-      'Вертикальный HyperFrames-short 1080x1920 — talking head с TTS-озвучкой поверх face-cam-loop, с караоке-подобными пословно синхронизированными субтитрами, animated lower third и финальным TikTok follow overlay. Повторяет архетип may-shorts-19 из HyperFrames Student Kit.',
-  },
-  'hyperframes-website-to-video-promo': {
-    title: 'HyperFrames: конвейер website-to-video (15-секундный маркетинговый монтаж)',
-    summary:
-      '15-секундная композиция HyperFrames 16:9, которая захватывает живой сайт в трех размерах viewport, а затем анимирует сцены с помощью chromatic radial split. Повторяет архетип hyperframes-sizzle из Student Kit, где сайт служит исходным ассетом.',
-  },
-  'hunched-character-animation': {
-    title: 'Анимация сутулого персонажа',
-    summary:
-      'Инструкция для Seedance 2 по созданию walking-анимации на месте для заданного референса персонажа.',
-  },
-  'live-action-anime-adaptation-water-vs-thunder-breathing-duel': {
-    title: 'Live-action-аниме-адаптация: дуэль водного и громового дыхания',
-    summary:
-      'Высокодетализированный 15-секундный промпт для live-action-адаптации аниме-дуэли с синими водными и золотыми электрическими эффектами.',
-  },
-  'luxury-supercar-cinematic-narrative': {
-    title: 'Кинематографичный сюжет о роскошном суперкаре',
-    summary:
-      'Высокодетализированный multi-shot-промпт для Seedance 2.0 со стильным мужчиной, доберманами и винтажным суперкаром в туманном горном пейзаже.',
-  },
-  'magical-academy-storyboard-sequence': {
-    title: 'Сториборд-секвенция магической академии',
-    summary:
-      'Детализированный сториборд-промпт для кинематографичной последовательности о magical girl в академии — от прибытия до магической дуэли.',
-  },
-  'modern-rural-aesthetics-healing-short-film-video-prompt': {
-    title: 'Healing-короткометражка в эстетике современного rural',
-    summary:
-      'Детализированный three-shot-промпт для Seedance 2.0, создающий исцеляющую кинематографичную короткометражку в современной rural-aesthetic.',
-  },
-  'nightclub-flyer-atmospheric-animation': {
-    title: 'Атмосферная анимация nightclub-флайера',
-    summary:
-      'Ненавязчивый анимационный промпт для Seedance 2.0, который оживляет фон и световые элементы, оставляя основной мотив неподвижным.',
-  },
-  'retro-hk-wuxia-film-aesthetic': {
-    title: 'Эстетика ретро-HK wuxia-фильма',
-    summary:
-      'Сложный многосоставный видеопромпт, воссоздающий гонконгскую wuxia-эстетику 80-х и 90-х с превращением кота в человека.',
-  },
-  'seedance-2-0-15-second-cinematic-japanese-romance-short-film': {
-    title: 'Seedance 2.0: 15-секундная кинематографичная японская romance-короткометражка',
-    summary:
-      'Высокодетализированный multi-scene-промпт на 15 секунд для кинематографичной и ультрареалистичной японской школьной romance-короткометражки.',
-  },
-  'seedance-2-0-80-year-old-rapper-mv': {
-    title: 'Seedance 2.0: 80-летняя рэперша в музыкальном видео',
-    summary:
-      'Детализированный 15-секундный промпт для уличного рэп-клипа 16:9 с 80-летней женщиной и холодной неоново-фиолетово-синей палитрой.',
-  },
-  'sequence-and-movement-instruction-for-martial-arts-video': {
-    title: 'Инструкция по последовательности и движению для видео о единоборствах',
-    summary:
-      'Видеопромпт для Seedance 2.0, который анимирует секвенцию по character sheet и подчеркивает конкретные движения и шаги.',
-  },
-  'soul-switching-mirror-magic-sequence': {
-    title: 'Магическая зеркальная секвенция с обменом душами',
-    summary:
-      'Нарративный видеопромпт о магическом обмене душами у зеркала, с указаниями по камере и эмоциональными cues.',
-  },
-  'toaster-rocket-jumpscare': {
-    title: 'Джампскейр с тостером-ракетой',
-    summary:
-      'Промпт для реалистичной домашней видеосцены, в которой пожилой мужчина пугается, когда тостер выстреливает хлебом как ракетой.',
-  },
-  'traditional-dance-performance': {
-    title: 'Традиционное танцевальное выступление',
-    summary:
-      'Развернутый видеопромпт для Seedance 2.0 с изящным традиционным танцем, построенным на референсах хореографии и внешности.',
-  },
-  'video-seedance-three-kingdoms-guanyu-slaying-yanliang': {},
-  'video-seedance-three-kingdoms-lyubu-yuanmen-archery': {},
-  'video-seedance-three-kingdoms-zhaoyun-cradle-escape': {},
-  'vintage-disney-style-pirate-crocodile-animation': {
-    title: 'Пиратская крокодилья анимация в духе винтажного Disney',
-    summary:
-      'Многосценный нарративный промпт для классической disney-style-анимации с винтажным оттенком, крокодилом-пиратом и птицами-пиратами на корабле.',
-  },
-  'viral-k-pop-dance-choreography': {
-    title: 'Вирусная K-pop-хореография',
-    summary:
-      'Детализированный промпт для Seedance 2.0, где персонаж танцует хореографию по 16-панельному storyboard-референсу.',
-  },
-  'wasteland-factory-chase': {
-    title: 'Погоня по пустоши с фабрикой на ходу',
-    summary:
-      'Кинематографичный промпт для скоростной пустынной wasteland-сцены с шагающей индустриальной фабрикой и погоней на rebel bike.',
-  },
   'game-ui-ancient-china-open-world-mmo-hud': {
     title: 'Игровой UI - древний Китай, HUD open-world MMO',
     summary:

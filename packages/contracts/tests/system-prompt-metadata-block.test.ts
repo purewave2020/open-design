@@ -91,27 +91,6 @@ describe('renderMetadataBlock (characterization via composeSystemPrompt chat-mod
     expect(block).toMatchSnapshot();
   });
 
-  it('video kind with the hyperframes-html special case', () => {
-    const block = metadataBlock({
-      kind: 'video',
-      videoModel: 'hyperframes-html',
-      videoLength: 5,
-      videoAspect: '16:9',
-    } as ProjectMetadata);
-    expect(block).toMatchSnapshot();
-  });
-
-  it('audio speech kind with a chosen voice', () => {
-    const block = metadataBlock({
-      kind: 'audio',
-      audioKind: 'speech',
-      audioModel: 'elevenlabs',
-      audioDuration: 30,
-      voice: 'rachel',
-    } as ProjectMetadata);
-    expect(block).toMatchSnapshot();
-  });
-
   it('brand extraction project with brand ids', () => {
     const block = metadataBlock({
       kind: 'brand',

@@ -30,7 +30,7 @@ describe('media execution contracts', () => {
   it('allows run status responses to carry the effective media policy', () => {
     const mediaExecution: MediaExecutionPolicy = {
       mode: 'enabled',
-      allowedSurfaces: ['image', 'video'],
+      allowedSurfaces: ['image'],
     };
     const status: ChatRunStatusResponse = {
       id: 'run_1',
@@ -57,8 +57,9 @@ describe('media execution contracts', () => {
     });
     expect(mediaExecutionPolicyDenial({
       mode: 'enabled',
-      allowedSurfaces: ['video'],
-    }, {
+      // A persisted policy may still carry a surface this build no longer ships.
+      allowedSurfaces: ['legacy-surface'],
+    } as unknown as MediaExecutionPolicy, {
       surface: 'image',
       model: 'gpt-image-2',
     })).toEqual({

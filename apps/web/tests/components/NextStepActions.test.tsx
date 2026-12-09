@@ -20,12 +20,11 @@ afterEach(() => {
 
 const AUTO_MATCH_TITLE = en['chat.designToolbox.action.auto-match.title'];
 const VISUAL_POLISH_TITLE = en['chat.designToolbox.action.visual-polish.title'];
-// The five non-featured actions surfaced inside the More → Design toolbox submenu.
+// Non-featured actions surfaced inside the More → Design toolbox submenu.
 const MOTION_TITLE = en['chat.designToolbox.action.motion.title'];
 const MOTION_POLISH_TITLE = en['chat.designToolbox.action.motion-polish.title'];
 const ANTI_AI_TITLE = en['chat.designToolbox.action.anti-ai-polish.title'];
 const IMAGE_GEN_TITLE = en['chat.designToolbox.action.image-gen.title'];
-const VIDEO_GEN_TITLE = en['chat.designToolbox.action.video-gen.title'];
 
 function skill(id: string, name: string, category = 'creative-direction'): SkillSummary {
   return {
@@ -363,7 +362,6 @@ describe('NextStepActions', () => {
       MOTION_POLISH_TITLE,
       ANTI_AI_TITLE,
       IMAGE_GEN_TITLE,
-      VIDEO_GEN_TITLE,
     ]) {
       expect(within(list).getByText(title)).toBeTruthy();
     }

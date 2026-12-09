@@ -757,7 +757,7 @@ UI 上的 capability gate 是 modal + checklist；headless / CI / 第三方 code
 | `todo-write` | 同上 | TodoWrite 驱动的计划 | all |
 | `file-read` / `file-write` / `file-edit` | code-agent native | 文件操作 | all |
 | `research-search` | `od research search`（[`apps/daemon/src/cli.ts`](../apps/daemon/src/cli.ts)） | Tavily web research | new-generation |
-| `media-image` / `media-video` / `media-audio` | `od media generate` | 带 provider config 的媒体生成 | new-generation, tune-collab |
+| `media-image` | `od media generate` | 带 provider config 的图片生成 | new-generation, tune-collab |
 | `live-artifact` | MCP `mcp__live-artifacts__*` | 创建/刷新 live artifacts | all |
 | `connector` | MCP `mcp__connectors__*` | Composio connectors | all |
 | `critique-theater` | `system.ts` critique addendum | 5 维 panel critique；devloop 收敛信号 | all |
@@ -2094,7 +2094,7 @@ runtime 现在只会在 diff review 接受、build 与 tests 都通过、并且�
 
 **v1 已经免费给到的（这是 v1 native 命中的场景）：**
 
-- 所有依赖 atom 已 implemented：`discovery-question-form`、`direction-picker`、`todo-write`、`live-artifact`、`media-image` / `media-video` / `media-audio`、`critique-theater`。见 §10 atom 表。
+- 所有依赖 atom 已 implemented：`discovery-question-form`、`direction-picker`、`todo-write`、`live-artifact`、`media-image`、`critique-theater`。见 §10 atom 表。
 - 默认 reference pipeline `discovery → plan → generate → critique` 与典型 `new-generation` 流程一致；plugin 不需要声明 `od.pipeline` 也能拿到一条工作 pipeline。
 - 四个 GenUI 内置 surface kind（`form` / `choice` / `confirmation` / `oauth-prompt`）都直接服务这个场景。
 - `live-artifact` 的 live preview 与 `od files watch`（§12）合在一起，让 hot reload 和 CLI co-watch 在 v1 都能跑通。

@@ -209,18 +209,7 @@ describe('run-scoped media policy routes', () => {
     });
   });
 
-  it('rejects disallowed surfaces and models on token-bearing legacy media generation', async () => {
-    const surfaceCapturePath = path.join(tempDir, 'legacy-surface-denied.json');
-    await writeFakeAgent(
-      surfaceCapturePath,
-      {
-        surface: 'image',
-        model: 'gpt-image-2',
-        prompt: 'Create a launch poster',
-        output: 'poster.png',
-      },
-      { endpoint: 'legacy' },
-    );
+  it('rejects unsupported surfaces and disallowed models on token-bearing legacy media generation', async () => {
     const surfaceProject = await startProjectServer('Legacy surface denied media project');
     const surfaceResponse = await fetch(`${surfaceProject.url}/api/runs`, {
       method: 'POST',
@@ -236,13 +225,9 @@ describe('run-scoped media policy routes', () => {
         },
       }),
     });
-    expect(surfaceResponse.status).toBe(202);
-    const surfaceCaptured = await waitForCapturedMediaResponse(surfaceCapturePath);
-    expect(surfaceCaptured.status).toBe(403);
-    expect(surfaceCaptured.tokenAttached).toBe(true);
-    expect(surfaceCaptured.body.error).toMatchObject({
-      code: 'MEDIA_SURFACE_DENIED',
-    });
+    expect(surfaceResponse.status).toBe(400);
+    const surfaceBody = await surfaceResponse.json() as { error?: { message?: string } };
+    expect(surfaceBody.error?.message).toContain('allowedSurfaces');
 
     const modelCapturePath = path.join(tempDir, 'legacy-model-denied.json');
     await writeFakeAgent(
@@ -279,14 +264,7 @@ describe('run-scoped media policy routes', () => {
     });
   });
 
-  it('rejects disallowed surfaces and models on token-gated media generation', async () => {
-    const surfaceCapturePath = path.join(tempDir, 'media-surface-denied.json');
-    await writeFakeAgent(surfaceCapturePath, {
-      surface: 'image',
-      model: 'gpt-image-2',
-      prompt: 'Create a launch poster',
-      output: 'poster.png',
-    });
+  it('rejects unsupported surfaces and disallowed models on token-gated media generation', async () => {
     const surfaceProject = await startProjectServer('Surface denied media project');
     const surfaceResponse = await fetch(`${surfaceProject.url}/api/runs`, {
       method: 'POST',
@@ -302,12 +280,9 @@ describe('run-scoped media policy routes', () => {
         },
       }),
     });
-    expect(surfaceResponse.status).toBe(202);
-    const surfaceCaptured = await waitForCapturedMediaResponse(surfaceCapturePath);
-    expect(surfaceCaptured.status).toBe(403);
-    expect(surfaceCaptured.body.error).toMatchObject({
-      code: 'MEDIA_SURFACE_DENIED',
-    });
+    expect(surfaceResponse.status).toBe(400);
+    const surfaceBody = await surfaceResponse.json() as { error?: { message?: string } };
+    expect(surfaceBody.error?.message).toContain('allowedSurfaces');
 
     const modelCapturePath = path.join(tempDir, 'media-model-denied.json');
     await writeFakeAgent(modelCapturePath, {

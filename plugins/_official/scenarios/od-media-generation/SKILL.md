@@ -1,6 +1,6 @@
 ---
 name: od-media-generation
-description: Default reference pipeline for image, video, and audio projects — routes through media-image / media-video / media-audio atoms based on the project kind, wraps the output in a live artifact, and devloops on critique-theater until the score converges.
+description: Default reference pipeline for image projects — routes through the media-image atom, wraps the output in a live artifact, and devloops on critique-theater until the score converges.
 od:
   scenario: media-generation
   mode: scenario
@@ -9,7 +9,7 @@ od:
 # od-media-generation (scenario)
 
 This scenario plugin is the bundled default for projects whose
-`metadata.kind` is `image`, `video`, or `audio`. The web client and the
+`metadata.kind` is `image`. The web client and the
 daemon both look up `defaultScenarioPluginIdForKind(kind)` from
 `@open-design/contracts` and, when no other plugin is applied, bind
 this scenario at project / run creation time.
@@ -21,7 +21,7 @@ this scenario at project / run creation time.
   "stages": [
     { "id": "discovery", "atoms": ["discovery-question-form"] },
     { "id": "plan",      "atoms": ["todo-write"] },
-    { "id": "generate",  "atoms": ["media-image", "media-video", "media-audio", "live-artifact"] },
+    { "id": "generate",  "atoms": ["media-image", "live-artifact"] },
     {
       "id": "critique", "atoms": ["critique-theater"],
       "repeat": true,
@@ -31,12 +31,7 @@ this scenario at project / run creation time.
 }
 ```
 
-The `generate` stage lists all three media atoms even though a single
-run only calls one of them. Picking the right atom is the agent's job:
-
-- `metadata.kind === 'image'` → `media-image`
-- `metadata.kind === 'video'` → `media-video`
-- `metadata.kind === 'audio'` → `media-audio`
+The `generate` stage calls `media-image` for `metadata.kind === 'image'`.
 
 If the user picks this plugin manually without a media-typed project,
 prefer `media-image` and explain the assumption in the first reply.

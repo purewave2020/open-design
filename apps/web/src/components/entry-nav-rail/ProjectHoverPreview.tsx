@@ -35,7 +35,6 @@ import {
   loadDeckCover,
   resolveProjectCover,
 } from '../../lib/project-cover-pipeline';
-import { mutedMotionCoverUrl } from '../../lib/muted-motion-cover-url';
 import { projectCoverUrl, type ProjectCoverOverride } from '../project-cover';
 import type { Project } from '../../types';
 
@@ -74,7 +73,7 @@ function entryFileCover(project: Project): ProjectCoverOverride | null {
   const entry = project.metadata?.entryFile;
   if (!entry) return null;
   const kind = project.metadata?.kind;
-  if (kind === 'image' || kind === 'video') return { kind, name: entry, mtime: project.updatedAt };
+  if (kind === 'image') return { kind, name: entry, mtime: project.updatedAt };
   if (/\.html?$/i.test(entry)) return { kind: 'html', name: entry, mtime: project.updatedAt };
   return null;
 }
@@ -217,7 +216,7 @@ function HoverHtmlCover({
       {ready ? (
         <iframe
           className={`entry-nav-rail__recent-preview-frame${deck ? ' is-deck' : ''}`}
-          {...(deck ? { srcDoc: srcDoc ?? '', sandbox: '' } : { src: mutedMotionCoverUrl(src), sandbox: 'allow-scripts' })}
+          {...(deck ? { srcDoc: srcDoc ?? '', sandbox: '' } : { src, sandbox: 'allow-scripts' })}
           title=""
           tabIndex={-1}
           style={holdingGlyph ? HIDDEN_UNTIL_LOADED : undefined}

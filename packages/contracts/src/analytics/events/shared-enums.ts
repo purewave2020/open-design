@@ -13,8 +13,6 @@ export type TrackingProjectIntent =
   | 'webgl-experience'
   | 'worker-visualizer'
   | 'marketing'
-  | 'hyperframes'
-  | 'motion-design'
   | 'unknown';
 
 export type TrackingProjectKind =
@@ -41,16 +39,6 @@ export type TrackingProjectKind =
   // splits out of generic `other` and matches its task_chip.
   | 'document'
   | 'image'
-  | 'video'
-  // `hyperframes` is a `video` project rendered by the local HyperFrames
-  // HTML→MP4 engine (`videoModel === 'hyperframes-html'`). The product
-  // routes it as its own task type (a peer of Video, with its own Home
-  // chip), and its cost/latency/success profile differs sharply from AI
-  // video providers, so it is surfaced as a first-class project_kind
-  // rather than collapsed into generic `video`. `model_id` still carries
-  // `hyperframes-html` as a secondary anchor.
-  | 'hyperframes'
-  | 'audio'
   | 'brand'
   // Orbit runs create dedicated projects (`metadata.kind === 'orbit'`) so
   // their editing and artifact funnels must not be folded into prototypes.

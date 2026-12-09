@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Pulls down the upstream prompt corpora (CC BY 4.0) and emits curated
- * JSON files under `prompt-templates/{image,video}/`. Re-run anytime to
+ * JSON files under `prompt-templates/image/`. Re-run anytime to
  * pick up new featured prompts.
  *
  * Usage:
@@ -9,9 +9,8 @@
  *
  * Source READMEs:
  *   - https://github.com/YouMind-OpenLab/awesome-gpt-image-2 (CC BY 4.0)
- *   - https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts (CC BY 4.0)
  *
- * Each upstream README is a structured catalog. Two patterns we care about:
+ * The upstream README is a structured catalog. Two patterns we care about:
  *
  *   Featured block:
  *     ### No. N: <Title>
@@ -22,8 +21,8 @@
  *     ```
  *     <prompt body>
  *     ```
- *     #### 🎬 Video  (or 🖼️ Generated Images)
- *     <preview img / video link>
+ *     #### 🖼️ Generated Images
+ *     <preview img>
  *     #### 📌 Details
  *     - **Author:** [Name](url)
  *     - **Source:** [Twitter Post](url)
@@ -40,7 +39,7 @@
  *     <img src="<thumb>"> | <a href=...>
  *     **Author:** [Name](url) | **Source:** [Link](url) | **Published:** ...
  *
- * We pick the featured 6 from each repo (always good) plus a sampled slice
+ * We pick the featured 6 from the repo (always good) plus a sampled slice
  * of the All-Prompts head so the gallery has breadth across categories.
  *
  * All output JSON carries a `source` block so attribution stays intact.
@@ -53,7 +52,6 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const OUT_IMAGE = path.join(ROOT, 'prompt-templates', 'image');
-const OUT_VIDEO = path.join(ROOT, 'prompt-templates', 'video');
 
 const SOURCES = [
   {
@@ -66,16 +64,6 @@ const SOURCES = [
     defaultAspect: '1:1',
     // Cap how many entries we pull from the "All Prompts" tail to keep the
     // committed dataset reviewable. The featured block is always taken.
-    sampleAllPrompts: 30,
-  },
-  {
-    surface: 'video',
-    repo: 'YouMind-OpenLab/awesome-seedance-2-prompts',
-    license: 'CC-BY-4.0',
-    readmeUrl:
-      'https://raw.githubusercontent.com/YouMind-OpenLab/awesome-seedance-2-prompts/main/README.md',
-    defaultModel: 'seedance-2.0',
-    defaultAspect: '16:9',
     sampleAllPrompts: 30,
   },
 ];
@@ -130,10 +118,8 @@ function parseFeaturedBlock(block, ctx) {
 
 function parseAllPromptsBlock(block, ctx) {
   const out = [];
-  // The "All Prompts" section uses "### <Title>" headers — sometimes
-  // prefixed with "No. N:" (gpt-image-2 README), sometimes bare
-  // (seedance README). Both shapes route through parseEntryBody which
-  // strips the "No. N:" prefix where present.
+  // The "All Prompts" section uses "### <Title>" headers, sometimes
+  // prefixed with "No. N:". parseEntryBody strips that prefix where present.
   const headerRe = /^### (.+?)\s*$/gm;
   const headers = [];
   let m;
@@ -160,17 +146,15 @@ function parseEntryBody(body, title, ctx, featured) {
   if (prompt.length < 40) return null;
 
   // The image README structures every entry — featured AND in-list —
-  // with a "#### 📖 Description" block. The seedance README only does
-  // that for featured; in-list entries fall back to a leading blockquote.
-  // Try the structured form first regardless, then fall back.
+  // with a "#### 📖 Description" block. Try that first, then fall back to
+  // a leading blockquote.
   const description =
     extractDescription(body) || extractBlockquoteSummary(body);
   const author = extractAuthor(body);
   const sourceUrl = extractSourceUrl(body) ?? null;
   const previewImage = extractFirstImage(body);
-  const previewVideo = extractVideoLink(body);
-  const category = inferCategory(title, ctx.surface);
-  const tags = inferTags(title, prompt, ctx.surface);
+  const category = inferCategory(title);
+  const tags = inferTags(title, prompt);
 
   return {
     id: slugify(title),
@@ -183,7 +167,6 @@ function parseEntryBody(body, title, ctx, featured) {
     aspect: ctx.defaultAspect,
     prompt,
     previewImageUrl: previewImage ?? undefined,
-    previewVideoUrl: previewVideo ?? undefined,
     source: {
       repo: ctx.repo,
       license: ctx.license,
@@ -221,32 +204,6 @@ function extractFirstImage(body) {
   return m[1];
 }
 
-function extractVideoLink(body) {
-  // 1) Featured entries embed an explicit "<a href=...releases/.../<id>.mp4">"
-  //    download link — prefer it. GitHub releases are stable and don't
-  //    rely on a per-request signed redirect. Catches all 6 featured
-  //    prompts in awesome-seedance-2-prompts.
-  const releaseLink = /href=["']([^"']+\.mp4)["']/.exec(body);
-  if (releaseLink) return releaseLink[1];
-  // 2) All-prompts entries don't expose a static mp4 — they only embed
-  //    the Cloudflare Stream thumbnail. Reconstruct the playable mp4
-  //    from the Stream video id encoded in the thumbnail URL. The
-  //    /downloads/default.mp4 endpoint 302s to a freshly-signed CDN
-  //    URL on every request; the browser follows that transparently
-  //    when set as <video src>. CORS is permissive (`*` on origin)
-  //    and `accept-ranges: bytes` is honored, so seeking works too.
-  //    This is what unlocks an actual video preview for the other
-  //    ~30 sampled templates instead of a static thumbnail.
-  const streamThumb =
-    /https?:\/\/([a-z0-9-]+\.cloudflarestream\.com)\/([a-f0-9]{20,})\/thumbnails\/thumbnail\.jpg/i.exec(
-      body,
-    );
-  if (streamThumb) {
-    return `https://${streamThumb[1]}/${streamThumb[2]}/downloads/default.mp4`;
-  }
-  return null;
-}
-
 function cleanTitle(raw) {
   // "Profile / Avatar - Cyberpunk Anime …" → strip the leading category
   // prefix shared by every entry in the same gpt-image-2 bucket. Keeps
@@ -257,41 +214,28 @@ function cleanTitle(raw) {
     .trim();
 }
 
-function inferCategory(title, surface) {
+function inferCategory(title) {
   const lower = title.toLowerCase();
-  if (surface === 'image') {
-    if (/profile|avatar|portrait/.test(lower)) return 'Profile / Avatar';
-    if (/social|post|carousel/.test(lower)) return 'Social Media Post';
-    if (/info[ -]?graphic|chart|diagram/.test(lower)) return 'Infographic';
-    if (/youtube|thumbnail/.test(lower)) return 'YouTube Thumbnail';
-    if (/comic|storyboard|panel/.test(lower)) return 'Comic / Storyboard';
-    if (/poster|flyer/.test(lower)) return 'Poster / Flyer';
-    if (/ui|app|web design|mockup|landing/.test(lower)) return 'App / Web Design';
-    if (/product|exploded|merch|packaging/.test(lower)) return 'Product Marketing';
-    if (/anime|manga/.test(lower)) return 'Anime / Manga';
-    if (/cinematic|film/.test(lower)) return 'Cinematic';
-    if (/3d|render|isometric/.test(lower)) return '3D Render';
-    if (/sketch|line art|pencil/.test(lower)) return 'Sketch / Line Art';
-    if (/pixel/.test(lower)) return 'Pixel Art';
-    if (/oil|water[- ]?color/.test(lower)) return 'Painterly';
-    if (/cyberpunk|sci[- ]?fi|futuristic/.test(lower)) return 'Cyberpunk / Sci-Fi';
-    if (/landscape|nature/.test(lower)) return 'Landscape';
-    return 'Illustration';
-  }
-  // video
-  if (/cinematic|film|movie|noir/.test(lower)) return 'Cinematic';
-  if (/anime|manga/.test(lower)) return 'Anime';
-  if (/ad|advert|commercial|brand/.test(lower)) return 'Advertising';
-  if (/ugc|tutorial|vlog/.test(lower)) return 'UGC / Vlog';
-  if (/meme|tiktok|viral/.test(lower)) return 'Social / Meme';
-  if (/drama|short film|romance/.test(lower)) return 'Short Film / Drama';
-  if (/intro|motion graphics|title sequence/.test(lower)) return 'Motion Graphics';
-  if (/vfx|fantasy|magic/.test(lower)) return 'VFX / Fantasy';
-  if (/race|action|combat|fight/.test(lower)) return 'Action';
-  return 'General';
+  if (/profile|avatar|portrait/.test(lower)) return 'Profile / Avatar';
+  if (/social|post|carousel/.test(lower)) return 'Social Media Post';
+  if (/info[ -]?graphic|chart|diagram/.test(lower)) return 'Infographic';
+  if (/youtube|thumbnail/.test(lower)) return 'YouTube Thumbnail';
+  if (/comic|storyboard|panel/.test(lower)) return 'Comic / Storyboard';
+  if (/poster|flyer/.test(lower)) return 'Poster / Flyer';
+  if (/ui|app|web design|mockup|landing/.test(lower)) return 'App / Web Design';
+  if (/product|exploded|merch|packaging/.test(lower)) return 'Product Marketing';
+  if (/anime|manga/.test(lower)) return 'Anime / Manga';
+  if (/cinematic|film/.test(lower)) return 'Cinematic';
+  if (/3d|render|isometric/.test(lower)) return '3D Render';
+  if (/sketch|line art|pencil/.test(lower)) return 'Sketch / Line Art';
+  if (/pixel/.test(lower)) return 'Pixel Art';
+  if (/oil|water[- ]?color/.test(lower)) return 'Painterly';
+  if (/cyberpunk|sci[- ]?fi|futuristic/.test(lower)) return 'Cyberpunk / Sci-Fi';
+  if (/landscape|nature/.test(lower)) return 'Landscape';
+  return 'Illustration';
 }
 
-function inferTags(title, prompt, surface) {
+function inferTags(title, prompt) {
   const set = new Set();
   const blob = `${title} ${prompt}`.toLowerCase();
   const checks = [
@@ -313,8 +257,7 @@ function inferTags(title, prompt, surface) {
   for (const [tag, re] of checks) {
     if (re.test(blob)) set.add(tag);
   }
-  const lim = surface === 'image' ? 4 : 3;
-  return Array.from(set).slice(0, lim);
+  return Array.from(set).slice(0, 4);
 }
 
 // Remove previously generated JSON files. Hand-authored templates (those
@@ -370,7 +313,6 @@ async function writeAll(entries, outDir, upstreamRepo) {
 
 async function main() {
   let totalImage = 0;
-  let totalVideo = 0;
   for (const ctx of SOURCES) {
     const md = await fetchText(ctx.readmeUrl);
     const featuredBlock = sliceSection(md, /## 🔥 Featured Prompts/m)
@@ -386,15 +328,14 @@ async function main() {
       process.exitCode = 1;
       continue;
     }
-    const outDir = ctx.surface === 'image' ? OUT_IMAGE : OUT_VIDEO;
+    const outDir = OUT_IMAGE;
     const written = await writeAll(entries, outDir, ctx.repo);
-    if (ctx.surface === 'image') totalImage += written;
-    else totalVideo += written;
+    totalImage += written;
     console.log(
       `[${ctx.repo}] featured=${featured.length} sampled=${sampled.length} written=${written} → ${path.relative(ROOT, outDir)}`,
     );
   }
-  console.log(`\nDone. ${totalImage} image + ${totalVideo} video templates.`);
+  console.log(`\nDone. ${totalImage} image templates.`);
 }
 
 main().catch((err) => {

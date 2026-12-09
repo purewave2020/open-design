@@ -177,8 +177,9 @@ describe('EntryNavRail local (signed-out) shell', () => {
     expect(screen.queryByTestId('entry-nav-local-account')).toBeNull();
     expect(screen.queryByTestId('entry-nav-message-center')).toBeNull();
     expect(screen.getByTestId('local-sign-in-card')).toBeTruthy();
-    // Existing community links are outside this local-row correction.
-    expect(screen.getByTestId('entry-nav-rail-social')).toBeTruthy();
+    expect(screen.queryByTestId('entry-nav-rail-social')).toBeNull();
+    expect(screen.queryByTestId('entry-nav-local-account-dock')).toBeNull();
+    expect(screen.queryByTestId('entry-top-right-github')).toBeNull();
     // Settings remains a single navigation destination after removing the
     // duplicate local identity trigger.
     fireEvent.click(screen.getByTestId('entry-settings-button'));

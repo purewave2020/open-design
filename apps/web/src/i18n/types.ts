@@ -357,7 +357,6 @@ export interface Dict {
   'settings.onboardingAmrCloudBenefitModels': string;
   'settings.onboardingAmrCloudBenefitPricing': string;
   'settings.onboardingAmrCloudUpcomingLabel': string;
-  'settings.onboardingAmrCloudUpcomingImageVideo': string;
   'settings.onboardingAmrCloudUpcomingSkills': string;
   'settings.onboardingAmrCloudUpcomingRouting': string;
   'settings.onboardingAmrModelSourceLabel': string;
@@ -635,10 +634,6 @@ export interface Dict {
   'settings.azureModelFetchHint': string;
   'settings.apiVersion': string;
   'settings.byokImageModel': string;
-  'settings.byokVideoModel': string;
-  'settings.byokVideoI2vHint': string;
-  'settings.byokSpeechModel': string;
-  'settings.byokSpeechVoice': string;
   'settings.byokModelDefaultOption': string;
   'settings.apiHint': string;
   'settings.skipForNow': string;
@@ -1224,7 +1219,6 @@ export interface Dict {
   'entry.tabDesignSystems': string;
   'entry.tabConnectors': string;
   'entry.tabImageTemplates': string;
-  'entry.tabVideoTemplates': string;
   'entry.openSettingsTitle': string;
   'entry.openSettingsAria': string;
   'entry.communityLabel': string;
@@ -1486,19 +1480,12 @@ export interface Dict {
   'homeHero.chip.liveArtifact': string;
   'homeHero.chip.deck': string;
   'homeHero.chip.image': string;
-  'homeHero.chip.video': string;
-  'homeHero.chip.motionDesign': string;
-  'homeHero.chip.motionDesignDesc': string;
-  'homeHero.chip.motionDesignHint': string;
-  'homeHero.chip.hyperframes': string;
-  'homeHero.chip.audio': string;
   'homeHero.chip.createBrandKit': string;
   'homeHero.chip.createPlugin': string;
   'homeHero.chip.figma': string;
   'homeHero.chip.folder': string;
   'homeHero.chip.template': string;
   'homeHero.chip.liveArtifactHint': string;
-  'homeHero.chip.hyperframesHint': string;
   'homeHero.chip.createBrandKitHint': string;
   'homeHero.chip.createPluginHint': string;
   'homeHero.chip.figmaHint': string;
@@ -1514,9 +1501,6 @@ export interface Dict {
   'homeHero.chip.deckDesc': string;
   'homeHero.chip.documentDesc': string;
   'homeHero.chip.imageDesc': string;
-  'homeHero.chip.videoDesc': string;
-  'homeHero.chip.audioDesc': string;
-  'homeHero.chip.hyperframesDesc': string;
   'homeHero.chip.webgl': string;
   'homeHero.chip.webglDesc': string;
   'homeHero.chip.worker': string;
@@ -1530,8 +1514,6 @@ export interface Dict {
   'homeHero.chip.deckNext': string;
   'homeHero.chip.documentNext': string;
   'homeHero.chip.imageNext': string;
-  'homeHero.chip.videoNext': string;
-  'homeHero.chip.audioNext': string;
   'homeHero.chip.webClonePromptSeed': string;
   'homeWorkingDir.trigger': string;
   'homeWorkingDir.triggerShort': string;
@@ -2471,8 +2453,6 @@ export interface Dict {
   'newproj.titleDeck': string;
   'newproj.titleTemplate': string;
   'newproj.titleImage': string;
-  'newproj.titleVideo': string;
-  'newproj.titleAudio': string;
   'newproj.titleMedia': string;
   'newproj.titleOther': string;
   'newproj.namePlaceholder': string;
@@ -2540,8 +2520,6 @@ export interface Dict {
   'newproj.dsBadgeDefault': string;
   'newproj.dsPrimaryFallback': string;
   'newproj.surfaceImage': string;
-  'newproj.surfaceVideo': string;
-  'newproj.surfaceAudio': string;
   'newproj.modelLabel': string;
   'newproj.modelSearch': string;
   'newproj.modelEmpty': string;
@@ -2549,16 +2527,6 @@ export interface Dict {
   'newproj.modelMissingTitle': string;
   'newproj.modelMissingSub': string;
   'newproj.aspectLabel': string;
-  'newproj.videoLengthLabel': string;
-  'newproj.videoLengthSeconds': string;
-  'newproj.audioKindLabel': string;
-  'newproj.audioKindMusic': string;
-  'newproj.audioKindSpeech': string;
-  'newproj.audioKindSfx': string;
-  'newproj.audioDurationLabel': string;
-  'newproj.audioDurationSeconds': string;
-  'newproj.voiceLabel': string;
-  'newproj.voicePlaceholder': string;
   'newproj.connectorsLabel': string;
   'newproj.connectorsHint': string;
   'newproj.connectorsEmptyTitle': string;
@@ -2655,8 +2623,6 @@ export interface Dict {
   'examples.surfaceLabel': string;
   'examples.surfaceWeb': string;
   'examples.surfaceImage': string;
-  'examples.surfaceVideo': string;
-  'examples.surfaceAudio': string;
   'examples.scenarioLabel': string;
   'examples.modeAll': string;
   'examples.modePrototypeDesktop': string;
@@ -2704,16 +2670,12 @@ export interface Dict {
   'examples.tagMobilePrototype': string;
   'examples.tagDesktopPrototype': string;
   'examples.tagImage': string;
-  'examples.tagVideo': string;
-  'examples.tagAudio': string;
   'examples.previewLabel': string;
 
   // Design systems tab
   'ds.surfaceLabel': string;
   'ds.surfaceWeb': string;
   'ds.surfaceImage': string;
-  'ds.surfaceVideo': string;
-  'ds.surfaceAudio': string;
   'ds.searchPlaceholder': string;
   'ds.emptyNoMatch': string;
   'ds.badgeDefault': string;
@@ -2951,8 +2913,6 @@ export interface Dict {
   'project.typeDeck': string;
   'project.typeTemplate': string;
   'project.typeImage': string;
-  'project.typeVideo': string;
-  'project.typeAudio': string;
   'project.customInstructions': string;
   'project.customInstructionsPlaceholder': string;
   'project.instructionsActive': string;
@@ -3260,9 +3220,6 @@ export interface Dict {
   'chat.support.join': string;
   'chat.sendFailedRetryAria': string;
   'chat.sendTargetMissing': string;
-  'chat.audio.play': string;
-  'chat.audio.pause': string;
-  'chat.audio.download': string;
   'chat.upgrade.balance': string;
   'chat.upgrade.whyLow': string;
   'chat.upgrade.whyOut': string;
@@ -3594,7 +3551,6 @@ export interface Dict {
   "chat.designToolbox.resourcesSection": string;
   "chat.designToolbox.selected": string;
   "chat.designToolbox.noResources": string;
-  "chat.designToolbox.badge.video": string;
   "chat.designToolbox.badge.image": string;
   "chat.designToolbox.badge.motion": string;
   "chat.designToolbox.badge.polish": string;
@@ -3643,9 +3599,6 @@ export interface Dict {
   "chat.designToolbox.action.plan-outline.title": string;
   "chat.designToolbox.action.plan-outline.badge": string;
   "chat.designToolbox.action.plan-outline.description": string;
-  "chat.designToolbox.action.video-gen.title": string;
-  "chat.designToolbox.action.video-gen.badge": string;
-  "chat.designToolbox.action.video-gen.description": string;
   "chat.designToolbox.kind.skill": string;
   "chat.designToolbox.kind.plugin": string;
   "chat.designToolbox.kind.mcp": string;
@@ -3684,7 +3637,6 @@ export interface Dict {
   "chat.designToolbox.prompt.imageGen": string;
   "chat.designToolbox.prompt.chartGen": string;
   "chat.designToolbox.prompt.logoGen": string;
-  "chat.designToolbox.prompt.videoGen": string;
   "chat.designToolbox.prompt.useSkill": string;
   "chat.designToolbox.prompt.skillInstruction": string;
   "chat.designToolbox.prompt.selectedResource": string;
@@ -3799,9 +3751,6 @@ export interface Dict {
   'home.starter.general_menu.title': string;
   'home.starter.general_menu.desc': string;
   'home.starter.general_menu.firstPrompt': string;
-  'chat.example4Title': string;
-  'chat.example4Tag': string;
-  'chat.example4Prompt': string;
 
   // Preview modal
   'preview.usePlugin': string;
@@ -3943,9 +3892,6 @@ export interface Dict {
   'designFiles.documentTemplate.scenario.slideDeck': string;
   'designFiles.documentTemplate.scenario.document': string;
   'designFiles.documentTemplate.scenario.image': string;
-  'designFiles.documentTemplate.scenario.video': string;
-  'designFiles.documentTemplate.scenario.hyperframes': string;
-  'designFiles.documentTemplate.scenario.audio': string;
   'designFiles.documentTemplate.scenario.liveArtifact': string;
   'designFiles.documentTemplate.scenario.designSystem': string;
   'designFiles.documentTemplate.scenario.default': string;
@@ -5269,9 +5215,6 @@ export interface Dict {
   'community.typeSlides': string;
   'community.typeDocument': string;
   'community.typeImage': string;
-  'community.typeVideo': string;
-  'community.typeHyperFrames': string;
-  'community.typeAudio': string;
   'community.typeWebGL': string;
   'community.usePrompt': string;
   /** Empty gallery tab; `{type}` is the tab's own label. */
@@ -5865,15 +5808,6 @@ export interface Dict {
    */
   'chat.record.viewLarge': string;
   'chat.record.imagePending': string;
-  /* OPEND-2625:音频 / 视频不是「插图」,三类各说各的话 */
-  'chat.record.audioBatch': string;
-  'chat.record.videoBatch': string;
-  'chat.record.audioCount': string;
-  'chat.record.videoCount': string;
-  'chat.record.audioPending': string;
-  'chat.record.videoPending': string;
-  'chat.record.viewAudio': string;
-  'chat.record.viewVideo': string;
   /*
    * 「设计系统工作区 · 自动创建」状态卡的两句文案。逐字取自稿子
    * `729fa43ce7:docs/design/chat-panel/src/body-components.html:50-51`:

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 //
-// OPEND-3146: the Home type row keeps 原型 / 动效设计 / 幻灯片 inline and folds
+// OPEND-3146: the Home type row keeps 原型 / 幻灯片 / 图片 inline and folds
 // EVERY other artifact type into 更多, in one product-fixed order. Nothing an
 // earlier row offered may be lost to the fold, and the fold's order is a
 // product list, not catalog order.
@@ -23,12 +23,8 @@ afterEach(() => {
 });
 
 const EXPECTED_MORE_ORDER = [
-  'image',
   'document',
-  'hyperframes',
   'web-clone',
-  'video',
-  'audio',
   'live-artifact',
   'webgl',
 ];
@@ -48,7 +44,7 @@ function renderRow() {
 
 describe('TypePillRow — 更多 (OPEND-3146)', () => {
   it('keeps the three lead types inline and lists the other types behind 更多 in product order', () => {
-    expect([...HOME_TYPE_ROW_IDS]).toEqual(['prototype', 'motion-design', 'deck']);
+    expect([...HOME_TYPE_ROW_IDS]).toEqual(['prototype', 'deck', 'image']);
     expect([...HOME_TYPE_ROW_MORE_IDS]).toEqual(EXPECTED_MORE_ORDER);
 
     renderRow();
@@ -89,10 +85,10 @@ describe('TypePillRow — 更多 (OPEND-3146)', () => {
     renderRow();
     const trigger = screen.getByTestId('home-hero-type-pills-more');
     fireEvent.keyDown(trigger, { key: 'ArrowDown' });
-    const first = screen.getByTestId('home-hero-type-pill-image-more');
+    const first = screen.getByTestId('home-hero-type-pill-document-more');
     expect(document.activeElement).toBe(first);
     fireEvent.keyDown(first, { key: 'ArrowDown' });
-    expect(document.activeElement).toBe(screen.getByTestId('home-hero-type-pill-document-more'));
+    expect(document.activeElement).toBe(screen.getByTestId('home-hero-type-pill-web-clone-more'));
     fireEvent.keyDown(document.activeElement!, { key: 'End' });
     expect(document.activeElement).toBe(screen.getByTestId('home-hero-type-pill-webgl-more'));
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
@@ -109,21 +105,21 @@ describe('TypePillRow — 更多 (OPEND-3146)', () => {
     fireEvent.click(trigger, { detail: 1 });
     expect(document.activeElement).toBe(trigger);
     fireEvent.keyDown(trigger, { key: 'ArrowDown' });
-    expect(document.activeElement).toBe(screen.getByTestId('home-hero-type-pill-image-more'));
+    expect(document.activeElement).toBe(screen.getByTestId('home-hero-type-pill-document-more'));
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
     fireEvent.click(trigger, { detail: 0 });
-    expect(document.activeElement).toBe(screen.getByTestId('home-hero-type-pill-image-more'));
+    expect(document.activeElement).toBe(screen.getByTestId('home-hero-type-pill-document-more'));
   });
 
   it('stops at either end instead of wrapping, and can move back into the list', () => {
     renderRow();
     fireEvent.keyDown(screen.getByTestId('home-hero-type-pills-more'), { key: 'ArrowDown' });
-    const first = screen.getByTestId('home-hero-type-pill-image-more');
+    const first = screen.getByTestId('home-hero-type-pill-document-more');
     fireEvent.keyDown(first, { key: 'ArrowUp' });
     fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
     expect(document.activeElement).toBe(first);
     fireEvent.keyDown(first, { key: 'ArrowDown' });
-    expect(document.activeElement).toBe(screen.getByTestId('home-hero-type-pill-document-more'));
+    expect(document.activeElement).toBe(screen.getByTestId('home-hero-type-pill-web-clone-more'));
     fireEvent.keyDown(document.activeElement!, { key: 'End' });
     const last = screen.getByTestId('home-hero-type-pill-webgl-more');
     fireEvent.keyDown(last, { key: 'ArrowDown' });
@@ -138,29 +134,29 @@ describe('TypePillRow — 更多 (OPEND-3146)', () => {
     renderRow();
     fireEvent.keyDown(screen.getByTestId('home-hero-type-pills-more'), { key: 'ArrowDown' });
     const list = screen.getByRole('listbox');
-    vi.spyOn(list, 'clientHeight', 'get').mockReturnValue(205);
-    vi.spyOn(list, 'scrollHeight', 'get').mockReturnValue(364);
-    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(new DOMRect(100, 100, 200, 205));
+    vi.spyOn(list, 'clientHeight', 'get').mockReturnValue(100);
+    vi.spyOn(list, 'scrollHeight', 'get').mockReturnValue(180);
+    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(new DOMRect(100, 100, 200, 100));
     const items = screen.getAllByRole('option');
     const focusSpies = items.map((item, index) => {
       vi.spyOn(item, 'getBoundingClientRect').mockImplementation(() =>
         new DOMRect(100, 100 + index * 46 - list.scrollTop, 200, 42));
       return vi.spyOn(item, 'focus');
     });
-    for (const [index, scrollTop] of [0, 0, 0, 21, 67, 113, 159].entries()) {
+    for (const [index, scrollTop] of [0, 34, 80].entries()) {
       fireEvent.keyDown(items[index]!, { key: 'ArrowDown' });
       expect(document.activeElement).toBe(items[index + 1]);
       expect(focusSpies[index + 1]).toHaveBeenLastCalledWith({ preventScroll: true });
       expect(list.scrollTop).toBe(scrollTop);
     }
-    for (const [index, scrollTop] of [159, 159, 159, 138, 92, 46, 0].entries()) {
-      fireEvent.keyDown(items[7 - index]!, { key: 'ArrowUp' });
-      expect(document.activeElement).toBe(items[6 - index]);
+    for (const [index, scrollTop] of [80, 46, 0].entries()) {
+      fireEvent.keyDown(items[3 - index]!, { key: 'ArrowUp' });
+      expect(document.activeElement).toBe(items[2 - index]);
       expect(list.scrollTop).toBe(scrollTop);
     }
     fireEvent.keyDown(items[0]!, { key: 'End' });
-    expect(list.scrollTop).toBe(159);
-    fireEvent.keyDown(items[7]!, { key: 'Home' });
+    expect(list.scrollTop).toBe(80);
+    fireEvent.keyDown(items[3]!, { key: 'Home' });
     expect(list.scrollTop).toBe(0);
   });
 
@@ -181,21 +177,21 @@ describe('TypePillRow — 更多 (OPEND-3146)', () => {
     renderRow();
     fireEvent.keyDown(screen.getByTestId('home-hero-type-pills-more'), { key: 'ArrowDown' });
     const list = screen.getByRole('listbox');
-    vi.spyOn(list, 'clientHeight', 'get').mockReturnValue(205);
-    vi.spyOn(list, 'scrollHeight', 'get').mockReturnValue(364);
-    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(new DOMRect(100, 100, 200, 205));
+    vi.spyOn(list, 'clientHeight', 'get').mockReturnValue(100);
+    vi.spyOn(list, 'scrollHeight', 'get').mockReturnValue(180);
+    vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(new DOMRect(100, 100, 200, 100));
     const items = screen.getAllByRole('option');
     items.forEach((item, index) => vi.spyOn(item, 'getBoundingClientRect').mockImplementation(() =>
       new DOMRect(100, 100 + index * 46 - list.scrollTop, 200, 42)));
-    for (let index = 0; index < 8; index++) fireEvent.keyDown(document.activeElement!, { key: 'ArrowDown' });
-    expect(document.activeElement).toBe(items[7]);
+    for (let index = 0; index < 4; index++) fireEvent.keyDown(document.activeElement!, { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(items[3]);
     expect(frames.size).toBe(1);
     pump(0);
     pump(30);
     expect(list.scrollTop).toBeGreaterThan(0);
-    expect(list.scrollTop).toBeLessThan(159);
+    expect(list.scrollTop).toBeLessThan(80);
     // Reverse before the first animation finishes; old targets must not win.
-    for (let index = 0; index < 7; index++) fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
+    for (let index = 0; index < 3; index++) fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
     expect(document.activeElement).toBe(items[0]);
     expect(frames.size).toBe(1);
     pump(40);

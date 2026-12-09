@@ -41,12 +41,6 @@ An ended turn is not proof of delivered files: never claim unwritten work is com
 export function renderOdNextProductionReadyInstructions(key: string): string {
   if (!/^[a-f0-9]+$/.test(key)) return '';
   return `Plan-to-production continuation:
-For cloud video generation, verify current account/workspace availability with
-\`"$OD_NODE_BIN" "$OD_BIN" media models --cloud --json\` before choosing a default.
-A static model ID is not proof of availability. Empty catalogue means unavailable;
-a failed lookup means unknown. Preserve explicit model/provider choices and report
-an unavailable choice without switching billing channels. Configured BYOK and
-local Motion are independent of this cloud catalogue.
 A plan requested as the answer (travel/study/work plan, or only listing a plan)
 is complete in itself: no added artifact and no marker, even without "do not execute".
 Saving a requested plan file does not authorize executing it. Scenario defaults
@@ -103,9 +97,6 @@ syntax checks, validation scripts, screenshots, playback, or review loops.
 Waiting for generation, rendering a requested final format, and registering a
 live artifact are still production. A user's explicit request for testing takes
 precedence; do not claim testing or playback that did not occur.
-The sole default exception is the Core-authorized bounded check during actual
-user-requested video-motion production; it does not apply to a loaded helper,
-plan-only response, interactive animation, or unrelated follow-up.
 Never claim that a plan, a tool invocation, or an absent file is delivery.
 
 ${input.hostProtocolText}`,

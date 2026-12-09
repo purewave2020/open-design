@@ -1,7 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { HYPERFRAMES_VIDEO_MODEL } from '@open-design/contracts';
 import type {
   ChatRunStatus,
   ProjectFile,
@@ -63,8 +62,6 @@ const PROJECT_KIND_FILE_KINDS: Partial<
   deck: new Set(['html', 'presentation', 'pdf']),
   brand: new Set(['html', 'document', 'pdf']),
   image: new Set(['image']),
-  video: new Set(['video']),
-  audio: new Set(['audio']),
 };
 
 function safeRelativeFile(value: unknown): string | null {
@@ -88,36 +85,13 @@ function projectKind(
     || value === 'other'
     || value === 'brand'
     || value === 'image'
-    || value === 'video'
-    || value === 'audio'
     ? value
     : null;
-}
-
-function isHyperFramesProject(
-  metadata: ValidateRunDeliverableInput['projectMetadata'],
-): boolean {
-  return metadata?.videoModel === HYPERFRAMES_VIDEO_MODEL
-    || metadata?.intent === 'hyperframes';
 }
 
 /**
  * The file kinds a project may deliver as its canonical entry, or `null` when
  * any kind is acceptable.
- *
- * `metadata.kind` records the Home surface a project was created from, not the
- * shape of what it delivers. For most kinds those coincide; HyperFrames breaks
- * the identity. A HyperFrames project rides on `kind: 'video'` because Video is
- * the surface that offers it, while the artifact the user authors, edits and
- * previews is an HTML composition — the MP4 is a render of that HTML, produced
- * on demand and not necessarily present in the project at all. OD Next already
- * says so on the way in: `DAEMON_OWNED_OUTPUT_KINDS.hyperframes` admits `html`
- * and `source` as supported deliverable kinds at plan time, so rejecting them
- * at completion time contradicts the plan the same daemon approved.
- *
- * Generative video projects (fal / Veo / Sora / Volcengine) keep the strict
- * video-only contract: there the provider returns a video file, and an HTML
- * "preview page" in its place is a genuine delivery failure.
  */
 function acceptedDeliverableKinds(
   metadata: ValidateRunDeliverableInput['projectMetadata'],
@@ -126,9 +100,6 @@ function acceptedDeliverableKinds(
   if (!kind || kind === 'other') return null;
   const declared = PROJECT_KIND_FILE_KINDS[kind];
   if (!declared) return null;
-  if (kind === 'video' && isHyperFramesProject(metadata)) {
-    return new Set<ProjectFileKind>([...declared, 'html']);
-  }
   return declared;
 }
 
@@ -296,14 +267,10 @@ async function resolveDeliverable(
   const baselineEntry = !input.independentOutput && isPrototype && input.touchedPaths
     ? safeRelativeFile(input.baselineEntryFile)
     : null;
-  const motionSources = input.projectMetadata?.intent === 'motion-design'
-    ? files.filter((file) => file.kind === 'html')
-    : [];
-  const motionSource = motionSources.length === 1 ? motionSources[0] : null;
   const baselineSelected = baselineEntry ? files.find((file) => filePath(file) === baselineEntry) : null;
   const selected = declared
     ? files.find((file) => filePath(file) === declared) ?? null
-    : baselineSelected ?? motionSource ?? inferredEntry(files, acceptedKinds);
+    : baselineSelected ?? inferredEntry(files, acceptedKinds);
   if (!selected) {
     return { valid: false, validation: 'entry_missing' };
   }

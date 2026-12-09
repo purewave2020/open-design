@@ -2,7 +2,6 @@
  * @module analytics/events/mappers
  * Enum mapping helpers (code <-> CSV wire format).
  */
-import { HYPERFRAMES_VIDEO_MODEL } from '../../api/projects.js';
 import type { AnalyticsConfigureGlobals, TrackingConfigureAvailability, TrackingConfigureType, TrackingRuntimeType } from '../public-params.js';
 import type { TrackingArtifactKind, TrackingByokProviderId, TrackingCliProviderId, TrackingExecutionMode, TrackingFeedbackProviderId, TrackingFidelity, TrackingFileSizeBucket, TrackingFileType, TrackingHarness, TrackingNewProjectTab, TrackingProjectKind, TrackingProjectIntent } from './shared-enums.js';
 import type { TrackingSessionMode, TrackingSettingsArea } from './ui-click.js';
@@ -21,18 +20,12 @@ export function sessionModeToTracking(
 }
 
 // Code `ProjectKind` from packages/contracts/src/api/projects.ts:
-//   'prototype' | 'deck' | 'template' | 'other' | 'brand' | 'image' | 'video' | 'audio'
-// Discriminates HyperFrames from generic AI video. A HyperFrames project is
-// stored as `kind: 'video'` with `metadata.videoModel === HYPERFRAMES_VIDEO_MODEL`
-// (the local HTML→MP4 renderer); callers pass that videoModel through so the
-// analytics layer can split it out into its own `project_kind`. See the
-// `'hyperframes'` member docblock on `TrackingProjectKind`.
+//   'prototype' | 'deck' | 'template' | 'other' | 'brand' | 'image'
 
 // Discriminators read off a project's persisted `metadata` to split the coarse
 // product `kind` into the finer analytics `project_kind` (so a created
 // project's kind matches the Home task_chip the user picked). All optional —
-// when none are supplied the function behaves exactly as the legacy
-// `(kind, videoModel)` mapping.
+// when none are supplied the function maps the bare `kind`.
 export interface ProjectKindTrackingHints {
   fidelity?: string | null | undefined;
   intent?: string | null | undefined;
@@ -51,8 +44,6 @@ export function projectIntentFromMetadataToTracking(
     case 'webgl-experience':
     case 'worker-visualizer':
     case 'marketing':
-    case 'hyperframes':
-    case 'motion-design':
       return metadata.intent;
     default:
       return 'unknown';
@@ -68,7 +59,6 @@ function isMobileSurface(hints: ProjectKindTrackingHints | undefined): boolean {
 
 export function projectKindToTracking(
   kind: string | null | undefined,
-  videoModel?: string | null,
   hints?: ProjectKindTrackingHints,
 ): TrackingProjectKind | null {
   switch (kind) {
@@ -91,12 +81,6 @@ export function projectKindToTracking(
       return hints?.intent === 'document' ? 'document' : 'other';
     case 'image':
       return 'image';
-    case 'video':
-      // HyperFrames rides on the `video` kind; the local-render engine is the
-      // only thing that distinguishes it, so route on videoModel here.
-      return videoModel === HYPERFRAMES_VIDEO_MODEL ? 'hyperframes' : 'video';
-    case 'audio':
-      return 'audio';
     case 'brand':
       return 'brand';
     case 'orbit':
@@ -120,7 +104,6 @@ export function projectKindFromMetadataToTracking(
   metadata:
     | {
         kind?: string | null;
-        videoModel?: string | null;
         fidelity?: string | null;
         intent?: string | null;
         platform?: string | null;
@@ -129,7 +112,7 @@ export function projectKindFromMetadataToTracking(
     | null
     | undefined,
 ): TrackingProjectKind | null {
-  return projectKindToTracking(metadata?.kind, metadata?.videoModel, {
+  return projectKindToTracking(metadata?.kind, {
     fidelity: metadata?.fidelity,
     intent: metadata?.intent,
     platform: metadata?.platform,

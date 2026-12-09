@@ -46,7 +46,7 @@ describe('bundled strategy resource directory access', () => {
     expect(config.permission.external_directory[path.join(tmp, '*')]).toBeUndefined();
   });
 
-  it.each(['discovery', 'motion-design', 'prototype'] as const)('loads %s access from the verified applied package, independent of prompt composition', async (taskType) => {
+  it.each(['discovery', 'prototype'] as const)('loads %s access from the verified applied package, independent of prompt composition', async (taskType) => {
     const resolved = await resolvePluginFolder({ folder, folderId: 'od-next-strategy', sourceKind: 'bundled', source: folder, trust: 'bundled' });
     if (!resolved.ok) throw new Error(resolved.errors.join('; '));
     const binding = createBundledStrategyBindingV2({ plugin: resolved.record, taskType });

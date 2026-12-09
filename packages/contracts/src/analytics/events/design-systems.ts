@@ -256,11 +256,6 @@ export type TrackingDesignSystemApplyTargetKind =
   | 'prototype'
   | 'slide_deck'
   | 'image'
-  | 'video'
-  // HyperFrames projects can be a DS-apply target too; keep this in lockstep
-  // with `TrackingProjectKind` so the picker reports them distinctly.
-  | 'hyperframes'
-  | 'audio'
   | 'live_artifact'
   | 'unknown';
 

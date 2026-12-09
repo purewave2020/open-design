@@ -64,8 +64,8 @@ export function designSystemModuleSlug(
 }
 
 // Normalizes a question-form option value or form id into a snake_case
-// tracking token: "Live artifact" → "live_artifact", "HyperFrames" →
-// "hyperframes", "task-type" → "task_type". Values that slug to nothing
+// tracking token: "Live artifact" → "live_artifact", "Live Artifact" →
+// "live_artifact", "task-type" → "task_type". Values that slug to nothing
 // (e.g. fully localized non-latin labels) collapse to 'unknown'.
 export function questionsFormTrackingId(
   raw: string | null | undefined,

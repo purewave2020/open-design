@@ -45,8 +45,6 @@ describe('extractCategories', () => {
     expect(extractCategories(fixture({ id: 'prototype', od: { mode: 'prototype' } }))).toEqual(['prototype']);
     expect(extractCategories(fixture({ id: 'deck', od: { mode: 'deck' } }))).toEqual(['deck']);
     expect(extractCategories(fixture({ id: 'image', od: { mode: 'image' } }))).toEqual(['image']);
-    expect(extractCategories(fixture({ id: 'video', od: { mode: 'video' } }))).toEqual(['video']);
-    expect(extractCategories(fixture({ id: 'audio', od: { mode: 'audio' } }))).toEqual(['audio']);
   });
 
   it('groups live artifacts ahead of their underlying rendering mode', () => {
@@ -77,24 +75,6 @@ describe('extractCategories', () => {
         }),
       ),
     ).toEqual(['live-artifact']);
-  });
-
-  it('splits motion design templates from the broader video mode', () => {
-    expect(
-      extractCategories(fixture({ id: 'motion', tags: ['video-template', 'video', 'motion-design'], od: { mode: 'video' } })),
-    ).toEqual(['motion-design']);
-    expect(
-      extractCategories(fixture({ id: 'other', tags: ['motion-design'], od: { mode: 'prototype' } })),
-    ).toEqual(['prototype']);
-  });
-
-  it('splits HyperFrames from the broader video mode', () => {
-    expect(
-      extractCategories(fixture({ id: 'hf', tags: ['hyperframes'], od: { mode: 'video' } })),
-    ).toEqual(['hyperframes']);
-    expect(
-      extractCategories(fixture({ id: 'composition', tags: ['video-composition'], od: { mode: 'video' } })),
-    ).toEqual(['hyperframes']);
   });
 
   // OPEND-3118: the bundled document examples are prototype-mode plugins whose
@@ -197,15 +177,7 @@ describe('extractSubcategories', () => {
     expect(extractSubcategories(fixture({ id: 'illustration', tags: ['illustration'], od: { mode: 'image' } }))).toEqual(['illustration-style']);
   });
 
-  it('maps non-HyperFrames video templates to scene buckets', () => {
-    expect(extractSubcategories(fixture({ id: 'motion', tags: ['motion-graphics'], od: { mode: 'video' } }))).toEqual(['motion-effects']);
-    expect(extractSubcategories(fixture({ id: 'social', tags: ['short-form'], od: { mode: 'video' } }))).toEqual(['social-short-form']);
-    expect(extractSubcategories(fixture({ id: 'marketing', tags: ['product-promo'], od: { mode: 'video' } }))).toEqual(['marketing-product']);
-    expect(extractSubcategories(fixture({ id: 'data', tags: ['flowchart'], od: { mode: 'video' } }))).toEqual(['data-explainers']);
-    expect(extractSubcategories(fixture({ id: 'cinema', tags: ['cinematic'], od: { mode: 'video' } }))).toEqual(['cinematic-story']);
-  });
-
-  // Regression: the prototype/image/video rail display order
+  // Regression: the prototype/image rail display order
   // (SUBCATEGORY_DISPLAY_ORDER) must NOT change which bucket an overlapping-tag
   // plugin lands in. Bucketing is decided by SUBCATEGORIES matching precedence,
   // which stays stable even though Brand / design renders first in the rails.
@@ -225,7 +197,7 @@ describe('extractSubcategories', () => {
     ).toEqual(['landing-marketing']);
   });
 
-  it('keeps Live Artifact, HyperFrames, and Audio flat with no second-level buckets', () => {
+  it('keeps Live Artifact flat with no second-level buckets', () => {
     expect(
       extractSubcategories(
         fixture({
@@ -235,8 +207,6 @@ describe('extractSubcategories', () => {
         }),
       ),
     ).toEqual([]);
-    expect(extractSubcategories(fixture({ id: 'hf', tags: ['hyperframes'], od: { mode: 'video' } }))).toEqual([]);
-    expect(extractSubcategories(fixture({ id: 'audio', od: { mode: 'audio' } }))).toEqual([]);
   });
 });
 
@@ -247,10 +217,6 @@ describe('buildFacetCatalog', () => {
       fixture({ id: 'example-live-artifact', tags: ['live-artifact'], od: { mode: 'prototype' } }),
       fixture({ id: 'deck', tags: ['pitch-deck'], od: { mode: 'deck' } }),
       fixture({ id: 'image', tags: ['profile-avatar'], od: { mode: 'image' } }),
-      fixture({ id: 'video', tags: ['cinematic'], od: { mode: 'video' } }),
-      fixture({ id: 'hf', tags: ['hyperframes'], od: { mode: 'video' } }),
-      fixture({ id: 'motion', tags: ['motion-design'], od: { mode: 'video' } }),
-      fixture({ id: 'audio', od: { mode: 'audio' } }),
       fixture({ id: 'design-system', od: { mode: 'design-system' } }),
       fixture({ id: 'resume', tags: ['resume'], od: { mode: 'prototype' } }),
       fixture({ id: 'neon', tags: ['webgl'], od: { mode: 'prototype' } }),
@@ -263,10 +229,6 @@ describe('buildFacetCatalog', () => {
       ['prototype', 1],
       ['live-artifact', 1],
       ['image', 1],
-      ['motion-design', 1],
-      ['video', 1],
-      ['hyperframes', 1],
-      ['audio', 1],
     ]);
     // Display order (SUBCATEGORY_DISPLAY_ORDER) — distinct from the matching
     // precedence encoded by the SUBCATEGORIES array order.
@@ -277,7 +239,7 @@ describe('buildFacetCatalog', () => {
       'app-prototypes',
       'developer-tools',
     ]);
-    // Document and WebGL are flat kinds, like HyperFrames and Audio.
+    // Document and WebGL are flat kinds.
     expect(catalog.subcategory.document).toBeUndefined();
     expect(catalog.subcategory.webgl).toBeUndefined();
     // Deck scenes: the 15 commercial "品类" buckets in commercial-priority order.
@@ -306,16 +268,7 @@ describe('buildFacetCatalog', () => {
       'avatar-portrait',
       'illustration-style',
     ]);
-    expect((catalog.subcategory.video ?? []).map((o) => o.slug)).toEqual([
-      'motion-effects',
-      'social-short-form',
-      'marketing-product',
-      'data-explainers',
-      'cinematic-story',
-    ]);
     expect(catalog.subcategory['live-artifact']).toBeUndefined();
-    expect(catalog.subcategory.hyperframes).toBeUndefined();
-    expect(catalog.subcategory.audio).toBeUndefined();
   });
 });
 
@@ -326,9 +279,6 @@ describe('applyFacetSelection', () => {
     fixture({ id: 'example-live-artifact', tags: ['live-artifact'], od: { mode: 'prototype' } }),
     fixture({ id: 'deck', od: { mode: 'deck', category: 'fundraising-pitch' } }),
     fixture({ id: 'image', tags: ['profile-avatar'], od: { mode: 'image' } }),
-    fixture({ id: 'video', tags: ['cinematic'], od: { mode: 'video' } }),
-    fixture({ id: 'hf', tags: ['hyperframes'], od: { mode: 'video' } }),
-    fixture({ id: 'audio', od: { mode: 'audio' } }),
   ];
 
   it('returns everything when no category is selected', () => {
@@ -340,9 +290,6 @@ describe('applyFacetSelection', () => {
       'example-live-artifact',
       'deck',
       'image',
-      'video',
-      'hf',
-      'audio',
     ]);
   });
 
@@ -354,11 +301,8 @@ describe('applyFacetSelection', () => {
       applyFacetSelection(plugins, { category: 'live-artifact', subcategory: null }).map((p) => p.id),
     ).toEqual(['example-live-artifact']);
     expect(
-      applyFacetSelection(plugins, { category: 'hyperframes', subcategory: null }).map((p) => p.id),
-    ).toEqual(['hf']);
-    expect(
-      applyFacetSelection(plugins, { category: 'video', subcategory: null }).map((p) => p.id),
-    ).toEqual(['video']);
+      applyFacetSelection(plugins, { category: 'image', subcategory: null }).map((p) => p.id),
+    ).toEqual(['image']);
   });
 
   it('filters by the selected scene bucket inside the selected artifact kind', () => {

@@ -35,7 +35,6 @@ import { PixelLiquid } from './PixelLiquid';
 import { RemixIcon } from './RemixIcon';
 import shareEntryStyles from './share/ShareEntry.module.css';
 import { HtmlProjectCoverFrame } from './project-cover';
-import { AudioArtifact } from './chat/AudioArtifact';
 import { ARTIFACT_ANCHOR_ATTR, artifactAnchorId } from './chat/AnchoredMenuShell';
 
 interface Props {
@@ -107,22 +106,6 @@ const ARTIFACT_OP_ICON: Record<ArtifactOpKind, IconName> = {
 
 const COLLAPSE_AFTER_ENTRY_COUNT = 4;
 
-
-/**
- * 把原件直接拉到本地 —— 单格式产物那一档的「导出」。
- *
- * 卡上的〔导出〕本身就是一枚 `<a download>`,不需要这个;这里是给音频胶囊
- * 那枚下载键用的,它在组件 24 里是一枚 `<button>`。
- */
-function downloadProjectFile(href: string, name: string): void {
-  const a = document.createElement('a');
-  a.href = href;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-
 export function FileOpsSummary({
   entries,
   projectFileNames,
@@ -136,8 +119,6 @@ export function FileOpsSummary({
 }: Props) {
   const t = useT();
   const [expanded, setExpanded] = useState(false);
-  // 音频胶囊要自己拼文件 URL(它不走 `ArtifactCard`,拿不到那里的上下文)
-  const { workspaceContext } = useProjectCollabContext();
 
   if (entries.length === 0) return null;
 
@@ -159,7 +140,6 @@ export function FileOpsSummary({
   const rawCardItems: ArtifactCardItem[] = projectId
     ? entries.flatMap((entry) => {
         if (entry.ops.includes('delete')) return [];
-        if (artifactKind(entry.path) === 'audio') return [];
         const kind = producedArtifactCardKind(entry.path);
         /*
          * **轮次还在跑的时候才算「还在写」**。
@@ -190,20 +170,8 @@ export function FileOpsSummary({
     new Map(rawCardItems.map((item) => [item.name, item])).values(),
   );
   const cardNames = new Set(cardItems.map((item) => item.name));
-  /*
-   * 音频**不套卡壳**,自己就是一条横胶囊(设计稿组件 24)。用户 2026-08-27 当场
-   * 指认过套壳的样子:「音频产物外面不要套大卡片了啊,只有一个音频的横的这个就行了呀」。
-   * 所以它既不进 `cardItems`(那是缩略图那一族),也不留在下面的文本行里 ——
-   * 一个文件只该出现一次。
-   */
-  const audioEntries = projectId
-    ? entries.filter(
-        (entry) => !entry.ops.includes('delete') && artifactKind(entry.path) === 'audio',
-      )
-    : [];
-  const audioNames = new Set(audioEntries.map((entry) => entry.path));
-  const rowEntries = cardNames.size || audioNames.size
-    ? entries.filter((entry) => !cardNames.has(entry.path) && !audioNames.has(entry.path))
+  const rowEntries = cardNames.size
+    ? entries.filter((entry) => !cardNames.has(entry.path))
     : entries;
 
   const cards = projectId && cardItems.length > 0 ? (
@@ -215,37 +183,14 @@ export function FileOpsSummary({
       onExport={onExport}
     />
   ) : null;
-  const audioRows = projectId && audioEntries.length > 0 ? (
-    <div className="file-ops-audio" data-testid="file-ops-audio">
-      {audioEntries.map((entry) => (
-        <AudioArtifact
-          key={entry.path}
-          src={projectFileUrl(projectId, entry.path, workspaceContext)}
-          name={entry.path}
-          /*
-           * 音频是**单格式**产物 —— 没有第二种导法,所以那枚下载键直接把原件
-           * 拉下来,不绕道预览区的导出菜单(它对 `.mp3` 根本不存在:
-           * `downloadRequest` 只发给 `HtmlViewer`)。原来这里挂的是
-           * `onExport(entry.path)`,点下去只会把文件在预览区打开,然后什么
-           * 都不发生。
-           */
-          onDownload={() => downloadProjectFile(
-            projectFileUrl(projectId, entry.path, workspaceContext),
-            entry.path,
-          )}
-        />
-      ))}
-    </div>
-  ) : null;
 
   // 全都进了卡片、没有剩下的行:仍然要挂 `file-ops-summary` 这个身份。
   // 它标的是「这一轮的产物面板」,不是「文本列表那种画法」——
   // 丢掉它,「一条消息只出一个产物面板」那条不变量就没人守得住了(P0 recvqaerXd82bE)。
   if (rowEntries.length === 0) {
-    return cards || audioRows ? (
+    return cards ? (
       <div className="file-ops-cards-only" data-testid="file-ops-summary">
         {cards}
-        {audioRows}
       </div>
     ) : null;
   }
@@ -291,11 +236,10 @@ export function FileOpsSummary({
 
   if (rowEntries.length === 1) {
     const onlyEntry = rowEntries[0];
-    if (!onlyEntry) return cards || audioRows ? (<>{cards}{audioRows}</>) : null;
+    if (!onlyEntry) return cards ? <>{cards}</> : null;
     return (
       <>
         {cards}
-        {audioRows}
         <div
           className="file-ops"
           data-testid="file-ops-summary"
@@ -315,7 +259,6 @@ export function FileOpsSummary({
   return (
     <>
     {cards}
-    {audioRows}
     <div
       className="file-ops"
       data-testid="file-ops-summary"
@@ -440,7 +383,6 @@ function FileOpRow({
 export type ArtifactCardKind = Extract<ArtifactKind, 'html' | 'image' | 'video'> | 'doc';
 
 export interface ArtifactCardItem {
-  motionPreview?: import('@open-design/contracts').MotionArtifactPreview;
   /** Project-relative name; also the key passed to open / publish / export. */
   name: string;
   kind: ArtifactCardKind;
@@ -582,10 +524,6 @@ function ArtifactCard({
   const src = projectFileUrl(projectId, item.name, workspaceContext);
   const coverUrl = item.coverUrl ? workspaceResourceUrl(item.coverUrl, workspaceContext) : undefined;
   const liveUrl = artifactCardLiveUrl(src, item.revision);
-  const [motionSize, setMotionSize] = useState<{ src: string; width: number; height: number }>();
-  // Live HTML can have changed since this turn's snapshot. Its announced
-  // canvas only controls the inner viewport; the card's outer frame is stable.
-  const size = motionSize?.src === liveUrl ? motionSize : item.motionPreview;
   const pending = item.pending === true;
   /*
    * 图片:这一轮那张**不可变快照**才是这张卡的正文 —— 卡面、点击、导出三处都读它。
@@ -621,7 +559,7 @@ function ArtifactCard({
           <span className="artifact-card-mini is-loading">
             <PixelLiquid />
           </span>
-        ) : coverUrl && item.kind !== 'video' && !item.motionPreview && failedCoverUrl !== coverUrl ? (
+        ) : coverUrl && item.kind !== 'video' && failedCoverUrl !== coverUrl ? (
           /*
            * **当轮的静态首屏截图**(HTML / 原型 / slide / 文档)。
            *
@@ -633,7 +571,6 @@ function ArtifactCard({
            * (2026-09-02:「点击行为就是可能不一致的,预期内的」)。
            *
            * Ordinary HTML snapshots retain their existing cover fit.
-           * Motion sources use the separate live, muted composition path below.
            */
           <img
             className="artifact-card-media"
@@ -644,7 +581,7 @@ function ArtifactCard({
           />
         ) : item.kind === 'html' ? (
           /*
-           * Motion 视频源使用静音循环动画;其它 HTML 没有当轮快照时才降级。
+           * HTML 没有当轮快照时才降级。
            * 旧会话、截图失败、desktop renderer 不在、
            * 配额满,都走这里:live iframe 显示**最新** html。
            *
@@ -655,9 +592,6 @@ function ArtifactCard({
            */
           <HtmlProjectCoverFrame
             src={liveUrl}
-            motionThumbnail
-            motionSize={size}
-            onMotionSize={(next) => setMotionSize((current) => current?.src === liveUrl && current.width === next.width && current.height === next.height ? current : { src: liveUrl, ...next })}
             initial=""
             iframeClassName="artifact-card-frame"
             glyphClassName="artifact-card-mini"
@@ -679,7 +613,7 @@ function ArtifactCard({
           </span>
         ) : item.kind === 'video' ? (
           /*
-           * `poster` 是当轮冻结的封面(Motion 使用 Agent 指定时刻,其它视频使用首帧)。
+           * `poster` 是当轮冻结的封面(视频首帧)。
            * 没有它的时候浏览器自己去画 `src` 的第一帧
            * —— 画的是**工作区当前那份**,所以文件一被覆盖,老消息里那张卡的首帧
            * 就跟着变了(图片卡当初那个 bug 的视频版)。

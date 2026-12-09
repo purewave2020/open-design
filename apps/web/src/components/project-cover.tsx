@@ -1,7 +1,4 @@
-import { MOTION_PREVIEW_OUTPUT_HEADER } from '@open-design/contracts/runtime/motion-source-player';
-import { appendResourceQuery } from '../collab/workspace-identity';
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { bindMotionPreviewActivity, unbindMotionPreviewActivity } from '../runtime/motion-preview-activity';
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { WorkspaceCollabContext } from '@open-design/contracts';
 import { projectFileUrl } from '../providers/registry';
 import type { ProjectFile } from '../types';
@@ -62,7 +59,7 @@ export function projectCoverUrl(
   return `${url}${separator}v=${encodeURIComponent(String(Math.trunc(version)))}`;
 }
 
-type CoverProbeOutcome = { ok: true; motionVideo?: boolean } | { ok: false; reason: string };
+type CoverProbeOutcome = { ok: true } | { ok: false; reason: string };
 
 /**
  * 一个地址**同一瞬间**只探一次。
@@ -87,8 +84,7 @@ function probeCoverOnce(src: string): Promise<CoverProbeOutcome> {
   const probe: Promise<CoverProbeOutcome> = fetch(src, { method: 'HEAD', cache: 'no-store' })
     .then((response): CoverProbeOutcome =>
       response.ok || response.status === 304
-        ? { ok: true, motionVideo: response.headers.get(MOTION_PREVIEW_OUTPUT_HEADER) === 'video'
-          ? true : response.headers.get(MOTION_PREVIEW_OUTPUT_HEADER) === 'html' ? false : undefined }
+        ? { ok: true }
         : {
             ok: false,
             reason: `HTML cover unavailable (${response.status} ${response.statusText})`,
@@ -169,13 +165,7 @@ export function HtmlProjectCoverFrame({
   diagnostic,
   pendingContent,
   ungated = false,
-  motionThumbnail = false,
-  motionSize,
-  onMotionSize,
 }: {
-  motionThumbnail?: boolean;
-  motionSize?: { width: number; height: number };
-  onMotionSize?: (size: { width: number; height: number }) => void;
   src: string | undefined;
   initial: string;
   iframeClassName: string;
@@ -211,21 +201,6 @@ export function HtmlProjectCoverFrame({
    */
   ungated?: boolean;
 }) {
-  const [detectedMotion, setDetectedMotion] = useState<{ src: string; video?: boolean }>();
-  // The existing HEAD probe classifies the actual file without extra requests.
-  // Old daemons can still use explicit Motion metadata as a fallback.
-  const motionVideo = (detectedMotion?.src === src ? detectedMotion?.video : undefined)
-    ?? (motionThumbnail && Boolean(motionSize));
-  const frameSrc = motionVideo && src
-    ? appendResourceQuery(src, 'odMotionPreview=1&odMotionThumbnail=1') : src;
-  const frameRef = useRef<HTMLIFrameElement | null>(null);
-  const onSizeRef = useRef(onMotionSize);
-  onSizeRef.current = onMotionSize;
-  const setFrame = useCallback((frame: HTMLIFrameElement | null) => {
-    if (frameRef.current) unbindMotionPreviewActivity(frameRef.current);
-    frameRef.current = frame;
-    if (frame && motionVideo) bindMotionPreviewActivity(frame, (size) => onSizeRef.current?.(size));
-  }, [motionVideo]);
   const [failed, setFailed] = useState(false);
   const [verified, setVerified] = useState(false);
   /**
@@ -283,7 +258,6 @@ export function HtmlProjectCoverFrame({
     void probeCoverOnce(src).then((outcome) => {
       if (disposed) return;
       if (outcome.ok) {
-        setDetectedMotion({ src, video: outcome.motionVideo });
         setVerified(true);
         return;
       }
@@ -341,13 +315,8 @@ export function HtmlProjectCoverFrame({
   if (!verified || !canLoad) return pendingFace;
 
   const holdingPendingFace = keepsPendingFaceUntilLoaded && !loaded;
-  // Keep Motion's viewport at the canvas ratio, then fit both axes into the
-  // bounded card. Ordinary HTML retains its desktop 1440×900 viewport.
-  const frameHeight = motionVideo && motionSize ? 1440 * motionSize.height / motionSize.width : undefined;
-  const frameStyle: CSSProperties & { '--artifact-frame-height'?: string } = {
-    ...(holdingPendingFace ? HIDDEN_UNTIL_LOADED : {}),
-    ...(frameHeight ? { height: frameHeight, '--artifact-frame-height': `${frameHeight}px` } : {}),
-  };
+  // Ordinary HTML renders in its desktop 1440×900 viewport.
+  const frameStyle: CSSProperties = holdingPendingFace ? HIDDEN_UNTIL_LOADED : {};
 
   return (
     <>
@@ -364,10 +333,8 @@ export function HtmlProjectCoverFrame({
        */}
       {holdingPendingFace ? pendingFace : null}
       <iframe
-        ref={setFrame}
-        data-od-active={motionVideo ? String(hostVisible) : undefined}
         className={iframeClassName}
-        src={frameSrc}
+        src={src}
         title=""
         loading="lazy"
         sandbox="allow-scripts"

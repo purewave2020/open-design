@@ -180,11 +180,11 @@ describe('HomeHero intent rail', () => {
   });
 
   it('moves the active creation chip into the composer and hides the tab row', () => {
-    renderHero({ activeChipId: 'video' });
+    renderHero({ activeChipId: 'image' });
     expect(screen.queryByTestId('home-hero-type-tabs')).toBeNull();
-    expect(screen.queryByTestId('home-hero-rail-video')).toBeNull();
+    expect(screen.queryByTestId('home-hero-rail-image')).toBeNull();
     const node = screen.getByTestId('home-hero-template-trigger');
-    expect(node.textContent).toContain('Video');
+    expect(node.textContent).toContain('Image');
   });
 
   it('does not reserve an empty active-context row for a hidden chip-bound plugin', () => {
@@ -554,8 +554,8 @@ describe('HomeHero intent rail', () => {
       pluginId: 'od-media-generation',
       projectKind: 'image',
     });
-    expect(findChip('video')?.action).toMatchObject({ pluginId: 'od-media-generation', projectKind: 'video' });
-    expect(findChip('audio')?.action).toMatchObject({ pluginId: 'od-media-generation', projectKind: 'audio' });
+    expect(findChip('video')).toBeUndefined();
+    expect(findChip('audio')).toBeUndefined();
   });
 
   it('marks prototype and slide-deck as daemon-owned automatic scenarios', () => {
@@ -576,16 +576,7 @@ describe('HomeHero intent rail', () => {
   });
 
   it('specialised category chips route to their bundled scenario plugin', () => {
-    // HyperFrames is the motion-graphics specialisation of Video,
-    // surfaced as a separate chip so users can target it directly
-    // instead of routing through the generic Video chip.
-    expect(findChip('hyperframes')?.action).toMatchObject({
-      kind: 'apply-scenario',
-      pluginId: 'example-hyperframes',
-      projectKind: 'video',
-      automaticDefault: true,
-      projectMetadata: expect.objectContaining({ intent: 'hyperframes' }),
-    });
+    expect(findChip('hyperframes')).toBeUndefined();
     expect(findChip('live-artifact')?.action).toMatchObject({
       kind: 'apply-scenario',
       pluginId: 'example-live-artifact',
@@ -605,7 +596,7 @@ describe('HomeHero intent rail', () => {
   // binding. The OD Next route is decided separately, by chip id, and these
   // surfaces own none.
   it('keeps ordinary media chips outside automatic OD Next routing', () => {
-    for (const id of ['image', 'video', 'audio', 'live-artifact']) {
+    for (const id of ['image', 'live-artifact']) {
       expect(automaticStrategyTaskProfileForRouteId(id), id).toBeNull();
       expect(findChip(id)?.action, id).toMatchObject({ automaticDefault: true });
     }

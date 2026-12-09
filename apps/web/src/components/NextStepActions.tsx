@@ -1134,7 +1134,6 @@ function defaultToolboxSkillResources(
 }
 
 function designToolboxSkillIcon(skill: SkillSummary): IconName {
-  if (skill.mode === 'video' || skill.category === 'video-generation') return 'play';
   if (skill.mode === 'image' || skill.category === 'image-generation') return 'image';
   if (skill.category === 'animation-motion') return 'sliders';
   if (skill.category === 'creative-direction') return 'sparkles';

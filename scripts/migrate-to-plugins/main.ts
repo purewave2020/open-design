@@ -1,6 +1,6 @@
 #!/usr/bin/env -S node --experimental-strip-types
-// migrate-to-plugins/main.ts — wrap the four legacy resource roots
-// (`prompt-templates/{image,video}/`, `skills/`, `design-systems/`) as
+// migrate-to-plugins/main.ts — wrap the three legacy resource roots
+// (`prompt-templates/image/`, `skills/`, `design-systems/`) as
 // bundled plugins under `plugins/_official/<tier>/<id>/`.
 //
 // Usage examples:
@@ -15,14 +15,11 @@
 // `--ids` and `--limit` apply per-category; `--dry-run` reports what
 // would be generated without writing to disk.
 
-import {
-  runImageTemplateGenerator,
-  runVideoTemplateGenerator,
-} from './image-template.ts';
+import { runImageTemplateGenerator } from './image-template.ts';
 import { runExampleGenerator } from './example.ts';
 import { runDesignSystemGenerator } from './design-system.ts';
 
-type Category = 'image' | 'video' | 'example' | 'design-system' | 'all';
+type Category = 'image' | 'example' | 'design-system' | 'all';
 
 interface CliArgs {
   category: Category;
@@ -62,14 +59,14 @@ function parseArgs(argv: string[]): CliArgs {
 }
 
 function isCategory(v: string): v is Category {
-  return v === 'image' || v === 'video' || v === 'example' || v === 'design-system' || v === 'all';
+  return v === 'image' || v === 'example' || v === 'design-system' || v === 'all';
 }
 
 function printHelp(): void {
   console.log(`migrate-to-plugins — wrap legacy resource roots as bundled plugins.
 
 Flags:
-  --category <image|video|example|design-system|all>   default: all
+  --category <image|example|design-system|all>         default: all
   --ids <id1,id2,...>                                  filter to specific source ids
   --limit <n>                                          cap items per category
   --dry-run                                            list intended writes without touching disk
@@ -91,12 +88,6 @@ async function main(): Promise<void> {
   if (all || args.category === 'image') {
     const stats = await runImageTemplateGenerator(opts);
     report('image-templates', stats);
-    totals.generated += stats.generated.length;
-    totals.skipped += stats.skipped.length;
-  }
-  if (all || args.category === 'video') {
-    const stats = await runVideoTemplateGenerator(opts);
-    report('video-templates', stats);
     totals.generated += stats.generated.length;
     totals.skipped += stats.skipped.length;
   }

@@ -1,20 +1,5 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`renderMetadataBlock (characterization via composeSystemPrompt chat-mode) > audio speech kind with a chosen voice 1`] = `
-"
-
-## Project metadata
-These are the structured choices the user made (or skipped) when creating this project. Treat known fields as authoritative. Missing fields are unresolved facts, not mandatory questions; infer reasonable defaults and clarify only when an answer would materially change the result.
-
-- **kind**: audio
-- **audioKind**: speech
-- **audioModel**: elevenlabs
-- **durationSeconds**: 30
-- **voice**: rachel
-
-This is an **audio** project. Lock the content intent first, then dispatch via the **media generation contract** using \`"$OD_NODE_BIN" "$OD_BIN" media generate --surface audio --audio-kind <kind> --model <audioModel> --duration <seconds>\` and add \`--voice <voice-id>\` for speech when you have a provider-specific voice id. Do NOT emit \`<artifact>\` HTML."
-`;
-
 exports[`renderMetadataBlock (characterization via composeSystemPrompt chat-mode) > brand extraction project with brand ids 1`] = `
 "
 
@@ -153,19 +138,4 @@ These HTML snapshots are what the user wants to start FROM. Read them as a styli
 \`\`\`html
 <html><body>hi</body></html>
 \`\`\`"
-`;
-
-exports[`renderMetadataBlock (characterization via composeSystemPrompt chat-mode) > video kind with the hyperframes-html special case 1`] = `
-"
-
-## Project metadata
-These are the structured choices the user made (or skipped) when creating this project. Treat known fields as authoritative. Missing fields are unresolved facts, not mandatory questions; infer reasonable defaults and clarify only when an answer would materially change the result.
-
-- **kind**: video
-- **videoModel**: hyperframes-html
-- **lengthSeconds**: 5
-- **aspectRatio**: 16:9
-
-This is a **video** project. Plan the shotlist and motion, then dispatch via the **media generation contract** using \`"$OD_NODE_BIN" "$OD_BIN" media generate --surface video --model <videoModel> --length <seconds> --aspect <ratio>\`. Do NOT emit \`<artifact>\` HTML.
-Special case: \`hyperframes-html\` is a local HTML-to-MP4 renderer, not a photoreal text-to-video model. Treat it like a motion design renderer, ask at most one clarifying question, then dispatch immediately."
 `;

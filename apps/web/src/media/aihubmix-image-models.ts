@@ -1,31 +1,27 @@
-// Live AIHubMix model catalogues for the media pickers.
+// Live AIHubMix model catalogue for the image pickers.
 //
-// The static IMAGE_MODELS / VIDEO_MODELS / AUDIO_MODELS_BY_KIND registries only
-// seed a couple of AIHubMix entries. AIHubMix actually exposes a much larger,
-// changing catalogue per surface, so the pickers fetch the live list from the
+// The static IMAGE_MODELS registry only
+// seeds a couple of AIHubMix entries. AIHubMix actually exposes a much larger,
+// changing catalogue, so the pickers fetch the live list from the
 // daemon (GET /api/media/providers/aihubmix/models?type=<catalog>, which proxies
 // AIHubMix's public catalogue and prefixes ids `aihubmix-`). The fetched ids all
 // render through the same OpenAI-compatible AIHubMix renderers, so no per-model
 // wiring is needed.
 //
 //   surface image          -> type=image_generation -> caps t2i/i2i
-//   surface video          -> type=video            -> caps t2v/i2v
-//   surface audio (speech) -> type=tts              -> caps tts
 //
 // Results are cached at module scope (one fetch per catalogue per page load) and
 // exposed via hooks so every picker shows the same list without each surface
 // issuing its own request.
 import { useEffect, useMemo, useState } from 'react';
-import { IMAGE_MODELS, VIDEO_MODELS, AUDIO_MODELS_BY_KIND, type MediaModel } from './models';
+import { IMAGE_MODELS, type MediaModel } from './models';
 
 type FetchedModel = { id: string; label: string };
 
-export type AIHubMixCatalogType = 'image_generation' | 'video' | 'tts';
+export type AIHubMixCatalogType = 'image_generation';
 
 const CAPS_BY_TYPE: Record<AIHubMixCatalogType, string[]> = {
   image_generation: ['t2i', 'i2i'],
-  video: ['t2v', 'i2v'],
-  tts: ['tts'],
 };
 
 function toMediaModel(m: FetchedModel, type: AIHubMixCatalogType): MediaModel {
@@ -143,16 +139,6 @@ export function useAIHubMixImageModels(enabled = true): MediaModel[] {
   return useAIHubMixModels('image_generation', enabled);
 }
 
-/** Live AIHubMix video models. */
-export function useAIHubMixVideoModels(enabled = true): MediaModel[] {
-  return useAIHubMixModels('video', enabled);
-}
-
-/** Live AIHubMix speech (TTS) models. */
-export function useAIHubMixAudioModels(enabled = true): MediaModel[] {
-  return useAIHubMixModels('tts', enabled);
-}
-
 /**
  * Shared option list for the single-provider BYOK image-model pickers (the
  * Settings "image generation model" field and the chat composer's inline
@@ -173,48 +159,4 @@ export function useByokImageModelOptions(
     }
     return IMAGE_MODELS.filter((m) => m.provider === provider);
   }, [provider, dynamic]);
-}
-
-/**
- * Shared option list for the BYOK video-model pickers (Settings + the chat
- * composer's inline picker). For AIHubMix it returns the live `?type=video`
- * catalogue (with static seeds as fallback); for any other provider it returns
- * that provider's static VIDEO_MODELS entries. Mirrors useByokImageModelOptions.
- */
-export function useByokVideoModelOptions(
-  provider: string | undefined,
-): MediaModel[] {
-  const dynamic = useAIHubMixVideoModels(provider === 'aihubmix');
-  return useMemo(() => {
-    if (provider === 'aihubmix') {
-      return mergeAihubmixModels(VIDEO_MODELS, dynamic).filter(
-        (m) => m.provider === 'aihubmix',
-      );
-    }
-    return VIDEO_MODELS.filter((m) => m.provider === provider);
-  }, [provider, dynamic]);
-}
-
-/**
- * Shared option list for the BYOK speech (TTS) model picker. For AIHubMix it
- * returns the live `?type=tts` catalogue (static speech seeds as fallback); for
- * other providers, that provider's static speech entries. Mirrors the image/
- * video option hooks.
- */
-export function useByokSpeechModelOptions(
-  provider: string | undefined,
-): MediaModel[] {
-  const dynamic = useAIHubMixAudioModels(provider === 'aihubmix');
-  const speechSeeds = useMemo(
-    () => AUDIO_MODELS_BY_KIND.speech,
-    [],
-  );
-  return useMemo(() => {
-    if (provider === 'aihubmix') {
-      return mergeAihubmixModels(speechSeeds, dynamic).filter(
-        (m) => m.provider === 'aihubmix',
-      );
-    }
-    return speechSeeds.filter((m) => m.provider === provider);
-  }, [provider, dynamic, speechSeeds]);
 }

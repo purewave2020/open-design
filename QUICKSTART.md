@@ -186,7 +186,7 @@ On first load, the app detects the available local runtimes and also offers BYOK
 
 The **Design systems** catalog is loaded from the `DESIGN.md` packages in [`design-systems/`](design-systems/). Pick one to apply that brand's visual language to the artifact.
 
-The **Templates** catalog comes from [`design-templates/`](design-templates/) and groups artifact formats for prototypes, decks, documents, images, video, and audio. [`skills/`](skills/) is reserved for functional capabilities that the agent invokes while it works. Pair a template with a design system to produce an artifact in the chosen visual language.
+The **Templates** catalog comes from [`design-templates/`](design-templates/) and groups artifact formats for prototypes, decks, documents, and images. [`skills/`](skills/) is reserved for functional capabilities that the agent invokes while it works. Pair a template with a design system to produce an artifact in the chosen visual language.
 
 ## Other scripts
 
@@ -215,7 +215,7 @@ During local development, `tools-dev` starts the daemon first, passes its port i
 
 ## Media generation / agent dispatcher checks
 
-Image, video, audio, and HyperFrames skills call the local `od` CLI through environment variables injected by the daemon when it spawns an agent:
+Image generation skills call the local `od` CLI through environment variables injected by the daemon when it spawns an agent:
 
 - `OD_BIN` — absolute path to `apps/daemon/dist/cli.js`.
 - `OD_DAEMON_URL` — the running daemon URL.

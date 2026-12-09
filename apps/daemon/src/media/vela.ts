@@ -10,7 +10,6 @@ import {
 } from '../integrations/vela-command.js';
 
 type VelaCommandRunner = typeof runVelaCommand;
-type ProgressFn = (message: string) => void;
 
 export type VelaMediaImageRef = {
   abs: string;
@@ -39,18 +38,6 @@ export interface VelaImageRenderInput {
   workspaceId: string | undefined;
 }
 
-/**
- * Video shares the image input shape but not its output vocabulary: it sends a
- * fixed `--resolution` and publishes no quality tier, so the inherited
- * `quality` and `resolution` fields are deliberately ignored here rather than
- * forwarded. Wiring them up needs the video capability envelope, which is a
- * separate change.
- */
-export interface VelaVideoRenderInput extends VelaImageRenderInput {
-  length: number | undefined;
-  onProgress: ProgressFn | undefined;
-}
-
 export interface VelaRenderResult {
   bytes: Buffer;
   providerNote: string;
@@ -61,18 +48,7 @@ type JsonRecord = Record<string, unknown>;
 
 const VELA_IMAGE_TIMEOUT_MS = 330_000;
 const VELA_MODELS_TIMEOUT_MS = 30_000;
-const VELA_VIDEO_SUBMIT_TIMEOUT_MS = 330_000;
-const DEFAULT_VELA_VIDEO_POLL_COMMAND_TIMEOUT_MS = 90_000;
-const DEFAULT_VELA_VIDEO_POLL_INTERVAL_MS = 5_000;
-const DEFAULT_VELA_VIDEO_TOTAL_TIMEOUT_MS = 15 * 60_000;
-const DEFAULT_VELA_VIDEO_RESOLUTION = '720p';
 const VELA_MAX_INPUT_IMAGES = 5;
-const VELA_VIDEO_RATIOS = new Set(['16:9', '9:16', '1:1']);
-const VELA_VIDEO_DEFAULT_AUDIO_MODELS = new Set([
-  'wan-2.7',
-  'doubao-seedance-2-5-260628',
-  'doubao-seedance-2-5-flash-261115',
-]);
 
 /** The installed local media runtime predates Vela's media command surface. */
 export const VELA_MEDIA_CLI_INCOMPATIBLE_CODE = 'MEDIA_CLI_INCOMPATIBLE';
@@ -112,11 +88,6 @@ function submittedImageTaskIdFromPollingFailure(
     /(?:^|\r?\n)Error: perform media request GET \/api\/v1\/media\/images\/tasks\/(mit_[A-Za-z0-9_-]+):/,
   );
   return match?.[1];
-}
-
-function positiveIntegerFromEnv(name: string, fallback: number): number {
-  const parsed = Number(process.env[name]);
-  return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : fallback;
 }
 
 function wireModelForVela(model: string, wireModel: string): string {
@@ -340,21 +311,6 @@ function selectImageOutputProfile(
   return preferred ?? matching[0];
 }
 
-function videoTaskError(task: JsonRecord): string {
-  const raw = task.error;
-  if (typeof raw === 'string' && raw.trim()) return raw.trim();
-  if (raw == null) return 'no provider error was returned';
-  try {
-    return JSON.stringify(raw);
-  } catch {
-    return String(raw);
-  }
-}
-
-function wait(delayMs: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, delayMs));
-}
-
 export async function renderVelaImage(
   input: VelaImageRenderInput,
   runCommand: VelaCommandRunner = runVelaCommand,
@@ -573,174 +529,4 @@ export function velaMediaErrorFromFailure(
     subject: safetySubject(parsed.error.subject),
     retryable,
   });
-}
-
-export async function renderVelaVideo(
-  input: VelaVideoRenderInput,
-  runCommand: VelaCommandRunner = runVelaCommand,
-): Promise<VelaRenderResult> {
-  assertInputImageCount(input.imageRefs);
-  const ratio = input.aspect ?? '16:9';
-  if (!VELA_VIDEO_RATIOS.has(ratio)) {
-    throw new Error(`Vela video only supports aspect ratios 16:9, 9:16, or 1:1; received ${ratio}`);
-  }
-  if (input.length != null && (!Number.isInteger(input.length) || input.length <= 0)) {
-    throw new Error(`Vela video duration must be a positive integer; received ${input.length}`);
-  }
-
-  const wireModel = wireModelForVela(input.model, input.wireModel);
-  const catalogue = await fetchVelaVideoCatalogue(input.workspaceId, runCommand);
-  const modelEntry = catalogue.find((entry) => entry.model === wireModel);
-  if (!modelEntry) {
-    throw new VelaMediaError(`unknown or unavailable video model: ${wireModel}; no generation was submitted`, {
-      code: 'MEDIA_MODEL_UNAVAILABLE', retryable: false,
-    });
-  }
-  if (input.length != null) {
-    if (!modelEntry.durations) {
-      throw new Error(`Vela video catalogue has no usable durations for model ${wireModel}; no generation was submitted`);
-    }
-    if (!modelEntry.durations.includes(input.length)) {
-      throw new Error(
-        `Vela video model ${wireModel} does not support duration ${input.length}s; supported: ${modelEntry.durations.join(', ')}`,
-      );
-    }
-  }
-  const tempDir = await mkdtemp(path.join(os.tmpdir(), 'open-design-vela-video-'));
-  const outputPath = path.join(tempDir, 'result.mp4');
-  const startedAt = Date.now();
-  const pollIntervalMs = positiveIntegerFromEnv(
-    'OD_VELA_VIDEO_POLL_INTERVAL_MS',
-    DEFAULT_VELA_VIDEO_POLL_INTERVAL_MS,
-  );
-  const totalTimeoutMs = positiveIntegerFromEnv(
-    'OD_VELA_VIDEO_TIMEOUT_MS',
-    DEFAULT_VELA_VIDEO_TOTAL_TIMEOUT_MS,
-  );
-  const pollCommandTimeoutMs = positiveIntegerFromEnv(
-    'OD_VELA_VIDEO_POLL_COMMAND_TIMEOUT_MS',
-    DEFAULT_VELA_VIDEO_POLL_COMMAND_TIMEOUT_MS,
-  );
-  let lastStatus = 'submitted';
-  try {
-    const stagedImageRefs = await stageInputImages(input.imageRefs, tempDir);
-    const [firstFrame, ...references] = stagedImageRefs;
-    const submitArgs = [
-      'video',
-      'gen',
-      '--model',
-      wireModel,
-      '--prompt',
-      input.prompt,
-      '--ratio',
-      ratio,
-      '--resolution',
-      DEFAULT_VELA_VIDEO_RESOLUTION,
-      ...(input.length == null ? [] : ['--duration', String(input.length)]),
-      ...(VELA_VIDEO_DEFAULT_AUDIO_MODELS.has(wireModel) ? ['--generate-audio'] : []),
-      ...(firstFrame ? ['--first-frame', firstFrame.abs] : []),
-      ...references.flatMap((image) => ['--ref', image.abs]),
-      '--no-wait',
-      '--json',
-    ];
-    const submitStdout = await runCommand(submitArgs, {
-      ...velaWorkspaceCommandOptions(input.workspaceId),
-      timeoutMs: VELA_VIDEO_SUBMIT_TIMEOUT_MS,
-    });
-    const submitted = parseJsonObject(submitStdout, 'video gen');
-    const taskId = nonEmptyString(submitted.task_id);
-    if (!taskId) throw new Error('Vela video gen response is missing task_id');
-    lastStatus = nonEmptyString(submitted.status) ?? 'queued';
-    input.onProgress?.(`Vela video task ${taskId} accepted; polling status ${lastStatus}`);
-
-    while (Date.now() - startedAt < totalTimeoutMs) {
-      await wait(Math.min(pollIntervalMs, Math.max(1, totalTimeoutMs - (Date.now() - startedAt))));
-      if (Date.now() - startedAt >= totalTimeoutMs) break;
-
-      const pollStdout = await runCommand(
-        ['video', 'get', taskId, '--output', outputPath, '--json'],
-        {
-          ...velaWorkspaceCommandOptions(input.workspaceId),
-          timeoutMs: pollCommandTimeoutMs,
-        },
-      );
-      const task = parseJsonObject(pollStdout, 'video get');
-      const returnedTaskId = nonEmptyString(task.task_id);
-      if (returnedTaskId !== taskId) {
-        throw new Error(
-          `Vela video get returned unexpected task_id ${returnedTaskId ?? 'missing'} (expected ${taskId})`,
-        );
-      }
-      lastStatus = nonEmptyString(task.status) ?? 'missing';
-      const elapsedSeconds = Math.round((Date.now() - startedAt) / 1000);
-      input.onProgress?.(`Vela video status ${lastStatus}; elapsed ${elapsedSeconds}s`);
-
-      if (lastStatus === 'succeeded') {
-        const bytes = await readNonEmptyOutput(outputPath, 'video get');
-        return {
-          bytes,
-          providerNote: `vela/${wireModel} · ${ratio} · ${input.length ?? modelEntry.defaultDuration ?? 5}s · ${DEFAULT_VELA_VIDEO_RESOLUTION} default · ${bytes.length} bytes`,
-          suggestedExt: '.mp4',
-        };
-      }
-      if (lastStatus === 'failed' || lastStatus === 'cancelled' || lastStatus === 'canceled') {
-        throw new Error(`Vela video task ended with status ${lastStatus}: ${videoTaskError(task)}`);
-      }
-      if (lastStatus !== 'queued' && lastStatus !== 'running') {
-        throw new Error(`Vela video task returned unsupported status ${lastStatus}`);
-      }
-    }
-
-    throw new Error(
-      `Vela video task timed out after ${totalTimeoutMs}ms; last status ${lastStatus}`,
-    );
-  } finally {
-    await rm(tempDir, { recursive: true, force: true });
-  }
-}
-
-interface VelaVideoModelEntry {
-  model: string;
-  durations: number[] | null;
-  defaultDuration: number | null;
-}
-
-function parsePublishedVideoDurations(
-  capabilities: JsonRecord | null,
-): { durations: number[] | null; defaultDuration: number | null } {
-  const raw = capabilities?.durations;
-  const envelope = isRecord(raw) ? raw : null;
-  const rawValues = Array.isArray(raw) ? raw : Array.isArray(envelope?.values) ? envelope.values : null;
-  if (!rawValues) return { durations: null, defaultDuration: null };
-  const durations = [...new Set(
-    rawValues.filter((value): value is number => typeof value === 'number' && Number.isInteger(value) && value > 0),
-  )];
-  if (durations.length === 0) return { durations: null, defaultDuration: null };
-  const defaultDuration = typeof envelope?.default === 'number' && durations.includes(envelope.default)
-    ? envelope.default
-    : null;
-  return { durations, defaultDuration };
-}
-
-async function fetchVelaVideoCatalogue(
-  workspaceId?: string,
-  runCommand: VelaCommandRunner = runVelaCommand,
-): Promise<VelaVideoModelEntry[]> {
-  const raw = await runCommand(['media', 'models', '--json'], {
-    ...velaWorkspaceCommandOptions(workspaceId), timeoutMs: VELA_MODELS_TIMEOUT_MS,
-  });
-  const response = parseJsonObject(raw, 'media models');
-  if (!Array.isArray(response.models)) throw new Error('Vela media catalogue is unavailable: missing models');
-  return response.models
-    .filter((entry): entry is JsonRecord => isRecord(entry) && entry.kind === 'video'
-      && typeof entry.model === 'string' && Boolean(entry.model.trim()) && entry.enabled !== false)
-    .map((entry) => ({
-      model: String(entry.model),
-      ...parsePublishedVideoDurations(isRecord(entry.capabilities) ? entry.capabilities : null),
-    }));
-}
-
-/** Account/workspace-filtered catalogue. Never treat a failed read as an empty catalogue. */
-export async function fetchVelaVideoModels(workspaceId?: string, runCommand: VelaCommandRunner = runVelaCommand): Promise<string[]> {
-  return (await fetchVelaVideoCatalogue(workspaceId, runCommand)).map((entry) => entry.model);
 }

@@ -5,12 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { assertAndFetchExternalAsset } from '../src/connectionTest.js';
 import {
-  executeAIHubMixGenerateVideo,
   executeAIHubMixGenerateImage,
 } from '../src/byok-tools.js';
 
 // Regression guard for the BLOCKING SSRF reviews on PR #3583: every AIHubMix
-// asset download (chat video / chat image / media image / media video) routes
+// asset download (chat image / media image) routes
 // the upstream-controlled URL through `assertAndFetchExternalAsset`, which
 // validates the literal host AND pins `redirect: 'error'`. Without the pinned
 // redirect, a validated public URL could 302 the daemon into 169.254.169.254 /
@@ -83,42 +82,6 @@ describe('AIHubMix asset downloads pin redirect:"error"', () => {
     upstreamBaseUrl: 'https://aihubmix.com/v1',
     // Keep tests fast — 1 ms between polls instead of the production interval.
     videoPollIntervalMs: 1,
-  });
-
-  it('chat video download (executeAIHubMixGenerateVideo) sets redirect:"error"', async () => {
-    const mp4Bytes = Buffer.from([0x00, 0x00, 0x00, 0x18]);
-    let downloadInit: RequestInit | undefined;
-    const fetchMock = vi.fn(async (input: unknown, init?: RequestInit) => {
-      const url = String(input);
-      if (url === 'https://aihubmix.com/v1/videos') {
-        return new Response(JSON.stringify({ id: 'vid-ssrf' }), {
-          status: 200,
-          headers: { 'content-type': 'application/json' },
-        });
-      }
-      if (url === 'https://aihubmix.com/v1/videos/vid-ssrf') {
-        return new Response(
-          JSON.stringify({
-            status: 'completed',
-            video_url: 'https://93.184.216.34/video/done.mp4',
-          }),
-          { status: 200, headers: { 'content-type': 'application/json' } },
-        );
-      }
-      if (url === 'https://93.184.216.34/video/done.mp4') {
-        downloadInit = init;
-        return new Response(mp4Bytes, {
-          status: 200,
-          headers: { 'content-type': 'video/mp4' },
-        });
-      }
-      throw new Error(`unexpected fetch: ${url}`);
-    });
-    vi.stubGlobal('fetch', fetchMock);
-
-    const result = await executeAIHubMixGenerateVideo({ prompt: 'clip' }, baseCtx());
-    expect(result.ok).toBe(true);
-    expect(downloadInit?.redirect).toBe('error');
   });
 
   it('chat image download (executeAIHubMixGenerateImage) sets redirect:"error"', async () => {

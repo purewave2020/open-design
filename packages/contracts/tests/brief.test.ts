@@ -89,30 +89,21 @@ describe('OpenDesign shared Brief decisions', () => {
   });
 
   it('uses valid defaults for skipped or fully specified briefs and emits stable CLI text', () => {
-    const initial = collectOpenDesignBrief({ artifactType: 'audio', skip: true });
+    const initial = collectOpenDesignBrief({ artifactType: 'image', skip: true });
     expect(initial.complete).toBe(true);
     expect(initial.questions).toEqual([]);
-    expect(Object.keys(initial.answers)).toHaveLength(openDesignBriefCatalog.audio.length);
+    expect(Object.keys(initial.answers)).toHaveLength(openDesignBriefCatalog.image.length);
 
     const cli = formatOpenDesignBriefForCli(initial);
     expect(cli).toContain('OpenDesign brief');
-    expect(cli).toContain('Artifact: audio');
+    expect(cli).toContain('Artifact: image');
     expect(cli).toContain('Ready to confirm');
     expect(cli).toContain('Current choices:');
-    expect(cli).toContain('What kind of audio should this be?: Background music');
+    expect(cli).toContain('What is the image for?: Campaign visual');
     expect(cli).not.toContain('briefDraftId');
     expect(cli).not.toContain('nonce');
     expect(cli).not.toContain('[object Object]');
     expect(formatOpenDesignBriefForCli(initial)).toBe(cli);
-  });
-
-  it('offers a short-audio duration that covers the canonical 15-second fixture', () => {
-    const duration = openDesignBriefCatalog.audio.find(
-      (question) => question.id === 'audio.duration',
-    );
-    const short = duration?.options.find((option) => option.id === 'short');
-
-    expect(short?.label).toBe('15–30 seconds');
   });
 
   it('copies and deeply freezes accepted answer arrays', () => {

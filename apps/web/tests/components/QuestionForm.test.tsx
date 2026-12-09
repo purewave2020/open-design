@@ -1670,13 +1670,11 @@ describe('QuestionFormView', () => {
     const prototypeCards = visualStyleCardsForContext('prototype');
     const documentCards = visualStyleCardsForContext('document');
     const imageCards = visualStyleCardsForContext('image');
-    const videoCards = visualStyleCardsForContext('video');
 
     expect(deckCards).toHaveLength(25);
     expect(prototypeCards).toHaveLength(26);
     expect(documentCards).toHaveLength(11);
     expect(imageCards).toHaveLength(22);
-    expect(videoCards).toHaveLength(12);
     expect(deckCards.find((card) => card.value === 'deck-academic-research')?.preview.src).toBe(
       'https://repo-assets.open-design.ai/style-catalog/v1/deck-academic-research-v1.webp',
     );
@@ -1689,8 +1687,5 @@ describe('QuestionFormView', () => {
     expect(
       imageCards.find((card) => card.value === 'image-chrome-3d')?.preview.src,
     ).toBe('https://repo-assets.open-design.ai/style-catalog/v1/image-chrome-3d-v1.webp');
-    expect(
-      videoCards.find((card) => card.value === 'video-kinetic-type')?.preview.src,
-    ).toBe('https://repo-assets.open-design.ai/style-catalog/v1/video-kinetic-type-v1.webp');
   });
 });

@@ -17,11 +17,11 @@ import {
 } from '../src/plugins/scenario-defaults.js';
 
 describe('automaticStrategyTaskProfileForRouteId', () => {
-  it('recognizes only the four product-owned OD Next routes', () => {
+  it('recognizes only the three product-owned OD Next routes', () => {
     expect(automaticStrategyTaskProfileForRouteId('prototype')).toBe('prototype');
     expect(automaticStrategyTaskProfileForRouteId('deck')).toBe('ppt');
     expect(automaticStrategyTaskProfileForRouteId('marketing')).toBe('marketing');
-    expect(automaticStrategyTaskProfileForRouteId('hyperframes')).toBe('hyperframes');
+    expect(automaticStrategyTaskProfileForRouteId('hyperframes')).toBeNull();
 
     // Task types that own no OD Next route stay unrouted. `wireframe` and
     // `mobile` are catalog action ids, never route ids — the surfaces fold
@@ -45,10 +45,6 @@ describe('automaticStrategyTaskProfileForRouteId', () => {
       kind: 'prototype',
       intent: 'marketing',
     })).toBe('marketing');
-    expect(automaticStrategyTaskProfileForProjectMetadata({
-      kind: 'video',
-      intent: 'hyperframes',
-    })).toBe('hyperframes');
 
     // A second-level scene refines WHAT to build, never WHETHER the parent's
     // automatic route applies: the Prototype task profile already branches on
@@ -86,8 +82,6 @@ describe('automaticStrategyTaskProfileForRouteId', () => {
       { kind: 'other' as const, intent: 'document' as const },
       { kind: 'other' as const },
       { kind: 'image' as const },
-      { kind: 'video' as const },
-      { kind: 'audio' as const },
       { kind: 'template' as const },
       { kind: 'brand' as const },
     ]) {
@@ -110,8 +104,6 @@ describe('defaultScenarioPluginIdForKind', () => {
       template:  'od-new-generation',
       brand:     'od-new-generation',
       image:     'od-media-generation',
-      video:     'od-media-generation',
-      audio:     'od-media-generation',
       other:     'od-new-generation',
     };
     for (const [kind, pluginId] of Object.entries(expected)) {
@@ -138,22 +130,16 @@ describe('defaultScenarioPluginIdForKind', () => {
     expect(defaultScenarioPluginIdForProjectMetadata(undefined)).toBeNull();
   });
 
-  it('keeps Marketing and HyperFrames explicit while ordinary media stays generic', () => {
+  it('keeps Marketing explicit while ordinary media stays generic', () => {
     expect(defaultScenarioPluginIdForProjectMetadata({
       kind: 'prototype',
       intent: 'marketing',
     })).toBe('example-web-prototype');
-    expect(defaultScenarioPluginIdForProjectMetadata({
-      kind: 'video',
-      intent: 'hyperframes',
-    })).toBe('example-hyperframes');
     expect(defaultScenarioPluginIdForProjectMetadata({ kind: 'image' }))
-      .toBe('od-media-generation');
-    expect(defaultScenarioPluginIdForProjectMetadata({ kind: 'video' }))
       .toBe('od-media-generation');
   });
 
-  it('limits automatic OD Next profiles to the four approved routes', () => {
+  it('limits automatic OD Next profiles to the three approved routes', () => {
     expect(defaultScenarioTaskProfileForProjectMetadata(
       { kind: 'prototype' },
       'example-web-prototype',
@@ -167,19 +153,7 @@ describe('defaultScenarioPluginIdForKind', () => {
       'example-web-prototype',
     )).toBe('marketing');
     expect(defaultScenarioTaskProfileForProjectMetadata(
-      { kind: 'video', intent: 'hyperframes' },
-      'example-hyperframes',
-    )).toBe('hyperframes');
-    expect(defaultScenarioTaskProfileForProjectMetadata(
       { kind: 'image' },
-      'od-media-generation',
-    )).toBeNull();
-    expect(defaultScenarioTaskProfileForProjectMetadata(
-      { kind: 'video' },
-      'od-media-generation',
-    )).toBeNull();
-    expect(defaultScenarioTaskProfileForProjectMetadata(
-      { kind: 'audio' },
       'od-media-generation',
     )).toBeNull();
     expect(defaultScenarioTaskProfileForProjectMetadata(

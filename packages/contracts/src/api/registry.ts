@@ -214,13 +214,11 @@ export interface SkillSummary {
     | 'deck'
     | 'template'
     | 'design-system'
-    | 'image'
-    | 'video'
-    | 'audio';
-  surface?: 'web' | 'image' | 'video' | 'audio';
+    | 'image';
+  surface?: 'web' | 'image';
   platform?: 'desktop' | 'mobile' | null;
   scenario?: string | null;
-  // Optional human-readable category (e.g. "image-generation", "video",
+  // Optional human-readable category (e.g. "image-generation",
   // "design-systems"). Surfaced as a filter pill in Settings → Skills so a
   // large pre-loaded catalogue stays scannable. Free-form lowercase slug;
   // not part of system-prompt composition.
@@ -339,7 +337,7 @@ export interface DesignSystemSummary {
   category: string;
   summary: string;
   swatches?: string[];
-  surface?: 'web' | 'image' | 'video' | 'audio';
+  surface?: 'web' | 'image';
   source?: 'built-in' | 'installed' | 'user';
   status?: 'draft' | 'published';
   isEditable?: boolean;

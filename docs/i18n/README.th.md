@@ -79,10 +79,6 @@ OpenDesign คือ**พื้นที่ทำงานร่วมกับ�
 <img src="../../docs/screenshots/product-tour/studio-image-2026.webp" alt="Image — สร้างภาพจากบทสนทนา ตรวจผลลัพธ์ แล้วดาวน์โหลดหรือเปิด" /><br/>
 <sub><b>Image</b> — สร้างภาพจากบทสนทนา ตรวจผลลัพธ์ แล้วดาวน์โหลดหรือเปิด</sub>
 </td>
-<td width="50%" valign="top">
-<a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4"><img src="../../docs/screenshots/product-tour/studio-hyperframes-poster-2026.png" alt="HyperFrames — สร้างโมชั่นกราฟิกกับเอเจนต์และส่งออกเป็น MP4" /></a><br/>
-<sub><b>HyperFrames</b> — สร้างโมชั่นกราฟิกกับเอเจนต์และส่งออกเป็น MP4 <a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4">ดูวิดีโอ</a>.</sub>
-</td>
 </tr>
 </table>
 

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 //
-// OPEND-3098 / OPEND-3118: the Community filter row is 原型 / 动效设计 / 幻灯片 /
-// 文档 / 图片 + 更多, and 更多 holds a FIXED set in Home order — HyperFrames,
-// WebGL, 实时产物, 视频, 音频 — whether or not the catalogue has that kind
-// yet (an empty kind shows the empty state, it is not hidden). Document and
+// OPEND-3098 / OPEND-3118: the Community filter row is 原型 / 幻灯片 / 文档 /
+// 图片 + 更多, and 更多 holds a FIXED set in Home order — WebGL, 实时产物 —
+// whether or not the catalogue has that kind yet (an empty kind shows the
+// empty state, it is not hidden). Document and
 // WebGL templates are classified out of the plugin catalogue like every other
 // kind, so their tabs grid the bundled examples instead of sitting empty.
 
@@ -94,14 +94,13 @@ function openMore() {
 }
 
 describe('CommunityView — 更多 is a fixed list (OPEND-3098)', () => {
-  it('keeps Motion design permanently second and orders 更多 like Home, even with none published', async () => {
+  it('orders the inline tabs and 更多 like Home, even with none published', async () => {
     serveCatalogue([LANDING]);
     render(<CommunityView />);
     await waitFor(() => expect(cards().length).toBe(1));
 
     expect(inlineTabs().map((tab) => tab.getAttribute('data-chip'))).toEqual([
       'prototype',
-      'motion-design',
       'deck',
       'document',
       'image',
@@ -109,10 +108,10 @@ describe('CommunityView — 更多 is a fixed list (OPEND-3098)', () => {
     const popover = openMore();
     expect(
       Array.from(popover.querySelectorAll('button')).map((button) => button.getAttribute('data-chip')),
-    ).toEqual(['hyperframes', 'webgl', 'live-artifact', 'video', 'audio']);
+    ).toEqual(['webgl', 'live-artifact']);
     expect(
       Array.from(popover.querySelectorAll('button')).map((button) => button.textContent?.trim()),
-    ).toEqual(['HyperFrames', 'WebGL', 'Live Artifact', 'Video', 'Audio']);
+    ).toEqual(['WebGL', 'Live Artifact']);
     expect([
       ...inlineTabs(),
       ...Array.from(popover.querySelectorAll('button')),
@@ -121,40 +120,39 @@ describe('CommunityView — 更多 is a fixed list (OPEND-3098)', () => {
     );
 
     fireEvent.click(inlineTabs()[1]!);
-    expect(screen.getByText('No Motion design templates yet')).toBeTruthy();
+    expect(screen.getByTestId('community-empty-state')).toBeTruthy();
     expect(inlineTabs()[1]!.getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(inlineTabs()[0]!);
-    expect(inlineTabs()[1]!.getAttribute('data-chip')).toBe('motion-design');
+    expect(inlineTabs()[1]!.getAttribute('data-chip')).toBe('deck');
   });
 
-  it('shows the empty state for a 更多 kind with nothing published, and keeps 更多 for the other four', async () => {
+  it('shows the empty state for a 更多 kind with nothing published, and keeps 更多 for the others', async () => {
     serveCatalogue([LANDING]);
     render(<CommunityView />);
     await waitFor(() => expect(cards().length).toBe(1));
 
     openMore();
-    fireEvent.click(screen.getByTestId('community-type-tab-audio-more'));
+    fireEvent.click(screen.getByTestId('community-type-tab-live-artifact-more'));
 
     expect(screen.queryByTestId('community-type-tabs-popover')).toBeNull();
     // The picked kind is promoted inline after 图片 so the selection is visible.
     expect(inlineTabs().map((tab) => tab.getAttribute('data-chip'))).toEqual([
       'prototype',
-      'motion-design',
       'deck',
       'document',
       'image',
-      'audio',
+      'live-artifact',
     ]);
-    expect(inlineTabs()[5]!.classList.contains('is-active')).toBe(true);
+    expect(inlineTabs()[4]!.classList.contains('is-active')).toBe(true);
     expect(cards()).toHaveLength(0);
     expect(screen.getByTestId('community-empty-state')).toBeTruthy();
-    expect(screen.getByText('No Audio templates yet')).toBeTruthy();
+    expect(screen.getByText('No Live Artifact templates yet')).toBeTruthy();
 
     // 更多 stays: the list is fixed, the active kind is just lifted out of it.
     const popover = openMore();
     expect(
       Array.from(popover.querySelectorAll('button')).map((button) => button.getAttribute('data-chip')),
-    ).toEqual(['hyperframes', 'webgl', 'live-artifact', 'video']);
+    ).toEqual(['webgl']);
   });
 
   it('wears the Home webgl chip (sparkles glyph) and hands WebGL templates to the Home webgl chip as a prototype', async () => {

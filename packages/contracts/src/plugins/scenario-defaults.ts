@@ -49,7 +49,6 @@ export type DefaultScenarioPluginId =
   | 'od-code-migration'
   | 'od-tune-collab'
   | 'example-live-artifact'
-  | 'example-hyperframes'
   | 'example-simple-deck'
   | 'example-web-clone'
   | 'example-web-prototype'
@@ -62,8 +61,6 @@ const AUTOMATIC_STRATEGY_TASK_PROFILE_BY_ROUTE_ID = {
   prototype: 'prototype',
   deck: 'ppt',
   marketing: 'marketing',
-  hyperframes: 'hyperframes',
-  'motion-design': 'motion-design',
 } as const satisfies Record<string, ProjectScenarioTaskProfile>;
 
 /**
@@ -112,12 +109,6 @@ export function automaticStrategyTaskProfileForProjectMetadata(
   if (metadata?.intent === 'marketing') {
     return metadata.kind === 'prototype' ? 'marketing' : null;
   }
-  if (metadata?.intent === 'motion-design') {
-    return metadata.kind === 'video' ? 'motion-design' : null;
-  }
-  if (metadata?.intent === 'hyperframes') {
-    return metadata.kind === 'video' ? 'hyperframes' : null;
-  }
   if (metadata?.intent != null) return null;
   if (metadata?.kind === 'deck') return 'ppt';
   if (metadata?.kind !== 'prototype') return null;
@@ -136,8 +127,6 @@ export const DEFAULT_SCENARIO_PLUGIN_BY_KIND: Record<ProjectKind, DefaultScenari
   template:  'od-new-generation',
   brand:     'od-new-generation',
   image:     'od-media-generation',
-  video:     'od-media-generation',
-  audio:     'od-media-generation',
   other:     'od-new-generation',
 };
 
@@ -167,15 +156,13 @@ export function defaultScenarioPluginIdForProjectMetadata(
   // prototype seed, so the card's own binding read as a user pin and
   // restoring it would have bound the wrong plugin.
   if (metadata?.intent === 'webgl-experience') return 'example-webgl-experience';
-  if (metadata?.intent === 'motion-design') return 'od-new-generation';
-  if (metadata?.intent === 'hyperframes') return 'example-hyperframes';
   if (metadata?.intent === 'marketing') return 'example-web-prototype';
   return defaultScenarioPluginIdForKind(metadata?.kind);
 }
 
 /**
  * Return the only OD Next profile an exact daemon-owned automatic binding may
- * carry. Broad kinds such as `image` and `video` deliberately resolve to no
+ * carry. Broad kinds such as `image` deliberately resolve to no
  * profile unless the product metadata names an approved route.
  */
 export function defaultScenarioTaskProfileForProjectMetadata(
@@ -190,12 +177,6 @@ export function defaultScenarioTaskProfileForProjectMetadata(
   }
   if (taskProfile === 'ppt') {
     return pluginId === 'example-simple-deck' ? taskProfile : null;
-  }
-  if (taskProfile === 'motion-design') {
-    return pluginId === 'od-new-generation' ? taskProfile : null;
-  }
-  if (taskProfile === 'hyperframes') {
-    return pluginId === 'example-hyperframes' ? taskProfile : null;
   }
   return null;
 }

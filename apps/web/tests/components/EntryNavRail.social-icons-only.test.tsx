@@ -1,12 +1,11 @@
 // @vitest-environment jsdom
 //
-// OPEND-3180: the Discord / X / mail links at the foot of the entry rail show
-// only their icons. The visible names are gone on both the signed-in account
-// dock and its signed-out (local shell) twin; each link keeps an accessible
-// name and surfaces the same copy through the shared `.od-tooltip` layer, and
-// the click targets are unchanged.
+// Third-party outbound links in the rail's bottom-left dock (Discord / Feishu /
+// X / mail), the bottom-left account menu (GitHub help / feature request), and
+// the top-right chrome cluster (GitHub star chip) are omitted in both signed-in
+// and signed-out shells.
 
-import { act, cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { WorkspaceCollabContext } from '@open-design/contracts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -14,12 +13,6 @@ import { EntryNavRail, resetWorkspaceDirectoryCache } from '../../src/components
 import { WORKSPACE_CHROME_ACCOUNT_ACTIONS_ID } from '../../src/components/workspaceChromeActions';
 import { resetProjectRunStatusStore } from '../../src/hooks/useProjectRunStatuses';
 import { I18nProvider, type Locale } from '../../src/i18n';
-
-const SOCIAL_LINKS = [
-  { href: 'https://discord.gg/mHAjSMV6gz', label: 'Join our Discord for free credits' },
-  { href: 'https://x.com/OpenDesignHQ', label: 'Follow @OpenDesignHQ for updates' },
-  { href: 'mailto:support@open-design.ai', label: 'Questions? Email our team' },
-];
 
 function teamContext(): WorkspaceCollabContext {
   return {
@@ -92,59 +85,29 @@ afterEach(() => {
   document.querySelector('.workspace-tabs-chrome')?.remove();
 });
 
-/** Text a sighted user would read inside the link — element text minus
- *  anything hidden from the accessibility tree (the SVG glyphs). */
-function visibleText(link: HTMLElement): string {
-  const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
-  let text = '';
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) text += node.textContent ?? '';
-  return text.trim();
-}
+describe('EntryNavRail omits third-party corner links', () => {
+  it.each(['en', 'zh-CN', 'zh-TW'] as const)(
+    'omits bottom-left social links and top-right GitHub link in %s across both account states',
+    async (locale) => {
+      for (const context of [null, teamContext()]) {
+        const view = renderRail(context, locale);
+        await act(async () => {});
+        expect(screen.queryByTestId('entry-nav-rail-social')).toBeNull();
+        expect(screen.queryByTestId('entry-nav-rail-discord')).toBeNull();
+        expect(screen.queryByTestId('entry-nav-local-account-dock')).toBeNull();
+        expect(screen.queryByTestId('entry-top-right-github')).toBeNull();
+        view.unmount();
+      }
+    },
+  );
 
-function expectIconOnlySocialRow(row: HTMLElement) {
-  const links = within(row).getAllByRole('link');
-  expect(links.map((link) => link.getAttribute('href'))).toEqual(SOCIAL_LINKS.map((link) => link.href));
-  links.forEach((link, index) => {
-    const { label } = SOCIAL_LINKS[index]!;
-    // Icon only: nothing readable beside the glyph.
-    expect(visibleText(link), `${label} visible text`).toBe('');
-    expect(link.querySelector('svg'), `${label} glyph`).not.toBeNull();
-    // Still named for assistive tech, and the same copy rides the shared
-    // tooltip layer so a hover explains the glyph.
-    expect(link.getAttribute('aria-label')).toBe(label);
-    expect(link.classList.contains('od-tooltip'), `${label} od-tooltip`).toBe(true);
-    expect(link.getAttribute('data-tooltip')).toBe(label);
-  });
-}
-
-describe('OPEND-3180 — icon-only social links at the rail foot', () => {
-  it.each(['zh-CN', 'zh-TW'] as const)('%s uses the Feishu icon and invitation in both account states', async (locale) => {
-    for (const context of [null, teamContext()]) {
-      const view = renderRail(context, locale);
-      await act(async () => {});
-      const link = screen.getByTestId('entry-nav-rail-discord');
-      expect(link.getAttribute('href')).toBe('https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=a38j32fc-756c-4d02-846b-53356fee12a7');
-      expect(link.getAttribute('aria-label')).toBe(locale === 'zh-CN' ? '加入 OpenDesign 飞书群' : '加入 OpenDesign 飛書群');
-      expect(link.getAttribute('data-tooltip')).toBe(link.getAttribute('aria-label'));
-      expect(link.getAttribute('data-community-platform')).toBe('feishu');
-      expect(link.querySelector('svg')).not.toBeNull();
-      expect(visibleText(link)).toBe('');
-      view.unmount();
+  it('omits GitHub help and feature-request links from the signed-in account menu', async () => {
+    renderRail(teamContext(), 'en');
+    await act(async () => {});
+    fireEvent.click(screen.getByTestId('entry-nav-account'));
+    const links = screen.queryAllByRole('menuitem');
+    for (const item of links) {
+      expect(item.getAttribute('href') ?? '').not.toContain('github.com');
     }
-  });
-
-  it('signed in: the account dock shows Discord / X / mail as icons with tooltips', async () => {
-    renderRail(teamContext());
-    await act(async () => {});
-    const dock = screen.getByTestId('entry-nav-account').closest('.entry-nav-rail__account-dock') as HTMLElement;
-    expect(dock).not.toBeNull();
-    expectIconOnlySocialRow(within(dock).getByTestId('entry-nav-rail-social'));
-  });
-
-  it('signed out: the local dock shows the same icon-only row', async () => {
-    renderRail(null);
-    await act(async () => {});
-    const dock = screen.getByTestId('entry-nav-local-account-dock');
-    expectIconOnlySocialRow(within(dock).getByTestId('entry-nav-rail-social'));
   });
 });

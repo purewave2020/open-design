@@ -55,35 +55,17 @@ export async function runImageTemplateGenerator(opts: ImageTemplateOptions): Pro
   });
 }
 
-export interface VideoTemplateOptions extends ImageTemplateOptions {}
-
-export async function runVideoTemplateGenerator(opts: VideoTemplateOptions): Promise<RunStats> {
-  return runJsonTemplateGenerator({
-    sourceDir: path.join(PROMPT_TEMPLATES_DIR, 'video'),
-    targetTier: 'video-templates',
-    namePrefix: 'video-template',
-    mode: 'video',
-    surface: 'video',
-    atom: 'video-generate',
-    capability: 'media:video-generate',
-    aspectOptions: ['16:9', '9:16', '1:1', '4:5'],
-    defaultAspect: '16:9',
-    previewType: 'video',
-    ...opts,
-  });
-}
-
 interface SharedConfig {
   sourceDir: string;
   targetTier: string;
   namePrefix: string;
-  mode: 'image' | 'video';
-  surface: 'image' | 'video';
+  mode: 'image';
+  surface: 'image';
   atom: string;
   capability: string;
   aspectOptions: string[];
   defaultAspect: string;
-  previewType: 'image' | 'video';
+  previewType: 'image';
   ids?: string[];
   limit?: number;
   dryRun?: boolean;
@@ -194,7 +176,7 @@ function basenameNoExt(file: string): string {
   return file.replace(/\.[^.]+$/, '');
 }
 
-function previewBlock(parsed: ImageTemplateJson, type: 'image' | 'video'): Record<string, unknown> | undefined {
+function previewBlock(parsed: ImageTemplateJson, type: 'image'): Record<string, unknown> | undefined {
   const block: Record<string, unknown> = { type };
   if (parsed.previewImageUrl) block.poster = parsed.previewImageUrl;
   if (parsed.previewVideoUrl) block.video = parsed.previewVideoUrl;

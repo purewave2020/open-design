@@ -1,35 +1,17 @@
 import type { PromptTemplateSummary } from '../types';
 
 export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt?: string }> = {
-  '8-bit-orbit-video-template': {
-    description:
-      '레트로 픽셀 덱 모션 디자인을 위한 HyperFrames 기반 비디오 템플릿.\n고품질의 멀티 신 HTML-to-video 컴포지션, 고급 트랜지션, 인터랙티브 미리보기 컨트롤,\n바로 렌더링 가능한 기본 스타일이 필요할 때 사용하세요.',
-    examplePrompt:
-      '고급 트랜지션, 풍부한 모션, 페이지당 3초 미만으로 구성된 8비트 레트로 스타일의 3페이지 HyperFrames 비디오 덱을 만들어 주세요.',
-  },
   'ad-creative': {
     description:
       '헤드라인, 설명, 기본 텍스트를 포함한 광고 크리에이티브를 생성하고 반복 개선합니다. 유료 소셜 및 검색 광고 반복 작업에 유용합니다.',
     examplePrompt:
       '헤드라인, 설명, 기본 텍스트를 포함한 광고 크리에이티브를 생성하고 반복 개선합니다.',
   },
-  'after-hours-editorial-template': {
-    description:
-      '오트 쿠튀르 타이틀 카드와 매거진 챕터 스프레드에서 영감을 받은,\n3페이지 시네마틱 스토리보드를 위한 럭셔리 다크 에디토리얼 HyperFrames 템플릿. 사용자가\n프리미엄 패션 스타일 모션 페이지, 무디한 세리프 중심 스토리텔링,\n또는 풍부한 트랜지션을 갖춘 고급 다크 프레젠테이션 미학을 요청할 때 사용하세요.',
-    examplePrompt:
-      '다크 오트 쿠튀르 스타일의 3페이지 HyperFrames 에디토리얼 시퀀스를 만들어 주세요: 프리미엄 세리프 타이포그래피, 마젠타 강조색, 우아한 챕터 트랜지션, 시네마틱 그레인. 각 페이지는 3초 미만으로 유지하세요.',
-  },
   'agent-browser': {
     description:
       'AI 에이전트를 위한 브라우저 자동화 CLI. 사용자가 브라우저 동작을\n검사, 테스트 또는 자동화해야 할 때 사용하세요: 페이지 탐색, 양식 작성,\n버튼 클릭, 스크린샷 촬영, 페이지 데이터 추출, 선택된\nOpenDesign 브라우저 탭 컨텍스트 읽기, 웹 앱 테스트, OpenDesign\n미리보기 도그푸딩, QA, 버그 헌트, 또는 앱 품질 검토. 사용자가 명시적으로\n외부 브라우징을 요청하지 않는 한 로컬 OpenDesign 미리보기 URL을 우선하세요.',
     examplePrompt:
       'AI 에이전트를 위한 브라우저 자동화 CLI.',
-  },
-  'ai-music-album': {
-    description:
-      '전체 라이프사이클 AI 음악 앨범 제작 — 콘셉트, 가사 초안 작성, 트랙 시퀀싱, 내보내기. 인디 앨범 실험과 브랜드 사운드트랙에 유용합니다.',
-    examplePrompt:
-      '전체 라이프사이클 AI 음악 앨범 제작 — 콘셉트, 가사 초안 작성, 트랙 시퀀싱, 내보내기.',
   },
   'algorithmic-art': {
     description:
@@ -175,12 +157,6 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       '코딩하는 디자이너: 비주얼 감사 후 원자적 커밋과 전후 스크린샷으로 수정합니다.',
   },
-  'digits-fintech-swiss-template': {
-    description:
-      '블랙 / 따뜻한 페이퍼 / 네온 라임 대비의 스위스 그리드 핀테크 덱 템플릿.\n엄격한 모듈형 레이아웃, 굵직한 수치 카드, 절제된 모션, 키보드/클릭 내비게이션을\n하나의 HTML 파일에 담은 프리미엄 데이터 스토리 슬라이드를 요청할 때 사용하세요.',
-    examplePrompt:
-      '모듈형 데이터 카드, 라임 액센트, 깔끔한 키보드 내비게이션을 갖춘 스위스 그리드 핀테크 전략 덱을 만들어 주세요.',
-  },
   'doc': {
     description:
       'OpenAI의 문서 스킬을 통해 서식과 레이아웃 충실도를 유지하며 .docx 문서를 읽고, 생성하고, 편집합니다.',
@@ -210,12 +186,6 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
       '실제 제품 레퍼런스 사진으로부터 제품에 충실한 메인, 기능, 라이프스타일\n이미지를 컴팩트하게 생성하는 레퍼런스 제품 이커머스 이미지 워크플로우입니다.\nV1은 업로드된 제품 이미지를 요구하며, 브리프만으로 하는 콘셉트 생성과\n플랫폼별 일괄 내보내기는 의도적으로 보류합니다.',
     examplePrompt:
       'Ecommerce Image Workflow를 사용해 제가 업로드한 제품 레퍼런스\n사진을 컴팩트한 이커머스 이미지 세트로 전환해 주세요: 메인 팩샷 1장,\n기능 강조 이미지 1장, 라이프스타일 장면 1장. 제품의 정확한 정체성,\n색상, 소재, 로고 배치, 구조, 비율을 그대로 유지해 주세요.',
-  },
-  'editorial-burgundy-principles-template': {
-    description:
-      '버건디 / 블러시 / 뮤트 골드 팔레트의 에디토리얼 스튜디오 덱 템플릿.\n필 태그, 큼직한 타이포그래피 문구, 원칙 카드, 안내형 키보드/클릭 내비게이션을\n갖춘 프리미엄 매니페스토 또는 컬처 슬라이드를 요청할 때 사용하세요.',
-    examplePrompt:
-      '태그 클라우드 슬라이드와 8개 원칙 카드 그리드를 갖춘 버건디와 블러시의 프리미엄 에디토리얼 덱을 만들어 주세요.',
   },
   'emilkowalski-motion': {
     description:
@@ -253,18 +223,6 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'fal.ai 호스팅 모델을 통한 AI 기반 이미지 편집 — 스타일 전이, 배경 제거, 객체 제거, 인페인팅을 지원합니다.',
   },
-  'fal-kling-o3': {
-    description:
-      'fal.ai를 통해 Kling의 가장 강력한 모델 제품군인 Kling O3로 이미지와 비디오를 생성합니다.',
-    examplePrompt:
-      'fal.ai를 통해 Kling의 가장 강력한 모델 제품군인 Kling O3로 이미지와 비디오를 생성합니다.',
-  },
-  'fal-lip-sync': {
-    description:
-      'fal.ai를 통해 토킹 헤드 비디오를 만들고 오디오를 비디오에 립싱크합니다. 설명용 아바타, 다국어 더빙 미리보기, 소셜 클립에 유용합니다.',
-    examplePrompt:
-      'fal.ai를 통해 토킹 헤드 비디오를 만들고 오디오를 비디오에 립싱크합니다.',
-  },
   'fal-realtime': {
     description:
       'fal.ai를 통한 실시간 및 스트리밍 AI 이미지 생성. 무드보드 탐색, 초안 변형, 빠른 크리에이티브 반복 작업에 적합합니다.',
@@ -295,12 +253,6 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'fal.ai에 호스팅된 AI 초해상도 모델을 사용해 이미지와 비디오 해상도를 업스케일하고 향상시킵니다.',
   },
-  'fal-video-edit': {
-    description:
-      'AI를 사용해 기존 비디오를 편집합니다 — fal.ai의 호스팅 비디오 모델을 통해 스타일 리믹스, 업스케일, 배경 제거, 오디오 추가를 수행합니다.',
-    examplePrompt:
-      'AI를 사용해 기존 비디오를 편집합니다 — fal.ai의 호스팅 비디오 모델을 통해 스타일 리믹스, 업스케일, 배경 제거, 오디오 추가를 수행합니다.',
-  },
   'fal-vision': {
     description:
       '이미지를 분석합니다 — fal.ai 비전 모델을 통해 객체 분할, 탐지, OCR 실행, 설명, 시각적 질문 답변을 수행합니다.',
@@ -312,12 +264,6 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
       '접을 수 있는 아코디언 섹션, 검색 기능, 카테고리 필터링을 갖춘 자주 묻는 질문(FAQ) 페이지입니다. 브리프에서\n"FAQ", "도움말 센터", "질문", "지원 페이지"를 요청할 때 사용하세요.',
     examplePrompt:
       '접을 수 있는 아코디언 섹션, 검색 기능, 카테고리 필터링을 갖춘 자주 묻는 질문(FAQ) 페이지입니다.',
-  },
-  'field-notes-editorial-template': {
-    description:
-      '부드러운 종이 배경, 세리프 히어로 타이포그래피, 둥근 파스텔 인사이트 카드, 리텐션 차트 패널을 갖춘 에디토리얼 "Field Notes" 보고서 템플릿입니다.\n사용자가 프리미엄 매거진 스타일의 비즈니스 보고서, 이사회 메모\n원페이저, 우아한 데이터 스토리텔링 레이아웃을 요청할 때 사용하세요.',
-    examplePrompt:
-      '세련된 단일 파일 HTML 페이지 하나에 세 개의 인사이트 카드, 핵심 지표 블록, 리텐션 라인 차트를 담은 에디토리얼 Field Notes 스타일 보고서를 만드세요.',
   },
   'figma-code-connect-components': {
     description:
@@ -366,48 +312,6 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Flutter 앱에서 애니메이션 효과, 트랜지션, 모션을 구현합니다. 네이티브 iOS/Android 모션 디자인에 유용합니다.',
     examplePrompt:
       'Flutter 앱에서 애니메이션 효과, 트랜지션, 모션을 구현합니다.',
-  },
-  'frame-data-chart-nyt': {
-    description:
-      'NYT 뉴스룸 타이포그래피, 시차 등장 애니메이션, 에디토리얼급 차트(라인, 바, 레인지 밴드).',
-    examplePrompt:
-      'NYT-Style Data Chart Frame 템플릿을 사용해 내 콘텐츠를 NYT 뉴스룸 타이포그래피, 시차 등장 애니메이션, 에디토리얼급 차트가 적용된 프레임으로 만들어 줘. 템플릿의 비주얼 시그니처를 유지하고, 실제 콘텐츠와 데이터를 사용하며, lorem ipsum이나 플레이스홀더 이미지는 피해 줘.',
-  },
-  'frame-flowchart-sticky': {
-    description:
-      'SVG 곡선 커넥터, 스티키 노트 노드, 화이트보드 브레인스토밍 느낌의 커서 인터랙션.',
-    examplePrompt:
-      'Sticky Flowchart Frame 템플릿을 사용해 내 콘텐츠를 SVG 곡선 커넥터, 스티키 노트 노드, 커서 인터랙션이 적용된 화이트보드 브레인스토밍 프레임으로 만들어 줘. 템플릿의 비주얼 시그니처를 유지하고, 실제 콘텐츠와 데이터를 사용하며, lorem ipsum이나 플레이스홀더 이미지는 피해 줘.',
-  },
-  'frame-glitch-title': {
-    description:
-      '디지털 글리치, 색수차 오프셋, 데이터 손상 효과의 타이틀 프레임으로, 영상 트랜지션이나 사이버펑크 히어로에 적합합니다.',
-    examplePrompt:
-      'Glitch Title Frame 템플릿을 사용해 내 콘텐츠를 디지털 글리치, 색수차 오프셋, 데이터 손상 효과의 타이틀 프레임으로 만들어 영상 트랜지션이나 사이버펑크 히어로에 활용해 줘. 템플릿의 비주얼 시그니처를 유지하고, 실제 콘텐츠와 데이터를 사용하며, lorem ipsum이나 플레이스홀더 이미지는 피해 줘.',
-  },
-  'frame-light-leak-cinema': {
-    description:
-      '필름 라이트 리크, 그레인, 16:9 레터박스, 대형 세리프 서체로 영화 같은 오프닝이나 챕터 카드를 연출합니다.',
-    examplePrompt:
-      'Light-Leak Cinematic Frame 템플릿을 사용해 내 콘텐츠를 필름 라이트 리크, 그레인, 레터박스 프레이밍, 대형 세리프 서체가 적용된 영화 같은 오프닝이나 챕터 카드로 만들어 줘. 템플릿의 비주얼 시그니처를 유지하고, 실제 콘텐츠와 데이터를 사용하며, lorem ipsum이나 플레이스홀더 이미지는 피해 줘.',
-  },
-  'frame-liquid-bg-hero': {
-    description:
-      '인용구 오버레이가 있는 WebGL 스타일의 유체 디스플레이스먼트 배경으로, 영상 인트로, 랜딩 히어로, 포스터에 적합합니다.',
-    examplePrompt:
-      'Liquid Background Hero 템플릿을 사용해 내 콘텐츠를 인용구 오버레이가 있는 WebGL 스타일의 유체 디스플레이스먼트 배경으로 만들어 영상 인트로, 랜딩 히어로, 포스터에 활용해 줘. 템플릿의 비주얼 시그니처를 유지하고, 실제 콘텐츠와 데이터를 사용하며, lorem ipsum이나 플레이스홀더 이미지는 피해 줘.',
-  },
-  'frame-logo-outro': {
-    description:
-      '분할 로고 조립, 글로우 블룸, 태그라인 등장 효과로 영상 아웃트로나 브랜드 마무리 프레임을 연출합니다.',
-    examplePrompt:
-      'Logo Outro Frame 템플릿을 사용해 내 콘텐츠를 분할 로고 조립, 글로우 블룸, 태그라인 등장 효과가 적용된 영상 아웃트로나 브랜드 마무리 프레임으로 만들어 줘. 템플릿의 비주얼 시그니처를 유지하고, 실제 콘텐츠와 데이터를 사용하며, lorem ipsum이나 플레이스홀더 이미지는 피해 줘.',
-  },
-  'frame-macos-notification': {
-    description:
-      '앱 아이콘, 제목, 본문이 포함된 사실적인 macOS 알림 배너로, 영상 오버레이나 제품 티저에 적합합니다.',
-    examplePrompt:
-      'macOS Notification Banner 템플릿을 사용해 내 콘텐츠를 영상 오버레이나 제품 티저용 사실적인 macOS 알림 배너로 만들어 줘. 템플릿의 비주얼 시그니처를 유지하고, 실제 콘텐츠와 데이터를 사용하며, lorem ipsum이나 플레이스홀더 이미지는 피해 줘.',
   },
   'frontend-design': {
     description:
@@ -510,12 +414,6 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
       '캐릭터 아트, 스크린샷, 생성된 이미지 또는 시각 참조 자료로부터 Codex 호환 애니메이션 펫 스프라이트시트를 생성, 수정, 검증, 미리보기 및 패키징합니다. 사용자가 Codex 펫을 부화시키거나, 커스텀 애니메이션 펫을 만들거나, 8x9 아틀라스, 투명 미사용 셀, 행별 애니메이션 프롬프트, QA 대조표, 미리보기 비디오, pet.json 패키징을 갖춘 내장 펫 에셋을 구축하려 할 때 사용하세요. 이 스킬은 설치된 $imagegen 시스템 스킬을 조합하여 시각 생성을 수행하고, 번들된 스크립트를 사용하여 결정론적 스프라이트시트 조립을 합니다.',
     examplePrompt:
       '작은 픽셀 아트 시바 펫을 부화시켜 주세요 — 친근하고, 똑바로 앉아 있으며, 작은 석류 소품을 든 모습으로요. hatch-pet 스킬을 처음부터 끝까지 사용하세요.',
-  },
-  'html-ppt-retro-quarterly-review': {
-    description:
-      '강렬한 블루 + 오렌지 에디토리얼 언어로 표현한 레트로 분기 리뷰 프레젠테이션 템플릿.\n묵직한 슬랩 헤드라인, 깔끔한 크림색 종이 섹션, 구조화된 그리드, 빠르고 프리미엄한 모션 페이싱을 갖춘 임팩트 있는 분기 리뷰 / 로드맵 덱을 사용자가 요청할 때 사용하세요(슬라이드 3장, 비디오 모드에서 각 슬라이드는 3초 미만 유지).',
-    examplePrompt:
-      '강렬한 블루 + 오렌지 에디토리얼 언어로 표현한 레트로 분기 리뷰 프레젠테이션 템플릿.',
   },
   'image-enhancer': {
     description:
@@ -691,12 +589,6 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       '추가됨, 수정됨, 호환성 변경, 알려진 문제, 업그레이드 안내를 담아 v2.3.1의 릴리스 노트를 작성하세요.',
   },
-  'remotion': {
-    description:
-      'React를 사용한 프로그래밍 방식의 동영상 제작. 브랜드 설명 영상, 소셜 컷, 대시보드의 동영상 변환, 재현 가능한 모션 그래픽에 유용합니다.',
-    examplePrompt:
-      'React를 사용한 프로그래밍 방식의 동영상 제작.',
-  },
   'replicate': {
     description:
       'Replicate의 API를 사용하여 AI 모델을 발견하고, 비교하고, 실행합니다. 모델을 자주 교체하는 이미지, 오디오, 동영상 생성 파이프라인에 매우 적합합니다.',
@@ -775,18 +667,6 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       '정제된 타이포그래피, 부드러운 대비, 프리미엄 간격, 미묘한 깊이감, 절제된 모션을 갖춘 차분하고 고급스러운 랜딩 페이지를 만드세요.',
   },
-  'sora': {
-    description:
-      'OpenAI의 Sora API를 통해 짧은 영상 클립을 생성, 리믹스, 관리합니다. 시네마틱 샷, B-roll, 빠른 콘셉트 영상 반복 작업에 유용합니다.',
-    examplePrompt:
-      'OpenAI의 Sora API를 통해 짧은 영상 클립을 생성, 리믹스, 관리합니다.',
-  },
-  'speech': {
-    description:
-      '내장 음성을 사용하는 OpenAI의 API로 텍스트에서 음성 오디오를 생성합니다. 내레이션 설명 영상, 강의 오디오, 빠른 보이스오버 트랙에 유용합니다.',
-    examplePrompt:
-      '내장 음성을 사용하는 OpenAI의 API로 텍스트에서 음성 오디오를 생성합니다.',
-  },
   'stitch-loop': {
     description:
       '반복적인 디자인-투-코드 피드백 루프. 브리프와 구현된 UI 간 시각적 충실도를 높이기 위한 비평 → 조정 → 출시 사이클입니다.',
@@ -804,18 +684,6 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'SwiftUI 프런트엔드 디자인 skill — AI 슬롭 방지 규칙, 디자인 방향 어드바이저, 브랜드 에셋 프로토콜, 5차원 리뷰. Claude Code, Cursor, Codex, OpenCode와 함께 작동합니다.',
     examplePrompt:
       'SwiftUI 프런트엔드 디자인 skill — AI 슬롭 방지 규칙, 디자인 방향 어드바이저, 브랜드 에셋 프로토콜, 5차원 리뷰.',
-  },
-  'swiss-creative-mode-template': {
-    description:
-      '굵직한 에디토리얼 타이포그래피, 고대비 기하학적 카드, 인터랙티브 슬라이드 내비게이션,\n테마 전환, 핫스팟 오버레이, 단일 파일 HTML 아티팩트 내의 팔레트 안무를 갖춘\n스위스 스타일 크리에이티브 모드 프레젠테이션 템플릿 skill입니다. 사용자가 프리미엄 프레젠테이션 스타일\n랜딩, 스위스/브루탈리즘 덱 룩, 또는 풍부한 인터랙션을 갖춘 크리에이티브 출시 페이지를 요청할 때 사용하세요.',
-    examplePrompt:
-      '굵직한 에디토리얼 타이포그래피, 고대비 기하학적 카드, 인터랙티브 슬라이드 내비게이션, 테마 전환, 핫스팟 오버레이, 단일 파일 HTML 아티팩트 내의 팔레트 안무를 갖춘 스위스 스타일 크리에이티브 모드 프레젠테이션 템플릿 skill입니다.',
-  },
-  'swiss-user-research-video-template': {
-    description:
-      '따뜻한 종이 질감의 에디토리얼 미학을 담은 스위스 스타일 사용자 리서치 내러티브 템플릿입니다.\n미니멀한 타이포그래피, 높은 명료성의 레이아웃, 미묘한 모션, 도넛 차트 분석,\n단일 HTML 파일 내 슬라이드 간 키보드/클릭 내비게이션을 갖춘 프리미엄 리서치 덱이나\n스토리 중심의 라이브 아티팩트를 사용자가 요청할 때 사용하세요.',
-    examplePrompt:
-      '프리미엄 미니멀 타이포그래피, 따뜻한 종이 톤, 참가자 도넛 차트 분석, 미묘한 에디토리얼 인터랙션을 갖춘 스위스 스타일 사용자 리서치 종합 덱을 만드세요.',
   },
   'design-taste-frontend': {
     description:
@@ -853,18 +721,6 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       '카탈로그 전용 UI/UX Pro Max 항목입니다.',
   },
-  'venice-audio-music': {
-    description:
-      'Venice.ai를 통한 음악 생성 큐잉, 검색, 완료 엔드포인트입니다. 징글, 배경 루프, 프로토타입 스코어링에 적합합니다.',
-    examplePrompt:
-      'Venice.ai를 통한 음악 생성 큐잉, 검색, 완료 엔드포인트입니다.',
-  },
-  'venice-audio-speech': {
-    description:
-      'Venice.ai를 통한 텍스트 음성 변환 모델, 음성, 포맷, 스트리밍입니다. 내레이션, 보이스오버, 대화형 에이전트 음성에 유용합니다.',
-    examplePrompt:
-      'Venice.ai를 통한 텍스트 음성 변환 모델, 음성, 포맷, 스트리밍입니다.',
-  },
   'venice-image-edit': {
     description:
       'Venice.ai API를 통한 이미지 편집, 업스케일링, 배경 제거입니다.',
@@ -876,30 +732,6 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Venice.ai API를 통한 이미지 생성 엔드포인트 및 사용 가능한 스타일입니다.',
     examplePrompt:
       'Venice.ai API를 통한 이미지 생성 엔드포인트 및 사용 가능한 스타일입니다.',
-  },
-  'venice-video': {
-    description:
-      'Venice.ai API를 통한 비디오 생성 및 전사 워크플로입니다.',
-    examplePrompt:
-      'Venice.ai API를 통한 비디오 생성 및 전사 워크플로입니다.',
-  },
-  'vfx-text-cursor': {
-    description:
-      '비디오 인트로에서 단어별 인용구 공개를 위한 커서 광선 트레일, 색수차 광선, 방향성 플레어입니다.',
-    examplePrompt:
-      'VFX Text Cursor 템플릿을 사용하여 제 콘텐츠를 커서 광선 트레일, 색수차 광선, 방향성 플레어가 있는 비디오 인트로 인용구 공개로 변환해 주세요. 템플릿의 비주얼 시그니처를 유지하고, 실제 콘텐츠와 데이터를 사용하며, 로렘 입숨이나 플레이스홀더 이미지는 피해 주세요.',
-  },
-  'video-downloader': {
-    description:
-      '다양한 포맷과 화질 옵션을 지원하여 오프라인 시청, 편집, 보관을 위해 YouTube 및 기타 플랫폼에서 비디오를 다운로드합니다.',
-    examplePrompt:
-      '다양한 포맷과 화질 옵션을 지원하여 오프라인 시청, 편집, 보관을 위해 YouTube 및 기타 플랫폼에서 비디오를 다운로드합니다.',
-  },
-  'video-hyperframes': {
-    description:
-      '자동 재생을 지원하는 HyperFrames / Remotion 호환 연속 프레임 애니메이션입니다.',
-    examplePrompt:
-      'HyperFrames Video 템플릿을 사용하여 제 콘텐츠를 자동 재생을 지원하는 HyperFrames / Remotion 호환 연속 프레임 애니메이션으로 변환해 주세요. 템플릿의 비주얼 시그니처를 유지하고, 실제 콘텐츠와 데이터를 사용하며, 로렘 입숨이나 플레이스홀더 이미지는 피해 주세요.',
   },
   'web-artifacts-builder': {
     description:
@@ -913,23 +745,11 @@ export const KO_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Vercel 엔지니어링 팀이 만든 웹 디자인 가이드라인 및 표준입니다.',
   },
-  'weread-year-in-review-video-template': {
-    description:
-      '세로형 연간 독서 리포트, 개인 독서 대시보드, 책 노트 요약, 공유 가능한 연말 결산\n스토리를 위한 WeRead에서 영감을 받은 HyperFrames 비디오 템플릿입니다. 따뜻한 종이\n질감, 편집적인 중국어 타이포그래피, 책 페이지 메타포, 데이터 하이라이트,\n결정론적 모션이 담긴 9:16 HTML-to-MP4 독서 리포트를 원할 때 사용하세요.',
-    examplePrompt:
-      '12개 장면, 따뜻한 종이 질감, 책 페이지 전환, 독서 통계, 노트, 키워드, 그리고 마지막 독서 페르소나 카드가 담긴 WeRead 스타일의 9:16 HyperFrames 연간 독서 리포트 비디오를 만들어 주세요.',
-  },
   'wpds': {
     description:
       'WordPress 디자인 시스템입니다. WordPress의 공식 디자인 토큰, 타이포그래피, 컴포넌트 패턴을 테마와 사이트에 적용합니다.',
     examplePrompt:
       'WordPress 디자인 시스템입니다.',
-  },
-  'youtube-clipper': {
-    description:
-      '자동화된 워크플로를 통한 YouTube 클립 생성 및 편집 — 소스 비디오 가져오기, 하이라이트 슬라이스, 자막 추가, 내보내기.',
-    examplePrompt:
-      '자동화된 워크플로를 통한 YouTube 클립 생성 및 편집 — 소스 비디오 가져오기, 하이라이트 슬라이스, 자막 추가, 내보내기.',
   },
 };
 
@@ -1188,7 +1008,6 @@ export const KO_PROMPT_TEMPLATE_TAGS: Record<string, string> = {
   'hud': 'HUD',
   'hud-safe': 'HUD 세이프',
   'hype': '하이프',
-  'hyperframes': 'HyperFrames',
   'idol': '아이돌',
   'illustration': '일러스트레이션',
   'image-to-image': '이미지-이미지 변환',
@@ -1482,290 +1301,5 @@ export const KO_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplate
     title: 'VR 헤드셋 분해도 포스터',
     summary:
       '상세한 부품 설명과 홍보 텍스트가 포함된 VR 헤드셋의 첨단 기술 분해도 다이어그램을 생성합니다.',
-  },
-  '3d-animated-boy-building-lego': {
-    title: '레고를 조립하는 3D 애니메이션 소년',
-    summary:
-      '방 안에서 소년이 레고 조각을 조심스럽게 조립하는 모습을 묘사한 3D 애니메이션 스타일의 멀티 컷 영상 프롬프트로, 타임랩스 효과가 특징입니다.',
-  },
-  'a-decade-of-refinement-glow-up': {
-    title: '10년간의 다듬어진 글로우업',
-    summary:
-      '캐릭터 일관성을 유지하면서 한 남성이 2016년 캐주얼한 환경에서 2026년 호화로운 두바이 라이프스타일로 전환되는 모습을 보여주는 Seedance 2.0용 변신 프롬프트입니다.',
-  },
-  'ancient-guardian-dragon-rescue': {
-    title: '고대 수호 드래곤의 구출',
-    summary:
-      '비 내리는 마을의 소녀가 나타난 드래곤에게 구조되는 이야기를 담은 정교한 멀티 컷 영화적 프롬프트로, VFX와 분위기 있는 사운드에 중점을 둡니다.',
-  },
-  'ancient-indian-kingdom-fpv-video': {
-    title: '고대 인도 왕국 FPV 영상',
-    summary:
-      '사원과 정글이 있는 신비로운 인도 왕국을 묘사한 빠른 템포의 FPV 드론 스타일 영화적 프롬프트입니다.',
-  },
-  'animation-transfer-and-camera-tracking-prompt': {
-    title: '애니메이션 전송 및 카메라 트래킹 프롬프트',
-    summary:
-      '고정된 카메라 트래킹을 유지하면서 캐릭터에 특정 모션 레퍼런스를 적용하는 Seedance 2.0용 기술 프롬프트입니다.',
-  },
-  'beat-synced-outfit-transformation-dance': {
-    title: '비트 동기화 의상 변신 댄스',
-    summary:
-      '브레이크다운 프레임을 따라가는 캐릭터 댄스를 조율하면서 비트에 맞춘 의상 변경을 수행하는 Seedance 2.0용 프롬프트입니다.',
-  },
-  'character-intro-motion-graphics-sequence': {
-    title: '캐릭터 인트로 모션 그래픽 시퀀스',
-    summary:
-      'Seedance 2.0 모델용으로 설계된, 특정 UI 오버레이와 트랜지션으로 캐릭터 팀을 소개하는 복잡한 다단계 모션 그래픽 프롬프트입니다.',
-  },
-  'cinematic-birthday-celebration-sequence': {
-    title: '시네마틱 생일 축하 시퀀스',
-    summary:
-      '캐릭터 일관성과 감정적 스토리텔링에 초점을 맞춘, 생일 시퀀스를 위한 매우 상세한 멀티숏 비디오 프롬프트입니다.',
-  },
-  'cinematic-dragon-interaction-flight': {
-    title: '시네마틱 드래곤 교감 및 비행',
-    summary:
-      '한 여성이 드래곤과 감정적으로 교감한 뒤 이어지는 시네마틱 비행 시퀀스를 담은 비디오를 위한 상세한 스토리보드 스타일 프롬프트입니다.',
-  },
-  'cinematic-east-asian-woman-hand-dance': {
-    title: '시네마틱 동아시아 여성 핸드 댄스',
-    summary:
-      '카메라 움직임과 캐릭터 동작에 대한 타임코드 지시가 포함된, 스타일화된 핸드 댄스를 위한 매우 상세한 멀티숏 시네마틱 비디오 프롬프트입니다.',
-  },
-  'cinematic-emotional-face-close-up': {
-    title: '시네마틱 감정적 얼굴 클로즈업',
-    summary:
-      '사실적인 피부 질감과 일련의 복잡한 감정적 표정 전환에 초점을 맞춘 Seedance 2.0용의 매우 상세한 기술 프롬프트입니다.',
-  },
-  'cinematic-marine-biologist-exploration': {
-    title: '시네마틱 해양 생물학자 탐험',
-    summary:
-      '산호초에서 고대 난파선을 발견하는 해양 생물학자를 담은 수중 장면을 위한 상세한 시네마틱 비디오 프롬프트입니다.',
-  },
-  'cinematic-music-podcast-and-guitar-technique': {
-    title: '시네마틱 음악 팟캐스트 및 기타 테크닉',
-    summary:
-      '기타 테크닉, 핀치 하모닉스, 스튜디오 미학에 특별히 초점을 맞춘 4K 음악 팟캐스트 비디오를 생성하기 위한 고급 시네마틱 프롬프트입니다.',
-  },
-  'cinematic-route-navigation-guide': {
-    title: '시네마틱 경로 내비게이션 가이드',
-    summary:
-      '반복 등장하는 투어 가이드 캐릭터와 실제 장소 간의 부드러운 트랜지션을 담아 일관된 도보 내비게이션 비디오를 만들기 위해 Seedance용으로 설계된 구조화된 멀티신 프롬프트입니다.',
-  },
-  'cinematic-street-racing-sequence-for-seedance-2': {
-    title: 'Seedance 2용 시네마틱 스트리트 레이싱 시퀀스',
-    summary:
-      '강렬한 운전자의 집중, 다이내믹한 카메라 워크, 폭발적인 가속에 초점을 맞춰 야간의 시네마틱 스트리트 레이싱 시퀀스를 생성하기 위해 Seedance 2용으로 설계된 상세한 멀티숏 프롬프트로, 구조화',
-  },
-  'cinematic-vampire-alley-fight-sequence': {
-    title: '시네마틱 뱀파이어 골목 격투 시퀀스',
-    summary:
-      '네온 불빛이 비치는 골목에서 다이내믹한 카메라 움직임과 고속 전투를 담은 단편 영화 장면을 위한 종합적인 액션 프롬프트입니다.',
-  },
-  'crimson-horizon-sci-fi-cinematic-sequence': {
-    title: '크림슨 호라이즌 SF 시네마틱 시퀀스',
-    summary:
-      '로켓 발사부터 화성에서의 으스스한 외계 조우까지 모든 것을 상세히 담은, \'Crimson Horizon\'이라는 제목의 SF 영화를 위한 종합적인 9숏 시네마틱 비디오 시퀀스입니다.',
-  },
-  'cyberpunk-game-trailer-script': {
-    title: '사이버펑크 게임 트레일러 스크립트',
-    summary:
-      '캐릭터 디자인, UI 애니메이션, 그리고 화이트 보이드에서 파벨라로 이어지는 환경 트랜지션을 상세히 담은 사이버펑크 게임 트레일러용의 방대한 비디오 생성 프롬프트입니다.',
-  },
-  'forbidden-city-cat-satire': {
-    title: '자금성 고양이 풍자',
-    summary:
-      '풍자적인 청 왕조 배경 속 주황색 고양이 관리와 하이에나 황제를 등장시키는 Seedance 2.0용의 복잡한 다크 코미디 프롬프트입니다.',
-  },
-  'hollywood-haute-couture-fantasy-video-prompt': {
-    title: '할리우드 오트 쿠튀르 판타지 비디오 프롬프트',
-    summary:
-      '할리우드 오트 쿠튀르 판타지 영화를 만들기 위해 설계된 Seedance 2.0용의 상세한 멀티신 비디오 생성 프롬프트입니다. 이 프롬프트는 스타일, 해상도(8K), 렌더링 엔진(Unreal Engin',
-  },
-  'hunched-character-animation': {
-    title: '구부정한 캐릭터 애니메이션',
-    summary:
-      '특정 캐릭터 레퍼런스에 대해 제자리 걷기 애니메이션을 만들기 위한 Seedance 2 지시문입니다.',
-  },
-  'hyperframes-html-in-canvas-iphone-device': {
-    title: 'HyperFrames HTML-in-Canvas: 3D iPhone + MacBook 제품 데모',
-    summary:
-      '실제 GLTF iPhone 15 Pro Max와 MacBook Pro가 깔끔한 무대 위에 떠 있고, drawElementImage를 통해 실제 앱 UI가 화면에 라이브로 렌더링되는 15초 제품 데모입니다. 모핑하는 글래스 렌즈 플레어 + 360° 턴테이블. vfx-iphone-device 카탈로그 블록을 기반으로 제작되었습니다.',
-  },
-  'hyperframes-html-in-canvas-text-cursor': {
-    title: 'HyperFrames HTML-in-Canvas: 시네마틱 텍스트 커서 리빌',
-    summary:
-      '검은 무대 위에서 커서 글로우, 색수차 그림자 광선, 방향성 조명과 함께 펼쳐지는 8초짜리 극적인 텍스트 리빌입니다. 실시간 셰이더 후처리 아래의 실제 DOM 타이포그래피. vfx-text-cursor 카탈로그 블록을 기반으로 제작되었습니다.',
-  },
-  'hyperframes-html-in-canvas-shatter': {
-    title: 'HyperFrames HTML-in-Canvas: 글래스 셰터 아웃트로',
-    summary:
-      '12초짜리 HTML 셰터 아웃트로 — 실제 제품 페이지나 가격 카드가 잠시 멈춰 있다가, 뎁스 블러와 색수차 분산과 함께 굴절되는 유리 조각으로 폭발합니다. vfx-shatter 카탈로그 블록을 기반으로 제작되었습니다. 더 긴 컴포지션 뒤의 엔드 카드로 어울립니다.',
-  },
-  'hyperframes-html-in-canvas-liquid-background': {
-    title: 'HyperFrames HTML-in-Canvas: 리퀴드 배경 히어로',
-    summary:
-      '유기적인 액체 표면 위에 HTML 콘텐츠가 떠 있는 12초 히어로 영상 — 정점이 변위된 세분화 평면, 실시간 파동 다이내믹스, 캡처된 DOM이 그 위에 선명하고 읽기 좋게 자리합니다. vfx-liquid-background 카탈로그 블록을 기반으로 제작되었습니다.',
-  },
-  'hyperframes-html-in-canvas-liquid-glass': {
-    title: 'HyperFrames HTML-in-Canvas: 리퀴드 글래스 랜딩 리빌',
-    summary:
-      '실제 제품 랜딩 페이지의 20초 보로노이 리퀴드 글래스 리빌 — drawElementImage로 DOM을 실시간 캡처해 굴절되는 유리 셀로 산산이 부순 뒤, 깔끔한 히어로 샷으로 안착합니다. vfx-liquid-glass 카탈로그 블록을 기반으로 제작되었습니다.',
-  },
-  'hyperframes-html-in-canvas-magnetic': {
-    title: 'HyperFrames HTML-in-Canvas: 자기장 시각화',
-    summary:
-      '실시간 DOM 히트맵이나 차트에 반응하는 15초 자기장 파티클 시각화 — 파티클이 캡처된 HTML 주위로 휘어지는 장선(field line)을 그리며, ML/데이터 제품에 이상적입니다. vfx-magnetic 카탈로그 블록을 기반으로 제작되었습니다.',
-  },
-  'hyperframes-html-in-canvas-portal-reveal': {
-    title: 'HyperFrames HTML-in-Canvas: 포털 리빌 대시보드',
-    summary:
-      '실시간 데이터 대시보드로 열리는 10초 차원 포털 — DOM을 실시간으로 캡처하고, 볼류메트릭 라이트가 새어 나오며, 포털 가장자리 파티클이 더해집니다. vfx-portal 카탈로그 블록을 기반으로 제작되었습니다. 키노트 스타일의 데이터 히어로 샷을 위해 설계되었습니다.',
-  },
-  'hyperframes-money-counter-hype': {
-    title: 'HyperFrames: $0 → $10K 머니 카운터 하입 (9:16)',
-    summary:
-      '세로형 1080×1920 6초 HyperFrames 하입 클립 — Apple 스타일의 $0 → $10,000 카운터에 그린 플래시, 머니 버스트 파티클, 현금 더미 아이콘, 키커 헤드라인이 더해집니다. HyperFrames `apple-money-count` 카탈로그 블록을 기반으로 제작되었습니다.',
-  },
-  'hyperframes-app-showcase-three-phones': {
-    title: 'HyperFrames: 12초 앱 쇼케이스 — 떠 있는 세 대의 폰',
-    summary:
-      '12초 16:9 앱 쇼케이스 구성 — 세 대의 떠 있는 iPhone 화면이 3D 공간을 부유하며 차례로 회전해 서로 다른 기능을 드러내고, 비트에 동기화된 라벨 콜아웃과 엔딩 로고 락업으로 마무리합니다. HyperFrames `app-showcase` 카탈로그 블록을 직접 기반으로 제작되었습니다.',
-  },
-  'hyperframes-brand-sizzle-reel': {
-    title: 'HyperFrames: 30초 브랜드 시즐 릴',
-    summary:
-      '30초 16:9 HyperFrames 시즐 릴 — 빠른 컷, 비트에 동기화된 키네틱 타이포그래피, 디스플레이 단어에 오디오 반응형 스케일, 다섯 장면 간 셰이더 전환, 로고 블룸이 들어간 엔드 카드. 학생 키트의 aisoc-hype 아키타입을 모델로 삼았습니다.',
-  },
-  'hyperframes-saas-product-promo-30s': {
-    title: 'HyperFrames: 30초 SaaS 제품 프로모 (Linear 스타일)',
-    summary:
-      'Linear/ClickUp 스타일의 제품 영상을 모델로 한 30초 HyperFrames 구성 — UI 3D 리빌, 비트에 동기화된 키네틱 타이포그래피, 애니메이션 UI 스크린샷, 로고 아웃트로가 들어간 엔드 카드. HF 카탈로그 블록(ui-3d-reveal, app-showcase, logo-outro)과 장면 간 셰이더 전환으로 제작되었습니다.',
-  },
-  'hyperframes-logo-outro-cinematic': {
-    title: 'HyperFrames: 4초 시네마틱 로고 아웃트로',
-    summary:
-      '4초 16:9 로고 아웃트로 — 워드마크를 한 조각씩 조립하는 블룸 효과, 최종 락업을 가로지르는 시머 스윕, 부드러운 그레인 오버레이, 한 줄 CTA. HyperFrames `logo-outro`, `shimmer-sweep`, `grain-overlay` 블록을 기반으로 제작되었습니다.',
-  },
-  'hyperframes-product-reveal-minimal': {
-    title: 'HyperFrames: 5초 미니멀 제품 리빌',
-    summary:
-      '고급 제품 리빌을 위한 5초 HyperFrames 구성 — 어두운 캔버스, 단일 웜 액센트, 천천히 밀어 들어가는 타이틀 카드, 키네틱 키커 라인, 절제된 모션. 에이전트가 puppeteer를 통해 HTML+GSAP로 MP4를 렌더링하며, 스톡 푸티지는 필요 없습니다.',
-  },
-  'hyperframes-social-overlay-stack': {
-    title: 'HyperFrames: 9:16 소셜 오버레이 스택 (X · Reddit · Spotify · Instagram)',
-    summary:
-      '페이스캠 루프 위에 네 개의 애니메이션 소셜 카드를 쌓는 세로형 1080×1920 15초 HyperFrames 구성 — X 게시물, Reddit 반응, Spotify 재생 중 카드, 그리고 마지막의 Instagram 팔로우 CTA. 각 카드는 HyperFrames 카탈로그 블록이며, 안무가 부가가치입니다.',
-  },
-  'hyperframes-tiktok-karaoke-talking-head': {
-    title: 'HyperFrames: 9:16 TikTok 토킹 헤드 + 가라오케 자막',
-    summary:
-      '세로형 1080×1920 HyperFrames 숏폼 — 페이스캠 루프 위에 TTS 내레이션 토킹 헤드, 단어 동기화 가라오케 스타일 자막, 애니메이션 로워 서드, 마지막의 tiktok-follow 오버레이. HyperFrames 학생 키트의 may-shorts-19 아키타입을 본떴습니다.',
-  },
-  'hyperframes-data-bar-chart-race': {
-    title: 'HyperFrames: 애니메이션 막대 차트 레이스 (NYT 스타일)',
-    summary:
-      '12초 16:9 데이터 인포그래픽 — 카테고리가 시차를 두고 드러나는 애니메이션 막대+선 차트, NYT 스타일 세리프 헤드라인, 출처 각주, 키네틱 값 라벨. HyperFrames `data-chart` 카탈로그 블록을 직접 기반으로 제작되었습니다.',
-  },
-  'hyperframes-flight-map-route': {
-    title: 'HyperFrames: Apple 스타일 항공 노선 지도 (출발지 → 도착지)',
-    summary:
-      '8초 16:9 시네마틱 항공 노선 지도 — 사실적인 지형 줌, 곡선 경로를 따라 출발지에서 도착지로 활공하는 애니메이션 비행기, 라벨이 붙은 도시들, 키네틱 거리 카운터. HyperFrames `nyc-paris-flight` 카탈로그 블록을 직접 기반으로 제작되었으며, 어떤 도시 쌍에도 재활용할 수 있습니다.',
-  },
-  'hyperframes-website-to-video-promo': {
-    title: 'HyperFrames: 웹사이트-투-비디오 파이프라인 (15초 마케팅 컷)',
-    summary:
-      '실제 웹사이트를 세 가지 뷰포트 크기로 캡처한 뒤, 장면 간 크로매틱 방사형 분할로 그 사이를 애니메이션하는 15초 16:9 HyperFrames 구성. 사이트가 소스 에셋이 되는 hyperframes-sizzle 학생 키트 아키타입을 본떴습니다.',
-  },
-  'live-action-anime-adaptation-water-vs-thunder-breathing-duel': {
-    title: '실사화 애니메이션 각색: 물의 호흡 vs. 번개의 호흡 결투',
-    summary:
-      '애니메이션 스타일 결투의 실사 각색을 생성하기 위한 매우 정교한 15초 프롬프트로, \'물의 호흡\'(푸른 물 용)과 \'번개의 호흡\'(황금빛 번개)의 대결을 담습니다. 그',
-  },
-  'luxury-supercar-cinematic-narrative': {
-    title: '럭셔리 슈퍼카 시네마틱 내러티브',
-    summary:
-      '안개 낀 산악 배경에서 스타일리시한 남성, 도베르만들, 빈티지 슈퍼카가 등장하는 Seedance 2.0용 매우 정교한 멀티샷 시네마틱 프롬프트.',
-  },
-  'magical-academy-storyboard-sequence': {
-    title: '마법 아카데미 스토리보드 시퀀스',
-    summary:
-      '아카데미의 마법 소녀를 묘사하는 시네마틱 시퀀스를 위한 정교한 스토리보드 스타일 프롬프트로, 도착, 힘의 각성, 마법 결투를 다룹니다.',
-  },
-  'modern-rural-aesthetics-healing-short-film-video-prompt': {
-    title: '모던 루럴 미학 힐링 단편 영화 비디오 프롬프트',
-    summary:
-      '모던 루럴 미학 스타일의 힐링 시네마틱 단편 영화를 생성하기 위한 Seedance 2.0용 정교한 3샷 프롬프트. 스타일(시네마틱 커머셜, 4K/8K, 익스트림 매크로, 자연)을 지정합니다',
-  },
-  'nightclub-flyer-atmospheric-animation': {
-    title: '나이트클럽 플라이어 분위기 애니메이션',
-    summary:
-      '피사체를 고정한 채 배경과 조명 요소에 생동감을 불어넣는 Seedance 2.0용 섬세한 애니메이션 프롬프트',
-  },
-  'retro-hk-wuxia-film-aesthetic': {
-    title: '레트로 홍콩 무협 영화 미학',
-    summary:
-      '고양이에서 인간으로 변신하는 캐릭터를 양식화된 샷으로 담아낸, 80~90년대 홍콩 무협 영화 미학을 재현하는 복합적인 멀티 파트 비디오 프롬프트입니다.',
-  },
-  'seedance-2-0-15-second-cinematic-japanese-romance-short-film': {
-    title: 'Seedance 2.0: 15초 시네마틱 일본 로맨스 단편 영화',
-    summary:
-      '시네마틱하고 초사실적인 일본 고등학교 순애 단편 영화를 생성하도록 설계된, Seedance 2.0용 정교한 15초 멀티 신 프롬프트입니다. 프롬프트는 장면 설정(텅 빈',
-  },
-  'seedance-2-0-80-year-old-rapper-mv': {
-    title: 'Seedance 2.0: 80세 래퍼 MV',
-    summary:
-      '80세 여성을 주인공으로 한 16:9 가로형 스트리트 랩 뮤직비디오(MV)를 생성하기 위한 Seedance 2.0용 정교한 15초 프롬프트입니다. 프롬프트는 스타일(네온 퍼플/블루 쿨톤, exp',
-  },
-  'sequence-and-movement-instruction-for-martial-arts-video': {
-    title: '무술 비디오를 위한 시퀀스 및 동작 지시',
-    summary:
-      '캐릭터 시트를 기반으로 시퀀스를 애니메이션화하도록 모델에 지시하며, 특정 동작과 스텝에 초점을 맞춘 Seedance 2.0용 비디오 프롬프트입니다.',
-  },
-  'soul-switching-mirror-magic-sequence': {
-    title: '영혼이 바뀌는 거울 마법 시퀀스',
-    summary:
-      '거울 앞에서 일어나는 마법 같은 영혼 교체 사건을 묘사하며, 각 구간마다 구체적인 카메라 지시와 감정 연출 힌트를 담은 서사형 비디오 프롬프트입니다.',
-  },
-  'toaster-rocket-jumpscare': {
-    title: '토스터 로켓 점프스케어',
-    summary:
-      '토스터가 빵을 로켓처럼 발사해 노인을 깜짝 놀라게 하는, 사실적인 홈비디오 스타일 샷을 위한 프롬프트입니다.',
-  },
-  'traditional-dance-performance': {
-    title: '전통 무용 공연',
-    summary:
-      '안무와 정체성 레퍼런스 이미지를 기반으로 우아한 전통 무용을 생성하기 위한 Seedance 2.0용 종합 비디오 프롬프트입니다.',
-  },
-  'video-seedance-three-kingdoms-guanyu-slaying-yanliang': {
-    title: '비디오 - 삼국지 ARPG - 관우, 안량을 베다 (Seedance 2.0)',
-    summary:
-      '동반 이미지 템플릿 game-screenshot-three-kingdoms-guanyu-slaying-yanliang을 살아 움직이게 하는 약 10초 분량의 인게임 시네마틱 액션 시퀀스입니다. 관우(关羽)가 적룡마를 타고 적의 전열로 곧장 돌진해 청룡언월도를 치켜들고, 적장 안량을 단 한 번의 깔끔한 일격으로 베어냅니다. Seedance 2.0에 맞춰 튜닝됨 — 절제된 카메라 워크, 단 한 번의 결정적 타격, 깔끔한 말과 칼날의 물리 표현, 포토리얼 조명, 화면상 유혈 묘사는 절대 없음(일격은 피가 아닌 황금빛 기 섬광으로 암시됨). 정지 이미지와 클립을 한 쌍으로 제공할 수 있도록, 짝을 이루는 이미지 템플릿의 직접적인 비디오 동반작으로 설계되었습니다. 레퍼런스 이미지: 관우의 안량 참살 스크린샷 템플릿.',
-  },
-  'video-seedance-three-kingdoms-lyubu-yuanmen-archery': {
-    title: '비디오 - 삼국지 ARPG - 여포 원문사극 (Seedance 2.0)',
-    summary:
-      '동반 이미지 템플릿 game-screenshot-three-kingdoms-lyubu-yuanmen-archery를 살아 움직이게 하는 약 10초 분량의 인게임 시네마틱 액션 시퀀스입니다. 여포(吕布)가 먼지 자욱한 군영 한가운데 마주 선 두 군대 사이에 서서 붉은 옻칠 장궁을 당겨 시위를 멈춘 채 겨눈 뒤, 멀리 땅에 꽂힌 극을 향해 황금빛으로 빛나는 기를 머금은 화살 한 발을 사로(射路)로 날려보냅니다. Seedance 2.0에 맞춰 튜닝됨 — 절제된 카메라 워크, 단 한 번의 결정적 순간, 선명하고 HUD에 안전한 프레이밍, 깔끔한 활과 화살의 물리 표현, 바람·먼지·깃발의 움직임, 인게임 스크린샷 컬러 그레이딩. 정지 이미지와 클립을 한 쌍으로 제공할 수 있도록, 짝을 이루는 이미지 템플릿의 직접적인 비디오 동반작으로 설계되었습니다. 레퍼런스 이미지: 여포의 원문사극 스크린샷 템플릿.',
-  },
-  'video-seedance-three-kingdoms-zhaoyun-cradle-escape': {
-    title: '비디오 - 삼국지 ARPG - 조운 단기탈출 (Seedance 2.0)',
-    summary:
-      '동반 이미지 템플릿 game-screenshot-three-kingdoms-zhaoyun-cradle-escape를 살아 움직이게 하는 약 12초 분량의 인게임 시네마틱 액션 시퀀스입니다. 조운(赵云)이 무너진 장판파 전장을 군마로 가로지르며, 왼팔 안쪽에 어린 후계자 아두를 안고 오른손으로 창을 휘둘러 날아드는 일격을 단 한 번의 완벽한 회피(PERFECT DODGE)로 받아넘기고, 쓰러진 전차를 뛰어넘어 활로를 열어냅니다. Seedance 2.0에 맞춰 튜닝됨 — 절제된 카메라 워크, 단일한 연속 순간, 설득력 있는 한 팔 창술, 깔끔한 말의 물리 표현, 그리고 아이에게 가시적인 위해는 절대 없음. 정지 이미지와 클립을 한 쌍으로 제공할 수 있도록, 짝을 이루는 이미지 템플릿의 직접적인 비디오 동반작으로 설계되었습니다. 레퍼런스 이미지: 조운의 단기탈출 스크린샷 템플릿.',
-  },
-  'vintage-disney-style-pirate-crocodile-animation': {
-    title: '빈티지 디즈니 스타일 해적 악어 애니메이션',
-    summary:
-      '배 위의 악어 해적과 새 해적들을 주인공으로 한, 클래식한 빈티지 디즈니 스타일 애니메이션을 위한 멀티 신 서사형 프롬프트입니다.',
-  },
-  'viral-k-pop-dance-choreography': {
-    title: '바이럴 K-pop 댄스 안무',
-    summary:
-      '16칸 스토리보드 레퍼런스를 기반으로 캐릭터가 춤을 추는 모습을 애니메이션화하기 위한 Seedance 2.0용 정교한 프롬프트입니다.',
-  },
-  'wasteland-factory-chase': {
-    title: '황무지 공장 추격전',
-    summary:
-      '다리로 움직이는 산업용 공장과 반란군의 바이크 추격을 담은 고속 사막 황무지 장면을 위한 시네마틱 프롬프트입니다.',
   },
 };

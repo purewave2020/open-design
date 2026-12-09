@@ -245,38 +245,12 @@ const HOME_PLUGINS = [
       name: 'od-media-generation',
       title: 'Media generation',
       version: '0.1.0',
-      description: 'Create image, video, and audio assets.',
+      description: 'Create image assets.',
       od: {
         kind: 'scenario',
         taskKind: 'new-generation',
         useCase: {
           query: 'Create media.',
-        },
-        inputs: [],
-      },
-    },
-  },
-  {
-    id: 'example-hyperframes',
-    title: 'HyperFrames',
-    version: '0.1.0',
-    trust: 'bundled',
-    sourceKind: 'bundled',
-    source: '/tmp/example-hyperframes',
-    fsPath: '/tmp/example-hyperframes',
-    capabilitiesGranted: ['prompt:inject'],
-    installedAt: 0,
-    updatedAt: 0,
-    manifest: {
-      name: 'example-hyperframes',
-      title: 'HyperFrames',
-      version: '0.1.0',
-      description: 'Create HyperFrames motion content.',
-      od: {
-        kind: 'scenario',
-        taskKind: 'new-generation',
-        useCase: {
-          query: 'Create hyperframes media.',
         },
         inputs: [],
       },
@@ -417,26 +391,6 @@ const PROMPT_TEMPLATES = [
     model: 'gpt-image-2',
     aspect: '16:9',
     source: { repo: 'open-design/image-prompts', license: 'MIT' },
-  },
-  {
-    id: 'video-reveal',
-    surface: 'video',
-    title: 'Video reveal',
-    summary: 'A short reveal video prompt.',
-    category: 'product',
-    model: 'doubao-seedance-2-0-260128',
-    aspect: '16:9',
-    source: { repo: 'open-design/video-prompts', license: 'MIT' },
-  },
-  {
-    id: 'hyperframes-caption',
-    surface: 'video',
-    title: 'HyperFrames captions',
-    summary: 'A caption-led HyperFrames prompt.',
-    category: 'motion',
-    model: 'hyperframes-html',
-    aspect: '16:9',
-    source: { repo: 'heygen-com/hyperframes', license: 'MIT' },
   },
 ];
 
@@ -1664,27 +1618,13 @@ test('[P1] home creation picker switches non-media modes without surfacing media
   await expect(page.getByTestId('home-hero-footer-option-audioType')).toHaveCount(0);
 });
 
-test('[P1] home template picker defers media settings for image, video, hyperframes, and audio', async ({ page }) => {
+test('[P1] home template picker defers media settings for image', async ({ page }) => {
   await gotoEntryHome(page);
 
   await pickHomeTemplate(page, 'image');
   await expect(page.getByTestId('home-hero-design-system-trigger')).toBeVisible();
   await expect(page.getByTestId('home-hero-footer-option-ratio')).toHaveCount(0);
   await expect(page.getByTestId('home-hero-footer-option-resolution')).toHaveCount(0);
-  await expect(page.getByTestId('home-hero-footer-option-duration')).toHaveCount(0);
-
-  await pickHomeTemplate(page, 'video');
-  await expect(page.getByTestId('home-hero-design-system-trigger')).toBeVisible();
-  await expect(page.getByTestId('home-hero-footer-option-ratio')).toHaveCount(0);
-  await expect(page.getByTestId('home-hero-footer-option-resolution')).toHaveCount(0);
-  await expect(page.getByTestId('home-hero-footer-option-duration')).toHaveCount(0);
-
-  await pickHomeTemplate(page, 'hyperframes');
-  await expect(page.getByTestId('home-hero-footer-option-ratio')).toHaveCount(0);
-  await expect(page.getByTestId('home-hero-footer-option-duration')).toHaveCount(0);
-
-  await pickHomeTemplate(page, 'audio');
-  await expect(page.getByTestId('home-hero-footer-option-audioType')).toHaveCount(0);
   await expect(page.getByTestId('home-hero-footer-option-duration')).toHaveCount(0);
 });
 
@@ -1922,22 +1862,6 @@ test('[P1] home hero deck example preset updates the composer input', async ({ p
   );
 });
 
-test('[P1] home hero prompt example cards fill the composer for fallback modes', async ({ page }) => {
-  await gotoEntryHome(page);
-
-  const input = page.getByTestId('home-hero-input');
-  await pickHomeTemplate(page, 'audio');
-  await expect(page.getByTestId('home-hero-prompt-examples')).toBeVisible();
-  await expect(page.getByTestId('home-hero-plugin-presets')).toHaveCount(0);
-
-  const firstExample = page.getByTestId('home-hero-prompt-example').first();
-  const exampleText = (await firstExample.textContent())?.trim();
-  expect(exampleText).toBeTruthy();
-  await firstExample.click();
-
-  await expect(input).toHaveText(exampleText ?? '');
-});
-
 test('[P2] switching the selected hero template swaps preset chrome and keeps the full menu', async ({ page }) => {
   await gotoEntryHome(page);
 
@@ -1946,9 +1870,8 @@ test('[P2] switching the selected hero template swaps preset chrome and keeps th
   await expect(page.getByTestId('home-hero-design-system-trigger')).toBeVisible();
 
   // Clearing was removed, so switching is what drops the previous type's
-  // footer chrome — audio carries none of prototype's options.
-  await pickHomeTemplate(page, 'audio');
-  await expect(page.getByTestId('home-hero-footer-option-designSystem')).toHaveCount(0);
+  // footer chrome — image defers its ratio and duration settings.
+  await pickHomeTemplate(page, 'image');
   await expect(page.getByTestId('home-hero-footer-option-ratio')).toHaveCount(0);
   await expect(page.getByTestId('home-hero-footer-option-duration')).toHaveCount(0);
 

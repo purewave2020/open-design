@@ -139,17 +139,6 @@ function BrandKitArt() {
   );
 }
 
-function HyperFramesArt() {
-  // Motion frames: two stacked frames with an accent play glyph in front.
-  return (
-    <Frame>
-      <rect x="9" y="12" width="33" height="21" rx="3" fill={SURFACE} stroke={INK} strokeWidth="2" strokeOpacity="0.45" />
-      <rect x="18" y="8" width="33" height="21" rx="3" fill={SURFACE} stroke={INK} strokeWidth="2" />
-      <path d="M31 13 V23 L39 18 Z" fill={ACCENT} />
-    </Frame>
-  );
-}
-
 function LiveArtifactArt() {
   // Dashboard: a panel of bars with the peak in accent.
   return (
@@ -175,33 +164,6 @@ function ImageArt() {
   );
 }
 
-function VideoArt() {
-  // Media player: accent play glyph over a timeline scrubber.
-  return (
-    <Frame>
-      <rect x="6" y="7" width="48" height="28" rx="4" stroke={INK} strokeWidth="2" />
-      <path d="M26 15 V25 L35 20 Z" fill={ACCENT} />
-      <line x1="11" y1="30" x2="49" y2="30" stroke={INK} strokeWidth="2" />
-      <circle cx="22" cy="30" r="2" fill={INK} />
-    </Frame>
-  );
-}
-
-function AudioArt() {
-  // Waveform: vertical bars rising to an accent peak at center.
-  return (
-    <Frame>
-      <line x1="12" y1="17" x2="12" y2="25" stroke={INK} strokeWidth="3" />
-      <line x1="18" y1="13" x2="18" y2="29" stroke={INK} strokeWidth="3" />
-      <line x1="24" y1="9" x2="24" y2="33" stroke={INK} strokeWidth="3" />
-      <line x1="30" y1="6" x2="30" y2="36" stroke={ACCENT} strokeWidth="3" />
-      <line x1="36" y1="11" x2="36" y2="31" stroke={INK} strokeWidth="3" />
-      <line x1="42" y1="14" x2="42" y2="28" stroke={INK} strokeWidth="3" />
-      <line x1="48" y1="17" x2="48" y2="25" stroke={INK} strokeWidth="3" />
-    </Frame>
-  );
-}
-
 const ART_BY_CHIP: Record<string, () => ReactElement> = {
   prototype: PrototypeArt,
   'web-clone': WebCloneArt,
@@ -210,11 +172,8 @@ const ART_BY_CHIP: Record<string, () => ReactElement> = {
   deck: DeckArt,
   document: DocumentArt,
   'create-brand-kit': BrandKitArt,
-  hyperframes: HyperFramesArt,
   'live-artifact': LiveArtifactArt,
   image: ImageArt,
-  video: VideoArt,
-  audio: AudioArt,
 };
 
 interface ScenarioArtProps {

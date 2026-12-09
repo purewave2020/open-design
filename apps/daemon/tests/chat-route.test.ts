@@ -2427,12 +2427,12 @@ process.stdin.on('end', () => {
     const projectId = `project-${randomUUID()}`;
     const stagedPaths = [
       `.od-skills/${skillCwdAliasSegment(resolve(process.cwd(), '..', '..', 'skills', 'release-notes-one-pager'))}/references/checklist.md`,
-      `.od-skills/${skillCwdAliasSegment(resolve(process.cwd(), '..', '..', 'skills', 'swiss-creative-mode-template'))}/references/checklist.md`,
+      `.od-skills/${skillCwdAliasSegment(resolve(process.cwd(), '..', '..', 'skills', 'login-flow'))}/references/checklist.md`,
     ] as const;
     const expectedBodies = await Promise.all(
       [
         resolve(process.cwd(), '..', '..', 'skills', 'release-notes-one-pager', 'references', 'checklist.md'),
-        resolve(process.cwd(), '..', '..', 'skills', 'swiss-creative-mode-template', 'references', 'checklist.md'),
+        resolve(process.cwd(), '..', '..', 'skills', 'login-flow', 'references', 'checklist.md'),
       ].map((file) => fsp.readFile(file, 'utf8')),
     );
 
@@ -2478,7 +2478,7 @@ process.stdin.on('end', () => {
             agentId: 'opencode',
             projectId,
             message: 'compose multiple skills',
-            skillIds: ['release-notes-one-pager', 'swiss-creative-mode-template'],
+            skillIds: ['release-notes-one-pager', 'login-flow'],
           }),
         });
         const body = await response.text();

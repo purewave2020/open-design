@@ -787,8 +787,6 @@ const SCENARIO_PROJECT_INTENTS: Record<NonNullable<ContractProjectMetadata['inte
   'webgl-experience': true,
   'worker-visualizer': true,
   marketing: true,
-  hyperframes: true,
-  'motion-design': true,
 };
 
 function toScenarioProjectIntent(value: unknown): ContractProjectMetadata['intent'] | undefined {

@@ -41,9 +41,10 @@ describe('EntryNavRail analytics', () => {
       </I18nProvider>,
     );
 
-    fireEvent.click(screen.getByTestId('entry-nav-community'));
+    expect(screen.queryByTestId('entry-nav-community')).toBeNull();
+    expect(screen.queryByTestId('entry-nav-plugins')).toBeNull();
+    fireEvent.click(screen.getByTestId('entry-nav-drafts'));
     fireEvent.click(screen.getByTestId('entry-nav-design-systems'));
-    fireEvent.click(screen.getByTestId('entry-nav-plugins'));
     // The search button left the rail for the chrome row (WorkspaceTabsBar),
     // which tracks its own click; the rail no longer renders it.
     expect(screen.queryByTestId('entry-nav-search')).toBeNull();
@@ -52,16 +53,12 @@ describe('EntryNavRail analytics', () => {
     expect(analytics.track).toHaveBeenCalledWith('ui_click', expect.objectContaining({
       area: 'entry_nav',
       element: 'nav_item',
-      target: 'community',
+      target: 'drafts',
       entry_from: 'sidebar',
     }), undefined);
     expect(analytics.track).toHaveBeenCalledWith('ui_click', expect.objectContaining({
       area: 'entry_nav',
       target: 'design_systems',
-    }), undefined);
-    expect(analytics.track).toHaveBeenCalledWith('ui_click', expect.objectContaining({
-      area: 'entry_nav',
-      target: 'plugins',
     }), undefined);
     expect(analytics.track).toHaveBeenCalledWith('ui_click', expect.objectContaining({
       area: 'account_menu',

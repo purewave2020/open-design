@@ -26,9 +26,7 @@ export const StrategyTaskTypeV2Schema = z.enum([
   'prototype',
   'ppt',
   'marketing',
-  'hyperframes',
   'discovery',
-  'motion-design',
   'generic',
 ]);
 export type StrategyTaskTypeV2 = z.infer<typeof StrategyTaskTypeV2Schema>;

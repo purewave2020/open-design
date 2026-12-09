@@ -5,7 +5,7 @@ export function fixedStageDeckFixtureHtml(): string {
   return recentProjectFixedStageDeckHtml;
 }
 
-export type ScenarioKind = 'prototype' | 'deck' | 'hyperframes' | 'image' | 'audio' | 'template' | 'workspace';
+export type ScenarioKind = 'prototype' | 'deck' | 'image' | 'template' | 'workspace';
 
 export interface MockArtifactScenario {
   identifier: string;
@@ -46,10 +46,7 @@ export interface UiScenario {
     | 'deck-pagination-per-file-isolated'
     | 'uploaded-image-renders-in-preview'
     | 'python-source-preview'
-    | 'hyperframes-project-routing'
     | 'image-project-routing'
-    | 'video-project-routing'
-    | 'audio-project-routing'
     | 'live-artifact-project-routing'
     | 'plugin-create-import';
   automated: boolean;
@@ -57,9 +54,7 @@ export interface UiScenario {
   create: {
     projectName: string;
     tab?: 'prototype' | 'live-artifact' | 'deck' | 'template' | 'media' | 'other';
-    mediaSurface?: 'image' | 'video' | 'audio';
-    videoModel?: string;
-    audioKind?: 'speech' | 'sfx';
+    mediaSurface?: 'image';
   };
   prompt: string;
   secondaryPrompt?: string;

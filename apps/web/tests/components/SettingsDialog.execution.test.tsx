@@ -4713,7 +4713,7 @@ describe('SettingsDialog media providers interactions', () => {
     expect(screen.getByText('ComfyUI')).toBeTruthy();
   });
 
-  it('renders ElevenLabs as an integrated media provider with enabled inputs', () => {
+  it('renders Leonardo.ai as an integrated media provider with enabled inputs', () => {
     renderSettingsDialog(
       { mode: 'daemon', agentId: 'codex' },
       { initialSection: 'media' },
@@ -4721,10 +4721,10 @@ describe('SettingsDialog media providers interactions', () => {
 
     // #5517 layout: one detail card at a time — select the provider pill
     // before asserting on its fields.
-    fireEvent.click(screen.getByRole('tab', { name: /ElevenLabs/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /Leonardo/ }));
 
-    const apiKeyInput = screen.getByLabelText('ElevenLabs API key') as HTMLInputElement;
-    const baseUrlInput = screen.getByLabelText('ElevenLabs Base URL') as HTMLInputElement;
+    const apiKeyInput = screen.getByLabelText('Leonardo.ai API key') as HTMLInputElement;
+    const baseUrlInput = screen.getByLabelText('Leonardo.ai Base URL') as HTMLInputElement;
     expect(apiKeyInput.disabled).toBe(false);
     expect(baseUrlInput.disabled).toBe(false);
   });
@@ -4802,22 +4802,22 @@ describe('SettingsDialog media providers interactions', () => {
 
     // #5517 layout: one detail card at a time — select the provider pill
     // before editing its fields.
-    fireEvent.click(screen.getByRole('tab', { name: /FishAudio/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /Leonardo/ }));
 
-    fireEvent.change(screen.getByLabelText('FishAudio API key'), {
-      target: { value: 'fish-key' },
+    fireEvent.change(screen.getByLabelText('Leonardo.ai API key'), {
+      target: { value: 'leo-key' },
     });
-    fireEvent.change(screen.getByLabelText('FishAudio Base URL'), {
-      target: { value: 'https://fish.example.com' },
+    fireEvent.change(screen.getByLabelText('Leonardo.ai Base URL'), {
+      target: { value: 'https://leonardo.example.com' },
     });
 
     await waitForPersist(
       onPersist,
       expect.objectContaining({
         mediaProviders: expect.objectContaining({
-          fishaudio: {
-            apiKey: 'fish-key',
-            baseUrl: 'https://fish.example.com',
+          leonardo: {
+            apiKey: 'leo-key',
+            baseUrl: 'https://leonardo.example.com',
             model: '',
           },
         }),

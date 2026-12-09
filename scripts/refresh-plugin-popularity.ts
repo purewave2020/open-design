@@ -136,8 +136,8 @@ function bakedPreviewIds(): Set<string> {
 
 // A template earns a spot in the usage-ordered gallery only if it renders a real
 // visual preview — a baked clip, a media/html `od.preview`, or example outputs.
-// Mode-seed entries with no preview (the generic Live Artifact / HyperFrames
-// options picked from the composer, not styled templates) would otherwise be
+// Mode-seed entries with no preview (e.g. the generic Live Artifact option
+// picked from the composer, not styled templates) would otherwise be
 // floated up by usage and show as an empty letter card, so they are excluded
 // from the score and keep their fallback order.
 function hasRenderablePreview(id: string, entry: CatalogEntry, baked: Set<string>): boolean {
@@ -208,7 +208,7 @@ function render(
 //     live-catalog template set so both metrics land in [0, 1]
 //   • RETIRED plugins (absent from the live catalog) are dropped
 //   • templates with no renderable preview are EXCLUDED — mode-seed entries
-//     (e.g. the generic Live Artifact / HyperFrames options) live in the
+//     (e.g. the generic Live Artifact option) live in the
 //     composer mode picker, not the gallery, so usage must not float them up
 //   • templates below ${MIN_USERS} distinct users are OMITTED so thin-sample
 //     tail templates keep their curated/visual fallback order

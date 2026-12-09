@@ -50,23 +50,25 @@ afterEach(() => {
   cleanup();
 });
 
-/** The rail item that follows 插件 in the destination column, by testId. */
-function testIdAfterPlugins(): string | null {
+/** The rail item that follows 设计体系 in the destination column, by testId. */
+function testIdAfterDesignSystems(): string | null {
   const items = Array.from(document.querySelectorAll('.entry-nav-rail__btn'));
-  const pluginsIndex = items.findIndex(
-    (el) => el.getAttribute('data-testid') === 'entry-nav-plugins',
+  const designSystemsIndex = items.findIndex(
+    (el) => el.getAttribute('data-testid') === 'entry-nav-design-systems',
   );
-  if (pluginsIndex < 0) return null;
-  return items[pluginsIndex + 1]?.getAttribute('data-testid') ?? null;
+  if (designSystemsIndex < 0) return null;
+  return items[designSystemsIndex + 1]?.getAttribute('data-testid') ?? null;
 }
 
 describe('EntryNavRail settings entry', () => {
-  it('renders the settings item below 扩展 when there is no cloud identity', () => {
+  it('renders the settings item below 设计体系 when there is no cloud identity', () => {
     const onOpenSettings = renderRail(null);
 
     const settings = screen.getByTestId('entry-settings-button');
     expect(settings).toBeTruthy();
-    expect(testIdAfterPlugins()).toBe('entry-settings-button');
+    expect(screen.queryByTestId('entry-nav-plugins')).toBeNull();
+    expect(screen.queryByTestId('entry-nav-community')).toBeNull();
+    expect(testIdAfterDesignSystems()).toBe('entry-settings-button');
     fireEvent.click(settings);
     expect(onOpenSettings).toHaveBeenCalledTimes(1);
   });
@@ -75,13 +77,13 @@ describe('EntryNavRail settings entry', () => {
     const onOpenSettings = renderRail(signedInContext);
     const settings = screen.getAllByTestId('entry-settings-button');
     expect(settings).toHaveLength(1);
-    // Under 插件, above 最近项目: a destination, not an account-menu row.
+    // Under 设计体系, above 最近项目: a destination, not an account-menu row.
     const group = settings[0]!.closest('.entry-nav-rail__team-section');
     expect(group).not.toBeNull();
-    expect(group?.querySelector('[data-testid="entry-nav-plugins"]')).not.toBeNull();
-    // Directly under 插件 in BOTH identity states (per product: 设置的按钮在插件下边);
-    // the account menu carries no 设置 row, so the count stays exactly one.
-    expect(testIdAfterPlugins()).toBe('entry-settings-button');
+    expect(group?.querySelector('[data-testid="entry-nav-design-systems"]')).not.toBeNull();
+    expect(screen.queryByTestId('entry-nav-plugins')).toBeNull();
+    expect(screen.queryByTestId('entry-nav-community')).toBeNull();
+    expect(testIdAfterDesignSystems()).toBe('entry-settings-button');
     fireEvent.click(settings[0]!);
     expect(onOpenSettings).toHaveBeenCalledTimes(1);
   });

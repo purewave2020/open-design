@@ -3,15 +3,13 @@
 // The Home starter grid is organized around the artifact a user wants
 // to make first:
 //
-//   Slides · Document · WebGL · Prototype · Live Artifact · Image · Video ·
-//   HyperFrames · Audio
+//   Slides · Document · WebGL · Prototype · Live Artifact · Image
 //
-// Prototype, Slides, Image, and Video have enough bundled templates to
+// Prototype, Slides, and Image have enough bundled templates to
 // deserve a second row. Those child buckets follow the Feishu prompt
 // taxonomy from the user-query analysis doc: business dashboards, app
 // prototypes, landing pages, pitch decks, training decks, brand visuals,
-// video/motion generation, and adjacent scene clusters. HyperFrames and
-// Audio stay flat because their catalog slices are intentionally small.
+// and adjacent scene clusters.
 //
 // Counts in each category reflect the catalog *as a whole*, not the
 // post-filter slice. We deliberately avoid recomputing counts after
@@ -117,30 +115,6 @@ function matchesAny(record: InstalledPluginRecord, tests: Array<(record: Install
   return tests.some((test) => test(record));
 }
 
-const HYPERFRAMES_TESTS = [
-  byAnySlug(
-    'hyperframes',
-    'html-video',
-    'video-composition',
-    'interactive-video',
-  ),
-];
-
-function isHyperFramesPlugin(record: InstalledPluginRecord): boolean {
-  return matchesAny(record, HYPERFRAMES_TESTS);
-}
-
-// Motion design: templates for the Home `motion-design` task type. They are
-// video-mode plugins, but their Use path must open the OD Next motion-design
-// route, not the generative Video chip.
-function isMotionDesignPlugin(record: InstalledPluginRecord): boolean {
-  return byMode('video')(record) && hasAnySlug(record, ['motion-design']);
-}
-
-function isVideoPlugin(record: InstalledPluginRecord): boolean {
-  return byMode('video')(record) && !isHyperFramesPlugin(record) && !isMotionDesignPlugin(record);
-}
-
 function isLiveArtifactPlugin(record: InstalledPluginRecord): boolean {
   return (CURATED_LIVE_ARTIFACT_PLUGIN_IDS as readonly string[]).includes(record.id);
 }
@@ -229,30 +203,6 @@ const PRIMARY_CATEGORIES: readonly CategoryDef[] = [
     label: 'Image',
     starterPrompt: 'Create an OpenDesign plugin that generates image assets from structured creative direction.',
     test: byMode('image'),
-  },
-  {
-    slug: 'motion-design',
-    label: 'Motion design',
-    starterPrompt: 'Create an OpenDesign plugin that generates an editable, timeline-driven motion design film from a brief.',
-    test: isMotionDesignPlugin,
-  },
-  {
-    slug: 'video',
-    label: 'Video',
-    starterPrompt: 'Create an OpenDesign plugin that generates video prompts, storyboards, or render-ready motion artifacts.',
-    test: isVideoPlugin,
-  },
-  {
-    slug: 'hyperframes',
-    label: 'HyperFrames',
-    starterPrompt: 'Create an OpenDesign plugin that generates a HyperFrames-ready motion composition.',
-    test: isHyperFramesPlugin,
-  },
-  {
-    slug: 'audio',
-    label: 'Audio',
-    starterPrompt: 'Create an OpenDesign plugin that generates audio, voice, or sound-design assets from a brief.',
-    test: byMode('audio'),
   },
 ];
 
@@ -350,8 +300,8 @@ function orderSubcategoriesForDisplay(parent: string, options: FacetOption[]): F
     .map((entry) => entry.option);
 }
 
-// Scene child buckets based on the Feishu prompt taxonomy. Document, WebGL,
-// HyperFrames and Audio intentionally have no children, so selecting them
+// Scene child buckets based on the Feishu prompt taxonomy. Document and WebGL
+// intentionally have no children, so selecting them
 // keeps the section flat.
 //
 // NOTE: array order here is matching precedence (see SUBCATEGORY_DISPLAY_ORDER
@@ -441,8 +391,7 @@ const SUBCATEGORIES: readonly SubcategoryDef[] = [
     ),
   },
   // (The former `docs-reports` prototype scene is the `document` primary
-  // category now — see DOCUMENT_TAG_SLUGS. Document, like HyperFrames and
-  // Audio, stays flat.)
+  // category now — see DOCUMENT_TAG_SLUGS. Document stays flat.)
   {
     parent: 'prototype',
     slug: 'brand-design',
@@ -520,61 +469,6 @@ const SUBCATEGORIES: readonly SubcategoryDef[] = [
       'crayon',
       'style-transfer',
       'nature',
-    ),
-  },
-  {
-    parent: 'video',
-    slug: 'motion-effects',
-    label: 'Motion / effects',
-    starterPrompt: 'Create an OpenDesign video plugin for motion graphics, VFX, title frames, animation, or logo/outro sequences.',
-    test: byAnySlug(
-      'motion-graphics',
-      'vfx',
-      'frame',
-      'kinetic-typography',
-      'logo',
-      'outro',
-      'title',
-      'transition',
-      'animation',
-    ),
-  },
-  {
-    parent: 'video',
-    slug: 'social-short-form',
-    label: 'Social / short form',
-    starterPrompt: 'Create an OpenDesign video plugin for short-form social clips, vertical video, TikTok-style captions, or dance trends.',
-    test: byAnySlug('short-form', 'vertical', 'tiktok', 'social-meme', 'dance', 'k-pop', 'karaoke', 'captions'),
-  },
-  {
-    parent: 'video',
-    slug: 'marketing-product',
-    label: 'Marketing / product',
-    starterPrompt: 'Create an OpenDesign video plugin for product promos, advertising, brand sizzle reels, or marketing cuts.',
-    test: byAnySlug('marketing', 'product', 'advertising', 'product-promo', 'saas', 'website-to-video', 'brand'),
-  },
-  {
-    parent: 'video',
-    slug: 'data-explainers',
-    label: 'Data / explainers',
-    starterPrompt: 'Create an OpenDesign video plugin for data explainers, animated charts, maps, diagrams, or flow walkthroughs.',
-    test: byAnySlug('data', 'chart', 'flowchart', 'diagram', 'map', 'route', 'infographic'),
-  },
-  {
-    parent: 'video',
-    slug: 'cinematic-story',
-    label: 'Cinematic / story',
-    starterPrompt: 'Create an OpenDesign video plugin for cinematic scenes, story sequences, anime/action shots, or fantasy clips.',
-    test: byAnySlug(
-      'cinematic',
-      'fantasy',
-      'action',
-      'anime',
-      'game-cinematic',
-      'cyberpunk',
-      'nature',
-      'cinematic-romance',
-      'combat',
     ),
   },
 ];

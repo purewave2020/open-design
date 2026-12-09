@@ -23,7 +23,7 @@ describe('OD Next controlled rollout', () => {
     expect(policy).toMatchObject({
       requestedMode: 'active',
       requestedModeSource: 'env',
-      eligibleTaskTypes: ['prototype', 'ppt', 'marketing', 'hyperframes', 'discovery', 'motion-design'],
+      eligibleTaskTypes: ['prototype', 'ppt', 'marketing', 'discovery'],
       productionActiveApproved: true,
       assignmentPercent: 100,
     });
@@ -39,11 +39,10 @@ describe('OD Next controlled rollout', () => {
       odNextTaskTypeForProjectScenarioBinding({ provenance: 'automatic_default', taskProfile: 'prototype' }),
       odNextTaskTypeForProjectScenarioBinding({ provenance: 'automatic_default', taskProfile: 'ppt' }),
       odNextTaskTypeForProjectScenarioBinding({ provenance: 'automatic_default', taskProfile: 'marketing' }),
-      odNextTaskTypeForProjectScenarioBinding({ provenance: 'automatic_default', taskProfile: 'hyperframes' }),
-    ]).toEqual(['prototype', 'ppt', 'marketing', 'hyperframes']);
+    ]).toEqual(['prototype', 'ppt', 'marketing']);
     expect(odNextTaskTypeForProjectScenarioBinding({ provenance: 'explicit_user', taskProfile: 'prototype' })).toBeNull();
     expect(odNextTaskTypeForProjectScenarioBinding({ provenance: 'legacy_unknown', taskProfile: 'ppt' })).toBeNull();
-    for (const taskType of ['prototype', 'ppt', 'marketing', 'hyperframes', 'discovery'] as const) {
+    for (const taskType of ['prototype', 'ppt', 'marketing', 'discovery'] as const) {
       expect(evaluateOdNextRollout({
         policy,
         assignmentIdentity: `default:${taskType}`,
@@ -322,11 +321,15 @@ describe('OD Next controlled rollout', () => {
       .toBe('active');
   });
 
-  it('requires exact HyperFrames metadata', () => {
+  it('maps only known automatic task profiles', () => {
     expect(odNextTaskTypeForProjectScenarioBinding({ provenance: 'automatic_default' })).toBeNull();
     expect(odNextTaskTypeForProjectScenarioBinding({
       provenance: 'automatic_default',
+      taskProfile: 'prototype',
+    })).toBe('prototype');
+    expect(odNextTaskTypeForProjectScenarioBinding({
+      provenance: 'automatic_default',
       taskProfile: 'hyperframes',
-    })).toBe('hyperframes');
+    })).toBeNull();
   });
 });

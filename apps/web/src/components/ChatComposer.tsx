@@ -416,12 +416,6 @@ interface Props {
   byokApiProtocol?: AppConfig['apiProtocol'];
   byokImageModel?: string;
   onChangeByokImageModel?: (model: string) => void;
-  byokVideoModel?: string;
-  onChangeByokVideoModel?: (model: string) => void;
-  byokSpeechModel?: string;
-  onChangeByokSpeechModel?: (model: string) => void;
-  byokSpeechVoice?: string;
-  onChangeByokSpeechVoice?: (voice: string) => void;
   currentSkillId?: string | null;
   onProjectSkillChange?: (skillId: string | null) => void;
   // Set when the project was created with a plugin already pinned
@@ -639,12 +633,6 @@ export const ChatComposer = forwardRef<ChatComposerHandle, Props>(
       byokApiProtocol,
       byokImageModel,
       onChangeByokImageModel,
-      byokVideoModel,
-      onChangeByokVideoModel,
-      byokSpeechModel,
-      onChangeByokSpeechModel,
-      byokSpeechVoice,
-      onChangeByokSpeechVoice,
       currentSkillId = null,
       onProjectSkillChange,
       pinnedPluginId = null,
@@ -5979,7 +5967,6 @@ function isDesignToolboxSkill(skill: SkillSummary): boolean {
       'animation-motion',
       'creative-direction',
       'image-generation',
-      'video-generation',
       'web-artifacts',
     ].includes(category)
   ) {
@@ -6008,7 +5995,6 @@ function isDesignToolboxSkill(skill: SkillSummary): boolean {
     'lottie',
     'mapbox',
     'deck.gl',
-    'video',
     'frontend',
     'beautify',
   ].some((term) => skillMatchesQuery(skill, term));
@@ -6037,7 +6023,6 @@ function designToolboxDefaultSkills(
 }
 
 function designToolboxSkillBadge(skill: SkillSummary, t: TranslateFn): string {
-  if (skill.mode === 'video' || skill.category === 'video-generation') return t('chat.designToolbox.badge.video');
   if (skill.mode === 'image' || skill.category === 'image-generation') return t('chat.designToolbox.badge.image');
   if (skill.category === 'animation-motion') return t('chat.designToolbox.badge.motion');
   if (skill.category === 'creative-direction') return t('chat.designToolbox.badge.polish');
@@ -6045,7 +6030,6 @@ function designToolboxSkillBadge(skill: SkillSummary, t: TranslateFn): string {
 }
 
 function designToolboxSkillIcon(skill: SkillSummary): IconName {
-  if (skill.mode === 'video' || skill.category === 'video-generation') return 'play';
   if (skill.mode === 'image' || skill.category === 'image-generation') return 'image';
   if (skill.category === 'animation-motion') return 'sliders';
   if (skill.category === 'creative-direction') return 'sparkles';
@@ -6205,11 +6189,6 @@ function designToolboxActionPrompt({
       return [
         ...base,
         t('chat.designToolbox.prompt.logoGen'),
-      ].join('\n');
-    case 'video-gen':
-      return [
-        ...base,
-        t('chat.designToolbox.prompt.videoGen'),
       ].join('\n');
   }
 

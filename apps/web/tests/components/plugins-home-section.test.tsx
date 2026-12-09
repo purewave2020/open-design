@@ -3,9 +3,9 @@
 // Plugins home section — UI contract.
 //
 // The section renders artifact-kind filters for the starter grid:
-// Slides / Prototype / Live Artifact / Image / Video / HyperFrames / Audio.
-// Prototype, Slides, Image, and Video expose a second row of scene buckets;
-// the smaller Live Artifact, HyperFrames, and Audio slices stay flat. Saved is an
+// Slides / Prototype / Live Artifact / Image.
+// Prototype, Slides, and Image expose a second row of scene buckets;
+// the smaller Live Artifact slice stays flat. Saved is an
 // orthogonal user collection override, and sparse buckets should fall
 // back to the normal empty-filter state rather than rendering synthetic
 // cards.
@@ -133,10 +133,6 @@ const sample: InstalledPluginRecord[] = [
   makePlugin({ id: 'example-live-artifact', mode: 'prototype', tags: ['live-artifact'] }),
   makePlugin({ id: 'deck-pitch', mode: 'deck', tags: ['fundraising-pitch'], featured: true }),
   makePlugin({ id: 'image-logo', mode: 'image', tags: ['logo'] }),
-  makePlugin({ id: 'video-short', mode: 'video', tags: ['short-form'] }),
-  makePlugin({ id: 'video-cinematic', mode: 'video', tags: ['cinematic'] }),
-  makePlugin({ id: 'hyperframes-composition', mode: 'video', tags: ['hyperframes'] }),
-  makePlugin({ id: 'audio-voice', mode: 'audio' }),
   makePlugin({ id: 'hidden-atom', mode: 'prototype', tags: ['dashboard'], kind: 'atom' }),
 ];
 
@@ -270,27 +266,15 @@ describe('PluginsHomeSection (category bar)', () => {
     expect(screen.getByTestId('plugins-home-pill-category-live-artifact')).toBeTruthy();
     expect(screen.getByTestId('plugins-home-pill-category-deck')).toBeTruthy();
     expect(screen.getByTestId('plugins-home-pill-category-image')).toBeTruthy();
-    expect(screen.getByTestId('plugins-home-pill-category-video')).toBeTruthy();
-    expect(screen.getByTestId('plugins-home-pill-category-hyperframes')).toBeTruthy();
-    expect(screen.getByTestId('plugins-home-pill-category-audio')).toBeTruthy();
+    expect(screen.queryByTestId('plugins-home-pill-category-video')).toBeNull();
+    expect(screen.queryByTestId('plugins-home-pill-category-hyperframes')).toBeNull();
+    expect(screen.queryByTestId('plugins-home-pill-category-audio')).toBeNull();
     expect(screen.queryByTestId('plugins-home-pill-category-import')).toBeNull();
     expect(screen.queryByTestId('plugins-home-pill-category-create')).toBeNull();
     expect(screen.queryByTestId('plugins-home-pill-category-export')).toBeNull();
 
     expect(screen.getByTestId('plugins-home-row-subcategory-deck')).toBeTruthy();
     expect(screen.getByTestId('plugins-home-pill-subcategory-deck-fundraising-pitch')).toBeTruthy();
-  });
-
-  it('filters Video separately from HyperFrames', () => {
-    renderSection();
-
-    fireEvent.click(screen.getByTestId('plugins-home-pill-category-video'));
-    expect(pluginIds().sort()).toEqual(['video-cinematic', 'video-short']);
-    expect(screen.getByTestId('plugins-home-row-subcategory-video')).toBeTruthy();
-
-    fireEvent.click(screen.getByTestId('plugins-home-pill-category-hyperframes'));
-    expect(pluginIds()).toEqual(['hyperframes-composition']);
-    expect(screen.queryByTestId('plugins-home-row-subcategory-hyperframes')).toBeNull();
   });
 
   it('groups Live Artifact as its own flat Community category', () => {
@@ -312,10 +296,10 @@ describe('PluginsHomeSection (category bar)', () => {
   it('keeps sparse subcategories as real filters without adding contribution cards', () => {
     renderSection();
 
-    fireEvent.click(screen.getByTestId('plugins-home-pill-category-video'));
-    fireEvent.click(screen.getByTestId('plugins-home-pill-subcategory-video-social-short-form'));
+    fireEvent.click(screen.getByTestId('plugins-home-pill-category-prototype'));
+    fireEvent.click(screen.getByTestId('plugins-home-pill-subcategory-prototype-app-prototypes'));
 
-    expect(pluginIds()).toEqual(['video-short']);
+    expect(pluginIds()).toEqual(['prototype-app']);
     expect(screen.queryByTestId('plugins-home-contribution-card')).toBeNull();
     expect(screen.queryByText(/Contribute a/i)).toBeNull();
   });
@@ -362,24 +346,12 @@ describe('PluginsHomeSection (category bar)', () => {
   it('shows the normal empty-filter state for planned empty buckets', () => {
     renderSection();
 
-    fireEvent.click(screen.getByTestId('plugins-home-pill-category-video'));
-    fireEvent.click(screen.getByTestId('plugins-home-pill-subcategory-video-data-explainers'));
+    fireEvent.click(screen.getByTestId('plugins-home-pill-category-prototype'));
+    fireEvent.click(screen.getByTestId('plugins-home-pill-subcategory-prototype-developer-tools'));
 
     expect(screen.queryByRole('list')).toBeNull();
     expect(screen.getByText(/No plugins match the current filters/i)).toBeTruthy();
     expect(screen.queryByTestId('plugins-home-contribution-card')).toBeNull();
-  });
-
-  it('keeps HyperFrames and Audio flat', () => {
-    renderSection();
-
-    fireEvent.click(screen.getByTestId('plugins-home-pill-category-hyperframes'));
-    expect(pluginIds()).toEqual(['hyperframes-composition']);
-    expect(screen.queryByTestId('plugins-home-row-subcategory-hyperframes')).toBeNull();
-
-    fireEvent.click(screen.getByTestId('plugins-home-pill-category-audio'));
-    expect(pluginIds()).toEqual(['audio-voice']);
-    expect(screen.queryByTestId('plugins-home-row-subcategory-audio')).toBeNull();
   });
 
   it('All pill clears the category filter and only shows user-facing plugins', () => {
@@ -387,19 +359,15 @@ describe('PluginsHomeSection (category bar)', () => {
 
     fireEvent.click(screen.getByTestId('plugins-home-pill-category-all'));
     expect(pluginIds().sort()).toEqual([
-      'audio-voice',
       'deck-pitch',
       'example-live-artifact',
       'example-live-dashboard',
       'example-social-media-matrix-tracker-template',
       'example-trading-analysis-dashboard-template',
-      'hyperframes-composition',
       'image-logo',
       'image-template-notion-team-dashboard-live-artifact',
       'prototype-app',
       'prototype-dashboard',
-      'video-cinematic',
-      'video-short',
     ]);
   });
 
@@ -408,7 +376,7 @@ describe('PluginsHomeSection (category bar)', () => {
 
     fireEvent.click(screen.getByTestId('plugins-home-pill-category-prototype'));
     fireEvent.click(screen.getByTestId('plugins-home-save-prototype-dashboard'));
-    fireEvent.click(screen.getByTestId('plugins-home-pill-category-video'));
+    fireEvent.click(screen.getByTestId('plugins-home-pill-category-image'));
     fireEvent.click(screen.getByTestId('plugins-home-chip-saved'));
 
     expect(pluginIds()).toEqual(['prototype-dashboard']);
@@ -427,19 +395,15 @@ describe('PluginsHomeSection (category bar)', () => {
     fireEvent.click(screen.getByRole('button', { name: /Clear filters/i }));
 
     expect(pluginIds().sort()).toEqual([
-      'audio-voice',
       'deck-pitch',
       'example-live-artifact',
       'example-live-dashboard',
       'example-social-media-matrix-tracker-template',
       'example-trading-analysis-dashboard-template',
-      'hyperframes-composition',
       'image-logo',
       'image-template-notion-team-dashboard-live-artifact',
       'prototype-app',
       'prototype-dashboard',
-      'video-cinematic',
-      'video-short',
     ]);
   });
 });

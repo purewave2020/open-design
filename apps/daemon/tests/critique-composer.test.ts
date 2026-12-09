@@ -54,28 +54,6 @@ describe('composeSystemPrompt critique wiring', () => {
     expect(out).not.toContain('<CRITIQUE_RUN');
   });
 
-  it('skips the panel addendum on video surfaces (skillMode=video)', () => {
-    const cfg = { ...defaultCritiqueConfig(), enabled: true };
-    const out = composeSystemPrompt({
-      critique: cfg,
-      critiqueBrand: BRAND,
-      critiqueSkill: SKILL,
-      skillMode: 'video',
-    });
-    expect(out).not.toContain('<CRITIQUE_RUN');
-  });
-
-  it('skips the panel addendum on audio surfaces (skillMode=audio)', () => {
-    const cfg = { ...defaultCritiqueConfig(), enabled: true };
-    const out = composeSystemPrompt({
-      critique: cfg,
-      critiqueBrand: BRAND,
-      critiqueSkill: SKILL,
-      skillMode: 'audio',
-    });
-    expect(out).not.toContain('<CRITIQUE_RUN');
-  });
-
   it('skips the panel addendum when project metadata.kind is a media kind', () => {
     const cfg = { ...defaultCritiqueConfig(), enabled: true };
     const out = composeSystemPrompt({

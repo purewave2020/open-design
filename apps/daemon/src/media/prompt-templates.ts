@@ -1,5 +1,5 @@
 // Prompt template registry. Mirrors design-systems.js: scans
-// <projectRoot>/prompt-templates/{image,video}/*.json on every list call
+// <projectRoot>/prompt-templates/image/*.json on every list call
 // and returns the parsed entries with light validation.
 //
 // Each JSON file is hand-curated (or imported via
@@ -10,7 +10,7 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
-const SUPPORTED_SURFACES = ['image', 'video'] as const;
+const SUPPORTED_SURFACES = ['image'] as const;
 type PromptTemplateSurface = (typeof SUPPORTED_SURFACES)[number];
 type JsonRecord = Record<string, unknown>;
 
@@ -25,7 +25,6 @@ interface PromptTemplate {
   aspect?: string;
   prompt: string;
   previewImageUrl?: string;
-  previewVideoUrl?: string;
   source: { repo: string; license: string; author?: string; url?: string };
 }
 
@@ -136,7 +135,6 @@ function validateTemplate(raw: unknown, expectedSurface: PromptTemplateSurface, 
   if (typeof raw.model === 'string') template.model = raw.model;
   if (typeof raw.aspect === 'string') template.aspect = raw.aspect;
   if (typeof raw.previewImageUrl === 'string') template.previewImageUrl = raw.previewImageUrl;
-  if (typeof raw.previewVideoUrl === 'string') template.previewVideoUrl = raw.previewVideoUrl;
   if (typeof source.author === 'string') template.source.author = source.author;
   if (typeof source.url === 'string') template.source.url = source.url;
   return template;

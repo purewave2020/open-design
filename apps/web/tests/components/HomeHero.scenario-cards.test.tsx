@@ -93,21 +93,17 @@ describe('HomeHero scenario cards', () => {
     expect(typePill('deck')?.textContent).toContain('Slide deck');
   });
 
-  it('uses the fixed eleven-item Home creation hierarchy in product order', () => {
+  it('uses the fixed seven-item Home creation hierarchy in product order', () => {
     const ordered = orderedCreateChips();
     const ids = ordered.map((chip) => chip.id);
     expect(ids).toEqual([
       'prototype',
-      'motion-design',
       'deck',
       'document',
       'image',
       'web-clone',
-      'hyperframes',
       'webgl',
       'live-artifact',
-      'video',
-      'audio',
     ]);
     expect(ids).not.toContain('wireframe');
     expect(ids).not.toContain('mobile');
@@ -119,7 +115,6 @@ describe('HomeHero scenario cards', () => {
       'deck',
       'document',
       'image',
-      'hyperframes',
       'webgl',
       'live-artifact',
     ]);

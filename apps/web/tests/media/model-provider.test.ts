@@ -12,7 +12,7 @@ describe('mediaModelProviderId', () => {
     // `aihubmix-` namespace must resolve synchronously — this is what lets the
     // AIHubMix seed survive before the async catalogue fetch resolves.
     expect(mediaModelProviderId('aihubmix-qwen-image-2-pro')).toBe('aihubmix');
-    expect(mediaModelProviderId('aihubmix-doubao-seedance-2-0-260128')).toBe('aihubmix');
+    expect(mediaModelProviderId('aihubmix-flux-pro')).toBe('aihubmix');
   });
 
   it('resolves seeded AIHubMix ids to aihubmix', () => {
@@ -26,7 +26,6 @@ describe('mediaModelProviderId', () => {
     expect(mediaModelProviderId('vela/gpt-image-2')).toBe('vela');
     expect(mediaModelProviderId('gpt-image-2')).toBe('openai');
     expect(mediaModelProviderId('senseaudio-image-2.0-260319')).toBe('senseaudio');
-    expect(mediaModelProviderId('senseaudio-tts')).toBe('senseaudio');
   });
 
   it('returns undefined for unknown ids', () => {

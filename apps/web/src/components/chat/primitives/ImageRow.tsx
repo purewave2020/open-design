@@ -24,7 +24,7 @@ import { useT } from '../../../i18n';
 import type { ImageRow as ImageRowData } from '../../../runtime/chat/contract';
 import { formatElapsed } from '../../../runtime/chat/format';
 import { PixelLiquid } from '../../PixelLiquid';
-import { AudioIcon, FailIcon, ImageIcon, RetryIcon, VideoIcon } from './icons';
+import { FailIcon, ImageIcon, RetryIcon } from './icons';
 import { StatusMark } from './StatusMark';
 import styles from './record.module.css';
 
@@ -45,10 +45,10 @@ import styles from './record.module.css';
 type MediaSurface = ImageRowData['surface'];
 
 interface SurfaceCopy {
-  batch: 'chat.record.imageBatch' | 'chat.record.audioBatch' | 'chat.record.videoBatch';
-  count: 'chat.record.imageCount' | 'chat.record.audioCount' | 'chat.record.videoCount';
-  pendingNote: 'chat.record.imagePending' | 'chat.record.audioPending' | 'chat.record.videoPending';
-  view: 'chat.record.viewImage' | 'chat.record.viewAudio' | 'chat.record.viewVideo';
+  batch: 'chat.record.imageBatch';
+  count: 'chat.record.imageCount';
+  pendingNote: 'chat.record.imagePending';
+  view: 'chat.record.viewImage';
   icon: () => ReactElement;
   preview: 'image' | 'glyph';
 }
@@ -61,22 +61,6 @@ const SURFACE_COPY: Record<MediaSurface, SurfaceCopy> = {
     view: 'chat.record.viewImage',
     icon: ImageIcon,
     preview: 'image',
-  },
-  audio: {
-    batch: 'chat.record.audioBatch',
-    count: 'chat.record.audioCount',
-    pendingNote: 'chat.record.audioPending',
-    view: 'chat.record.viewAudio',
-    icon: AudioIcon,
-    preview: 'glyph',
-  },
-  video: {
-    batch: 'chat.record.videoBatch',
-    count: 'chat.record.videoCount',
-    pendingNote: 'chat.record.videoPending',
-    view: 'chat.record.viewVideo',
-    icon: VideoIcon,
-    preview: 'glyph',
   },
 };
 

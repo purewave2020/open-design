@@ -279,7 +279,7 @@ Pick the closest one to your idea and read its `SKILL.md` body before writing yo
 - **Multi-frame mobile flow:** [`design-templates/mobile-onboarding/`](../design-templates/mobile-onboarding/), [`design-templates/gamified-app/`](../design-templates/gamified-app/)
 - **Document / template (no design system required):** [`design-templates/pm-spec/`](../design-templates/pm-spec/), [`design-templates/weekly-update/`](../design-templates/weekly-update/)
 - **Deck mode:** [`design-templates/guizang-ppt/`](../design-templates/guizang-ppt/) (bundled verbatim from [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill)) and [`design-templates/simple-deck/`](../design-templates/simple-deck/)
-- **Media templates (image / video / audio):** [`design-templates/image-poster/`](../design-templates/image-poster/), [`design-templates/video-shortform/`](../design-templates/video-shortform/), [`design-templates/audio-jingle/`](../design-templates/audio-jingle/)
+- **Media templates (image):** [`design-templates/image-poster/`](../design-templates/image-poster/)
 
 ### Spec & supporting docs
 

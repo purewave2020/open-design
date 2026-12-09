@@ -104,8 +104,6 @@
           "atoms": [
             "file-write",
             "media-image",
-            "media-video",
-            "media-audio",
             "live-artifact"
           ]
         },
@@ -123,8 +121,6 @@
       "prompt:inject",
       "pipeline:*",
       "media:image",
-      "media:video",
-      "media:audio",
       "fs:write"
     ],
     "useCase": {

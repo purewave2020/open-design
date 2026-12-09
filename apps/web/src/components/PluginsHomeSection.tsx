@@ -1,9 +1,8 @@
 // Plugins discovery section on Home.
 //
 // Renders an artifact-kind bar over the plugin catalog: Prototype ·
-// Slides · Image · Video · HyperFrames · Audio. Prototype, Slides,
-// Image, and Video can reveal scene buckets from the user-prompt
-// taxonomy; HyperFrames and Audio stay flat. A small Saved chip
+// Slides · Image. Prototype, Slides, and Image can reveal scene buckets
+// from the user-prompt taxonomy. A small Saved chip
 // sits orthogonal to the rows for quick access to user-saved picks.
 //
 // The category list is curated — finer metadata (surface, role tags,
@@ -494,10 +493,7 @@ function pluginFacetLabel(slug: string, fallback: string, t: ReturnType<typeof u
     case 'webgl': return t('homeHero.chip.webgl');
     case 'deck': return t('pluginsHome.facet.slides');
     case 'design-system': return t('entry.navDesignSystems');
-    case 'hyperframes': return t('homeHero.chip.hyperframes');
     case 'image': return t('homeHero.chip.image');
-    case 'video': return t('homeHero.chip.video');
-    case 'audio': return t('homeHero.chip.audio');
     case 'public-link': return t('pluginsHome.facet.publicLink');
     case 'github-pr': return t('pluginsHome.facet.githubPr');
     case 'github-gist': return t('pluginsHome.facet.githubGist');

@@ -9,8 +9,6 @@ import {
   SIDECAR_MESSAGES,
   SIDECAR_MODES,
   SIDECAR_SOURCES,
-  type DesktopRenderFramesInput,
-  type DesktopRenderFramesResult,
 } from '@open-design/sidecar-proto';
 
 const stopRuntime = vi.fn(async () => undefined);
@@ -112,50 +110,6 @@ describe('daemon sidecar startup', () => {
       await handle.invoke(SIDECAR_MESSAGES.REGISTER_WEB_URL, { url: 'http://127.0.0.1:53421' });
       expect(process.env.OD_WEB_PORT).toBe('53421');
       expect((await handle.status()).trustedWebOriginPort).toBe(53421);
-    } finally {
-      await handle.stop();
-      await handle.waitUntilStopped();
-      await rm(root, { recursive: true, force: true });
-    }
-  });
-  it('does not invoke frame rendering on an older desktop without the advertised capability', async () => {
-    const { startDaemonSidecar } = await import('../src/sidecar/server.js');
-    const root = await mkdtemp(join(tmpdir(), 'od-daemon-sidecar-frame-gate-'));
-    const invokeDesktop = vi.fn();
-    const statusDesktop = vi.fn(async () => ({
-      pid: process.pid,
-      state: 'running' as const,
-      updatedAt: new Date().toISOString(),
-      url: null,
-      windowVisible: false,
-    }));
-    const handle = await startDaemonSidecar({
-      app: APP_KEYS.DAEMON,
-      base: root,
-      ipc: join(root, 'daemon.sock'),
-      mode: SIDECAR_MODES.RUNTIME,
-      namespace: `frame-gate-${randomBytes(4).toString('hex')}`,
-      source: SIDECAR_SOURCES.PACKAGED,
-    }, { invokeDesktop, statusDesktop });
-
-    try {
-      const runtimeOptions = startDaemonRuntime.mock.lastCall?.[0] as {
-        desktopFrameRenderer?: (
-          input: DesktopRenderFramesInput,
-        ) => Promise<DesktopRenderFramesResult>;
-      };
-      const result = await runtimeOptions.desktopFrameRenderer?.({
-        height: 180,
-        html: '<main></main>',
-        outputDir: join(root, 'frames'),
-        width: 320,
-      });
-      expect(result).toMatchObject({
-        errorCode: 'FRAME_RENDERER_NOT_READY',
-        ok: false,
-      });
-      expect(statusDesktop).toHaveBeenCalledWith(5_000);
-      expect(invokeDesktop).not.toHaveBeenCalled();
     } finally {
       await handle.stop();
       await handle.waitUntilStopped();

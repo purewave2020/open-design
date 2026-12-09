@@ -1,35 +1,17 @@
 import type { PromptTemplateSummary } from '../types';
 
 export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt?: string }> = {
-  '8-bit-orbit-video-template': {
-    description:
-      'Retro pixel sunum hareket tasarımı için HyperFrames tabanlı video şablonu.\nKullanıcılar gelişmiş geçişler, etkileşimli önizleme kontrolleri ve render\'a hazır\nvarsayılan stil içeren yüksek kaliteli, çok sahneli bir HTML-to-video kompozisyonu\nistediğinde kullanın.',
-    examplePrompt:
-      '8-bit retro stilde, gelişmiş geçişler, zengin hareket ve her sayfası 3 saniyenin altında olan 3 sayfalık bir HyperFrames video sunumu oluştur.',
-  },
   'ad-creative': {
     description:
       'Başlıklar, açıklamalar ve birincil metin dahil reklam kreatifleri oluştur ve yinele. Ücretli sosyal medya ve arama reklamı yinelemeleri için kullanışlıdır.',
     examplePrompt:
       'Başlıklar, açıklamalar ve birincil metin dahil reklam kreatifleri oluştur ve yinele.',
   },
-  'after-hours-editorial-template': {
-    description:
-      'Üç sayfalık sinematik storyboard\'lar için lüks, koyu editöryel HyperFrames şablonu;\nhaute couture jenerik kartlarından ve dergi bölüm sayfalarından ilham alır. Kullanıcı\npremium moda tarzı hareket sayfaları, atmosferik serif ağırlıklı anlatım ya da\nzengin geçişlere sahip üst düzey koyu sunum estetiği istediğinde kullanın.',
-    examplePrompt:
-      'Koyu haute-couture stilde üç sayfalık bir HyperFrames editöryel dizisi oluştur: premium serif tipografi, magenta vurgu, zarif bölüm geçişleri ve sinematik grenli doku. Her sayfayı 3 saniyenin altında tut.',
-  },
   'agent-browser': {
     description:
       'AI ajanları için tarayıcı otomasyonu CLI\'ı. Kullanıcının tarayıcı davranışını\nincelemesi, test etmesi veya otomatikleştirmesi gerektiğinde kullanın: sayfalarda\ngezinme, form doldurma, düğmelere tıklama, ekran görüntüsü alma, sayfa verisi\nçıkarma, seçili OpenDesign tarayıcı sekmesi bağlamını okuma, web uygulamalarını\ntest etme, OpenDesign önizlemelerini dogfooding yapma, QA, hata avı veya uygulama\nkalitesini gözden geçirme. Kullanıcı açıkça harici tarama istemediği sürece yerel\nOpenDesign önizleme URL\'lerini tercih edin.',
     examplePrompt:
       'AI ajanları için tarayıcı otomasyonu CLI\'ı.',
-  },
-  'ai-music-album': {
-    description:
-      'Tam yaşam döngüsü AI müzik albümü prodüksiyonu — konsept, söz yazımı, parça sıralaması ve dışa aktarma. Bağımsız albüm denemeleri ve marka müzikleri için kullanışlıdır.',
-    examplePrompt:
-      'Tam yaşam döngüsü AI müzik albümü prodüksiyonu — konsept, söz yazımı, parça sıralaması ve dışa aktarma.',
   },
   'algorithmic-art': {
     description:
@@ -175,12 +157,6 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Kod Yazan Tasarımcı: görsel denetim ardından atomik commit\'ler ve öncesi/sonrası ekran görüntüleriyle düzeltmeler.',
   },
-  'digits-fintech-swiss-template': {
-    description:
-      'Siyah / sıcak kağıt / neon-lime kontrastında İsviçre ızgaralı fintech sunum şablonu.\nKullanıcılar sıkı modüler düzene, kalın sayısal kartlara, ölçülü harekete ve\ntek HTML dosyasında klavye/tıklama navigasyonuna sahip premium veri hikayesi slaytları istediğinde kullan.',
-    examplePrompt:
-      'Modüler veri kartları, lime vurguları ve temiz klavye navigasyonuyla İsviçre ızgaralı bir fintech strateji sunumu oluştur.',
-  },
   'doc': {
     description:
       'OpenAI\'nin belge becerisi aracılığıyla biçimlendirme ve düzen sadakatiyle .docx belgelerini oku, oluştur ve düzenle.',
@@ -210,12 +186,6 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Gerçek ürün referans fotoğraflarından ürüne sadık ana, özellik ve yaşam tarzı\ngörsellerinden oluşan derli toplu bir set üretmeye yönelik referans-ürün\ne-ticaret görsel iş akışı. V1, yüklenmiş ürün görseli gerektirir ve yalnızca brif\ntabanlı konsept üretimini ve platforma özel toplu dışa aktarmaları bilinçli olarak erteler.',
     examplePrompt:
       'Yüklediğim ürün referans fotoğrafını derli toplu bir e-ticaret görsel\nsetine dönüştürmek için Ecommerce Image Workflow\'u kullan: bir ana paket\nçekimi, bir özellik vurgu görseli ve bir yaşam tarzı sahnesi. Ürünün tam\nkimliğini, rengini, malzemesini, logo yerleşimini, yapısını ve oranlarını koru.',
-  },
-  'editorial-burgundy-principles-template': {
-    description:
-      'Bordo / pudra / mat altın paletinde editöryel stüdyo sunum şablonu.\nKullanıcılar hap etiketleri, büyük tipografik ifadeler, ilke kartları ve\nyönlendirmeli klavye/tıklama navigasyonuna sahip premium manifesto veya kültür slaytları istediğinde kullan.',
-    examplePrompt:
-      'Bir etiket bulutu slaytı ve sekiz ilkelik bir kart ızgarasıyla bordo ve pudra renklerinde premium bir editöryel sunum oluştur.',
   },
   'emilkowalski-motion': {
     description:
@@ -253,18 +223,6 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'fal.ai üzerinde barındırılan modellerle yapay zeka destekli görsel düzenleme: stil aktarımı, arka plan kaldırma, nesne kaldırma ve inpainting.',
   },
-  'fal-kling-o3': {
-    description:
-      'Kling O3 ile, Kling\'in en güçlü model ailesiyle, fal.ai üzerinden görseller ve videolar oluşturun.',
-    examplePrompt:
-      'Kling O3 ile, Kling\'in en güçlü model ailesiyle, fal.ai üzerinden görseller ve videolar oluşturun.',
-  },
-  'fal-lip-sync': {
-    description:
-      'fal.ai üzerinden konuşan kafa videoları oluşturun ve sesi videoyla dudak senkronizasyonu yapın. Açıklayıcı avatarlar, çok dilli dublaj önizlemeleri ve sosyal medya kesitleri için kullanışlıdır.',
-    examplePrompt:
-      'fal.ai üzerinden konuşan kafa videoları oluşturun ve sesi videoyla dudak senkronizasyonu yapın.',
-  },
   'fal-realtime': {
     description:
       'fal.ai üzerinden gerçek zamanlı ve akışlı yapay zeka görsel oluşturma. Moodboard keşfi, taslak varyasyonları ve hızlı yaratıcı iterasyon için uygundur.',
@@ -295,12 +253,6 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'fal.ai üzerinde barındırılan yapay zeka süper çözünürlük modellerini kullanarak görsel ve video çözünürlüğünü büyütün ve iyileştirin.',
   },
-  'fal-video-edit': {
-    description:
-      'Yapay zeka kullanarak mevcut videoları düzenleyin — fal.ai\'nin barındırılan video modelleriyle stili yeniden düzenleyin, çözünürlüğü büyütün, arka planı kaldırın ve ses ekleyin.',
-    examplePrompt:
-      'Yapay zeka kullanarak mevcut videoları düzenleyin — fal.ai\'nin barındırılan video modelleriyle stili yeniden düzenleyin, çözünürlüğü büyütün, arka planı kaldırın ve ses ekleyin.',
-  },
   'fal-vision': {
     description:
       'Görselleri analiz edin — fal.ai görü modelleriyle nesneleri bölütleyin, tespit edin, OCR çalıştırın, betimleyin ve görsel sorulara yanıt verin.',
@@ -312,12 +264,6 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Katlanabilir akordeon bölümleri, arama işlevi ve kategori filtrelemesi olan bir Sıkça Sorulan Sorular (SSS) sayfası.\nBrief "SSS", "yardım merkezi", "sorular" veya "destek sayfası" istediğinde kullanın.',
     examplePrompt:
       'Katlanabilir akordeon bölümleri, arama işlevi ve kategori filtrelemesi olan bir Sıkça Sorulan Sorular (SSS) sayfası.',
-  },
-  'field-notes-editorial-template': {
-    description:
-      'Yumuşak kağıt arka planı, serif kahraman tipografisi, yuvarlatılmış pastel içgörü kartları ve bir retention grafik paneli olan editöryel "Field Notes" rapor şablonu.\nKullanıcılar premium dergi tarzı bir iş raporu, yönetim kurulu notu tek sayfası veya zarif veri hikaye anlatımı düzeni istediğinde kullanın.',
-    examplePrompt:
-      'Üç içgörü kartı, anahtar metrik blokları ve bir retention çizgi grafiği içeren editöryel Field Notes tarzı bir raporu, cilalı tek dosyalık bir HTML sayfasında oluşturun.',
   },
   'figma-code-connect-components': {
     description:
@@ -366,48 +312,6 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Flutter uygulamalarında animasyonlu efektler, geçişler ve hareket tasarımı uygulayın. Yerel iOS/Android hareket tasarımı için kullanışlıdır.',
     examplePrompt:
       'Flutter uygulamalarında animasyonlu efektler, geçişler ve hareket tasarımı uygulayın.',
-  },
-  'frame-data-chart-nyt': {
-    description:
-      'NYT haber odası tipografisi, kademeli ortaya çıkma animasyonu ve editöryel düzeyde grafikler (çizgi, çubuk veya aralık bandı).',
-    examplePrompt:
-      'NYT-Style Data Chart Frame şablonunu kullanarak içeriğimi NYT haber odası tipografisi, kademeli ortaya çıkma animasyonu ve editöryel düzeyde grafiklere sahip bir çerçeveye dönüştür. Şablonun görsel imzasını koru, gerçek içerik ve veri kullan, lorem ipsum veya yer tutucu görsellerden kaçın.',
-  },
-  'frame-flowchart-sticky': {
-    description:
-      'SVG eğri bağlayıcıları, yapışkan not düğümleri ve beyaz tahta beyin fırtınası havasında imleç etkileşimi.',
-    examplePrompt:
-      'Sticky Flowchart Frame şablonunu kullanarak içeriğimi SVG eğri bağlayıcıları, yapışkan not düğümleri ve imleç etkileşimine sahip bir beyaz tahta beyin fırtınası çerçevesine dönüştür. Şablonun görsel imzasını koru, gerçek içerik ve veri kullan, lorem ipsum veya yer tutucu görsellerden kaçın.',
-  },
-  'frame-glitch-title': {
-    description:
-      'Video geçişleri veya cyberpunk hero görselleri için dijital glitch, kromatik kayma ve veri bozulması başlık çerçevesi.',
-    examplePrompt:
-      'Glitch Title Frame şablonunu kullanarak içeriğimi bir video geçişi veya cyberpunk hero için dijital glitch, kromatik kayma ve veri bozulması başlık çerçevesine dönüştür. Şablonun görsel imzasını koru, gerçek içerik ve veri kullan, lorem ipsum veya yer tutucu görsellerden kaçın.',
-  },
-  'frame-light-leak-cinema': {
-    description:
-      'Sinematik açılışlar veya bölüm kartları için film ışık sızıntıları, grain, 16:9 letterbox ve büyük serif yazı tipi.',
-    examplePrompt:
-      'Light-Leak Cinematic Frame şablonunu kullanarak içeriğimi film ışık sızıntıları, grain, letterbox çerçeveleme ve büyük serif yazı tipine sahip sinematik bir açılış veya bölüm kartına dönüştür. Şablonun görsel imzasını koru, gerçek içerik ve veri kullan, lorem ipsum veya yer tutucu görsellerden kaçın.',
-  },
-  'frame-liquid-bg-hero': {
-    description:
-      'Video girişleri, açılış sayfası hero görselleri veya posterler için uygun, alıntı bindirmeli WebGL tarzı akışkan yer değiştirme arka planı.',
-    examplePrompt:
-      'Liquid Background Hero şablonunu kullanarak içeriğimi bir video girişi, açılış sayfası hero görseli veya poster için alıntı bindirmeli WebGL tarzı akışkan yer değiştirme arka planına dönüştür. Şablonun görsel imzasını koru, gerçek içerik ve veri kullan, lorem ipsum veya yer tutucu görsellerden kaçın.',
-  },
-  'frame-logo-outro': {
-    description:
-      'Video çıkışları veya marka kapanış çerçeveleri için bölümlü logo birleşimi, parlama bloom efekti ve slogan ortaya çıkışı.',
-    examplePrompt:
-      'Logo Outro Frame şablonunu kullanarak içeriğimi bölümlü logo birleşimi, parlama bloom efekti ve slogan ortaya çıkışına sahip bir video çıkışı veya marka kapanış çerçevesine dönüştür. Şablonun görsel imzasını koru, gerçek içerik ve veri kullan, lorem ipsum veya yer tutucu görsellerden kaçın.',
-  },
-  'frame-macos-notification': {
-    description:
-      'Video bindirmeleri veya ürün tanıtımları için uygun, uygulama simgesi, başlık ve gövdeye sahip gerçekçi macOS bildirim afişi.',
-    examplePrompt:
-      'macOS Notification Banner şablonunu kullanarak içeriğimi bir video bindirmesi veya ürün tanıtımı için gerçekçi bir macOS bildirim afişine dönüştür. Şablonun görsel imzasını koru, gerçek içerik ve veri kullan, lorem ipsum veya yer tutucu görsellerden kaçın.',
   },
   'frontend-design': {
     description:
@@ -510,12 +414,6 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Karakter çiziminden, ekran görüntülerinden, üretilen görsellerden veya görsel referanslardan Codex uyumlu animasyonlu evcil hayvan sprite sayfaları oluşturun, onarın, doğrulayın, önizleyin ve paketleyin. Kullanıcı bir Codex evcil hayvanı çıkarmak, özel bir animasyonlu evcil hayvan oluşturmak ya da 8x9 atlas, şeffaf kullanılmayan hücreler, satır satır animasyon komutları, QA iletişim sayfaları, önizleme videoları ve pet.json paketlemesiyle yerleşik bir evcil hayvan varlığı oluşturmak istediğinde kullanın. Bu beceri, görsel üretim için kurulu $imagegen sistem becerisini bir araya getirir ve belirleyici sprite sayfası birleştirme için paketlenmiş betikleri kullanır.',
     examplePrompt:
       'Bana minik bir piksel sanatı shiba evcil hayvanı çıkar — dostça, dik oturan, küçük bir nar aksesuarlı. hatch-pet becerisini baştan sona kullan.',
-  },
-  'html-ppt-retro-quarterly-review': {
-    description:
-      'Cesur mavi + turuncu editoryal dilde Retro Çeyreklik Değerlendirme sunum şablonu. Kullanıcılar ağır slab başlıklar, temiz krem kağıt bölümler, yapılandırılmış ızgaralar ve hızlı premium hareket temposu (3 slayt, her biri video modunda 3 saniyenin altında tutulur) içeren yüksek etkili bir çeyreklik değerlendirme / yol haritası destesi istediğinde kullanın.',
-    examplePrompt:
-      'Cesur mavi + turuncu editoryal dilde Retro Çeyreklik Değerlendirme sunum şablonu.',
   },
   'image-enhancer': {
     description:
@@ -691,12 +589,6 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'v2.3.1 için Eklenenler, Düzeltilenler, Bozucu değişiklikler, Bilinen sorunlar ve bir Yükseltme notu içeren sürüm notları yazın.',
   },
-  'remotion': {
-    description:
-      'React ile programatik video oluşturma. Markalı açıklayıcı videolar, sosyal medya kesitleri, panodan videoya dönüşüm ve yeniden üretilebilir hareketli grafikler için faydalıdır.',
-    examplePrompt:
-      'React ile programatik video oluşturma.',
-  },
   'replicate': {
     description:
       'Replicate\'in API\'sini kullanarak AI modellerini keşfedin, karşılaştırın ve çalıştırın. Sıkça model değiştiren görsel, ses ve video üretim hatları için çok uygundur.',
@@ -775,18 +667,6 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'İncelikli tipografi, yumuşak kontrast, premium boşluk düzeni, ince derinlik ve ölçülü hareket içeren sakin, üst düzey bir açılış sayfası oluşturun.',
   },
-  'sora': {
-    description:
-      'OpenAI\'nin Sora API\'si aracılığıyla kısa video klipleri oluşturun, yeniden düzenleyin ve yönetin. Sinematik çekimler, b-roll ve hızlı konsept video iterasyonu için kullanışlıdır.',
-    examplePrompt:
-      'OpenAI\'nin Sora API\'si aracılığıyla kısa video klipleri oluşturun, yeniden düzenleyin ve yönetin.',
-  },
-  'speech': {
-    description:
-      'OpenAI\'nin API\'sini ve yerleşik sesleri kullanarak metinden konuşma sesi oluşturun. Anlatımlı açıklayıcı videolar, ders sesleri ve hızlı seslendirme parçaları için kullanışlıdır.',
-    examplePrompt:
-      'OpenAI\'nin API\'sini ve yerleşik sesleri kullanarak metinden konuşma sesi oluşturun.',
-  },
   'stitch-loop': {
     description:
       'İteratif tasarımdan koda geri bildirim döngüsü. Brief ile oluşturulan UI arasındaki görsel doğruluğu sıkılaştırmak için eleştir → ayarla → sun döngüsü.',
@@ -804,18 +684,6 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'SwiftUI 前端设计 skill\'i — yapay zekâ baştan savmacılığına karşı kurallar, tasarım yönü danışmanı, marka varlığı protokolü ve beş boyutlu inceleme. Claude Code, Cursor, Codex ve OpenCode ile çalışır.',
     examplePrompt:
       'SwiftUI 前端设计 skill\'i — yapay zekâ baştan savmacılığına karşı kurallar, tasarım yönü danışmanı, marka varlığı protokolü ve beş boyutlu inceleme.',
-  },
-  'swiss-creative-mode-template': {
-    description:
-      'Tek dosyalık bir HTML artifaktında cesur editöryel\ntipografi, yüksek kontrastlı geometrik kartlar, etkileşimli slayt gezinme,\ntema değiştirme, hotspot bindirmeleri ve palet koreografisi içeren, İsviçre esinli yaratıcı mod sunum şablonu skill\'i. Kullanıcılar premium bir sunum tarzı açılış,\nİsviçre/brütalist deste görünümü veya zengin etkileşimli yaratıcı bir lansman sayfası istediğinde kullanın.',
-    examplePrompt:
-      'Tek dosyalık bir HTML artifaktında cesur editöryel tipografi, yüksek kontrastlı geometrik kartlar, etkileşimli slayt gezinme, tema değiştirme, hotspot bindirmeleri ve palet koreografisi içeren, İsviçre esinli yaratıcı mod sunum şablonu skill\'i.',
-  },
-  'swiss-user-research-video-template': {
-    description:
-      'Sıcak kâğıt editöryel estetiğinde İsviçre tarzı kullanıcı araştırması anlatım şablonu.\nKullanıcılar minimalist tipografi, yüksek netlikli düzen, ince hareket, halka grafik dökümleri\nve tek bir HTML dosyasında slaytlar arası klavye/tıklama gezinmesi içeren premium bir araştırma destesi veya hikâye odaklı canlı artifakt istediğinde kullanın.',
-    examplePrompt:
-      'Premium minimalist tipografi, sıcak kâğıt tonu, katılımcı halka grafiği dökümü ve ince editöryel etkileşimler içeren İsviçre tarzı bir kullanıcı araştırması sentez destesi oluşturun.',
   },
   'design-taste-frontend': {
     description:
@@ -853,18 +721,6 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Yalnızca katalog UI/UX Pro Max girişi.',
   },
-  'venice-audio-music': {
-    description:
-      'Venice.ai üzerinden müzik üretimi kuyruğa alma, getirme ve tamamlama uç noktaları. Jingle\'lar, arka plan döngüleri ve prototip müziklendirme için uygundur.',
-    examplePrompt:
-      'Venice.ai üzerinden müzik üretimi kuyruğa alma, getirme ve tamamlama uç noktaları.',
-  },
-  'venice-audio-speech': {
-    description:
-      'Venice.ai üzerinden metinden sese modeller, sesler, formatlar ve akış. Anlatım, seslendirme ve konuşma ajanı sesleri için kullanışlıdır.',
-    examplePrompt:
-      'Venice.ai üzerinden metinden sese modeller, sesler, formatlar ve akış.',
-  },
   'venice-image-edit': {
     description:
       'Venice.ai API üzerinden görüntü düzenleme, yükseltme ve arka plan kaldırma.',
@@ -876,30 +732,6 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
       'Venice.ai API üzerinden görüntü üretimi uç noktaları ve kullanılabilir stiller.',
     examplePrompt:
       'Venice.ai API üzerinden görüntü üretimi uç noktaları ve kullanılabilir stiller.',
-  },
-  'venice-video': {
-    description:
-      'Venice.ai API üzerinden video üretimi ve transkripsiyon iş akışları.',
-    examplePrompt:
-      'Venice.ai API üzerinden video üretimi ve transkripsiyon iş akışları.',
-  },
-  'vfx-text-cursor': {
-    description:
-      'Video girişlerinde kelime kelime alıntı açılışları için imleç ışık izi, kromatik ışınlar ve yönlü parlamalar.',
-    examplePrompt:
-      'İçeriğimi imleç ışık izleri, kromatik ışınlar ve yönlü parlamalarla bir video girişi alıntı açılışına dönüştürmek için VFX Text Cursor şablonunu kullan. Şablonun görsel imzasını koru, gerçek içerik ve veri kullan, lorem ipsum veya yer tutucu görsellerden kaçın.',
-  },
-  'video-downloader': {
-    description:
-      'Çeşitli format ve kalite seçeneklerini destekleyerek çevrimdışı izleme, düzenleme veya arşivleme için YouTube ve diğer platformlardan video indirin.',
-    examplePrompt:
-      'Çeşitli format ve kalite seçeneklerini destekleyerek çevrimdışı izleme, düzenleme veya arşivleme için YouTube ve diğer platformlardan video indirin.',
-  },
-  'video-hyperframes': {
-    description:
-      'Otomatik oynatma destekli Hyperframes / Remotion uyumlu sürekli kare animasyonu.',
-    examplePrompt:
-      'İçeriğimi otomatik oynatma destekli, Hyperframes / Remotion uyumlu sürekli kare animasyonuna dönüştürmek için Hyperframes Video şablonunu kullan. Şablonun görsel imzasını koru, gerçek içerik ve veri kullan, lorem ipsum veya yer tutucu görsellerden kaçın.',
   },
   'web-artifacts-builder': {
     description:
@@ -913,23 +745,11 @@ export const TR_SKILL_COPY: Record<string, { description?: string; examplePrompt
     examplePrompt:
       'Vercel mühendislik ekibi tarafından hazırlanan web tasarım yönergeleri ve standartları.',
   },
-  'weread-year-in-review-video-template': {
-    description:
-      'Dikey yıllık okuma raporları, kişisel okuma panoları, kitap notu özetleri ve\npaylaşılabilir yıl değerlendirmesi hikayeleri için WeRead\'den ilham alan HyperFrames\nvideo şablonu. Kullanıcılar sıcak kağıt dokusu, editöryel Çince tipografi, kitap\nsayfası metaforları, veri vurguları ve deterministik hareket içeren 9:16 HTML-to-MP4\nokuma raporu istediğinde kullanın.',
-    examplePrompt:
-      '12 sahneli, sıcak kağıt dokusu, kitap sayfası geçişleri, okuma istatistikleri, notlar, anahtar kelimeler ve son bir okuma kişiliği kartı içeren WeRead tarzı 9:16 HyperFrames yıllık okuma raporu videosu oluşturun.',
-  },
   'wpds': {
     description:
       'WordPress Tasarım Sistemi. WordPress\'in resmi tasarım belirteçlerini, tipografisini ve bileşen kalıplarını temalara ve sitelere uygulayın.',
     examplePrompt:
       'WordPress Tasarım Sistemi.',
-  },
-  'youtube-clipper': {
-    description:
-      'Otomatik iş akışlarıyla YouTube klibi üretimi ve düzenleme — kaynak videoyu çekin, öne çıkanları kesin, altyazı ekleyin ve dışa aktarın.',
-    examplePrompt:
-      'Otomatik iş akışlarıyla YouTube klibi üretimi ve düzenleme — kaynak videoyu çekin, öne çıkanları kesin, altyazı ekleyin ve dışa aktarın.',
   },
 };
 
@@ -1188,7 +1008,6 @@ export const TR_PROMPT_TEMPLATE_TAGS: Record<string, string> = {
   'hud': 'hud',
   'hud-safe': 'hud-güvenli',
   'hype': 'heyecan',
-  'hyperframes': 'hyperframes',
   'idol': 'idol',
   'illustration': 'illüstrasyon',
   'image-to-image': 'görselden-görsele',
@@ -1482,290 +1301,5 @@ export const TR_PROMPT_TEMPLATE_COPY: Record<string, Partial<Pick<PromptTemplate
     title: 'VR Başlığı Patlamış Görünüm Posteri',
     summary:
       'Ayrıntılı bileşen açıklamaları ve promosyon metniyle bir VR başlığının yüksek teknolojili patlamış görünüm diyagramını oluşturur.',
-  },
-  '3d-animated-boy-building-lego': {
-    title: 'Lego İnşa Eden 3D Animasyon Çocuk',
-    summary:
-      'Bir odada Lego parçalarını dikkatlice birleştiren bir çocuğu anlatan, hızlandırılmış çekim efektleri içeren, 3D animasyon tarzında çok çekimli bir video istemi.',
-  },
-  'a-decade-of-refinement-glow-up': {
-    title: 'On Yıllık Gelişimle Görkemli Dönüşüm',
-    summary:
-      'Seedance 2.0 için, bir adamın 2016\'daki rahat bir ortamdan 2026\'da lüks bir Dubai yaşam tarzına geçişini karakter tutarlılığını koruyarak gösteren bir dönüşüm istemi.',
-  },
-  'ancient-guardian-dragon-rescue': {
-    title: 'Antik Koruyucu Ejderha Kurtarışı',
-    summary:
-      'Yağmurlu bir köyde beliren bir ejderha tarafından kurtarılan bir kız hakkındaki bir hikaye için, VFX ve atmosferik sese odaklanan ayrıntılı, çok çekimli sinematik bir istem.',
-  },
-  'ancient-indian-kingdom-fpv-video': {
-    title: 'Antik Hint Krallığı FPV Videosu',
-    summary:
-      'Tapınaklar ve ormanlarla dolu mistik bir Hint krallığını tasvir eden, hızlı tempolu FPV drone tarzı sinematik bir istem.',
-  },
-  'animation-transfer-and-camera-tracking-prompt': {
-    title: 'Animasyon aktarımı ve kamera takibi istemi',
-    summary:
-      'Seedance 2.0 için, sabit kamera takibini korurken bir karaktere belirli bir hareket referansı uygulayan teknik bir prompt.',
-  },
-  'beat-synced-outfit-transformation-dance': {
-    title: 'Ritimle Senkronize Kıyafet Dönüşümü Dansı',
-    summary:
-      'Seedance 2.0 için, ritimle senkronize bir kıyafet değişimi gerçekleştirirken breakdown karelerini takip eden bir karakter dansını koordine eden bir prompt.',
-  },
-  'character-intro-motion-graphics-sequence': {
-    title: 'Karakter Tanıtım Motion Graphics Dizisi',
-    summary:
-      'Seedance 2.0 modeli için tasarlanmış, belirli UI katmanları ve geçişlerle bir karakter ekibini tanıtan karmaşık, çok aşamalı bir motion graphics prompt\'u.',
-  },
-  'cinematic-birthday-celebration-sequence': {
-    title: 'Sinematik Doğum Günü Kutlaması Dizisi',
-    summary:
-      'Karakter tutarlılığına ve duygusal hikâye anlatımına odaklanan, doğum günü dizisi için son derece ayrıntılı, çok çekimli bir video prompt\'u.',
-  },
-  'cinematic-dragon-interaction-flight': {
-    title: 'Sinematik Ejderha Etkileşimi ve Uçuşu',
-    summary:
-      'Bir kadının bir ejderhayla duygusal etkileşimini ve ardından sinematik bir uçuş dizisini konu alan bir video için ayrıntılı, storyboard tarzı bir prompt.',
-  },
-  'cinematic-east-asian-woman-hand-dance': {
-    title: 'Sinematik Doğu Asyalı Kadın El Dansı',
-    summary:
-      'Stilize bir el dansı için, kamera hareketi ve karakter aksiyonları için zaman kodlu talimatlar içeren, son derece ayrıntılı, çok çekimli sinematik bir video prompt\'u.',
-  },
-  'cinematic-emotional-face-close-up': {
-    title: 'Sinematik Duygusal Yüz Yakın Çekimi',
-    summary:
-      'Gerçekçi cilt dokularına ve bir dizi karmaşık duygusal yüz geçişine odaklanan, Seedance 2.0 için son derece ayrıntılı teknik bir prompt.',
-  },
-  'cinematic-marine-biologist-exploration': {
-    title: 'Sinematik Deniz Biyoloğu Keşfi',
-    summary:
-      'Bir mercan resifinde antik bir gemi enkazını keşfeden bir deniz biyoloğunu konu alan su altı sahnesi için ayrıntılı sinematik bir video prompt\'u.',
-  },
-  'cinematic-music-podcast-and-guitar-technique': {
-    title: 'Sinematik Müzik Podcast\'i ve Gitar Tekniği',
-    summary:
-      'Gitar tekniği, pinch harmonikler ve stüdyo estetiğine özel olarak odaklanan, 4K müzik podcast videosu üretmek için gelişmiş sinematik bir prompt.',
-  },
-  'cinematic-route-navigation-guide': {
-    title: 'Sinematik Rota Navigasyon Rehberi',
-    summary:
-      'Seedance için tasarlanmış, tekrar eden bir tur rehberi karakteri ve gerçek dünya konumları arasında akıcı geçişler içeren tutarlı bir yürüme navigasyonu videosu oluşturan, yapılandırılmış çok sahneli bir prompt.',
-  },
-  'cinematic-street-racing-sequence-for-seedance-2': {
-    title: 'Seedance 2 için Sinematik Sokak Yarışı Dizisi',
-    summary:
-      'Seedance 2 için tasarlanmış, geceleyin sinematik bir sokak yarışı dizisi üretmeye yönelik; yoğun sürücü odaklanmasına, dinamik kamera çalışmasına ve patlayıcı hızlanmaya odaklanan ayrıntılı, çok çekimli bir prompt, yapı',
-  },
-  'cinematic-vampire-alley-fight-sequence': {
-    title: 'Sinematik vampir ara sokak dövüş dizisi',
-    summary:
-      'Neon ışıklı bir ara sokakta dinamik kamera hareketleri ve yüksek hızlı dövüş içeren bir kısa film sahnesi için kapsamlı bir aksiyon prompt\'u.',
-  },
-  'crimson-horizon-sci-fi-cinematic-sequence': {
-    title: 'Crimson Horizon Bilim Kurgu Sinematik Dizisi',
-    summary:
-      '\'Crimson Horizon\' adlı bir bilim kurgu filmi için, bir roket fırlatmasından Mars\'taki ürkütücü bir uzaylı karşılaşmasına kadar her şeyi ayrıntılandıran kapsamlı, 9 çekimlik sinematik bir video dizisi.',
-  },
-  'cyberpunk-game-trailer-script': {
-    title: 'Cyberpunk Oyun Fragmanı Senaryosu',
-    summary:
-      'Bir cyberpunk oyun fragmanı için, karakter tasarımını, UI animasyonlarını ve beyaz bir boşluktan bir favelaya çevresel geçişleri ayrıntılandıran kapsamlı bir video üretim prompt\'u.',
-  },
-  'forbidden-city-cat-satire': {
-    title: 'Yasak Şehir Kedi Hicvi',
-    summary:
-      'Seedance 2.0 için, hicivli bir Qing hanedanı ortamında turuncu bir kedi memuru ve bir sırtlan imparatoru konu alan karmaşık bir kara komedi prompt\'u.',
-  },
-  'hollywood-haute-couture-fantasy-video-prompt': {
-    title: 'Hollywood Haute Couture Fantezi Video Prompt\'u',
-    summary:
-      'Seedance 2.0 için, bir Hollywood Haute Couture Fantezi filmi oluşturmaya yönelik tasarlanmış ayrıntılı, çok sahneli bir video üretim prompt\'u. Prompt; stili, çözünürlüğü (8K), render motorunu (Unreal Engin) belirtir',
-  },
-  'hunched-character-animation': {
-    title: 'Kambur Karakter Animasyonu',
-    summary:
-      'Seedance 2 için belirli bir karakter referansına yönelik yerinde yürüme animasyonu oluşturma talimatı.',
-  },
-  'hyperframes-html-in-canvas-iphone-device': {
-    title: 'HyperFrames HTML-in-Canvas: 3D iPhone + MacBook Ürün Tanıtımı',
-    summary:
-      'Gerçek bir GLTF iPhone 15 Pro Max ve MacBook Pro\'nun temiz bir sahnede süzüldüğü, ekranlarında gerçek uygulama UI\'ının drawElementImage aracılığıyla canlı render edildiği 15 saniyelik bir ürün tanıtımı. Şekil değiştiren cam lens parlaması + 360° döner platform. vfx-iphone-device katalog bloğu üzerine inşa edildi.',
-  },
-  'hyperframes-html-in-canvas-text-cursor': {
-    title: 'HyperFrames HTML-in-Canvas: Sinematik Metin İmleç Açılışı',
-    summary:
-      'Siyah bir sahnede imleç parıltısı, kromatik gölge ışınları ve yönlü aydınlatma içeren 8 saniyelik dramatik bir metin açılışı. Canlı shader son işleme altında gerçek DOM tipografisi. vfx-text-cursor katalog bloğu üzerine inşa edildi.',
-  },
-  'hyperframes-html-in-canvas-shatter': {
-    title: 'HyperFrames HTML-in-Canvas: Cam Kırılma Kapanışı',
-    summary:
-      '12 saniyelik bir HTML kırılma kapanışı — gerçek bir ürün sayfası veya fiyatlandırma kartı bir an sabit kalır, ardından derinlik bulanıklığı ve kromatik dağılımla birlikte kırılan cam parçalarına patlar. vfx-shatter katalog bloğu üzerine inşa edildi. Daha uzun bir kompozisyondan sonra bir kapanış kartı olarak eşleşir.',
-  },
-  'hyperframes-html-in-canvas-liquid-background': {
-    title: 'HyperFrames HTML-in-Canvas: Sıvı Arka Plan Hero',
-    summary:
-      'Organik bir sıvı yüzeyin üzerinde süzülen HTML içerikli 12 saniyelik bir hero — köşe noktaları yer değiştirmiş bölünmüş düzlem, gerçek zamanlı dalga dinamikleri, yakalanan DOM net ve okunabilir biçimde üstte yer alır. vfx-liquid-background katalog bloğu üzerine kurulmuştur.',
-  },
-  'hyperframes-html-in-canvas-liquid-glass': {
-    title: 'HyperFrames HTML-in-Canvas: Liquid Glass Landing Açılışı',
-    summary:
-      'Gerçek bir ürün açılış sayfasının 20 saniyelik voronoi liquid-glass açılışı — DOM, drawElementImage ile canlı olarak yakalanır, kırılan cam hücrelerine parçalanır ve ardından temiz bir hero görüntüsüne oturur. vfx-liquid-glass katalog bloğu üzerine kurulmuştur.',
-  },
-  'hyperframes-html-in-canvas-magnetic': {
-    title: 'HyperFrames HTML-in-Canvas: Manyetik Alan Görselleştirmesi',
-    summary:
-      'Canlı bir DOM ısı haritasına veya grafiğe tepki veren 15 saniyelik manyetik alan parçacık görselleştirmesi — parçacıklar yakalanan HTML\'in etrafında bükülen alan çizgilerini izler; ML/veri ürünleri için idealdir. vfx-magnetic katalog bloğu üzerine kurulmuştur.',
-  },
-  'hyperframes-html-in-canvas-portal-reveal': {
-    title: 'HyperFrames HTML-in-Canvas: Portal Açılışlı Gösterge Paneli',
-    summary:
-      '10 saniyelik boyutsal bir portal, canlı bir veri gösterge paneline açılır — DOM gerçek zamanlı olarak yakalanır, hacimsel ışık taşması, portal kenarı parçacıkları. vfx-portal katalog bloğu üzerine kurulmuştur. Keynote tarzı veri hero görüntüleri için tasarlanmıştır.',
-  },
-  'hyperframes-money-counter-hype': {
-    title: 'HyperFrames: $0 → $10K Para Sayacı Hype (9:16)',
-    summary:
-      '6 saniyelik dikey 1080×1920 HyperFrames hype klibi — yeşil flaş, para patlaması parçacıkları, banknot destesi ikonu ve vurucu başlıkla Apple tarzı $0 → $10,000 sayacı. HyperFrames `apple-money-count` katalog bloğu üzerine kurulmuştur.',
-  },
-  'hyperframes-app-showcase-three-phones': {
-    title: 'HyperFrames: 12 Saniyelik Uygulama Vitrini — Süzülen Üç Telefon',
-    summary:
-      '12 saniyelik 16:9 uygulama vitrini kompozisyonu — üç süzülen iPhone ekranı 3B uzayda asılı durur, her biri sırayla dönerek farklı bir özelliği öne çıkarır, ritimle senkronize etiket çağrıları, kapanışta logo kilitlemesi. Doğrudan HyperFrames `app-showcase` katalog bloğu üzerine kurulmuştur.',
-  },
-  'hyperframes-brand-sizzle-reel': {
-    title: 'HyperFrames: 30 Saniyelik Marka Tanıtım Klibi',
-    summary:
-      '30 saniyelik 16:9 HyperFrames tanıtım klibi — hızlı kesmeler, ritimle senkronize kinetik tipografi, gösterilen kelimelerde sese tepkili ölçeklendirme, beş sahne arasında shader geçişleri, logo parlamasıyla kapanış kartı. Öğrenci kitindeki aisoc-hype arketipi örnek alınmıştır.',
-  },
-  'hyperframes-saas-product-promo-30s': {
-    title: 'HyperFrames: 30 Saniyelik SaaS Ürün Tanıtımı (Linear tarzı)',
-    summary:
-      'Linear/ClickUp tarzı ürün filmleri örnek alınarak hazırlanmış 30 saniyelik HyperFrames kompozisyonu — UI 3B açılışları, ritimle senkronize kinetik tipografi, animasyonlu UI ekran görüntüleri, logo kapanışlı son kart. HF katalog bloklarından (ui-3d-reveal, app-showcase, logo-outro) ve sahneler arası shader geçişlerinden oluşturulmuştur.',
-  },
-  'hyperframes-logo-outro-cinematic': {
-    title: 'HyperFrames: 4 Saniyelik Sinematik Logo Kapanışı',
-    summary:
-      '4 saniyelik 16:9 logo kapanışı — parça parça birleşen kelime markası ile parlama, son kilitleme üzerinde ışıltı taraması, yumuşak grain kaplaması, tek satırlık CTA. HyperFrames `logo-outro`, `shimmer-sweep` ve `grain-overlay` blokları üzerine kurulmuştur.',
-  },
-  'hyperframes-product-reveal-minimal': {
-    title: 'HyperFrames: 5 Saniyelik Minimal Ürün Açılışı',
-    summary:
-      'Üst düzey bir ürün açılışı için 5 saniyelik HyperFrames kompozisyonu — koyu kanvas, tek sıcak vurgu rengi, yavaş yakınlaşan başlık kartı, kinetik vurucu satır, ölçülü hareket. Ajan, HTML+GSAP\'ten puppeteer aracılığıyla MP4 oluşturur; stok görüntüye gerek yoktur.',
-  },
-  'hyperframes-social-overlay-stack': {
-    title: 'HyperFrames: 9:16 Sosyal Yerleşim Yığını (X · Reddit · Spotify · Instagram)',
-    summary:
-      'Bir yüz-kamera döngüsünün üzerine dört animasyonlu sosyal kart yığan 15 saniyelik dikey 1080×1920 HyperFrames kompozisyonu — bir X gönderisi, bir Reddit tepkisi, bir Spotify şu an çalıyor kartı ve sonunda bir Instagram takip CTA\'sı. Her kart bir HyperFrames katalog bloğudur; asıl değer, koreografidedir.',
-  },
-  'hyperframes-tiktok-karaoke-talking-head': {
-    title: 'HyperFrames: 9:16 Karaoke Altyazılı TikTok Konuşan Kafa',
-    summary:
-      'Dikey 1080×1920 HyperFrames kısa videosu — yüz-kamera döngüsü üzerinde TTS seslendirmeli konuşan kafa, karaoke tarzı kelimelerle senkronize altyazılar, animasyonlu alt şerit ve sonunda bir tiktok-takip yerleşimi. HyperFrames öğrenci kitindeki may-shorts-19 arketipini yansıtır.',
-  },
-  'hyperframes-data-bar-chart-race': {
-    title: 'HyperFrames: Animasyonlu Çubuk Grafik Yarışı (NYT tarzı)',
-    summary:
-      '12 saniyelik 16:9 veri infografiği — kademeli kategori açılışlı animasyonlu çubuk + çizgi grafik, NYT tarzı serif başlık, dipnot kaynağı, kinetik değer etiketleri. Doğrudan HyperFrames `data-chart` katalog bloğu üzerine kurulmuştur.',
-  },
-  'hyperframes-flight-map-route': {
-    title: 'HyperFrames: Apple Tarzı Uçuş Haritası (Kalkış → Varış)',
-    summary:
-      '8 saniyelik 16:9 sinematik uçuş rotası haritası — gerçekçi arazi yakınlaşması, eğri bir yol boyunca kalkıştan varışa süzülen animasyonlu uçak, etiketli şehirler, kinetik mesafe sayacı. Doğrudan HyperFrames `nyc-paris-flight` katalog bloğu üzerine kurulmuştur, herhangi bir şehir çifti için yeniden kullanılabilir.',
-  },
-  'hyperframes-website-to-video-promo': {
-    title: 'HyperFrames: Web Sitesinden Videoya Hattı (15 Saniyelik Pazarlama Kesimi)',
-    summary:
-      'Canlı bir web sitesini üç farklı görünüm penceresi boyutunda yakalayan ve ardından sahneler arasında kromatik radyal bölünmeyle bunlar arasında animasyon yapan 15 saniyelik 16:9 HyperFrames kompozisyonu. Sitenin kaynak varlık olduğu hyperframes-sizzle öğrenci kiti arketipini yansıtır.',
-  },
-  'live-action-anime-adaptation-water-vs-thunder-breathing-duel': {
-    title: 'Canlı Çekim Anime Uyarlaması: Su ve Yıldırım Nefesi Düellosu',
-    summary:
-      '\'Su Nefesi\' (mavi su ejderhası) ile \'Yıldırım Nefesi\'ni (altın şimşek) karşı karşıya getiren, anime tarzı bir düellonun canlı çekim uyarlamasını oluşturmak için son derece ayrıntılı, 15 saniyelik bir istem. P',
-  },
-  'luxury-supercar-cinematic-narrative': {
-    title: 'Lüks Süper Otomobil Sinematik Anlatısı',
-    summary:
-      'Şık bir adam, Dobermanlar ve sisli bir dağ ortamında klasik bir süper otomobili içeren, Seedance 2.0 için son derece ayrıntılı çok çekimli sinematik istem.',
-  },
-  'magical-academy-storyboard-sequence': {
-    title: 'Sihirli Akademi Storyboard Dizisi',
-    summary:
-      'Bir akademideki sihirli bir kızı betimleyen sinematik bir dizi için, varışı, gücün keşfini ve sihirli bir düelloyu kapsayan ayrıntılı storyboard tarzı bir istem.',
-  },
-  'modern-rural-aesthetics-healing-short-film-video-prompt': {
-    title: 'Modern Kırsal Estetik İyileştirici Kısa Film Video İstemi',
-    summary:
-      'Seedance 2.0\'ın Modern Kırsal Estetik tarzında iyileştirici, sinematik bir kısa film oluşturması için ayrıntılı, üç çekimli bir istem. Stili (Sinematik Reklam, 4K/8K, Aşırı Makro, doğal) belirtir',
-  },
-  'nightclub-flyer-atmospheric-animation': {
-    title: 'Gece Kulübü Broşürü Atmosferik Animasyonu',
-    summary:
-      'Seedance 2.0\'ın, özneyi sabit tutarken arka plan ve aydınlatma öğelerini canlandırması için ince bir animasyon istemi',
-  },
-  'retro-hk-wuxia-film-aesthetic': {
-    title: 'Retro HK Wuxia Film Estetiği',
-    summary:
-      '80\'ler-90\'lar Hong Kong Wuxia filmlerinin estetiğini yeniden yaratan, stilize çekimlerle bir kediden bir insana karakter dönüşümünü konu alan karmaşık, çok bölümlü bir video komutu.',
-  },
-  'seedance-2-0-15-second-cinematic-japanese-romance-short-film': {
-    title: 'Seedance 2.0: 15 Saniyelik Sinematik Japon Romantik Kısa Filmi',
-    summary:
-      'Seedance 2.0 için sinematik, ultra gerçekçi bir Japon lise saf aşk kısa filmi üretmek üzere tasarlanmış, son derece ayrıntılı, 15 saniyelik, çok sahneli bir komut. Komut, sahne ortamını belirtir (boş',
-  },
-  'seedance-2-0-80-year-old-rapper-mv': {
-    title: 'Seedance 2.0: 80 Yaşındaki Rapçi MV',
-    summary:
-      'Seedance 2.0 için 80 yaşında bir kadını konu alan 16:9 yatay sokak rap müzik videosu (MV) üretmeye yönelik ayrıntılı, 15 saniyelik bir komut. Komut, stili belirtir (neon mor/mavi soğuk tonlar, exp',
-  },
-  'sequence-and-movement-instruction-for-martial-arts-video': {
-    title: 'Dövüş Sanatları Videosu için Dizilim ve Hareket Talimatı',
-    summary:
-      'Seedance 2.0 için, modele bir karakter sayfasına dayalı bir dizilimi canlandırmasını söyleyen, belirli hareketlere ve adımlara odaklanan bir video komutu.',
-  },
-  'soul-switching-mirror-magic-sequence': {
-    title: 'Ruh Değiştiren Ayna Büyüsü Dizilimi',
-    summary:
-      'Bir aynada gerçekleşen büyülü bir ruh değiştirme olayını anlatan, her bölüm için belirli kamera talimatları ve duygusal ipuçları içeren anlatımsal bir video komutu.',
-  },
-  'toaster-rocket-jumpscare': {
-    title: 'Ekmek Kızartma Makinesi Roketi Korkutması',
-    summary:
-      'Ekmek kızartma makinesinin ekmeği roket gibi fırlatmasıyla korkutulan yaşlı bir adamın, gerçekçi ev videosu tarzında çekilmiş bir görüntüsü için bir komut.',
-  },
-  'traditional-dance-performance': {
-    title: 'Geleneksel Dans Gösterisi',
-    summary:
-      'Seedance 2.0 için koreografi ve kimlik referans görsellerine dayalı zarif bir geleneksel dans üretmeye yönelik kapsamlı bir video komutu.',
-  },
-  'video-seedance-three-kingdoms-guanyu-slaying-yanliang': {
-    title: 'Video - Üç Krallık ARPG - Guan Yu Yan Liang\'ı Öldürüyor (Seedance 2.0)',
-    summary:
-      'Eşlik eden görsel şablonu game-screenshot-three-kingdoms-guanyu-slaying-yanliang\'i hayata geçiren, yaklaşık 10 saniyelik, motor içi sinematik bir aksiyon dizilimi. Guan Yu (关羽), Kızıl Tavşan atına binerek doğruca düşman savaş hattının içine dalar, Yeşil Ejderha Hilal Bıçağı\'nı kaldırır ve karşı taraftaki general Yan Liang\'a tek, temiz bir kesik indirir. Seedance 2.0 için ayarlanmıştır — sıkı kamera disiplini, tek kararlı darbe, temiz at-ve-bıçak fiziği, fotogerçekçi aydınlatma, ekranda kesinlikle kan yok (darbe, kanla değil, altın bir qi parıltısıyla ima edilir). Eşleşen görsel şablonunun doğrudan video tamamlayıcısı olarak tasarlanmıştır, böylece durağan görüntü ve klip bir çift olarak sunulabilir. Referans görsel: Guan Yu Yan Liang\'ı öldürüyor ekran görüntüsü şablonu.',
-  },
-  'video-seedance-three-kingdoms-lyubu-yuanmen-archery': {
-    title: 'Video - Üç Krallık ARPG - Lyu Bu Yuanmen Okçuluğu (Seedance 2.0)',
-    summary:
-      'Eşlik eden görsel şablonu game-screenshot-three-kingdoms-lyubu-yuanmen-archery\'i hayata geçiren, yaklaşık 10 saniyelik, motor içi sinematik bir aksiyon dizilimi. Lyu Bu (吕布), karşı karşıya duran iki ordu arasındaki tozlu bir askeri kampın ortasında durur, kırmızı laklı bir uzun yay çeker, gergin halde bir an tutar, ardından uzaktaki yere saplanmış bir halberde doğru tek bir altın parıltılı, qi yüklü ok salar. Seedance 2.0 için ayarlanmıştır — sıkı kamera disiplini, tek kararlı vuruş, net ve HUD\'a uygun çerçeveleme, temiz yay/ok fiziği, rüzgar + toz + sancak hareketi ve oyun içi ekran görüntüsü renk düzenlemesi. Eşleşen görsel şablonunun doğrudan video tamamlayıcısı olarak tasarlanmıştır, böylece durağan görüntü ve klip bir çift olarak sunulabilir. Referans görsel: Lyu Bu yuanmen okçuluğu ekran görüntüsü şablonu.',
-  },
-  'video-seedance-three-kingdoms-zhaoyun-cradle-escape': {
-    title: 'Video - Üç Krallık ARPG - Zhao Yun Bebekle Kaçış (Seedance 2.0)',
-    summary:
-      'Eşlik eden görsel şablonu game-screenshot-three-kingdoms-zhaoyun-cradle-escape\'i hayata geçiren, yaklaşık 12 saniyelik, motor içi sinematik bir aksiyon dizilimi. Zhao Yun (赵云), parçalanmış bir Changban savaş alanında savaş atını sürer, bebek varis A Dou\'yu sol kolunun kıvrımında taşırken sağ elinde mızrağını kullanır, gelen bir darbeyi tek bir KUSURSUZ KAÇIŞLA savuşturur ve yıkılmış bir savaş arabasının üzerinden atlayarak yol açar. Seedance 2.0 için ayarlanmıştır — sıkı kamera disiplini, tek kesintisiz vuruş, inandırıcı tek kollu mızrak kullanımı, temiz at fiziği ve bebeğe kesinlikle görünür hiçbir zarar yok. Eşleşen görsel şablonunun doğrudan video tamamlayıcısı olarak tasarlanmıştır, böylece durağan görüntü ve klip bir çift olarak sunulabilir. Referans görsel: Zhao Yun bebekle kaçış ekran görüntüsü şablonu.',
-  },
-  'vintage-disney-style-pirate-crocodile-animation': {
-    title: 'Eski Disney Tarzı Korsan Timsah Animasyonu',
-    summary:
-      'Bir gemideki korsan timsah ve kuş korsanları konu alan klasik, eski Disney tarzı bir animasyon için çok sahneli anlatımsal bir komut.',
-  },
-  'viral-k-pop-dance-choreography': {
-    title: 'Viral K-pop Dans Koreografisi',
-    summary:
-      'Seedance 2.0 için 16 panelli bir storyboard referansına dayalı dans eden bir karakteri canlandırmaya yönelik ayrıntılı bir komut.',
-  },
-  'wasteland-factory-chase': {
-    title: 'Çorak Toprak Fabrika Kovalamacası',
-    summary:
-      'Bacaklar üzerinde hareket eden endüstriyel bir fabrikayı ve bir asi motosiklet kovalamacasını konu alan, yüksek hızlı bir çöl çorak toprak sahnesi için sinematik bir komut.',
   },
 };

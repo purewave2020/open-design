@@ -37,7 +37,7 @@ export interface CommunityTemplateUseTarget {
 /** Task types whose Community templates must behave exactly like the Home
  *  example list of that type (motion design: same OD Next route, MP4 plus
  *  editable source). Other types keep the plugin-pinning hand-off. */
-const EXAMPLE_ROUTED_TEMPLATE_CHIPS: ReadonlySet<string> = new Set(['motion-design']);
+const EXAMPLE_ROUTED_TEMPLATE_CHIPS: ReadonlySet<string> = new Set<string>();
 
 const TEMPLATE_HOME_TARGET: Record<TemplateType, Pick<CommunityTemplateUseTarget, 'chipId' | 'projectKind'>> = {
   'Prototype': { chipId: 'prototype', projectKind: 'prototype' },
@@ -47,10 +47,6 @@ const TEMPLATE_HOME_TARGET: Record<TemplateType, Pick<CommunityTemplateUseTarget
   // the Home `document` chip dispatches (see home-hero/chips.ts).
   'Document': { chipId: 'document', projectKind: 'other' },
   'Image': { chipId: 'image', projectKind: 'image' },
-  'Motion design': { chipId: 'motion-design', projectKind: 'video' },
-  'Video': { chipId: 'video', projectKind: 'video' },
-  'HyperFrames': { chipId: 'hyperframes', projectKind: 'video' },
-  'Audio': { chipId: 'audio', projectKind: 'audio' },
   // GPU scenes create as prototypes — the same pair the Home `webgl` chip
   // dispatches (see home-hero/chips.ts).
   'WebGL': { chipId: 'webgl', projectKind: 'prototype' },
@@ -75,10 +71,6 @@ const TEMPLATE_TYPE_ICON: Record<TemplateType, IconName> = {
   'Document': 'file-text',
   'Live Artifact': 'bar-chart-box',
   'Image': 'image',
-  'Motion design': 'video-ai',
-  'Video': 'video-ai',
-  'HyperFrames': 'orbit',
-  'Audio': 'mic',
   'WebGL': 'sparkles',
 };
 
@@ -101,11 +93,11 @@ interface CommunityViewProps {
   ) => void;
 }
 
-/* Types whose artwork has no house format: user-shot photos, avatars, key art,
-   vertical clips. They lay out as an uncropped masonry instead of the shared
-   16:9 grid (per product: 图片和视频都用瀑布流). Everything else ships one
-   ratio and reads better as an even grid. */
-const MASONRY_TYPES = new Set<TemplateType>(['Image', 'Video']);
+/* Types whose artwork has no house format: user-shot photos, avatars, key art.
+   They lay out as an uncropped masonry instead of the shared 16:9 grid (per
+   product: 图片用瀑布流). Everything else ships one ratio and reads better as
+   an even grid. */
+const MASONRY_TYPES = new Set<TemplateType>(['Image']);
 
 export function CommunityView({ onRemixTemplate, onUsePrompt, onUsePlugin }: CommunityViewProps) {
   const { locale, t } = useI18n();

@@ -24,8 +24,7 @@ export type DesignToolboxActionId =
   | 'visual-polish'
   | 'image-gen'
   | 'chart-gen'
-  | 'logo-gen'
-  | 'video-gen';
+  | 'logo-gen';
 
 export interface DesignToolboxAction {
   id: DesignToolboxActionId;
@@ -88,8 +87,8 @@ export const DESIGN_TOOLBOX_ACTIONS: DesignToolboxAction[] = [
   {
     id: 'transition-motion',
     icon: 'reload',
-    preferredSkillIds: ['emilkowalski-motion', 'gsap-timeline', 'gsap-core', 'remotion', 'video-hyperframes'],
-    categoryHints: ['animation-motion', 'video-generation'],
+    preferredSkillIds: ['emilkowalski-motion', 'gsap-timeline', 'gsap-core'],
+    categoryHints: ['animation-motion'],
     searchTerms: ['transition', 'page transition', 'scene transition', 'loading transition', 'route transition', 'interstitial', '过场动画', '转场', '页面切换', '场景切换'],
   },
   {
@@ -140,13 +139,6 @@ export const DESIGN_TOOLBOX_ACTIONS: DesignToolboxAction[] = [
     preferredSkillIds: ['logo-explorer', 'imagegen', 'imagegen-frontend-web', 'creative-director'],
     categoryHints: ['image-generation', 'creative-direction'],
     searchTerms: ['logo', 'wordmark', 'mark', 'brand identity', 'lockup', 'logo generation', 'logo design', '标志', 'logo 生成', '品牌标识', '字标'],
-  },
-  {
-    id: 'video-gen',
-    icon: 'play',
-    preferredSkillIds: ['video-hyperframes', 'sora', 'fal-video-edit', 'venice-video', 'replicate'],
-    categoryHints: ['video-generation'],
-    searchTerms: ['video', 'sora', 'remotion', 'hyperframes', 'storyboard', '生视频', '视频', '分镜'],
   },
 ];
 

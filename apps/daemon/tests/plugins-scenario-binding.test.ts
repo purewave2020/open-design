@@ -103,10 +103,6 @@ describe('project scenario binding provenance', () => {
       metadata: { kind: 'image' },
       pluginId: 'od-media-generation',
     })).toBeNull();
-    expect(automaticScenarioTaskProfile({
-      metadata: { kind: 'video', intent: 'hyperframes' },
-      pluginId: 'example-hyperframes',
-    })).toBe('hyperframes');
     db.close();
   });
 });

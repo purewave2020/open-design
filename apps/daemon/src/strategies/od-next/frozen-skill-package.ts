@@ -607,9 +607,9 @@ function adoptedCanonicalId(input: {
  *
  * The side-file roster is regex-derived from prose, so a Skill can name a path
  * it does not actually ship: a stale link, an illustrative path, a filename
- * inside a code sample. `example-hyperframes` does exactly that today — its
- * SKILL.md links `references/transitions/catalog.md`, which now ships
- * flattened as `references/transitions.md`.
+ * inside a code sample. A Skill whose
+ * SKILL.md links a reference that was later renamed or flattened is the
+ * common case.
  *
  * Two conditions mean "not carryable", and neither is a signal about this
  * Skill's safety:

@@ -42,7 +42,7 @@ describe('PLACEHOLDER_SCENARIO_DEFS bindings', () => {
   it('only binds create templates that actually render a carousel', () => {
     // These are the templates with hand-curated carousel lines. Other templates
     // can still render a carousel through prompt-example or label fallbacks.
-    const SUPPORTED = new Set(['document', 'deck', 'prototype', 'hyperframes']);
+    const SUPPORTED = new Set(['document', 'deck', 'prototype']);
     const used = new Set(PLACEHOLDER_SCENARIO_DEFS.map((d) => d.chipId));
     for (const chipId of used) {
       expect(SUPPORTED.has(chipId), `chipId "${chipId}" is not a carousel template`).toBe(true);
@@ -96,7 +96,7 @@ describe('buildPlaceholderScenarios', () => {
   it('shows a task type its own lines and never another scene’s', () => {
     // Selecting 原型 alone must not start suggesting mobile-app or wireframe
     // lines: those belong to scenes the user has not chosen.
-    expect(idsFor('prototype')).toEqual(['signup-flow', 'orders-dashboard', 'landing-intro']);
+    expect(idsFor('prototype')).toEqual(['signup-flow', 'loading-animation', 'orders-dashboard', 'landing-intro']);
   });
 
   it('narrows to a scene’s own lines once that scene is selected', () => {

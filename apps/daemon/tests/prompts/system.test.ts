@@ -45,29 +45,6 @@ const liveArtifactSkillBody = [
   liveArtifactSkillMarkdown.replace(/^---[\s\S]*?---\n\n/, '').trim(),
 ].join('\n');
 
-// `hyperframes` also moved to design-templates/ in PR #955 — same split
-// as `live-artifact` above.
-const hyperframesRoot = path.join(repoRoot, 'design-templates/hyperframes');
-const hyperframesSkillPath = path.join(
-  repoRoot,
-  'design-templates/hyperframes/SKILL.md',
-);
-const officialHyperframesSkillPath = path.join(
-  repoRoot,
-  'plugins/_official/examples/hyperframes/SKILL.md',
-);
-const hyperframesSkillMarkdown = readFileSync(hyperframesSkillPath, 'utf8');
-const officialHyperframesSkillMarkdown = readFileSync(officialHyperframesSkillPath, 'utf8');
-const hyperframesSkillBody = [
-  `> **Skill root (absolute):** \`${hyperframesRoot}\``,
-  '>',
-  '> This skill ships side files alongside `SKILL.md`. Resolve references',
-  '> like `references/html-in-canvas.md` against the skill root above.',
-  '',
-  '',
-  hyperframesSkillMarkdown.replace(/^---[\s\S]*?---\n\n/, '').trim(),
-].join('\n');
-
 describe('composeSystemPrompt — activeStageBlocks splice (spec §23.4)', () => {
   it('inserts every active stage block after the plugin block when supplied', () => {
     const stage1 = '\n\n## Active stage: discovery\n\n### discovery-question-form\n\nAsk audience.';
@@ -247,18 +224,13 @@ describe('composeSystemPrompt', () => {
     expect(prompt).toContain('The first output should be a live artifact/dashboard/report');
   });
 
-  // The daemon composer (this file) is what apps/daemon/src/server.ts wires
-  // into live chat runs. The contracts copy at packages/contracts/src/prompts
-  // /system.ts exists for non-daemon contexts and was updated in the
-  // hyperframes PR; without this test the two copies drift silently and the
-  // main HyperFrames flow misses its preflight directive in production.
   it('keeps the slim design charter out of media-surface prompts', () => {
     // Reviewer finding (#5603): with slim as the server default, the charter
     // head was composed before the media surface was known, so image/video/
     // audio runs carried the turn-1 discovery mandate and HTML handoff rules
     // alongside the media contract — two mutually exclusive workflow
     // authorities. The media contract must stay the only one.
-    for (const surface of ['image', 'video', 'audio'] as const) {
+    for (const surface of ['image'] as const) {
       const prompt = composeSystemPrompt({
         promptCoreVariant: 'slim',
         skillMode: surface,
@@ -286,41 +258,6 @@ describe('composeSystemPrompt', () => {
 
     expect(prompt).toContain('`nano-banana` and `nano-banana-2` mean');
     expect(prompt).toContain('Do not call `Read` on the generated image');
-  });
-
-  it('injects the html-in-canvas preflight for the hyperframes skill', () => {
-    const prompt = composeSystemPrompt({
-      skillName: 'hyperframes',
-      skillMode: 'video',
-      skillBody: hyperframesSkillBody,
-      metadata: {
-        kind: 'video',
-        videoModel: 'hyperframes-html',
-      } as any,
-    });
-
-    expect(prompt).toContain('## Active skill — hyperframes');
-    expect(prompt).toContain('**Pre-flight (do this before any other tool):**');
-    expect(prompt).toContain('`references/html-in-canvas.md`');
-    expect(prompt).toContain('`"$OD_NODE_BIN" "$OD_BIN" media scaffold`');
-    expect(prompt).toContain('media generate --surface video --model hyperframes-html --composition-dir <rel>');
-    expect(prompt).toContain('Do not run HyperFrames `render` yourself');
-    expect(prompt).not.toContain('npx hyperframes');
-    expect(prompt).not.toContain('intentionally rejected for this model');
-    expect(prompt).not.toContain('AGENT_RENDERED');
-    expect(prompt).not.toContain('rendered by you directly via npx');
-  });
-
-  it('keeps both hyperframes skill copies aligned with the daemon render handoff', () => {
-    for (const markdown of [hyperframesSkillMarkdown, officialHyperframesSkillMarkdown]) {
-      expect(markdown).toContain('"$OD_NODE_BIN" "$OD_BIN" media scaffold');
-      expect(markdown).toContain('media generate --surface video --model hyperframes-html --composition-dir <rel>');
-      expect(markdown).toContain('Do not run HyperFrames `render`');
-      expect(markdown).not.toContain('npx hyperframes');
-      expect(markdown).not.toContain('AGENT_RENDERED');
-      expect(markdown).not.toContain('rendered by you directly via npx');
-      expect(markdown).not.toContain('dispatcher path returns a 400');
-    }
   });
 
   it('does not add the responsive web contract to deck metadata without platform fields', () => {

@@ -1434,7 +1434,6 @@ function projectCover(
 			workspaceContext,
 		);
 		if (meta?.kind === "image") return { kind: "image", src, style, initial };
-		if (meta?.kind === "video") return { kind: "video", src, style, initial };
 		if (/\.html?$/i.test(entry)) return { kind: "html", src, style, initial, name: entry };
 	}
 	return { kind: "fallback", style, initial };
@@ -1513,7 +1512,7 @@ function projectCategory(project: Project): ProjectCategory {
 	if (meta?.intent === "web-clone") return "web-clone";
 	if (meta?.kind === "deck") return "slide";
 	if (meta?.kind === "brand") return "brand";
-	if (meta?.kind === "image" || meta?.kind === "video" || meta?.kind === "audio") {
+	if (meta?.kind === "image") {
 		return "media";
 	}
 	return "prototype";

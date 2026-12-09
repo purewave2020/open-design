@@ -465,7 +465,7 @@ export function isPreviewFrameVisible(iframe: HTMLIFrameElement): boolean {
   if (document.visibilityState !== 'visible' || !iframe.isConnected) return false;
   for (let node: HTMLElement | null = iframe; node; node = node.parentElement) {
     if (node.hidden || node.getAttribute('aria-hidden') === 'true'
-      || node.dataset.odActive === 'false' || node.dataset.odMotionActive === 'false') return false;
+      || node.dataset.odActive === 'false') return false;
     const style = getComputedStyle(node);
     if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return false;
   }
@@ -545,7 +545,7 @@ export function trackVisiblePreview(options: {
   };
   const observer = new MutationObserver(scheduleActivityUpdate);
   for (let node: HTMLElement | null = iframe; node; node = node.parentElement) {
-    observer.observe(node, { attributes: true, attributeFilter: ['hidden', 'aria-hidden', 'data-od-active', 'data-od-motion-active', 'style', 'class'] });
+    observer.observe(node, { attributes: true, attributeFilter: ['hidden', 'aria-hidden', 'data-od-active', 'style', 'class'] });
   }
   const intersection = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
     const entry = entries[0];

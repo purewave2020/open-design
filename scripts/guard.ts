@@ -111,7 +111,6 @@ const residualAllowedExactPaths = new Set([
   "scripts/plugin-previews-gc.mjs",
   "scripts/plugin-previews-gc.test.mjs",
   "scripts/scaffold-html-ppt-skills.mjs",
-  "scripts/sync-hyperframes-skill.mjs",
   "scripts/verify-media-models.mjs",
   // AMR (vela) verifier: ad-hoc dev runner that imports the daemon's compiled
   // `dist/acp.js` and drives a real `vela agent run` against a live model.
@@ -165,8 +164,6 @@ const residualAllowedPathPrefixes = [
   "e2e/ui/reports/playwright-html-report/",
   "e2e/ui/reports/test-results/",
   "e2e/ui/test-results/",
-  // Vendored upstream HyperFrames helper scripts (design template).
-  "design-templates/hyperframes/scripts/",
   // Vendored upstream Web Clone skill helper scripts. These are portable
   // Node-run skill utilities executed from user workspaces via explicit script
   // paths, and stay as `.mjs` to preserve the upstream skill packaging.

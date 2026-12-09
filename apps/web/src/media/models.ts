@@ -8,11 +8,10 @@
  * API keys are needed.
  *
  * The model catalogue mirrors the breadth of lobehub's model-bank:
- * every image / video model that lobehub natively supports is listed
+ * every image model that lobehub natively supports is listed
  * here so the user can pick from the same surface area without us
- * re-implementing every provider's transport. For provider integrations
- * we only ship the two flagship paths today — OpenAI (gpt-image-*) and
- * Volcengine Ark (Seedance 2.0) — the rest fall back to a placeholder
+ * re-implementing every provider's transport. Providers without a
+ * shipped integration fall back to a placeholder
  * with a clear "no provider integration yet" note. The contract the
  * code agent follows is identical regardless.
  *
@@ -20,7 +19,7 @@
  * daemon/media-models.js (kept in sync by review).
  */
 
-import type { AudioKind, MediaAspect } from '../types';
+import type { MediaAspect } from '../types';
 
 /**
  * Provider identifier — used both as a grouping key in the picker and as
@@ -32,7 +31,6 @@ export type MediaProviderId =
   | 'vela'
   | 'volcengine'
   | 'grok'
-  | 'hyperframes'
   | 'nanobanana'
   | 'imagerouter'
   | 'openrouter'
@@ -43,12 +41,7 @@ export type MediaProviderId =
   | 'replicate'
   | 'google'
   | 'midjourney'
-  | 'kling'
   | 'minimax'
-  | 'suno'
-  | 'udio'
-  | 'elevenlabs'
-  | 'fishaudio'
   | 'senseaudio'
   | 'aihubmix'
   | 'tavily'
@@ -95,7 +88,7 @@ export const MEDIA_PROVIDERS: MediaProvider[] = [
   {
     id: 'vela',
     label: 'OpenDesign Cloud',
-    hint: 'Managed image and video generation through Vela',
+    hint: 'Managed image generation through Vela',
     integrated: true,
     credentialsRequired: false,
     settingsVisible: false,
@@ -103,7 +96,7 @@ export const MEDIA_PROVIDERS: MediaProvider[] = [
   {
     id: 'volcengine',
     label: 'Volcengine Ark (Doubao)',
-    hint: 'Seedance 2.0 / Seedream',
+    hint: 'Seedream',
     integrated: true,
     defaultBaseUrl: 'https://ark.cn-beijing.volces.com/api/v3',
     docsUrl: 'https://console.volcengine.com/ark',
@@ -111,19 +104,10 @@ export const MEDIA_PROVIDERS: MediaProvider[] = [
   {
     id: 'grok',
     label: 'xAI Grok Imagine',
-    hint: 'grok-imagine — image + video with native audio',
+    hint: 'grok-imagine-image',
     integrated: true,
     defaultBaseUrl: 'https://api.x.ai/v1',
-    docsUrl: 'https://docs.x.ai/developers/model-capabilities/video/generation',
-  },
-  {
-    id: 'hyperframes',
-    label: 'HyperFrames',
-    hint: 'Local HTML -> MP4 renderer',
-    integrated: true,
-    credentialsRequired: false,
-    settingsVisible: false,
-    docsUrl: 'https://hyperframes.heygen.com',
+    docsUrl: 'https://docs.x.ai/developers/model-capabilities/images/generation',
   },
   {
     id: 'nanobanana',
@@ -137,17 +121,17 @@ export const MEDIA_PROVIDERS: MediaProvider[] = [
   {
     id: 'imagerouter',
     label: 'ImageRouter',
-    hint: 'OpenAI-compatible image + video routing',
+    hint: 'OpenAI-compatible image routing',
     integrated: true,
     defaultBaseUrl: 'https://api.imagerouter.io/v1/openai',
     docsUrl: 'https://docs.imagerouter.io/api-reference/image-generation/',
     supportsCustomModel: true,
-    customModelPlaceholder: 'openai/gpt-image-2 or xAI/grok-imagine-video',
+    customModelPlaceholder: 'openai/gpt-image-2',
   },
   {
     id: 'openrouter',
     label: 'OpenRouter',
-    hint: 'Unified gateway for image + video models',
+    hint: 'Unified gateway for image models',
     integrated: true,
     credentialsRequired: true,
     settingsVisible: true,
@@ -214,13 +198,6 @@ export const MEDIA_PROVIDERS: MediaProvider[] = [
     docsUrl: 'https://ai.google.dev/gemini-api/docs/api-key',
   },
   {
-    id: 'kling',
-    label: 'Kuaishou Kling',
-    hint: 'Kling 1.6 / 2.0 video',
-    integrated: false,
-    docsUrl: 'https://klingai.com/dev-center',
-  },
-  {
     id: 'midjourney',
     label: 'Midjourney (proxy)',
     hint: 'midjourney-v7',
@@ -229,38 +206,10 @@ export const MEDIA_PROVIDERS: MediaProvider[] = [
   {
     id: 'minimax',
     label: 'MiniMax',
-    hint: 'TTS / image-01 / video-01',
+    hint: 'image-01',
     integrated: true,
     defaultBaseUrl: 'https://api.minimaxi.chat/v1',
     docsUrl: 'https://platform.minimaxi.com',
-  },
-  {
-    id: 'suno',
-    label: 'Suno',
-    hint: 'Music generation',
-    integrated: false,
-  },
-  {
-    id: 'udio',
-    label: 'Udio',
-    hint: 'Music generation',
-    integrated: false,
-  },
-  {
-    id: 'elevenlabs',
-    label: 'ElevenLabs',
-    hint: 'Voice / SFX',
-    integrated: true,
-    defaultBaseUrl: 'https://api.elevenlabs.io',
-    docsUrl: 'https://elevenlabs.io/app/settings/api-keys',
-  },
-  {
-    id: 'fishaudio',
-    label: 'FishAudio',
-    hint: 'Speech / voice clone',
-    integrated: true,
-    defaultBaseUrl: 'https://api.fish.audio',
-    docsUrl: 'https://fish.audio',
   },
   {
     id: 'senseaudio',
@@ -273,7 +222,7 @@ export const MEDIA_PROVIDERS: MediaProvider[] = [
   {
     id: 'aihubmix',
     label: 'AIHubMix',
-    hint: 'OpenAI-compatible aggregator · image + speech',
+    hint: 'OpenAI-compatible aggregator · image',
     integrated: true,
     credentialsRequired: true,
     settingsVisible: true,
@@ -296,15 +245,14 @@ export const MEDIA_PROVIDERS: MediaProvider[] = [
     hint: 'Deterministic local placeholder bytes',
     integrated: true,
     // Internal fixture provider used by the daemon for deterministic
-    // tests / offline demos. Hidden from Settings the same way
-    // HyperFrames is — end users have nothing to configure here, and
-    // exposing it pollutes the provider list.
+    // tests / offline demos. Hidden from Settings — end users have
+    // nothing to configure here, and exposing it pollutes the provider list.
     settingsVisible: false,
   },
 ];
 
 export interface MediaModel {
-  /** Stable ID used in metadata.imageModel / videoModel / audioModel. */
+  /** Stable ID used in metadata.imageModel. */
   id: string;
   /** Short label shown in pickers. */
   label: string;
@@ -532,156 +480,10 @@ export const IMAGE_MODELS: MediaModel[] = [
   { id: 'midjourney-v7', label: 'midjourney-v7', hint: 'Midjourney · via proxy', provider: 'midjourney', caps: ['t2i'] },
 ];
 
-/**
- * Video generation models. Mirrors lobehub's volcengine.ts (Seedance,
- * Seedance Lite), kling.ts and friends.
- */
-export const VIDEO_MODELS: MediaModel[] = [
-  { id: 'vela/doubao-seedance-2-0-260128', label: 'seedance-2.0 (Cloud)', hint: 'OpenDesign Cloud · managed text/image-to-video · 720p default', provider: 'vela', caps: ['t2v', 'i2v'] },
-  // Volcengine — Seedance 2.0 (integrated).
-  {
-    id: 'doubao-seedance-2-0-260128',
-    label: 'seedance-2.0',
-    hint: 'ByteDance · t2v + i2v + audio',
-    provider: 'volcengine',
-    caps: ['t2v', 'i2v', 'audio'],
-    default: true,
-  },
-  {
-    id: 'doubao-seedance-2-0-fast-260128',
-    label: 'seedance-2.0-fast',
-    hint: 'ByteDance · faster, cheaper',
-    provider: 'volcengine',
-    caps: ['t2v', 'i2v', 'audio'],
-  },
-  {
-    id: 'doubao-seedance-1-0-pro-250528',
-    label: 'seedance-1.0-pro',
-    hint: 'ByteDance · 1.0',
-    provider: 'volcengine',
-    caps: ['t2v', 'i2v'],
-  },
-  {
-    id: 'doubao-seedance-1-0-lite-i2v-250428',
-    label: 'seedance-1.0-lite-i2v',
-    hint: 'ByteDance · image-to-video',
-    provider: 'volcengine',
-    caps: ['i2v'],
-  },
-  {
-    id: 'doubao-seedance-1-0-lite-t2v-250428',
-    label: 'seedance-1.0-lite-t2v',
-    hint: 'ByteDance · text-to-video',
-    provider: 'volcengine',
-    caps: ['t2v'],
-  },
-
-  // xAI Grok Imagine — 720p t2v + i2v with natively generated audio.
-  {
-    id: 'grok-imagine-video',
-    label: 'grok-imagine-video',
-    hint: 'xAI · 720p t2v + i2v + native audio',
-    provider: 'grok',
-    caps: ['t2v', 'i2v', 'audio'],
-  },
-
-  // OpenRouter video models.
-  { id: 'openrouter/bytedance/seedance-2.0:1080p', label: 'seedance-2.0 1080p (OR)', hint: 'OpenRouter · ByteDance · 1080p', provider: 'openrouter', caps: ['t2v', 'i2v'], default: true },
-  { id: 'openrouter/bytedance/seedance-2.0', label: 'seedance-2.0 720p (OR)', hint: 'OpenRouter · ByteDance · 720p', provider: 'openrouter', caps: ['t2v', 'i2v'] },
-  { id: 'openrouter/bytedance/seedance-2.0:480p', label: 'seedance-2.0 480p (OR)', hint: 'OpenRouter · ByteDance · 480p', provider: 'openrouter', caps: ['t2v', 'i2v'] },
-  { id: 'openrouter/google/veo-3.1', label: 'veo-3.1 (OR)', hint: 'OpenRouter · Google', provider: 'openrouter', caps: ['t2v', 'i2v', 'audio'] },
-  { id: 'openrouter/alibaba/wan-2.7', label: 'wan-2.7 (OR)', hint: 'OpenRouter · Alibaba', provider: 'openrouter', caps: ['t2v', 'i2v'] },
-  { id: 'openrouter/kwaivgi/kling-v3.0-pro', label: 'kling-v3.0-pro (OR)', hint: 'OpenRouter · Kuaishou', provider: 'openrouter', caps: ['t2v', 'i2v'] },
-
-  // ImageRouter — routed video models.
-  {
-    id: 'xAI/grok-imagine-video',
-    label: 'xAI/grok-imagine-video',
-    hint: 'ImageRouter · routed video',
-    provider: 'imagerouter',
-    caps: ['t2v', 'audio'],
-  },
-  {
-    id: 'bytedance/seedance-1.5-pro',
-    label: 'seedance-1.5-pro',
-    hint: 'ImageRouter · Bytedance',
-    provider: 'imagerouter',
-    caps: ['t2v'],
-  },
-  {
-    id: 'google/veo-3.1-lite',
-    label: 'veo-3.1-lite',
-    hint: 'ImageRouter · Google',
-    provider: 'imagerouter',
-    caps: ['t2v'],
-  },
-
-  // Kuaishou Kling.
-  { id: 'kling-2.0', label: 'kling-2.0', hint: 'Kuaishou · latest', provider: 'kling', caps: ['t2v', 'i2v'] },
-  { id: 'kling-1.6', label: 'kling-1.6', hint: 'Kuaishou', provider: 'kling', caps: ['t2v', 'i2v'] },
-  { id: 'kling-1.5', label: 'kling-1.5', hint: 'Kuaishou', provider: 'kling', caps: ['t2v', 'i2v'] },
-
-  // Google Veo.
-  { id: 'veo-3', label: 'veo-3', hint: 'Google · sound-on', provider: 'google', caps: ['t2v', 'audio'] },
-  { id: 'veo-2', label: 'veo-2', hint: 'Google', provider: 'google', caps: ['t2v'] },
-
-  // Fal.ai video models — pass any fal-ai/* path as model for custom models.
-  { id: 'veo-3-fal', label: 'veo-3 (fal)', hint: 'Fal · Google Veo 3 · sound-on', provider: 'fal', caps: ['t2v', 'audio'] },
-  { id: 'veo-2-fal', label: 'veo-2 (fal)', hint: 'Fal · Google Veo 2', provider: 'fal', caps: ['t2v'] },
-  { id: 'wan-2.1-t2v', label: 'wan-2.1-t2v', hint: 'Fal · Wan 2.1 text-to-video', provider: 'fal', caps: ['t2v'] },
-  { id: 'wan-2.1-i2v', label: 'wan-2.1-i2v', hint: 'Fal · Wan 2.1 image-to-video', provider: 'fal', caps: ['i2v'] },
-  { id: 'seedance-1-pro-fal', label: 'seedance-1-pro (fal)', hint: 'Fal · Seedance 1 Pro', provider: 'fal', caps: ['t2v', 'i2v'] },
-  { id: 'kling-2.1-t2v-fal', label: 'kling-2.1 (fal)', hint: 'Fal · Kling 2.1 Pro text-to-video', provider: 'fal', caps: ['t2v'] },
-  { id: 'sora-2', label: 'sora-2', hint: 'Fal · OpenAI Sora 2', provider: 'fal', caps: ['t2v'] },
-  { id: 'sora-2-pro', label: 'sora-2-pro', hint: 'Fal · OpenAI Sora 2 Pro', provider: 'fal', caps: ['t2v'] },
-
-  // MiniMax video.
-  { id: 'minimax-video-01', label: 'video-01', hint: 'MiniMax · Hailuo', provider: 'minimax', caps: ['t2v', 'i2v'] },
-  { id: 'hyperframes-html', label: 'hyperframes-html', hint: 'HyperFrames · local HTML renderer', provider: 'hyperframes', caps: ['t2v'] },
-];
-
-export const AUDIO_MODELS_BY_KIND: Record<AudioKind, MediaModel[]> = {
-  music: [
-    { id: 'suno-v5', label: 'suno-v5', hint: 'Suno · default', provider: 'suno', caps: ['music'], default: true },
-    { id: 'suno-v4-5', label: 'suno-v4.5', hint: 'Suno', provider: 'suno', caps: ['music'] },
-    { id: 'udio-v2', label: 'udio-v2', hint: 'Udio', provider: 'udio', caps: ['music'] },
-    { id: 'lyria-2', label: 'lyria-2', hint: 'Google', provider: 'google', caps: ['music'] },
-  ],
-  speech: [
-    { id: 'minimax-tts', label: 'minimax-tts', hint: 'MiniMax', provider: 'minimax', caps: ['tts'], default: true },
-    { id: 'fish-speech-2', label: 'fish-speech-2', hint: 'FishAudio', provider: 'fishaudio', caps: ['tts', 'voice-clone'] },
-    { id: 'elevenlabs-v3', label: 'elevenlabs-v3', hint: 'ElevenLabs', provider: 'elevenlabs', caps: ['tts', 'voice-clone'] },
-    { id: 'senseaudio-tts', label: 'senseaudio-tts', hint: 'SenseAudio', provider: 'senseaudio', caps: ['tts', 'voice-clone'] },
-    { id: 'doubao-tts', label: 'doubao-tts', hint: 'Volcengine', provider: 'volcengine', caps: ['tts'] },
-    { id: 'gpt-4o-mini-tts', label: 'gpt-4o-mini-tts', hint: 'OpenAI', provider: 'openai', caps: ['tts'] },
-    { id: 'aihubmix-tts-1', label: 'tts-1 (AIHubMix)', hint: 'AIHubMix · OpenAI tts-1', provider: 'aihubmix', caps: ['tts'] },
-  ],
-  sfx: [
-    { id: 'elevenlabs-sfx', label: 'elevenlabs-sfx', hint: 'ElevenLabs SFX', provider: 'elevenlabs', caps: ['sfx'], default: true },
-    { id: 'audiocraft', label: 'audiocraft', hint: 'Meta · open', provider: 'replicate', caps: ['sfx', 'music'] },
-  ],
-};
-
 export const MEDIA_ASPECTS: MediaAspect[] = ['1:1', '16:9', '9:16', '4:3', '3:4'];
-
-export const VIDEO_LENGTHS_SEC: number[] = [3, 5, 8, 10, 15, 30];
-export const AUDIO_DURATIONS_SEC: number[] = [5, 10, 15, 30, 60, 120];
 
 export const DEFAULT_IMAGE_MODEL =
   IMAGE_MODELS.find((m) => m.default)?.id ?? IMAGE_MODELS[0]!.id;
-export const DEFAULT_VIDEO_MODEL =
-  VIDEO_MODELS.find((m) => m.default)?.id ?? VIDEO_MODELS[0]!.id;
-export const DEFAULT_AUDIO_MODEL: Record<AudioKind, string> = {
-  music:
-    AUDIO_MODELS_BY_KIND.music.find((m) => m.default)?.id
-    ?? AUDIO_MODELS_BY_KIND.music[0]!.id,
-  speech:
-    AUDIO_MODELS_BY_KIND.speech.find((m) => m.default)?.id
-    ?? AUDIO_MODELS_BY_KIND.speech[0]!.id,
-  sfx:
-    AUDIO_MODELS_BY_KIND.sfx.find((m) => m.default)?.id
-    ?? AUDIO_MODELS_BY_KIND.sfx[0]!.id,
-};
 
 /**
  * Look up a model record across all surfaces by ID. Returns null if the
@@ -713,15 +515,8 @@ export function imageModelIdForPromptTemplate(id: string): string {
 }
 
 export function findMediaModel(id: string): MediaModel | null {
-  const all: MediaModel[] = [
-    ...IMAGE_MODELS,
-    ...VIDEO_MODELS,
-    ...AUDIO_MODELS_BY_KIND.music,
-    ...AUDIO_MODELS_BY_KIND.speech,
-    ...AUDIO_MODELS_BY_KIND.sfx,
-  ];
   const canonicalId = canonicalMediaModelId(id);
-  return all.find((m) => m.id === canonicalId) ?? null;
+  return IMAGE_MODELS.find((m) => m.id === canonicalId) ?? null;
 }
 
 export function findProvider(id: MediaProviderId): MediaProvider | null {
@@ -740,19 +535,9 @@ export function mediaModelProviderId(id: string): MediaProviderId | undefined {
 }
 
 /** All model IDs grouped by surface, used for prompt-side disclosure. */
-export function modelIdsBySurface(): {
-  image: string[];
-  video: string[];
-  audio: { music: string[]; speech: string[]; sfx: string[] };
-} {
+export function modelIdsBySurface(): { image: string[] } {
   return {
     image: IMAGE_MODELS.map((m) => m.id),
-    video: VIDEO_MODELS.map((m) => m.id),
-    audio: {
-      music: AUDIO_MODELS_BY_KIND.music.map((m) => m.id),
-      speech: AUDIO_MODELS_BY_KIND.speech.map((m) => m.id),
-      sfx: AUDIO_MODELS_BY_KIND.sfx.map((m) => m.id),
-    },
   };
 }
 

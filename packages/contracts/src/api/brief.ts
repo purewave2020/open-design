@@ -4,8 +4,6 @@ export const OPEN_DESIGN_BRIEF_ARTIFACT_TYPES = [
   'presentation',
   'document',
   'image',
-  'video',
-  'audio',
   'design-system',
 ] as const;
 
@@ -273,76 +271,6 @@ export const openDesignBriefCatalog: OpenDesignBriefCatalog = freezeBriefCatalog
         option('graphic', 'Graphic design', 'Designed shapes, type, and intentional composition.'),
         option('photographic', 'Photographic', 'Naturalistic light, space, and material.'),
         option('illustrative', 'Illustrative', 'Expressive drawn or rendered imagery.'),
-      ],
-    ),
-  ],
-  video: [
-    question(
-      'video.purpose',
-      'What should the video do?',
-      'Choose the viewer outcome.',
-      'promote',
-      [
-        option('promote', 'Promote', 'Create interest and a clear call to action.'),
-        option('explain', 'Explain', 'Walk through a product or concept.'),
-        option('atmosphere', 'Set a mood', 'Create a visual atmosphere or brand moment.'),
-      ],
-    ),
-    question(
-      'video.duration',
-      'Choose a target duration',
-      'Keep the story appropriate for its channel.',
-      'short',
-      [
-        option('micro', '6–10 seconds', 'A compact loop or attention hook.'),
-        option('short', '15–30 seconds', 'A complete short-form story.'),
-        option('medium', '45–60 seconds', 'Room for explanation and progression.'),
-      ],
-    ),
-    question(
-      'video.ratio',
-      'Choose an aspect ratio',
-      'Match the main playback surface.',
-      'landscape',
-      [
-        option('landscape', 'Landscape 16:9', 'Presentations, websites, and video platforms.'),
-        option('vertical', 'Vertical 9:16', 'Mobile stories, shorts, and reels.'),
-        option('square', 'Square 1:1', 'Flexible social distribution.'),
-      ],
-    ),
-  ],
-  audio: [
-    question(
-      'audio.purpose',
-      'What kind of audio should this be?',
-      'Choose the intended use.',
-      'music',
-      [
-        option('music', 'Background music', 'A complete musical bed for content or a product.'),
-        option('voice', 'Voice narration', 'Spoken delivery of supplied content.'),
-        option('sound', 'Sound design', 'An effect, ident, or atmospheric soundscape.'),
-      ],
-    ),
-    question(
-      'audio.duration',
-      'Choose a target duration',
-      'Match the audio to its use.',
-      'short',
-      [
-        option('sting', '5–10 seconds', 'A short ident or transition.'),
-        option('short', '15–30 seconds', 'A compact content or campaign asset.'),
-        option('extended', '60–90 seconds', 'A developed cue or narration.'),
-      ],
-    ),
-    question(
-      'audio.mood',
-      'Pick an audio mood',
-      'Set the emotional direction.',
-      'optimistic',
-      [
-        option('optimistic', 'Optimistic', 'Bright, energetic, and forward-looking.'),
-        option('calm', 'Calm', 'Measured, spacious, and reassuring.'),
-        option('dramatic', 'Dramatic', 'Tense, cinematic, and high contrast.'),
       ],
     ),
   ],

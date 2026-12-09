@@ -79,10 +79,6 @@ OpenDesign 是**首個協作式 AI 設計 Agent 工作台**。從需求簡述開
 <img src="../../docs/screenshots/product-tour/studio-image-2026.webp" alt="Image — 從對話中生成視覺素材，檢視成果，再下載或開啟。" /><br/>
 <sub><b>Image</b> — 從對話中生成視覺素材，檢視成果，再下載或開啟。</sub>
 </td>
-<td width="50%" valign="top">
-<a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4"><img src="../../docs/screenshots/product-tour/studio-hyperframes-poster-2026.png" alt="HyperFrames — 與 Agent 一起製作動態圖形並匯出 MP4。" /></a><br/>
-<sub><b>HyperFrames</b> — 與 Agent 一起製作動態圖形並匯出 MP4。 <a href="../../docs/screenshots/product-tour/studio-hyperframes-2026.mp4">觀看影片</a>.</sub>
-</td>
 </tr>
 </table>
 

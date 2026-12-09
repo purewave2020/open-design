@@ -660,13 +660,12 @@ describe('App onboarding completion persistence', () => {
     expect(mockedFetchDaemonConfig).toHaveBeenCalledTimes(1);
     expect(await navigatedToOnboarding()).toBe(false);
   });
-  it('defers consent while the actual registration surface is active and restores disclosure after exit', async () => {
+  it('does not show the OpenDesign privacy consent popup after onboarding completes', async () => {
     const config = returningUserConfig(); mockedLoadConfig.mockReturnValue(config);
     mockedFetchDaemonConfig.mockResolvedValue(config); mockedSyncConfigToDaemon.mockResolvedValue(undefined);
-    render(<App />); await screen.findByTestId('privacy-consent');
-    expect(entryViewCapture.registrationActiveChange).toBeTypeOf('function');
-    act(() => entryViewCapture.registrationActiveChange?.(true)); expect(screen.queryByTestId('privacy-consent')).toBeNull();
-    act(() => entryViewCapture.registrationActiveChange?.(false)); expect(screen.getByTestId('privacy-consent')).toBeTruthy();
+    render(<App />);
+    await waitFor(() => expect(mockedFetchDaemonConfig).toHaveBeenCalled());
+    expect(screen.queryByTestId('privacy-consent')).toBeNull();
   });
 
 });
