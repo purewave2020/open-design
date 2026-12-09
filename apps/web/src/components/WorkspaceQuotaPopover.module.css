@@ -55,7 +55,7 @@
   color: #fafafa;
 }
 .helpTrigger:focus-visible {
-  outline: 1px solid #b1f38b;
+  outline: 1px solid #66caca;
   outline-offset: 2px;
 }
 .tooltip {
@@ -205,8 +205,8 @@ section + .metered { margin-top: 16px; }
   font: inherit;
   cursor: pointer;
 }
-.balance:hover { color: #b1f38b; }
+.balance:hover { color: #66caca; }
 .balance:focus-visible {
-  outline: 2px solid #83df62;
+  outline: 2px solid #33bdbd;
   outline-offset: 3px;
 }

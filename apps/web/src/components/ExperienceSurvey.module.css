@@ -45,7 +45,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 2px;
-  background: var(--brand-text, #0d5400);
+  background: var(--brand-text, #095e5e);
   opacity: 0.85;
   transform-origin: left center;
   transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1);
@@ -73,7 +73,7 @@
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0.01em;
-  color: var(--brand-text, #0d5400);
+  color: var(--brand-text, #095e5e);
 }
 
 .close {
@@ -101,7 +101,7 @@
 }
 
 .close:focus-visible {
-  outline: 2px solid var(--brand-text, #0d5400);
+  outline: 2px solid var(--brand-text, #095e5e);
   outline-offset: 1px;
 }
 
@@ -167,15 +167,15 @@
 }
 
 .cell:focus-visible {
-  outline: 2px solid var(--brand-text, #0d5400);
+  outline: 2px solid var(--brand-text, #095e5e);
   outline-offset: -1px;
 }
 
 /* Held for a beat before the step advances, so the tap is acknowledged
    instead of the card silently swapping content underneath the finger. */
 .cell.picked {
-  background: var(--brand, #87ea5c);
-  color: var(--brand-text, #0d5400);
+  background: var(--brand, #10b0b0);
+  color: var(--brand-text, #095e5e);
   font-weight: 600;
   box-shadow: none;
 }
@@ -231,13 +231,13 @@
 }
 
 .option:focus-visible {
-  outline: 2px solid var(--brand-text, #0d5400);
+  outline: 2px solid var(--brand-text, #095e5e);
   outline-offset: -1px;
 }
 
 .option.picked {
-  background: var(--brand, #87ea5c);
-  color: var(--brand-text, #0d5400);
+  background: var(--brand, #10b0b0);
+  color: var(--brand-text, #095e5e);
   font-weight: 600;
 }
 
@@ -305,7 +305,7 @@
 }
 
 .skip:focus-visible {
-  outline: 2px solid var(--brand-text, #0d5400);
+  outline: 2px solid var(--brand-text, #095e5e);
   outline-offset: 1px;
 }
 
@@ -335,8 +335,8 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--brand, #87ea5c);
-  color: var(--brand-text, #0d5400);
+  background: var(--brand, #10b0b0);
+  color: var(--brand-text, #095e5e);
   font-size: 13px;
   font-weight: 700;
 }

@@ -2314,7 +2314,11 @@ body:has(.manual-edit-workspace) .chat-composer-fixed-layer {
   /* ThinkingOrb's own <canvas>; it sets display/width/height inline from its
      `size` prop (20), so nothing here needs to size it. */
   pointer-events: none;
-  /* The orb paints in greyscale only — it has no colour API — and the mark it
+  /* Teal theme (2026-12): the disc is now --send-ink (#10b0b0) and the ink is
+     white, so the matrix below lifts every channel to the input's G (white,
+     shading kept) instead of tinting it green. Historical note follows.
+
+     The orb paints in greyscale only — it has no colour API — and the mark it
      runs inside is a two-colour thing: #202020 ground, #00FF08 ink. This maps
      the canvas's light ink onto that green while KEEPING its shading: each
      output channel scales with the input's own value (the ink is grey, so G is
@@ -2331,7 +2335,7 @@ body:has(.manual-edit-workspace) .chat-composer-fixed-layer {
      re-derive both coefficients whenever `state` changes.
 
      Dropping this one declaration restores the component's stock look. */
-  filter: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='od-orb-green' color-interpolation-filters='sRGB'><feColorMatrix type='matrix' values='0 0 0 0 0  0 1 0 0 0  0 0.0314 0 0 0  0 0 0 1 0'/></filter></svg>#od-orb-green");
+  filter: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='od-orb-ink' color-interpolation-filters='sRGB'><feColorMatrix type='matrix' values='0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 1 0'/></filter></svg>#od-orb-ink");
 }
 .composer-stop-glyph {
   /* The file's own box: the square is drawn at 9..23 of a 32 viewBox, so the

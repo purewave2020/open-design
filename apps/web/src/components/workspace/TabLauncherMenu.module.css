@@ -90,14 +90,14 @@
   border-color: var(--border-strong);
 }
 
-/* Ink pill with a bright-green label. Fixed values, not theme tokens: the
+/* Ink pill with a brand-teal label. Fixed values, not theme tokens: the
    chip stays ink-dark in BOTH themes (that is the look, not a light-mode
    accident), and the theme greens (--green) are tuned for light panels —
    too dark to read on this ground. */
 .chip.chipActive {
   background: #111;
   border-color: #111;
-  color: #87ea5c;
+  color: #10b0b0;
 }
 
 /* Hover must not restyle the active chip: the global `button:hover` primitive
@@ -107,7 +107,7 @@
 .chip.chipActive:hover {
   background: #111;
   border-color: #111;
-  color: #87ea5c;
+  color: #10b0b0;
 }
 
 .sectionHeader {

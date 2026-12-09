@@ -3,13 +3,13 @@
 .card :global(.entry-local-mode-tip__title) { display: flex; align-items: center; gap: 7px; color: #272a30; font-size: 14px; font-weight: 650; line-height: 20px; }
 .card :global(.entry-local-mode-tip__pitch) p { margin: 0; color: #555; font-size: 12px; font-weight: 600; line-height: 18px; }
 .card :global(.entry-local-mode-tip__head) { display: flex; margin-top: 0; }
-.card :global(.entry-local-mode-tip__login-badge) { width: 100%; height: 34px; min-height: 34px; padding: 8px; border-radius: 8px; background: #353535; color: #00ff08; font-size: 12px; font-weight: 700; line-height: 16.8px; }
+.card :global(.entry-local-mode-tip__login-badge) { width: 100%; height: 34px; min-height: 34px; padding: 8px; border-radius: 8px; background: var(--accent, #10b0b0); color: var(--accent-contrast, #fff); font-size: 12px; font-weight: 700; line-height: 16.8px; }
 
 .card :global(.entry-local-mode-tip__pitch) { padding: 0; gap: 8px; }
 
 
 .card :global(.entry-local-mode-tip__login-badge):hover { filter: brightness(.95); }
-.card:focus-visible :global(.entry-local-mode-tip__login-badge) { outline: 2px solid #79956d; outline-offset: 3px; }
+.card:focus-visible :global(.entry-local-mode-tip__login-badge) { outline: 2px solid #0b7a7a; outline-offset: 3px; }
 @media (max-width: 1100px) {
   .card:global(.entry-local-mode-tip) { position: fixed; left: 6px; bottom: 14px; z-index: 100; width: min(320px, calc(100vw - 12px)); margin: 0; }
   .card:global(.entry-local-mode-tip):not(:global(.is-signing)) { width: 44px; max-width: 44px; padding: 0; border: 0; background: transparent; }
@@ -19,4 +19,4 @@
   .card:not(:global(.is-signing)) :global(.entry-local-mode-tip__login-badge) > span { display: none; }
 }
 
-.card :global(.entry-local-mode-tip__title-icon) { width:20px;height:20px;min-width:20px;color:#205b16; }
+.card :global(.entry-local-mode-tip__title-icon) { width:20px;height:20px;min-width:20px;color:#0b7a7a; }

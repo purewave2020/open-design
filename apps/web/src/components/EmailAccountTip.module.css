@@ -20,8 +20,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #353535;
-  color: #00ff08;
+  background: var(--brand, #10b0b0);
+  color: #fff;
   font-size: 13px;
   font-weight: 700;
 }

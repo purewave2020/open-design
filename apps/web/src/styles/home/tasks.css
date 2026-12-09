@@ -1305,14 +1305,14 @@
 }
 
 .automation-modal__submit {
-  border: 1px solid color-mix(in srgb, var(--text-strong) 28%, var(--border));
-  background: var(--text-strong);
-  color: var(--bg-panel);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast, #fff);
 }
 
 .automation-modal__submit:hover:not(:disabled) {
-  background: var(--accent-strong, var(--accent));
-  border-color: var(--accent-strong, var(--accent));
+  background: var(--accent-hover, var(--accent));
+  border-color: var(--accent-hover, var(--accent));
 }
 
 .automation-modal__submit:disabled {
@@ -1600,9 +1600,9 @@
 
 .automation-popover__done-btn {
   appearance: none;
-  border: 1px solid var(--border);
-  background: var(--text-strong);
-  color: var(--bg-panel);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast, #fff);
   font-size: 12px;
   font-weight: 700;
   height: 28px;
@@ -1612,8 +1612,8 @@
 }
 
 .automation-popover__done-btn:hover {
-  background: var(--accent-strong, var(--accent));
-  border-color: var(--accent-strong, var(--accent));
+  background: var(--accent-hover, var(--accent));
+  border-color: var(--accent-hover, var(--accent));
 }
 
 @media (max-width: 960px) {

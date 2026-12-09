@@ -26,7 +26,7 @@
    owns that measurement; see `--beam-path` there.
 
    Knobs, all set on the mount rule below:
-     --beam-color         core colour                  (default #00FF08)
+     --beam-color         core colour                  (default #10B0B0)
      --beam-color-2       falloff colour               (default #00FBFF)
      --beam-radius        corner radius the ring takes (card + stroke)
      --beam-border-width  thickness of the lit ring    (default 1px)
@@ -55,10 +55,10 @@
   --beam-border-width: var(--stroke-thin);
   --beam-light-width: 280px;
   --beam-duration: 8s;
-  /* The light's two colours (per product): green core grading out
-     through cyan. */
-  --beam-color: #00ff08;
-  --beam-color-2: #00fbff;
+  /* The light's two colours: brand-teal core grading out through a
+     brighter cyan. */
+  --beam-color: #10b0b0;
+  --beam-color-2: #22d3ee;
 
   border-radius: var(--beam-radius);
   /* The ring: a border-box mask minus a padding-box one leaves exactly

@@ -1556,7 +1556,7 @@
 .app .ws-tabs-actions .chrome-action-dark:hover:not(:disabled) {
   background: var(--text-strong);
   border-color: var(--text-strong);
-  color: var(--brand, #87ea5c);
+  color: var(--brand, #10b0b0);
 }
 .app .ws-tabs-actions .chrome-action-dark svg,
 .app .ws-tabs-actions .chrome-action-dark i {
@@ -1564,7 +1564,7 @@
 }
 .app .ws-tabs-actions .chrome-action-dark:hover:not(:disabled) svg,
 .app .ws-tabs-actions .chrome-action-dark:hover:not(:disabled) i {
-  color: var(--brand, #87ea5c);
+  color: var(--brand, #10b0b0);
 }
 
 .project-collab-demo-stage {
@@ -2066,13 +2066,13 @@
 .page-creator-subcat.active {
   border-color: var(--text-strong);
   background: var(--text-strong);
-  color: var(--brand, #87ea5c);
+  color: var(--brand, #10b0b0);
   font-weight: 600;
 }
 .page-creator-subcat.active:hover {
   border-color: var(--text-strong);
-  background: color-mix(in srgb, var(--text-strong) 88%, var(--brand, #87ea5c));
-  color: var(--brand, #87ea5c);
+  background: color-mix(in srgb, var(--text-strong) 88%, var(--brand, #10b0b0));
+  color: var(--brand, #10b0b0);
 }
 .page-creator-grid {
   flex: 1 1 auto;
@@ -2378,17 +2378,17 @@
 /* Black fill + brand-green ink — the same pairing as the Community selected
    tab — in the resting state; hover only lightens the fill slightly. */
 .page-creator-use {
-  background: var(--text-strong);
+  background: var(--accent);
   border-color: transparent;
-  color: var(--brand, #87ea5c);
+  color: var(--accent-contrast, #fff);
 }
 /* Hover keeps the solid fill but flips the label to brand-green ink — the
    same black-fill/green-ink pairing as the Community selected tab. */
 .page-creator-use:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--text-strong) 88%, var(--brand, #87ea5c));
+  background: var(--accent-hover);
   border-color: transparent;
-  color: var(--brand, #87ea5c);
-  box-shadow: 0 6px 14px -10px color-mix(in srgb, var(--text-strong) 72%, transparent);
+  color: var(--accent-contrast, #fff);
+  box-shadow: 0 6px 14px -10px color-mix(in srgb, var(--accent) 72%, transparent);
 }
 .page-creator-use:active:not(:disabled),
 .page-creator-preview-button:active:not(:disabled) {

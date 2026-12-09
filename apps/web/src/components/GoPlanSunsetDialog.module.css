@@ -53,7 +53,7 @@
 
 .panel .closeButton:focus-visible,
 .action:focus-visible {
-  outline: 3px solid rgb(71 164 55 / 30%);
+  outline: 3px solid rgb(16 176 176 / 30%);
   outline-offset: 3px;
 }
 
@@ -90,7 +90,7 @@
   margin-top: 28px;
   padding: 16px 18px;
   border-radius: 14px;
-  background: #f2f8ef;
+  background: #f3fbfb;
 }
 
 .announcementIntro {
@@ -123,8 +123,8 @@
   height: 20px;
   place-items: center;
   border-radius: 50%;
-  color: #287f23;
-  background: #dff4d9;
+  color: #0b7a7a;
+  background: #cdeeee;
   font-size: 10px;
   font-weight: 700;
   line-height: 1;
@@ -183,13 +183,13 @@
 }
 
 .actions .primaryAction {
-  color: #14210f;
-  background: #78ea57;
+  color: #062a2a;
+  background: #10b0b0;
 }
 
 .actions .primaryAction:hover:not(:disabled) {
   border-color: transparent;
-  background: #86f066;
+  background: #33bdbd;
 }
 
 .actions .action:disabled,

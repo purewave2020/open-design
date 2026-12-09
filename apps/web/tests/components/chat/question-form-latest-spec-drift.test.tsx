@@ -132,7 +132,7 @@ const TEXT_STRONG = '#202020';
 /** `--text-soft`(稿子 tokens.css:64)。 */
 const TEXT_SOFT = '#848484';
 /** `--brand-text`(稿子 tokens.css:76)。 */
-const BRAND_TEXT = '#0d5400';
+const BRAND_TEXT = '#095e5e';
 /** `--sans`(稿子 tokens.css:155);jsdom 把逗号后的空格吃掉,比较前统一归一。 */
 const SANS = '"Albert Sans", "PingFang SC", "Microsoft YaHei", sans-serif';
 /** `--mono`(稿子 tokens.css:156)。 */
@@ -566,9 +566,9 @@ describe('⑥ 数值滑块照最新稿 —— 数字框成框、轨道换圆角�
     el.focus();
     if (!el.matches(':focus-visible')) throw new Error('没聚焦上 —— 这一量是假的');
     const measured = CSS.resolved(el);
-    expect(measured['border-top-color']).toBe('#353535');
+    expect(measured['border-top-color']).toBe('#10b0b0');
     expect(measured['box-shadow']).toBe(
-      '0px 0px 0px 2px color-mix(in srgb, #353535 12%, transparent)',
+      '0px 0px 0px 2px color-mix(in srgb, #10b0b0 16%, transparent)',
     );
   });
 

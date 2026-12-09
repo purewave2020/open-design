@@ -6,8 +6,8 @@
 
 .signInAction :global(.onboarding-cloud__primary) {
   margin-top: 0;
-  background: #202020;
-  color: #fff;
+  background: var(--accent, #10b0b0);
+  color: var(--accent-contrast, #fff);
 }
 .signInAction :global(.onboarding-cloud__primary:disabled) {
   background: #f5f5f5;

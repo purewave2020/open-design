@@ -786,7 +786,7 @@ const browserImageHoverScript = (addToChatLabel: string) => String.raw`(() => {
     border: 'none',
     borderRadius: '6px',
     background: 'rgba(24,24,25,.92)',
-    color: '#00ff04',
+    color: '#10b0b0',
     boxShadow: '0 8px 24px rgba(0,0,0,.28)',
     font: '600 13px/1 system-ui, -apple-system, BlinkMacSystemFont, sans-serif',
     letterSpacing: '0',

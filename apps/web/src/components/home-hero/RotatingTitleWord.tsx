@@ -24,7 +24,7 @@ import styles from './RotatingTitleWord.module.css';
  * vary, so both were removed rather than left rotating between six copies of
  * the same colour.
  */
-const ACCENT = '#00FF08';
+const ACCENT = '#10B0B0';
 /* Its own knob even though it currently resolves to the accent: the plate has
    been asked to diverge before (it spent a turn as a neutral #DBDBDB), and
    keeping the name means changing it back is one line rather than a re-split. */
