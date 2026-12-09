@@ -40,10 +40,6 @@ import {
 } from './core-slim.js';
 import { renderDirectionIndexBlock, renderDirectionSpecBlock } from './directions.js';
 import { renderDeckFrameworkDirective } from './deck-framework.js';
-import {
-  MEDIA_USER_REPLY_CONTRACT,
-  renderMediaGenerationContract,
-} from './media-contract.js';
 import { renderPanelPrompt } from './panel.js';
 import { defaultCritiqueConfig, type CritiqueConfig } from '@open-design/contracts/critique';
 import {
@@ -261,12 +257,11 @@ export function detectPlatformIntentSignal(
 }
 
 /**
- * Whether the visible conversation mentions generating media. Gates the
- * MEDIA_DISPATCH_HINT for non-media projects: most runs never generate
- * media, so the generate→wait dispatch hint only ships once the request
- * text (transcript included) shows media vocabulary. Callers that cannot
- * supply the request text pass undefined to `mediaHintSignal`, which
- * preserves the legacy always-inject behavior.
+ * Whether the visible conversation mentions generating media. The prompt
+ * used to gate a media-dispatch hint on this; image generation has since
+ * been removed, so no prompt block consumes `mediaHintSignal` any more.
+ * Kept because callers still compute it and it is part of the stable
+ * section key.
  */
 export function detectMediaIntentSignal(
   ...texts: Array<string | null | undefined>
@@ -385,149 +380,6 @@ export const BASE_SYSTEM_PROMPT = renderOfficialDesignerPrompt('filesystem');
 export const SKIP_DISCOVERY_BRIEF_OVERRIDE = `# Automated project mode — skip discovery form
 
 This project was created through the daemon API with \`skipDiscoveryBrief: true\`. Override the discovery rules below: do NOT emit a project-opening \`<question-form id="discovery">\` or show "Quick brief — 30 seconds". Treat the user's first message and project metadata as the brief, then proceed directly to planning/building under the normal artifact workflow. Ask at most one concise follow-up only if a required detail is impossible to infer safely.`;
-
-// Injected into non-media projects so the agent knows how to dispatch
-// media generation if the user asks for it mid-session (e.g. "generate an
-// image with fal"). Without this, agents in prototype/deck projects try to
-// call provider REST APIs directly and ask the user for keys that the daemon
-// already holds in .od/media-config.json.
-// Kept deliberately compact: this hint ships on EVERY non-media project
-// (the vast majority never generate media), so the worked generate→wait
-// bash recipe lives in `od media help` (printMediaHelp in cli.ts) and the
-// CLI's own stderr handoff guidance instead of the prompt. The hint only
-// needs to (1) route the agent to the dispatcher instead of provider APIs,
-// (2) state the handoff/exit-code semantics, and (3) pin the behavioral
-// rules agents historically fumbled (PowerShell translation, jq, asking
-// for API keys, substituting fal-ai/* model paths).
-const MEDIA_DISPATCH_HINT = `
-
----
-
-## Media generation (if asked)
-
-If the user asks you to generate an image — regardless of which provider or model they mention (fal, Replicate, OpenAI, etc.) — use the daemon dispatcher via your **Bash tool**. Do NOT call provider REST APIs directly.
-
-OpenDesign Cloud models use the \`vela/*\` prefix. Never invoke the \`vela\`
-CLI directly for those models: the OD dispatcher owns trusted Workspace
-attribution, polling, downloads, and final project-file placement.
-
-The daemon injects these env vars into your shell (**POSIX bash — not PowerShell**):
-
-- \`OD_NODE_BIN\`   — absolute path to the Node runtime
-- \`OD_BIN\`        — absolute path to the OD CLI script
-- \`OD_PROJECT_ID\` — the active project id
-
-**Always use the generate→wait loop below.** \`media generate\` always exits 0 — either with \`{"file":{...}}\` if done within ~25s, or with \`{"taskId":"..."}\` as a handoff for slow models. Whenever the output contains a \`taskId\`, keep polling with \`media wait\` until exit 0 (done) or exit 5 (failed).
-
-Use **POSIX \`$VAR\` syntax** — do NOT translate to PowerShell (\`$env:VAR\`, \`&\` operator). Uses \`python3\` for JSON parsing (do NOT use \`jq\`):
-
-\`\`\`bash
-# POSIX bash — do NOT convert to PowerShell
-IMAGE_MODEL=IMAGE_MODEL_VALUE
-out=\$("$OD_NODE_BIN" "$OD_BIN" media generate \\
-  --project "$OD_PROJECT_ID" \\
-  --surface image \\
-  --model "$IMAGE_MODEL" \\
-  --prompt "..." \\
-  --aspect 16:9)
-ec=\$?
-if [ "\$ec" -ne 0 ]; then echo "\$out" >&2; exit "\$ec"; fi
-last=\$(printf '%s\\n' "\$out" | tail -1)
-task_id=\$(printf '%s\\n' "\$last" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('taskId',''))" 2>/dev/null)
-since=\$(printf '%s\\n' "\$last" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('nextSince',0))" 2>/dev/null)
-since="\${since:-0}"
-while [ -n "\$task_id" ]; do
-  out=\$("$OD_NODE_BIN" "$OD_BIN" media wait "\$task_id" --since "\$since")
-  ec=\$?
-  last=\$(printf '%s\\n' "\$out" | tail -1)
-  since=\$(printf '%s\\n' "\$last" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('nextSince',\$since))" 2>/dev/null)
-  since="\${since:-0}"
-  if [ "\$ec" -eq 0 ]; then
-    task_id=""
-  elif [ "\$ec" -ne 2 ]; then
-    echo "\$out" >&2; exit "\$ec"
-  fi
-done
-printf '%s\\n' "\$last"
-\`\`\`
-
-The command exits \`0\` with one line of JSON: \`{"file":{...}}\` when done within ~25s, or \`{"taskId":"..."}\` as a SUCCESSFUL handoff for slow models. On a handoff, run the exact \`media wait\` command the CLI prints on stderr and repeat it until exit \`0\` (done) or exit \`5\` (failed); exit \`2\` means still running — not a failure. Parse JSON with \`python3\`, never \`jq\`.
-
-${MEDIA_USER_REPLY_CONTRACT}
-
-MODEL_SELECTION_GUIDANCE`;
-
-function renderByokMediaDefaultsHint(defaults?: ByokMediaDefaults): string {
-  const lines: string[] = [];
-  const imageModel = defaults?.imageModel?.trim();
-  if (imageModel) lines.push(`- Image model: \`${imageModel}\``);
-  if (lines.length === 0) return '';
-  return `
-
-### Run-scoped BYOK media defaults
-
-The user selected these BYOK media defaults in the chat UI for this run. Use
-them when dispatching media unless the current user message explicitly asks for
-a different model.
-${lines.join('\n')}`;
-}
-
-function shellDoubleQuote(value: string): string {
-  return `"${value.replace(/(["\\$`])/g, '\\$1')}"`;
-}
-
-function renderMediaDispatchModelGuidance(defaults?: ByokMediaDefaults): string {
-  const imageModel = defaults?.imageModel?.trim();
-  const imagePart = imageModel
-    ? `For image generation prefer your configured model: \`${imageModel}\`.`
-    : 'For the best fal image model use `--model flux-pro-ultra`.';
-  return `${imagePart} Always pass \`--surface image\` explicitly. Any \`fal-ai/*\` path (e.g. \`fal-ai/flux/schnell\`) is also a valid \`--model\` value for images — pass it through as-is without substitution.`;
-}
-
-function renderMediaDispatchHint(
-  defaults?: ByokMediaDefaults,
-  runtimeDefaults?: ByokMediaDefaults,
-): string {
-  const effectiveDefaults = runtimeDefaults ?? defaults;
-  const imageModel = effectiveDefaults?.imageModel?.trim() || 'flux-pro-ultra';
-  const hint = MEDIA_DISPATCH_HINT
-    .replace('IMAGE_MODEL_VALUE', shellDoubleQuote(imageModel))
-    .replace(
-      'MODEL_SELECTION_GUIDANCE',
-      renderMediaDispatchModelGuidance(effectiveDefaults),
-    );
-  return `${hint}${renderByokMediaDefaultsHint(defaults)}${renderRuntimeMediaDefaultsHint(runtimeDefaults, defaults)}`;
-}
-
-function mediaDefaultsForRuntime(
-  agentId: string | null | undefined,
-  defaults?: ByokMediaDefaults,
-): ByokMediaDefaults | undefined {
-  if (agentId !== 'amr') return defaults;
-  return {
-    ...defaults,
-    imageModel: defaults?.imageModel?.trim() || 'vela/gpt-image-2',
-  };
-}
-
-function renderRuntimeMediaDefaultsHint(
-  runtimeDefaults: ByokMediaDefaults | undefined,
-  userDefaults: ByokMediaDefaults | undefined,
-): string {
-  if (!runtimeDefaults) return '';
-  const lines: string[] = [];
-  if (!userDefaults?.imageModel?.trim() && runtimeDefaults.imageModel?.trim()) {
-    lines.push(`- Image model: \`${runtimeDefaults.imageModel.trim()}\``);
-  }
-  if (lines.length === 0) return '';
-  return `
-
-### OpenDesign Cloud media defaults
-
-This AMR run uses these managed media defaults when the user has not selected
-a different run-scoped model:
-${lines.join('\n')}`;
-}
 
 const FILESYSTEM_HANDOFF_OVERRIDE = `
 
@@ -806,9 +658,8 @@ export interface ComposeInput {
   // skipped. Daemon callers select it via OD_PROMPT_CORE=slim.
   promptCoreVariant?: 'classic' | 'slim' | undefined;
   // Whether the visible conversation mentions generating media (see
-  // `detectMediaIntentSignal`). Only consulted for non-media projects:
-  // `false` skips the MEDIA_DISPATCH_HINT, `true`/`undefined` keep it.
-  // Media surfaces always get the full media contract regardless.
+  // `detectMediaIntentSignal`). Currently unused by the prompt: the media
+  // dispatch hint it used to gate was removed with image generation.
   mediaHintSignal?: boolean | undefined;
   // Whether the visible conversation names a delivery platform (see
   // `detectPlatformIntentSignal`). ORed with the metadata-based platform
@@ -849,7 +700,6 @@ export function composeSystemPrompt({
   userInstructions,
   projectInstructions,
   mediaExecution,
-  byokMediaDefaults,
   executionProfile,
   freeformDeckSignal,
   deckFrameworkMode,
@@ -903,10 +753,6 @@ export function composeSystemPrompt({
   // layered composition until the A/B comparison signs off.
   const isSlimCore = promptCoreVariant === 'slim';
   const isAskModeEarly = sessionMode === 'chat';
-  const runtimeMediaDefaults = mediaDefaultsForRuntime(
-    agentId,
-    byokMediaDefaults,
-  );
   // Media surfaces (image) must be resolved BEFORE the head
   // is built: their generation contract, rather than the design charter's
   // HTML workflow, is the sole workflow authority on these runs.
@@ -1342,29 +1188,9 @@ export function composeSystemPrompt({
     parts.push(`\n\n---\n\n${renderPrototypeSourceLayoutDirective()}`);
   }
 
-  const isMediaSurface = resolvedExclusiveSurface === 'image';
-  if (isAskMode) {
-    // Ask mode ships neither the media-generation contract nor the dispatch
-    // hint. The override above tells the agent to nudge the user toward Design
-    // mode for anything that actually generates media.
-  } else if (isMediaSurface) {
-    parts.push(renderMediaGenerationContract(mediaExecution, byokMediaDefaults));
-    const runtimeDefaultsHint = renderRuntimeMediaDefaultsHint(
-      runtimeMediaDefaults,
-      byokMediaDefaults,
-    );
-    if (runtimeDefaultsHint) parts.push(runtimeDefaultsHint);
-  } else if (mediaHintSignal ?? true) {
-    // Non-media projects (prototype, deck, etc.): inject a lightweight hint
-    // so the agent uses `od media generate` if the user asks for an image
-    // mid-session, rather than hunting for provider API keys in the environment.
-    // Gated on the media-intent signal: most conversations never mention
-    // media, and the transcript-scanned signal flips the hint on for the
-    // rest of the session as soon as one does.
-    (isSlimCore ? slimTurnVariableParts : parts).push(
-      renderMediaDispatchHint(byokMediaDefaults, runtimeMediaDefaults),
-    );
-  }
+  // Image generation was removed from this product, so no media-generation
+  // contract or dispatch hint is composed for any project, including legacy
+  // image-kind projects.
 
   // Critique Theater addendum. When cfg.enabled is true the panel protocol
   // is pinned last so it overrides any softer critique wording earlier in the
@@ -1377,7 +1203,7 @@ export function composeSystemPrompt({
   // the critique flag is a no-op there until a media-aware panel template
   // lands.
   const cfg = critique ?? defaultCritiqueConfig();
-  if (cfg.enabled && critiqueBrand && critiqueSkill && !isMediaSurface && !isAskMode) {
+  if (cfg.enabled && critiqueBrand && critiqueSkill && !isAskMode) {
     parts.push('\n\n' + renderPanelPrompt({ cfg, brand: critiqueBrand, skill: critiqueSkill }));
   }
 
@@ -1974,12 +1800,11 @@ function renderMediaMetadataAction(
   command: string,
   mediaExecution: MediaExecutionPolicy | undefined,
 ): string {
-  const article = 'an';
-  const mode = mediaExecution?.mode ?? 'enabled';
-  if (mode === 'disabled') {
-    return `This is ${article} **${surface}** project, but OpenDesign-owned media execution is disabled for this run. Plan the creative brief only unless an external MCP media tool is explicitly configured. Do NOT call OD media generation tools and do NOT emit \`<artifact>\` HTML for media surfaces.`;
-  }
-  return `This is ${article} **${surface}** project. Plan the creative brief carefully, then dispatch via the **media generation contract** using ${command}. Do NOT emit \`<artifact>\` HTML for media surfaces.`;
+  // Image generation was removed; legacy media projects stay readable but are
+  // steered to editable layouts or real images.
+  void command;
+  void mediaExecution;
+  return `This is a legacy **${surface}** project. Image generation is no longer available: do not call media generation tools. Design the requested visual as editable HTML/CSS/SVG or use real images, and say so briefly.`;
 }
 
 /**

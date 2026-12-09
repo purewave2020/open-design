@@ -203,21 +203,6 @@ type ConsumerFixture = {
 
 const consumers: ConsumerFixture[] = [
   {
-    label: 'media generate and wait',
-    args: (projectId) => [
-      'media',
-      'generate',
-      '--project',
-      projectId,
-      '--surface',
-      'image',
-      '--model',
-      'fixture-model',
-      '--prompt',
-      'fixture prompt',
-    ],
-  },
-  {
     label: 'project GenUI read',
     args: (projectId) => ['ui', 'list', '--project', projectId, '--json'],
   },
@@ -405,31 +390,4 @@ describe('project consumer CLI explicit Workspace fixture matrix', () => {
     });
   }
 
-  it('retains the authorized tool token through media polling', async () => {
-    requests = [];
-    const result = await runCli(
-      [
-        'media',
-        'generate',
-        '--surface',
-        'image',
-        '--model',
-        'fixture-model',
-        '--prompt',
-        'fixture prompt',
-        '--daemon-url',
-        baseUrl,
-      ],
-      {
-        OD_PROJECT_ID: 'bound-project',
-        OD_TOOL_TOKEN: 'tool-proof',
-      },
-    );
-
-    expect(result.code, result.stderr).toBe(0);
-    expect(requests.map((request) => request.headers.authorization)).toEqual([
-      'Bearer tool-proof',
-      'Bearer tool-proof',
-    ]);
-  });
 });

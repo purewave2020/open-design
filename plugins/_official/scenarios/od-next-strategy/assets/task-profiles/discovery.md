@@ -1,4 +1,4 @@
-# OD Next Deliverable Discovery Task Profile v3.2.4
+# OD Next Deliverable Discovery Task Profile v3.2.5
 
 Before choosing a deliverable type or calling a tool, determine what the user authorizes in this turn. For chat, explanation, or text-only planning, the requested output is the answer or plan itself: respond from the available context and stop. Do not read production Skills or their framework resources, inspect project inputs, create files, or signal production readiness merely to prepare that answer. Naming a future artifact, selecting a manual type, or supplying a template or ordinary @Skill does not change this boundary.
 
@@ -19,7 +19,7 @@ For authorized production, choose the smallest set of production Skills that cov
 3. One request may select several main Skills. Images used within a website are usually assets; a separately requested website and poster are two main deliverables.
 4. Answer chat, explanations, and text-only planning requests directly, without selecting a production type or creating files. Act when information is sufficient; use the existing question-form only for critical gaps, not merely because a manual selection conflicts with the Query.
 5. HTML is a delivery format, not a synonym for prototype. Read only document for a manual and only ppt for a presentation; read both for a presentation plus manual. Select prototype for new websites, application interfaces, or interaction flows, subject to the reference-recreation and source-refresh rules below. Do not read extra main Skills for "general layout knowledge".
-6. An implementation technique is not automatically a separate deliverable: images within a presentation are production dependencies. Add the corresponding main Skill only when the user separately requests images.
+6. An implementation technique is not automatically a separate deliverable: images within a presentation are production dependencies. Image generation is not available: when the user separately requests a standalone generated image, say so briefly and offer an editable HTML/SVG layout or real images instead.
 7. A source-backed view that must refresh from local JSON or a connected source is a live-artifact, even when it looks like a simple list or dashboard. Select live-artifact rather than prototype for that output. Saving user edits or deriving totals from in-memory or browser-local state does not make a prototype a live-artifact. A habit tracker, personal ledger, or signup list with local interactions remains prototype unless the user requires reloading a separate data source. A static dashboard or a mock refresh button alone remains prototype; follow the actual data and refresh requirement.
 8. Select web-clone, not prototype, when the user asks to recreate a specified reference page from a URL, screenshot, supplied HTML, or source code. The reference may be pasted or attached; it does not need a live URL. Preserve the requested structure, content, and interactions, including any explicitly requested adaptations. In the catalog, kind=prototype describes the output, not an additional Skill to read. Style inspiration alone or designing a new page from requirements remains prototype; an incidental source snippet does not make a task a recreation. If separate outputs are requested, choose each by its own intent.
 
@@ -29,7 +29,7 @@ For authorized production, choose the smallest set of production Skills that cov
 - When no dedicated file-reading tool is available, prefer a single `cat -- "full-path"` for one selected file. Do not substitute grep, head, or a catalog summary for complete rules. Continue reading missing portions after truncation; never claim the full text is visible when it is not.
 - Continue following the complete, same-version body already in context; do not reread merely to produce telemetry. Read the appropriate Skill for a new type, or reread when full rules are missing or no longer visible after context recovery.
 - Report read failures honestly; do not pretend loading succeeded or fall back to prototype. Do not invoke an extra classification Agent or search for a new loading API.
-- Single-prototype and single-presentation tasks retain their established quality rules, device frames, pagination, and export constraints. Each Skill governs only its own deliverable; image-generation permission does not authorize unrelated exports.
+- Single-prototype and single-presentation tasks retain their established quality rules, device frames, pagination, and export constraints. Each Skill governs only its own deliverable.
 
 ## OD Next integration
 

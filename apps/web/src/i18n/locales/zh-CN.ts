@@ -1604,22 +1604,19 @@ export const zhCN: Dict = {
   "useEverywhere.section.cli.bullet1":
     "`od`（无参数）— 启动 daemon 并打开 Web UI。",
   "useEverywhere.section.cli.bullet2":
-    "`od media generate ...` — 通过统一媒体协议生成图片 / 视频 / 音频字节。",
-  "useEverywhere.section.cli.bullet3":
     "`od run ...` — 从 prompt + skill 启动一次项目运行。",
-  "useEverywhere.section.cli.bullet4":
+  "useEverywhere.section.cli.bullet3":
     "`od plugin install <source>` / `od plugin apply <id>` — 安装并应用社区插件。",
-  "useEverywhere.section.cli.bullet5":
+  "useEverywhere.section.cli.bullet4":
     "`od skills list` / `od design-systems list` — 查看本地可用内容。",
-  "useEverywhere.section.cli.bullet6":
+  "useEverywhere.section.cli.bullet5":
     "`od status` / `od doctor` — 验证 daemon 健康状态并检测 PATH 中的智能体 CLI。",
-  "useEverywhere.section.cli.snippet1": "生成图片（委托给已配置的媒体提供方）",
-  "useEverywhere.section.cli.snippet2":
+  "useEverywhere.section.cli.snippet1":
     "无头运行场景插件，并以 JSON Lines 流式输出事件",
-  "useEverywhere.section.cli.snippet3":
+  "useEverywhere.section.cli.snippet2":
     "清点本地可用的 skills 和 design systems",
-  "useEverywhere.section.cli.snippet4": "通过 CLI 检查种子制品",
-  "useEverywhere.section.cli.snippet5":
+  "useEverywhere.section.cli.snippet3": "通过 CLI 检查种子制品",
+  "useEverywhere.section.cli.snippet4":
     "验证环境和已检测到的智能体（Claude、Codex、Cursor 等）",
   "useEverywhere.section.cli.footer":
     "所有子命令都支持 `--daemon-url http://127.0.0.1:<port>`，用于指定某个运行中的 daemon；在测试中运行第二个隔离实例时很有用。",

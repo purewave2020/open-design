@@ -37,7 +37,7 @@ describe('bundled OD Next Strategy V2 package', () => {
   it('declares the active versioned asset set and exact planning recipe identity', () => {
     expect(manifest).toMatchObject({
       name: 'od-next-strategy',
-      version: '3.3.9',
+      version: '3.3.10',
       od: {
         kind: 'scenario',
         hidden: true,

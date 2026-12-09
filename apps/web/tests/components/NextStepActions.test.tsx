@@ -24,7 +24,6 @@ const VISUAL_POLISH_TITLE = en['chat.designToolbox.action.visual-polish.title'];
 const MOTION_TITLE = en['chat.designToolbox.action.motion.title'];
 const MOTION_POLISH_TITLE = en['chat.designToolbox.action.motion-polish.title'];
 const ANTI_AI_TITLE = en['chat.designToolbox.action.anti-ai-polish.title'];
-const IMAGE_GEN_TITLE = en['chat.designToolbox.action.image-gen.title'];
 
 function skill(id: string, name: string, category = 'creative-direction'): SkillSummary {
   return {
@@ -361,7 +360,6 @@ describe('NextStepActions', () => {
       MOTION_TITLE,
       MOTION_POLISH_TITLE,
       ANTI_AI_TITLE,
-      IMAGE_GEN_TITLE,
     ]) {
       expect(within(list).getByText(title)).toBeTruthy();
     }
@@ -383,7 +381,10 @@ describe('NextStepActions', () => {
 
     fireEvent.change(within(list).getByRole('textbox'), { target: { value: 'image' } });
 
-    expect(within(list).getByText(IMAGE_GEN_TITLE)).toBeTruthy();
+    // Image generation is no longer a toolbox action; image-related skills
+    // still surface as searchable global resources.
+    expect(within(list).queryByTestId('next-step-toolbox-sub-action-image-gen')).toBeNull();
+    expect(within(list).getByTestId('next-step-toolbox-sub-action-image-replace')).toBeTruthy();
     expect(within(list).getByText('Imagegen Frontend Web')).toBeTruthy();
     expect(within(list).queryByText(MOTION_TITLE)).toBeNull();
   });

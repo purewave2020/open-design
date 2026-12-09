@@ -46,10 +46,11 @@ const TEMPLATE_HOME_TARGET: Record<TemplateType, Pick<CommunityTemplateUseTarget
   // Documents route through the generic scenario under `other` — the same pair
   // the Home `document` chip dispatches (see home-hero/chips.ts).
   'Document': { chipId: 'document', projectKind: 'other' },
-  'Image': { chipId: 'image', projectKind: 'image' },
   // GPU scenes create as prototypes — the same pair the Home `webgl` chip
   // dispatches (see home-hero/chips.ts).
   'WebGL': { chipId: 'webgl', projectKind: 'prototype' },
+  // Image generation was removed; no Image templates remain.
+  'Image': { chipId: 'prototype', projectKind: 'prototype' },
 };
 
 function templateUseTarget(template: TemplateDemo): CommunityTemplateUseTarget {

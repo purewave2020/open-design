@@ -458,39 +458,6 @@ describe('NewProjectPanel design system defaults', () => {
     );
   });
 
-  it('saves image creation with the selected aspect and trimmed style notes metadata', () => {
-    const onCreate = vi.fn();
-    render(
-      <NewProjectPanel
-        skills={skills}
-        designSystems={designSystems}
-        defaultDesignSystemId="clay"
-        templates={[]}
-        onDeleteTemplate={vi.fn()}
-        promptTemplates={[]}
-        onCreate={onCreate}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole('tab', { name: 'Media' }));
-    fireEvent.change(screen.getByTestId('new-project-name'), {
-      target: { value: 'Image payload metadata' },
-    });
-    fireEvent.click(screen.getByRole('radio', { name: '3:4' }));
-    fireEvent.click(screen.getByTestId('create-project'));
-
-    expect(onCreate).toHaveBeenCalledWith(
-      expect.objectContaining({
-        name: 'Image payload metadata',
-        designSystemId: null,
-        metadata: expect.objectContaining({
-          kind: 'image',
-          imageModel: 'vela/gpt-image-2',
-          imageAspect: '3:4',
-        }),
-      }),
-    );
-  });
 });
 
 describe('NewProjectPanel working directory picker', () => {

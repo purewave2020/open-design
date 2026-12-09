@@ -1926,12 +1926,10 @@ export interface Dict {
   'useEverywhere.section.cli.bullet3': string;
   'useEverywhere.section.cli.bullet4': string;
   'useEverywhere.section.cli.bullet5': string;
-  'useEverywhere.section.cli.bullet6': string;
   'useEverywhere.section.cli.snippet1': string;
   'useEverywhere.section.cli.snippet2': string;
   'useEverywhere.section.cli.snippet3': string;
   'useEverywhere.section.cli.snippet4': string;
-  'useEverywhere.section.cli.snippet5': string;
   'useEverywhere.section.cli.footer': string;
   'useEverywhere.section.mcp.tab': string;
   'useEverywhere.section.mcp.heading': string;

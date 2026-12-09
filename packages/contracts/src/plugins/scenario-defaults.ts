@@ -43,7 +43,6 @@ export type TaskKind = AppliedPluginSnapshot['taskKind'];
 export type DefaultScenarioPluginId =
   | 'od-default'
   | 'od-new-generation'
-  | 'od-media-generation'
   | 'od-plugin-authoring'
   | 'od-figma-migration'
   | 'od-code-migration'
@@ -126,7 +125,9 @@ export const DEFAULT_SCENARIO_PLUGIN_BY_KIND: Record<ProjectKind, DefaultScenari
   deck:      'example-simple-deck',
   template:  'od-new-generation',
   brand:     'od-new-generation',
-  image:     'od-media-generation',
+  // Image generation was removed; legacy image projects use the generic
+  // router, whose prompt steers them to editable layouts or real images.
+  image:     'od-new-generation',
   other:     'od-new-generation',
 };
 

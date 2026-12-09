@@ -231,11 +231,11 @@ describe('CommunityView catalogue source', () => {
     expect(fetchMock).toHaveBeenCalledWith('/api/plugins', undefined);
 
     // The row mirrors the Home type row's taxonomy and order — Prototype leads
-    // — and keeps all four fixed kinds even without Document templates.
+    // — and keeps all three fixed kinds even without Document templates.
     // Each tab wears the Home pill and its hue hook.
     const facets = readFacets();
-    expect(facets.map((facet) => facet.label)).toEqual(['Prototype', 'Slides', 'Document', 'Image']);
-    expect(facets.map((facet) => facet.tab.getAttribute('data-chip'))).toEqual(['prototype', 'deck', 'document', 'image']);
+    expect(facets.map((facet) => facet.label)).toEqual(['Prototype', 'Slides', 'Document']);
+    expect(facets.map((facet) => facet.tab.getAttribute('data-chip'))).toEqual(['prototype', 'deck', 'document']);
     expect(facets[0]!.tab.classList.contains('is-active')).toBe(true);
     expect(facets[0]!.tab.getAttribute('aria-pressed')).toBe('true');
 
@@ -249,7 +249,7 @@ describe('CommunityView catalogue source', () => {
 
     // Each tab grids exactly the plugins the daemon served for its kind — not
     // a bundled demo array. Document is empty until document templates ship.
-    expect(readFacetCardCounts()).toEqual([1, 2, 0, 1]);
+    expect(readFacetCardCounts()).toEqual([1, 2, 0]);
   });
 
   it('keeps Prototype as the lead tab and shows the empty state when the catalogue has none', async () => {
@@ -261,7 +261,7 @@ describe('CommunityView catalogue source', () => {
     // The row is fixed to the Home taxonomy, so it does not fall through to
     // the first kind that happens to have cards.
     const facets = readFacets();
-    expect(facets.map((facet) => facet.label)).toEqual(['Prototype', 'Slides', 'Document', 'Image']);
+    expect(facets.map((facet) => facet.label)).toEqual(['Prototype', 'Slides', 'Document']);
     expect(facets[0]!.tab.classList.contains('is-active')).toBe(true);
     expect(renderedCards()).toHaveLength(0);
     expect(screen.getByText('No Prototype templates yet')).toBeTruthy();
@@ -297,7 +297,7 @@ describe('CommunityView catalogue source', () => {
     // Neither plugin has a home in the artifact taxonomy, so no tab may render
     // them — the four eligible plugins are the whole gallery.
     const total = readFacetCardCounts().reduce((sum, count) => sum + count, 0);
-    expect(total).toBe(4);
+    expect(total).toBe(3);
     expect(screen.queryByText(/Airbnb/)).toBeNull();
     expect(screen.queryByText(/Hidden Utility/)).toBeNull();
   });
@@ -314,7 +314,7 @@ describe('CommunityView catalogue source', () => {
     await renderCommunity();
 
     // WebGL stays behind 更多.
-    expect(readFacets().map((facet) => facet.label)).toEqual(['Prototype', 'Slides', 'Document', 'Image']);
+    expect(readFacets().map((facet) => facet.label)).toEqual(['Prototype', 'Slides', 'Document']);
     expect(screen.queryByTestId('community-type-tabs-popover')).toBeNull();
 
     // 更多 is a fixed product list (OPEND-3098), not the catalogue's leftovers:
@@ -328,30 +328,20 @@ describe('CommunityView catalogue source', () => {
     fireEvent.click(screen.getByTestId('community-type-tab-webgl-more'));
 
     // Picking it closes the popover and promotes the kind to an inline, lit
-    // pill after 图片 so the selection is always visible.
+    // pill after 文档 so the selection is always visible.
     expect(screen.queryByTestId('community-type-tabs-popover')).toBeNull();
-    expect(readFacets().map((facet) => facet.label)).toEqual(['Prototype', 'Slides', 'Document', 'Image', 'WebGL']);
-    expect(readFacets()[4]!.tab.classList.contains('is-active')).toBe(true);
+    expect(readFacets().map((facet) => facet.label)).toEqual(['Prototype', 'Slides', 'Document', 'WebGL']);
+    expect(readFacets()[3]!.tab.classList.contains('is-active')).toBe(true);
     // The other fixed 更多 kind is still behind the trigger.
     expect(screen.getByTestId('community-type-tabs-more')).toBeTruthy();
     expect(renderedCards().map((card) => card.getAttribute('data-template-type'))).toEqual(['WebGL']);
 
     // Back on a fixed tab the promoted pill retires and 更多 returns.
     clickTab('Slides');
-    expect(readFacets().map((facet) => facet.label)).toEqual(['Prototype', 'Slides', 'Document', 'Image']);
+    expect(readFacets().map((facet) => facet.label)).toEqual(['Prototype', 'Slides', 'Document']);
     expect(screen.getByTestId('community-type-tabs-more')).toBeTruthy();
   });
 
-  it('lays the media tabs out as a masonry and every other tab as the shared grid', async () => {
-    await renderCommunity();
-    const grid = () => document.querySelector('.community-template-grid');
-
-    expect(grid()?.getAttribute('data-layout')).toBeNull();
-    clickTab('Image');
-    expect(grid()?.getAttribute('data-layout')).toBe('masonry');
-    clickTab('Slides');
-    expect(grid()?.getAttribute('data-layout')).toBeNull();
-  });
 });
 
 describe('CommunityView previews', () => {
@@ -406,18 +396,6 @@ describe('CommunityView previews', () => {
     expect(video!.getAttribute('loop')).not.toBeNull();
   });
 
-  it('leaves a still-image template on its poster, with no clip to play', async () => {
-    // Only baked previews ship a clip; an image-template plugin must not grow a
-    // <video> just because the tile now routes through the shared surface.
-    await renderCommunity();
-
-    clickTab('Image');
-    const card = renderedCards()[0]!;
-    expect(card.querySelector('img.plugins-home__media-img')?.getAttribute('src'))
-      .toBe('https://assets.test/poster.jpg');
-    expect(card.querySelector('video')).toBeNull();
-  });
-
   it('keeps the typographic paper thumb for records with no poster at all', async () => {
     // The B2B deck ships an html preview and no bake, so there is no media spec
     // to mount — that card must still fall back to the stylized paper tile.
@@ -429,62 +407,9 @@ describe('CommunityView previews', () => {
     expect(card.querySelector('.community-template-thumb__media')).toBeNull();
   });
 
-  it('carries a media template\'s poster into the full details modal stage', async () => {
-    await renderCommunity();
-
-    clickTab('Image');
-    fireEvent.click(renderedCards()[0]!);
-
-    // Image templates dispatch to the media detail surface of the full
-    // modal, which stages the plugin's own poster.
-    await waitFor(() => {
-      expect(document.querySelector('img.plugin-media-stage__image')).not.toBeNull();
-    });
-    expect(document.querySelector('img.plugin-media-stage__image')?.getAttribute('src'))
-      .toBe('https://assets.test/poster.jpg');
-    expect(document.querySelector('.community-template-preview')).toBeNull();
-  });
 });
 
 describe('CommunityView remix', () => {
-  it('shows Remix + Try it now for duplicable decks, but only Try it now for prompt-driven media', async () => {
-    await renderCommunity();
-
-    const actions = () => Array.from(
-      renderedCards()[0]!.querySelectorAll<HTMLButtonElement>('.community-template-card__actions button'),
-    );
-    expect(actions().map((button) => button.textContent?.trim())).toEqual(['Remix', 'Try it now']);
-    // Icon leads the label on both pills; the glyph is decorative.
-    for (const button of actions()) expect(button.querySelector('svg')).not.toBeNull();
-    // The actions overlay the plate (outside the aria-hidden preview) so
-    // assistive tech keeps both controls.
-    const plate = renderedCards()[0]!.querySelector('.community-template-card__plate');
-    expect(plate?.querySelector('.community-template-card__preview')).not.toBeNull();
-    expect(plate?.querySelector('.community-template-card__actions')).not.toBeNull();
-    expect(renderedCards()[0]!.querySelector('[aria-hidden] .community-template-card__actions')).toBeNull();
-
-    clickTab('Image');
-    expect(actions().map((button) => button.textContent?.trim())).toEqual(['Try it now']);
-    expect(screen.queryByRole('button', { name: 'Copy prompt' })).toBeNull();
-  });
-
-  it('applies a media template as the active composer driver when Use is clicked', async () => {
-    const onUsePlugin = vi.fn();
-    const onUsePrompt = vi.fn();
-    await renderCommunity({ onUsePlugin, onUsePrompt });
-
-    clickTab('Image');
-    fireEvent.click(screen.getByRole('button', { name: 'Try it now' }));
-
-    expect(onUsePlugin).toHaveBeenCalledWith(IMAGE_TEMPLATE, 'use-with-query', {
-      templateId: 'image-template-poster',
-      prompt: 'A typography-led key art poster.',
-      chipId: 'image',
-      projectKind: 'image',
-      asExample: false,
-    });
-    expect(onUsePrompt).not.toHaveBeenCalled();
-  });
 
   it('threads the real plugin id + its curated seed prompt into onRemixTemplate', async () => {
     // The primary "Remix" CTA must not drop the selected template, and it must
@@ -653,7 +578,7 @@ describe('CommunityView facet counts', () => {
 
     const renderedTotal = readFacetCardCounts().reduce((sum, count) => sum + count, 0);
 
-    expect(renderedTotal).toBe(4);
+    expect(renderedTotal).toBe(3);
   });
 });
 

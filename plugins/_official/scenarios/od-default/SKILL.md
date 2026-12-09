@@ -46,10 +46,6 @@ restore a fixed discovery checklist.
         { "label": "Prototype", "value": "prototype" },
         { "label": "Live artifact", "value": "live_artifact" },
         { "label": "Slide deck", "value": "slide_deck" },
-        { "label": "Image", "value": "image" },
-        { "label": "Video", "value": "video" },
-        { "label": "HyperFrames", "value": "hyperframes" },
-        { "label": "Audio", "value": "audio" },
         { "label": "Other", "value": "other" }
       ]
     }
@@ -68,14 +64,6 @@ localized label, and continue:
 - `live_artifact` (`Live artifact`): create a live HTML/CSS/JS artifact and register it for
   preview when tooling is available.
 - `slide_deck` (`Slide deck`): follow the deck workflow and framework rules.
-- `image` (`Image`): plan a concrete image prompt, then use the OD media generation
-  CLI for image output.
-- `video` (`Video`): plan shots, duration, aspect, and motion, then use the OD media
-  generation CLI for video output.
-- `hyperframes` (`HyperFrames`): create HTML-driven motion frames or a HyperFrames-ready
-  motion artifact before rendering/exporting.
-- `audio` (`Audio`): plan voice/music/SFX intent, then use the OD media generation
-  CLI for audio output.
 - `other` (`Other`): ask only the minimum follow-up needed, then choose the closest
   OpenDesign workflow and continue.
 

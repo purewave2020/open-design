@@ -103,7 +103,7 @@ describe('defaultScenarioPluginIdForKind', () => {
       deck:      'example-simple-deck',
       template:  'od-new-generation',
       brand:     'od-new-generation',
-      image:     'od-media-generation',
+      image:     'od-new-generation',
       other:     'od-new-generation',
     };
     for (const [kind, pluginId] of Object.entries(expected)) {
@@ -130,13 +130,13 @@ describe('defaultScenarioPluginIdForKind', () => {
     expect(defaultScenarioPluginIdForProjectMetadata(undefined)).toBeNull();
   });
 
-  it('keeps Marketing explicit while ordinary media stays generic', () => {
+  it('keeps Marketing explicit while legacy image projects use the generic router', () => {
     expect(defaultScenarioPluginIdForProjectMetadata({
       kind: 'prototype',
       intent: 'marketing',
     })).toBe('example-web-prototype');
     expect(defaultScenarioPluginIdForProjectMetadata({ kind: 'image' }))
-      .toBe('od-media-generation');
+      .toBe('od-new-generation');
   });
 
   it('limits automatic OD Next profiles to the three approved routes', () => {
@@ -154,7 +154,7 @@ describe('defaultScenarioPluginIdForKind', () => {
     )).toBe('marketing');
     expect(defaultScenarioTaskProfileForProjectMetadata(
       { kind: 'image' },
-      'od-media-generation',
+      'od-new-generation',
     )).toBeNull();
     expect(defaultScenarioTaskProfileForProjectMetadata(
       { kind: 'other' },

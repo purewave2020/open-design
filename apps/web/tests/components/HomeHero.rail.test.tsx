@@ -174,17 +174,17 @@ describe('HomeHero intent rail', () => {
 
   it('forwards the matching chip descriptor when clicked', () => {
     const { onPickChip } = renderHero();
-    pickTemplate('image');
+    pickTemplate('deck');
     expect(onPickChip).toHaveBeenCalledTimes(1);
-    expect(onPickChip).toHaveBeenCalledWith(findChip('image'));
+    expect(onPickChip).toHaveBeenCalledWith(findChip('deck'));
   });
 
   it('moves the active creation chip into the composer and hides the tab row', () => {
-    renderHero({ activeChipId: 'image' });
+    renderHero({ activeChipId: 'deck' });
     expect(screen.queryByTestId('home-hero-type-tabs')).toBeNull();
-    expect(screen.queryByTestId('home-hero-rail-image')).toBeNull();
+    expect(screen.queryByTestId('home-hero-rail-deck')).toBeNull();
     const node = screen.getByTestId('home-hero-template-trigger');
-    expect(node.textContent).toContain('Image');
+    expect(node.textContent).toContain('Slide');
   });
 
   it('does not reserve an empty active-context row for a hidden chip-bound plugin', () => {
@@ -253,10 +253,10 @@ describe('HomeHero intent rail', () => {
   });
 
   it('uses the active creation chip as the only clear control for a chip-bound plugin', () => {
-    const activePlugin = makePlugin('example-image-a', 'image', 'Product image');
+    const activePlugin = makePlugin('example-deck-a', 'deck', 'Product deck');
     renderHero({
-      activeChipId: 'image',
-      activePluginTitle: 'Product image',
+      activeChipId: 'deck',
+      activePluginTitle: 'Product deck',
       activePluginRecord: activePlugin,
       showActivePluginChip: true,
     });
@@ -548,16 +548,6 @@ describe('HomeHero intent rail', () => {
     expect(findChip('create-brand-kit')?.icon).toBe('swatchbook');
   });
 
-  it('media chips route to od-media-generation with the matching project kind', () => {
-    expect(findChip('image')?.action).toMatchObject({
-      kind: 'apply-scenario',
-      pluginId: 'od-media-generation',
-      projectKind: 'image',
-    });
-    expect(findChip('video')).toBeUndefined();
-    expect(findChip('audio')).toBeUndefined();
-  });
-
   it('marks prototype and slide-deck as daemon-owned automatic scenarios', () => {
     // Prototype now binds to web-prototype's seed template instead of
     // the generic od-new-generation router. Same for Slide deck →
@@ -595,10 +585,8 @@ describe('HomeHero intent rail', () => {
   // travels without a plugin id and the daemon stamps the automatic scenario
   // binding. The OD Next route is decided separately, by chip id, and these
   // surfaces own none.
-  it('keeps ordinary media chips outside automatic OD Next routing', () => {
-    for (const id of ['image', 'live-artifact']) {
-      expect(automaticStrategyTaskProfileForRouteId(id), id).toBeNull();
-      expect(findChip(id)?.action, id).toMatchObject({ automaticDefault: true });
-    }
+  it('keeps live-artifact outside automatic OD Next routing', () => {
+    expect(automaticStrategyTaskProfileForRouteId('live-artifact')).toBeNull();
+    expect(findChip('live-artifact')?.action).toMatchObject({ automaticDefault: true });
   });
 });

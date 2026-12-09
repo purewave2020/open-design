@@ -65,8 +65,6 @@ const SECTION_MARKERS = [
   ['deck-framework', '# Slide deck — fixed framework'],
   ['maybe-deck-framework', '## If this brief is a slide deck / keynote / presentation'],
   ['prototype-source-layout', '## Prototype source layout (front-end project structure)'],
-  ['media-generation-contract', '## Media generation contract'],
-  ['media-dispatch-hint', '## Media generation (if asked)'],
   ['critique-panel', '## Panelist role definitions'],
   ['active-ds-visual-direction-override', '## Active design system visual direction'],
   ['filesystem-handoff-override', '## Filesystem handoff'],

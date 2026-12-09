@@ -40,7 +40,6 @@ const CANONICAL = new Map<string, { taskKind: string; pipelineStages: string[] }
 // handoff, but they must not become the canonical tune-collab fallback.
 const SIBLINGS = new Map<string, { taskKind: string }>([
   ['od-default',          { taskKind: 'new-generation' }],
-  ['od-media-generation', { taskKind: 'new-generation' }],
   ['od-plugin-authoring', { taskKind: 'new-generation' }],
   ['od-share-to-community', { taskKind: 'new-generation' }],
   ['od-web-effect-extractor', { taskKind: 'new-generation' }],
@@ -158,10 +157,6 @@ describe('plugins/_official/scenarios roster', () => {
       { label: 'Prototype', value: 'prototype' },
       { label: 'Live artifact', value: 'live_artifact' },
       { label: 'Slide deck', value: 'slide_deck' },
-      { label: 'Image', value: 'image' },
-      { label: 'Video', value: 'video' },
-      { label: 'HyperFrames', value: 'hyperframes' },
-      { label: 'Audio', value: 'audio' },
       { label: 'Other', value: 'other' },
     ]);
     expect(skill).toContain('match the stable `[value: ...]` token');

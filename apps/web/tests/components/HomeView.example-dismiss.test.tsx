@@ -285,15 +285,6 @@ const DISMISS_CASES: DismissCase[] = [
     pluginId: 'od-new-generation',
   },
   {
-    name: '图片 (media surface, no OD Next route)',
-    chipId: 'image',
-    cardId: 'example-image-template',
-    automaticStrategyTaskProfile: null,
-    projectKind: 'image',
-    projectMetadata: { kind: 'image' },
-    pluginId: 'od-media-generation',
-  },
-  {
     name: 'Live artifact (no OD Next route)',
     chipId: 'live-artifact',
     cardId: 'example-live-dashboard',

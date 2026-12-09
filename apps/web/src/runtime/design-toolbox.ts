@@ -120,13 +120,6 @@ export const DESIGN_TOOLBOX_ACTIONS: DesignToolboxAction[] = [
     searchTerms: ['polish', 'critique', 'audit', 'harden', 'responsive', 'accessibility', '润色', '审稿', '交付'],
   },
   {
-    id: 'image-gen',
-    icon: 'image',
-    preferredSkillIds: ['imagegen-frontend-web', 'fal-generate', 'imagen', 'venice-image-generate', 'image-enhancer'],
-    categoryHints: ['image-generation'],
-    searchTerms: ['image', 'generate image', 'visual reference', 'moodboard', 'section image', '生图', '配图', '视觉参考'],
-  },
-  {
     id: 'chart-gen',
     icon: 'grid',
     preferredSkillIds: ['echarts', 'data-viz', 'chart-design', 'react-flow', 'deckgl'],

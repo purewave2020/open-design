@@ -223,16 +223,6 @@ describe('composeSystemPrompt — metadata.promptTemplate', () => {
     expect(out).not.toContain('Reference prompt template');
   });
 
-  it('non-media dispatch hint includes fal-ai/* passthrough instruction', () => {
-    const out = composeSystemPrompt({
-      metadata: { kind: 'prototype' },
-    });
-
-    expect(out).toContain('## Media generation (if asked)');
-    expect(out).toContain('fal-ai/*');
-    expect(out).toContain('pass it through as-is without substitution');
-  });
-
   it('renders without source attribution when the source field is missing', () => {
     const { source: _omit, ...withoutSource } = baseSummary;
     const out = composeSystemPrompt({
@@ -249,176 +239,15 @@ describe('composeSystemPrompt — metadata.promptTemplate', () => {
     expect(out).not.toContain('Source:');
   });
 
-  it('keeps non-Codex image projects on the daemon media dispatcher contract', () => {
+  it('no longer ships the media generation dispatch hint', () => {
     const out = composeSystemPrompt({
-      agentId: 'claude',
-      metadata: {
-        kind: 'image',
-        imageModel: 'gpt-image-2',
-        imageAspect: '1:1',
-        promptTemplate: { ...baseSummary },
-      },
+      metadata: { kind: 'prototype' },
+      byokMediaDefaults: { imageModel: 'gpt-image-2' },
     });
 
-    expect(out).toContain('## Media generation contract');
-    expect(out).toContain(
-      '"$OD_NODE_BIN" "$OD_BIN" media generate --surface image --model <imageModel>',
-    );
-    expect(out).not.toContain('Do not require, request, or mention `OPENAI_API_KEY`');
-    expect(out).not.toContain('## Codex built-in imagegen override');
-  });
-
-  it('keeps Codex image projects on the shared media dispatcher contract', () => {
-    const out = composeSystemPrompt({
-      agentId: '  CoDeX  ',
-      metadata: {
-        kind: 'image',
-        imageModel: 'vela/gpt-image-2',
-        imageAspect: '1:1',
-        promptTemplate: { ...baseSummary },
-      },
-    });
-
-    expect(out).toContain('## Media generation contract');
-    expect(out).not.toContain('## Codex built-in imagegen override');
-  });
-
-  it('renders disabled media policy without byte-generation instructions or imagegen override', () => {
-    const out = composeSystemPrompt({
-      agentId: 'codex',
-      metadata: {
-        kind: 'image',
-        imageModel: 'gpt-image-2',
-        imageAspect: '1:1',
-        promptTemplate: { ...baseSummary },
-      },
-      mediaExecution: { mode: 'disabled' },
-    });
-
-    expect(out).toContain('## Media generation policy');
-    expect(out).toContain('OpenDesign-owned media execution is **disabled for this run**');
-    expect(out).toContain('External MCP media tools, when explicitly configured for this run, are outside');
-    expect(out).toMatch(/Do not call\s+`"\$OD_NODE_BIN" "\$OD_BIN" media generate`/);
+    expect(out).not.toContain('## Media generation (if asked)');
     expect(out).not.toContain('## Media generation contract');
-    expect(out).not.toContain('## Codex built-in imagegen override');
-    expect(out).not.toContain('Generate the image with Codex built-in imagegen');
-  });
-
-  it('renders enabled media allowlists in the media contract', () => {
-    const out = composeSystemPrompt({
-      metadata: {
-        kind: 'image',
-        imageModel: 'gpt-image-2',
-        imageAspect: '1:1',
-        promptTemplate: { ...baseSummary },
-      },
-      mediaExecution: {
-        mode: 'enabled',
-        allowedSurfaces: ['image'],
-        allowedModels: ['gpt-image-2'],
-      },
-    });
-
-    expect(out).toContain('## Media generation contract');
-    expect(out).toContain('### Active media policy scope');
-    expect(out).toContain('The dispatcher will reject surfaces or models outside this run');
-    expect(out).toContain('Allowed surfaces for this run: `image`.');
-    expect(out).toContain('Allowed models for this run: `gpt-image-2`.');
-    expect(out).toContain('### Allowed model IDs (per surface)');
-    expect(out).not.toContain('OpenDesign-owned media execution is **disabled for this run**');
-  });
-
-  it('renders BYOK media defaults in the media contract', () => {
-    const out = composeSystemPrompt({
-      metadata: {
-        kind: 'image',
-        imageModel: 'gpt-image-2',
-        imageAspect: '1:1',
-        promptTemplate: { ...baseSummary },
-      },
-      byokMediaDefaults: {
-        imageModel: 'aihubmix-qwen-image-2.0-pro',
-      },
-    });
-
-    expect(out).toContain('### Run-scoped BYOK media defaults');
-    expect(out).toContain('- Image model: `aihubmix-qwen-image-2.0-pro`');
-    expect(out).not.toContain('- Video model:');
-    expect(out).not.toContain('- Speech model:');
-    expect(out).toContain('### Allowed model IDs (per surface)');
-  });
-
-  it('gives a run-scoped BYOK image default precedence over project metadata', () => {
-    const out = composeSystemPrompt({
-      metadata: {
-        kind: 'image',
-        imageModel: 'vela/gpt-image-2',
-        imageAspect: '1:1',
-      },
-      byokMediaDefaults: {
-        imageModel: 'gpt-image-2',
-      },
-    });
-
-    expect(out).toContain('**imageModel**: vela/gpt-image-2');
-    expect(out).toContain('- Image model: `gpt-image-2`');
-    expect(out.replace(/\s+/g, ' ')).toContain(
-      'current user message, then the run-scoped BYOK image default, then the project metadata',
-    );
-  });
-
-  it('renders BYOK media defaults in the non-media dispatch hint', () => {
-    const out = composeSystemPrompt({
-      metadata: {
-        kind: 'prototype',
-        platform: 'responsive',
-      },
-      byokMediaDefaults: {
-        imageModel: 'senseaudio-image-1.0-260319',
-      },
-    });
-
-    expect(out).toContain('## Media generation (if asked)');
-    expect(out).toContain('### Run-scoped BYOK media defaults');
-    expect(out).toContain('- Image model: `senseaudio-image-1.0-260319`');
-    expect(out).toContain('IMAGE_MODEL="senseaudio-image-1.0-260319"');
-    expect(out).toContain('--model "$IMAGE_MODEL"');
-    expect(out).toContain('For image generation prefer your configured model: `senseaudio-image-1.0-260319`.');
+    expect(out).not.toContain('media wait');
     expect(out).not.toContain('--model flux-pro-ultra');
-    expect(out).not.toContain('For the best fal image model use `--model flux-pro-ultra`');
   });
-
-  it('keeps unrestricted enabled media contract unchanged', () => {
-    const out = composeSystemPrompt({
-      metadata: {
-        kind: 'image',
-        imageModel: 'gpt-image-2',
-        imageAspect: '1:1',
-        promptTemplate: { ...baseSummary },
-      },
-      mediaExecution: { mode: 'enabled' },
-    });
-
-    expect(out).toContain('## Media generation contract');
-    expect(out).not.toContain('### Active media policy scope');
-    expect(out).not.toContain('Allowed surfaces for this run');
-    expect(out).not.toContain('Allowed models for this run');
-  });
-
-  it('documents media generate handoffs as successful queued results', () => {
-    const out = composeSystemPrompt({
-      metadata: {
-        kind: 'image',
-        imageModel: 'gpt-image-2',
-        imageAspect: '16:9',
-      },
-    });
-
-    expect(out).toContain('always exits 0');
-    expect(out).toContain('as a handoff signal');
-    expect(out).toContain('`"$OD_NODE_BIN" "$OD_BIN" media generate` exits `0`');
-    expect(out).toContain('either `file` or `taskId`');
-    expect(out).toContain('`2` from `media wait` is not a failure');
-  });
-
 });

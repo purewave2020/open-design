@@ -23,7 +23,7 @@ vi.mock('../../src/collab/useWorkspaceContext', async (importOriginal) => {
 import { HomeView } from '../../src/components/HomeView';
 import { I18nProvider } from '../../src/i18n';
 
-async function renderMissingImageScenario(locale: 'en' | 'zh-CN') {
+async function renderMissingDeckScenario(locale: 'en' | 'zh-CN') {
   vi.stubGlobal('fetch', vi.fn<typeof fetch>(async (url) => {
     if (typeof url === 'string' && url === '/api/plugins') {
       return new Response(JSON.stringify({ plugins: [] }), {
@@ -44,7 +44,7 @@ async function renderMissingImageScenario(locale: 'en' | 'zh-CN') {
     </I18nProvider>,
   );
 
-  await pickHomeTemplate('image');
+  await pickHomeTemplate('deck');
   return screen.findByRole('alert');
 }
 
@@ -57,17 +57,17 @@ describe('HomeView missing bundled scenario error', () => {
   });
 
   it('explains the missing scenario and recovery step in Chinese while retaining its id', async () => {
-    const alert = await renderMissingImageScenario('zh-CN');
+    const alert = await renderMissingDeckScenario('zh-CN');
     expect(alert.textContent).toBe(
-      '内置场景“od-media-generation”未安装。请重新安装 OpenDesign，以恢复默认插件。',
+      '内置场景“example-simple-deck”未安装。请重新安装 OpenDesign，以恢复默认插件。',
     );
     expect(alert.textContent).not.toContain('Bundled scenario');
   });
 
   it('preserves the existing English guidance and diagnostic scenario id', async () => {
-    const alert = await renderMissingImageScenario('en');
+    const alert = await renderMissingDeckScenario('en');
     expect(alert.textContent).toBe(
-      'Bundled scenario "od-media-generation" is not installed. Reinstall the daemon to restore the default plugin set.',
+      'Bundled scenario "example-simple-deck" is not installed. Reinstall the daemon to restore the default plugin set.',
     );
   });
 });

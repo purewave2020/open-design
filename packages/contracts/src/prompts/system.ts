@@ -42,7 +42,6 @@ import {
   renderDeckFrameworkDirective,
   type DeckFrameworkMode,
 } from './deck-framework.js';
-import { MEDIA_GENERATION_CONTRACT } from './media-contract.js';
 import {
   composeOdNextStrategyRequestPromptV2,
   type OdNextStrategyRequestRecipeV2,
@@ -528,10 +527,6 @@ export function composeSystemPrompt({
     parts.push(`\n\n---\n\n${renderPrototypeSourceLayoutDirective()}`);
   }
 
-  if (!isAskMode && isMediaSurfaceEarly) {
-    parts.push(MEDIA_GENERATION_CONTRACT);
-  }
-
   if (!isAskMode && !isWebCloneRun && activeDesignSystemBody && activeDesignSystemBody.length > 0) {
     parts.push(ACTIVE_DESIGN_SYSTEM_VISUAL_DIRECTION_OVERRIDE);
   }
@@ -780,27 +775,11 @@ function imageLines(
 ): string[] {
   const out: string[] = [];
   if (metadata.kind === 'image') {
+    // Image generation was removed; legacy image projects stay readable but
+    // are steered to editable layouts or real images.
     out.push(
-      `- **imageModel**: ${metadata.imageModel ?? '(not provided)'}`,
+      'This is a legacy **image** project. Image generation is no longer available: do not call media generation tools. Design the requested visual as editable HTML/CSS/SVG or use real images, and say so briefly.',
     );
-    out.push(
-      `- **aspectRatio**: ${metadata.imageAspect ?? '(not provided; common choices include 1:1, 16:9, 9:16, 4:3, or 3:4)'}`,
-    );
-    if (metadata.imageStyle) {
-      out.push(`- **styleNotes**: ${metadata.imageStyle}`);
-    }
-    if (metadata.promptTemplate && metadata.promptTemplate.prompt.trim().length > 0) {
-      out.push(`- **referenceTemplate**: ${metadata.promptTemplate.title}`);
-    }
-    out.push('');
-    out.push(
-      'This is an **image** project. Plan the prompt carefully, then dispatch via the **media generation contract** using `"$OD_NODE_BIN" "$OD_BIN" media generate --surface image --model <imageModel>`. Do NOT emit `<artifact>` HTML for media surfaces.',
-    );
-    if (metadata.imageModel?.startsWith('vela/')) {
-      out.push(
-        'This OpenDesign Cloud `vela/*` model must go through the OD media dispatcher. Do not invoke the `vela` CLI or the remote media API directly; the daemon owns Workspace attribution, downloads, and final project-file placement.',
-      );
-    }
   }
   return out;
 }

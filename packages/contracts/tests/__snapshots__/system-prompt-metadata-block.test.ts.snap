@@ -31,12 +31,7 @@ exports[`renderMetadataBlock (characterization via composeSystemPrompt chat-mode
 These are the structured choices the user made (or skipped) when creating this project. Treat known fields as authoritative. Missing fields are unresolved facts, not mandatory questions; infer reasonable defaults and clarify only when an answer would materially change the result.
 
 - **kind**: image
-- **imageModel**: seedream
-- **aspectRatio**: 16:9
-- **styleNotes**: cinematic
-- **referenceTemplate**: Golden Hour Portrait
-
-This is an **image** project. Plan the prompt carefully, then dispatch via the **media generation contract** using \`"$OD_NODE_BIN" "$OD_BIN" media generate --surface image --model <imageModel>\`. Do NOT emit \`<artifact>\` HTML for media surfaces.
+This is a legacy **image** project. Image generation is no longer available: do not call media generation tools. Design the requested visual as editable HTML/CSS/SVG or use real images, and say so briefly.
 
 ### Reference prompt template — "Golden Hour Portrait"
 category: portrait · suggested model: seedream · aspect: 3:4 · tags: warm, portrait

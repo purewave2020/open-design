@@ -193,8 +193,9 @@ describe('renderSlimCoreCharter — frozen protocol markers', () => {
     ]) {
       expect(charter).toContain(marker);
     }
-    expect(charter).toContain('media generate --surface image');
-    expect(charter).toContain("runtime's native image-generation capability");
+    // Image generation was removed: the charter forbids it outright.
+    expect(charter).not.toContain('media generate --surface image');
+    expect(charter).toContain('Image generation is not available in this product.');
     expect(charter).toContain('copy every used image into the project');
     expect(charter).toContain('In text-artifact runs, embed available images as data URIs');
     expect(charter).not.toContain('generate and use realistic imagery whenever');
@@ -263,7 +264,9 @@ describe('slim core — moved-out content stays out (ownership)', () => {
       'utf8',
     );
     expect(routerSkill).toContain('<question-form id="task-type"');
-    expect(routerSkill).toContain('"HyperFrames"');
+    expect(routerSkill).toContain('"Slide deck"');
+    // Media routes (image/video/audio/HyperFrames) were removed from the router.
+    expect(routerSkill).not.toContain('"value": "image"');
     expect(routerSkill).toContain('only when two or more routes remain materially plausible');
     expect(routerSkill).toContain('does not by itself require a question form');
   });
@@ -466,7 +469,7 @@ describe('composeSystemPrompt — promptCoreVariant switch', () => {
     expect(out).toContain('## Active design system — Brand');
     expect(out).toContain('## Active skill — test-skill');
     expect(out).toContain('# Slide deck — fixed framework');
-    expect(out).toContain('## Media generation (if asked)');
+    expect(out).not.toContain('## Media generation (if asked)');
   });
 });
 
@@ -540,19 +543,6 @@ describe('composeSystemPrompt — slim payload gates (metadata facts / memory / 
     expect(classic).toContain('快速简报 — 30 秒');
   });
 
-  it('gates the media dispatch hint on the media-intent signal', () => {
-    expect(composeSystemPrompt(base)).toContain('## Media generation (if asked)');
-    expect(
-      composeSystemPrompt({ ...base, mediaHintSignal: false }),
-    ).not.toContain('## Media generation (if asked)');
-    // Media surfaces keep the full contract regardless of the signal.
-    const media = composeSystemPrompt({
-      metadata: { kind: 'image' },
-      executionProfile: 'filesystem',
-      mediaHintSignal: false,
-    });
-    expect(media).toContain('## Media generation contract');
-  });
 });
 
 describe('detectMediaIntentSignal', () => {
@@ -813,7 +803,6 @@ describe('composeSystemPrompt — slim layered ordering (cache-stable prefix)', 
     // stays out of the cached stable prefix.
     // Turn-variable blocks last, before the recency-pinned guard.
     const maybeDeck = at('## If this brief is a slide deck');
-    const mediaHint = at('## Media generation (if asked)');
     const guard = at('## Critical Constraint: Never Fabricate Conversation Turns');
     expect(security).toBeLessThan(conduct);
     expect(conduct).toBeLessThan(mode);
@@ -825,8 +814,8 @@ describe('composeSystemPrompt — slim layered ordering (cache-stable prefix)', 
     expect(memory).toBeLessThan(ds);
     expect(ds).toBeLessThan(metadataAt);
     expect(metadataAt).toBeLessThan(maybeDeck);
-    expect(maybeDeck).toBeLessThan(mediaHint);
-    expect(mediaHint).toBeLessThan(guard);
+    expect(maybeDeck).toBeLessThan(guard);
+    expect(out).not.toContain('## Media generation (if asked)');
   });
 
   it('classic head ordering is untouched (injection resistance still first)', () => {
