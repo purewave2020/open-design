@@ -49,7 +49,7 @@ describe('Discovery observation is evidence, not selection or completion', () =>
   });
   it('does not count failed, partial, missing or untrusted reads as loaded', () => {
     const fake = read('fake', 'ppt'); fake.data.input.file_path = `/user${fake.data.input.file_path}`;
-    const data = discoveryObservation([policy, read('a', 'audio'), result('a', 'failed', true), read('b', 'ppt', { limit: 10 }), result('b'), read('c', 'video'), fake, result('fake')]);
+    const data = discoveryObservation([policy, read('a', 'document'), result('a', 'failed', true), read('b', 'ppt', { limit: 10 }), result('b'), read('c', 'web-clone'), fake, result('fake')]);
     expect(data.skill_ids_loaded).toEqual([]);
     expect(data.skill_observation_status).toBe('partial');
     expect(data.skill_load_events).toEqual(expect.arrayContaining([expect.objectContaining({ status: 'failed' }), expect.objectContaining({ status: 'unknown' })]));

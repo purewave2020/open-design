@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+// Image generation was removed: `od media` keeps stock photo search only.
 const daemonRoot = fileURLToPath(new URL('..', import.meta.url));
 const cliEntry = fileURLToPath(new URL('../src/cli.ts', import.meta.url));
 const exec = promisify(execFile);
@@ -22,7 +23,7 @@ afterAll(async () => {
   await rm(dataDir, { recursive: true, force: true });
 });
 
-async function runMedia(args: string[], env: NodeJS.ProcessEnv = {}) {
+async function runMedia(args: string[]) {
   try {
     const result = await exec(process.execPath, [
       '--import', 'tsx', '--import', rejectNetwork, cliEntry, 'media', ...args,
@@ -39,7 +40,6 @@ async function runMedia(args: string[], env: NodeJS.ProcessEnv = {}) {
         OD_WORKSPACE_ID: '',
         OD_WORKSPACE_MEMBER_ID: '',
         OPEN_DESIGN_VELA_TELEMETRY: 'off',
-        ...env,
       },
     });
     return { code: 0, ...result };
@@ -53,40 +53,18 @@ async function runMedia(args: string[], env: NodeJS.ProcessEnv = {}) {
   }
 }
 
-function expectHelp(result: Awaited<ReturnType<typeof runMedia>>) {
-  expect(result, result.stderr).toMatchObject({ code: 0, stderr: '' });
-  expect(result.stdout).toContain('media generate --surface image --model <id>');
-  expect(result.stdout).toContain('--model    Model id from /api/media/models');
-}
-
 describe('od media help', () => {
-  it.each(['--help', '--h'])('prints generate %s before requiring project or generation parameters', async flag => {
-    expectHelp(await runMedia(['generate', flag]));
+  it.each([[[]], [['help']], [['--help']]])('prints stock-search help for %j', async (args) => {
+    const result = await runMedia(args);
+    expect(result, result.stderr).toMatchObject({ code: 0, stderr: '' });
+    expect(result.stdout).toContain('od media stock-search');
+    expect(result.stdout).toContain('Stock search:');
+    expect(result.stdout).not.toContain('media generate');
   });
 
-  it('prints generate help in the injected project context used by coding agents', async () => {
-    expectHelp(await runMedia(['generate', '--help'], { OD_PROJECT_ID: 'project-media' }));
-  });
-
-  it('does not dispatch a fully specified generation when help is requested', async () => {
-    expectHelp(await runMedia([
-      'generate', '--surface', 'image', '--model', 'vela/gpt-image-2',
-      '--prompt', 'A geometric poster', '--help',
-    ], { OD_PROJECT_ID: 'project-media' }));
-  });
-
-  it.each([['--help'], ['help']])('preserves existing help entry %j', async (...args) => {
-    expectHelp(await runMedia(args));
-  });
-
-  it.each([
-    { args: ['generate'], env: {}, message: 'project id required.' },
-    { args: ['generate'], env: { OD_PROJECT_ID: 'project-media' }, message: '--surface must be: image' },
-    { args: ['generate', '--surface', 'image'], env: { OD_PROJECT_ID: 'project-media' }, message: '--model required' },
-  ])('still rejects a real generation missing required inputs: $message', async ({ args, env, message }) => {
-    const result = await runMedia(args, env);
-    expect(result).toMatchObject({ code: 2, stdout: '' });
-    expect(result.stderr).toContain(message);
-    expect(result.stderr).not.toContain('Unexpected media network request');
+  it.each(['generate', 'wait', 'models'])('rejects the removed `od media %s` subcommand offline', async (sub) => {
+    const result = await runMedia([sub, '--surface', 'image', '--model', 'gpt-image-2', '--prompt', 'x']);
+    expect(result.code).toBe(1);
+    expect(result.stderr).toContain(`unknown subcommand: od media ${sub}`);
   });
 });

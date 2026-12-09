@@ -224,42 +224,6 @@ describe('composeSystemPrompt', () => {
     expect(prompt).toContain('The first output should be a live artifact/dashboard/report');
   });
 
-  it('keeps the slim design charter out of media-surface prompts', () => {
-    // Reviewer finding (#5603): with slim as the server default, the charter
-    // head was composed before the media surface was known, so image/video/
-    // audio runs carried the turn-1 discovery mandate and HTML handoff rules
-    // alongside the media contract — two mutually exclusive workflow
-    // authorities. The media contract must stay the only one.
-    for (const surface of ['image'] as const) {
-      const prompt = composeSystemPrompt({
-        promptCoreVariant: 'slim',
-        skillMode: surface,
-        metadata: { kind: surface } as any,
-      });
-      expect(prompt).not.toContain('# OpenDesign Charter');
-      expect(prompt).not.toContain('## Requirements Clarification Phase');
-      expect(prompt).not.toContain('## Delivery');
-      // Nor the Ask-mode charter (fourth-round finding): CHAT_MODE_OVERRIDE
-      // forbids creating media, contradicting the media contract below.
-      expect(prompt).not.toContain('# Ask mode');
-      expect(prompt).toContain('media generate');
-    }
-    // Non-media slim runs keep the charter head.
-    const design = composeSystemPrompt({ promptCoreVariant: 'slim' });
-    expect(design).toContain('# OpenDesign Charter');
-    expect(design).toContain('## Requirements Clarification Phase');
-  });
-
-  it('pins Cloud nano-banana shorthand and forbids reading generated media bytes back into context', () => {
-    const prompt = composeSystemPrompt({
-      skillMode: 'image',
-      metadata: { kind: 'image', imageModel: 'vela/nano-banana-2' } as any,
-    });
-
-    expect(prompt).toContain('`nano-banana` and `nano-banana-2` mean');
-    expect(prompt).toContain('Do not call `Read` on the generated image');
-  });
-
   it('does not add the responsive web contract to deck metadata without platform fields', () => {
     const prompt = composeSystemPrompt({
       metadata: {
@@ -290,7 +254,9 @@ describe('composeSystemPrompt', () => {
       skillModes: ['deck', 'image'],
     });
 
-    expect(prompt).toContain('## Media generation contract');
+    // Image generation was removed: an image surface no longer composes the
+    // media contract, and it still does not borrow the deck framework.
+    expect(prompt).not.toContain('## Media generation contract');
     expect(prompt).not.toContain('# Slide deck — fixed framework');
   });
 
@@ -382,76 +348,9 @@ describe('composeSystemPrompt', () => {
       expect(prompt).toContain('Do not output generated source code in a `<artifact type="text/html">...</artifact>` block.');
     });
 
-    it('uses Vela media defaults only for AMR and forbids direct Vela calls', () => {
-      const amrPrompt = composeSystemPrompt({
-        agentId: 'amr',
-        metadata: { kind: 'image', imageModel: 'vela/gpt-image-2' } as any,
-      });
-      expect(amrPrompt).toContain('Image model: `vela/gpt-image-2`');
-      expect(amrPrompt).not.toContain(
-        'Video model: `vela/doubao-seedance-2-0-260128`',
-      );
-      expect(amrPrompt).toContain('### OpenDesign Cloud media defaults');
-      expect(amrPrompt).not.toContain('### Run-scoped BYOK media defaults');
-      expect(amrPrompt).toContain('Never invoke the `vela` CLI directly');
-      expect(amrPrompt).toContain('trusted Workspace attribution');
-
-      const claudePrompt = composeSystemPrompt({ agentId: 'claude' });
-      expect(claudePrompt).not.toContain('Image model: `vela/gpt-image-2`');
-      expect(claudePrompt).toContain('`--model flux-pro-ultra`');
-    });
-
-    it('keeps image completion copy concrete while retaining internal diagnostics', () => {
-      const imagePrompt = composeSystemPrompt({
-        agentId: 'amr',
-        locale: 'zh-CN',
-        metadata: { kind: 'image', imageModel: 'vela/gpt-image-2' } as any,
-      });
-      expect(imagePrompt).toContain('reply exactly `图片已生成`');
-      expect(imagePrompt).toContain('`error.nextStep`');
-      expect(imagePrompt).toContain(
-        '图片没生成出来,不是你的操作有误 —— 这次是 Open Design 自己的问题,我们已经记下了。重试一般能恢复;反复出现的话联系我们。',
-      );
-      expect(imagePrompt).toContain('tool output and daemon logs');
-      expect(imagePrompt).not.toContain('the filename, the model used');
-      expect(imagePrompt).not.toContain('surface them verbatim to the user');
-      expect(imagePrompt).not.toContain('quote the real stderr / exit code');
-
-      const prototypePrompt = composeSystemPrompt({
-        agentId: 'amr',
-        locale: 'zh-CN',
-        metadata: { kind: 'prototype' } as any,
-      });
-      expect(prototypePrompt).toContain('reply exactly `图片已生成`');
-      expect(prototypePrompt).toContain('`error.nextStep`');
-      expect(prototypePrompt).toContain(
-        '图片没生成出来,不是你的操作有误 —— 这次是 Open Design 自己的问题,我们已经记下了。重试一般能恢复;反复出现的话联系我们。',
-      );
-      expect(prototypePrompt).toContain('IMAGE_MODEL="vela/gpt-image-2"');
-      expect(prototypePrompt).not.toContain(
-        'For the best fal image model use `--model flux-pro-ultra`',
-      );
-    });
-
     // The classified-failure branch has to reach the prompt the DAEMON
     // composes, not just the copy in packages/contracts. Reclassifying a
     // provider verdict from wording is what used to hide the real next step.
-    it('preserves the classified failure routing in both prompts', () => {
-      for (const metadata of [
-        { kind: 'image', imageModel: 'vela/gpt-image-2' },
-        { kind: 'prototype' },
-      ]) {
-        const prompt = composeSystemPrompt({
-          agentId: 'amr',
-          locale: 'zh-CN',
-          metadata: metadata as any,
-        });
-        expect(prompt).toContain('图片模型的额度用完了 —— 重试不会恢复,去充值或换一个图片模型。');
-        expect(prompt.replace(/\s+/g, ' ')).toContain(
-          'never re-derive a verdict from wording, HTTP status, a placeholder/stub',
-        );
-      }
-    });
 
     it('prioritizes question forms over native tool calls when clarifying', () => {
       const prompt = composeSystemPrompt({ agentId: 'amr' });
@@ -559,18 +458,6 @@ describe('composeSystemPrompt', () => {
       expect(prompt).not.toContain('mcp__<server>__authenticate');
     });
 
-    it('keeps the media-execution-disabled block, still with no MCP directive', () => {
-      const prompt = composeSystemPrompt({
-        metadata: { kind: 'image' },
-        mediaExecution: { mode: 'disabled' },
-      });
-      expect(prompt).toContain('OpenDesign-owned media execution is **disabled for this run**');
-      expect(prompt).toContain('use the fixed `unsupported` sentence');
-      expect(prompt).toContain('这次任务里不能生成图片 —— 需要图片的话,新建一个图片项目再试。');
-      expect(prompt).not.toContain('describe the intended creative brief');
-      expect(prompt).not.toContain('## Media generation contract');
-      expect(prompt).not.toContain('External MCP servers — already authenticated');
-    });
   });
 
   describe('renderConnectedExternalMcpDirective', () => {

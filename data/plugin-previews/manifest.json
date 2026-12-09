@@ -953,13 +953,6 @@
       "holdMs": 1267,
       "hash": "8cf3c8d52a25c2d3"
     },
-    "example-image-poster": {
-      "video": "example-image-poster/00d013a54b3c6027/preview.mp4",
-      "poster": "example-image-poster/00d013a54b3c6027/poster.jpg",
-      "durationMs": 1267,
-      "holdMs": 1267,
-      "hash": "00d013a54b3c6027"
-    },
     "example-doc-kami-parchment": {
       "video": "example-doc-kami-parchment/fc9c7ea1bcd4e1be/preview.mp4",
       "poster": "example-doc-kami-parchment/fc9c7ea1bcd4e1be/poster.jpg",

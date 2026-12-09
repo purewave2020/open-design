@@ -3,7 +3,7 @@
   "specVersion": "1.0.0",
   "name": "od-next-strategy",
   "title": "OD Next Strategy V2",
-  "version": "3.3.8",
+  "version": "3.3.10",
   "publishedAt": "2026-08-14T10:44:00Z",
   "description": "Bundled, inactive OD Next planning and Build strategy content.",
   "license": "MIT",
@@ -37,7 +37,7 @@
       "assets": {
         "core": {
           "path": "./assets/core-system-prompt.md",
-          "version": "3.2.0"
+          "version": "3.3.0"
         },
         "orchestration": {
           "path": "./assets/general-orchestration.md",
@@ -92,7 +92,7 @@
           {
             "taskType": "discovery",
             "path": "./assets/task-profiles/discovery.md",
-            "version": "3.2.3",
+            "version": "3.2.5",
             "rollout": "active",
             "projectKinds": [
               "generic"
@@ -108,10 +108,6 @@
               },
               {
                 "path": "./assets/task-profiles/document.md",
-                "version": "3.1.1"
-              },
-              {
-                "path": "./assets/task-profiles/image.md",
                 "version": "3.1.1"
               },
               {
@@ -165,7 +161,6 @@
         "./assets/task-profiles/marketing.md",
         "./references/task-profile-mapping.md",
         "./assets/task-profiles/document.md",
-        "./assets/task-profiles/image.md",
         "./assets/task-profiles/web-clone.md",
         "./assets/task-profiles/webgl.md",
         "./assets/task-profiles/live-artifact.md",

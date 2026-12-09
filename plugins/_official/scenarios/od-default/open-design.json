@@ -120,7 +120,6 @@
     "capabilities": [
       "prompt:inject",
       "pipeline:*",
-      "media:image",
       "fs:write"
     ],
     "useCase": {

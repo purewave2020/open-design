@@ -208,8 +208,6 @@ describe('server route inventory', () => {
       'GET /api/atoms/:id',
     ];
     const mediaConfigRouteKeys = [
-      'GET /api/media/models',
-      'GET /api/media/providers/aihubmix/models',
       'GET /api/media/config',
       'PUT /api/media/config',
       'GET /api/app-config',
@@ -220,11 +218,7 @@ describe('server route inventory', () => {
       'POST /api/orbit/run',
       'POST /api/system/open-external',
       'POST /api/dialog/open-folder',
-      'POST /api/projects/:id/media/generate',
-      'POST /api/tools/media/generate',
       'POST /api/research/search',
-      'POST /api/media/tasks/:id/wait',
-      'GET /api/projects/:id/media/tasks',
     ];
     // Website Clone agents use these project-scoped routes to ask the daemon
     // to launch system Chrome outside their process sandbox. This is also the
@@ -283,7 +277,7 @@ describe('server route inventory', () => {
     expect(routeKeys.filter((key) => key === 'POST /api/projects/:id/upload')).toHaveLength(1);
     expect(routeKeys.filter((key) => key === 'POST /api/runs')).toHaveLength(1);
     expect(routeKeys.filter((key) => key === 'POST /api/chat')).toHaveLength(1);
-    expect(routeKeys.filter((key) => key === 'POST /api/media/tasks/:id/wait')).toHaveLength(1);
+    expect(routeKeys.filter((key) => key === 'POST /api/media/tasks/:id/wait')).toHaveLength(0);
     expect(routeKeys.filter((key) => key === 'GET /api/marketplaces')).toHaveLength(1);
     expect(routeKeys.filter((key) => key === 'POST /api/projects/:id/plugins/share-tasks')).toHaveLength(1);
     for (const [index, key] of routeKeys.entries()) {

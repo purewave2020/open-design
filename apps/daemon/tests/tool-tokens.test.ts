@@ -5,7 +5,6 @@ import {
   CHAT_TOOL_ENDPOINTS,
   CHAT_TOOL_OPERATIONS,
   DEFAULT_TOOL_TOKEN_TTL_MS,
-  MEDIA_TASK_WAIT_TOOL_ENDPOINT,
   resolveChatToolTokenTtlMs,
   ToolTokenRegistry,
 } from '../src/tool-tokens.js';
@@ -126,8 +125,10 @@ describe('run-scoped tool tokens', () => {
     const grant = registry.mint({ runId: 'run-defaults', projectId: 'project-a', nowMs: 1_000 });
 
     expect(grant.allowedEndpoints).toEqual([...CHAT_TOOL_ENDPOINTS]);
-    expect(MEDIA_TASK_WAIT_TOOL_ENDPOINT).toBe('/api/media/tasks/:id/wait');
-    expect(grant.allowedEndpoints).toContain(MEDIA_TASK_WAIT_TOOL_ENDPOINT);
+    // Image generation was removed: no media generate or task-wait grants.
+    expect(grant.allowedEndpoints).not.toContain('/api/tools/media/generate');
+    expect(grant.allowedEndpoints).not.toContain('/api/media/tasks/:id/wait');
+    expect(grant.allowedOperations).not.toContain('media:generate');
     expect(grant.allowedEndpoints).toContain('/api/tools/deliverable-syntax/check');
     expect(grant.allowedOperations).toEqual([...CHAT_TOOL_OPERATIONS]);
     expect(grant.allowedOperations).toContain('deliverable-syntax:check');

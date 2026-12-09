@@ -1656,8 +1656,7 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
         max_tokens:
           typeof maxTokens === 'number' && maxTokens > 0 ? maxTokens : 8192,
         stream: true,
-        tools: opts.tools,
-        tool_choice: 'auto',
+        ...(opts.tools.length > 0 ? { tools: opts.tools, tool_choice: 'auto' } : {}),
       };
       const response = await fetch(url, {
         ...toolCtx.requestInit,
@@ -1821,8 +1820,9 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
     > => {
       const payload: any = {
         ...buildAnthropicChatPayload(model, systemPrompt, anthMessages, maxTokens),
-        tools: openaiToolsToAnthropic(opts.tools),
-        tool_choice: { type: 'auto' },
+        ...(opts.tools.length > 0
+          ? { tools: openaiToolsToAnthropic(opts.tools), tool_choice: { type: 'auto' } }
+          : {}),
       };
       const response = await fetch(anthropicUrl, {
         ...toolCtx.requestInit,
@@ -1983,7 +1983,7 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
         generationConfig: {
           maxOutputTokens: typeof maxTokens === 'number' && maxTokens > 0 ? maxTokens : 8192,
         },
-        tools: openaiToolsToGemini(opts.tools),
+        ...(opts.tools.length > 0 ? { tools: openaiToolsToGemini(opts.tools) } : {}),
       };
       if (typeof systemPrompt === 'string' && systemPrompt) {
         payload.systemInstruction = { parts: [{ text: systemPrompt }] };
@@ -2265,7 +2265,9 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
     providerId: 'senseaudio',
     logTag: 'proxy:senseaudio',
     defaultBaseUrl: 'https://api.senseaudio.cn',
-    tools: BYOK_SENSEAUDIO_TOOLS,
+    // Image generation was removed: the in-chat generate_image tool is no
+    // longer offered, so the model can never dispatch an image request.
+    tools: [],
     buildHeaders: (apiKey) => ({ Authorization: `Bearer ${apiKey}` }),
     isImageModel: isSenseAudioImageModel,
     runImage: executeGenerateImage,
@@ -2281,7 +2283,8 @@ export function registerChatRoutes(app: Express, ctx: RegisterChatRoutesDeps) {
     providerId: 'aihubmix',
     logTag: 'proxy:aihubmix',
     defaultBaseUrl: AIHUBMIX_DEFAULT_BASE_URL,
-    tools: BYOK_AIHUBMIX_TOOLS,
+    // Image generation was removed: no generate_image tool is offered.
+    tools: [],
     buildHeaders: (apiKey) => aihubmixHeaders(apiKey),
     isImageModel: isAIHubMixImageModel,
     runImage: executeAIHubMixGenerateImage,

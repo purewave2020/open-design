@@ -66,24 +66,6 @@ describe('DISCOVERY_AND_PHILOSOPHY (contracts copy) — TodoWrite plan item coun
 });
 
 describe('DISCOVERY_AND_PHILOSOPHY (contracts copy) — prompt routing parity', () => {
-  it('keeps image result copy user-friendly without discarding tool diagnostics', () => {
-    const prompt = composeSystemPrompt({
-      locale: 'zh-CN',
-      metadata: { kind: 'image' } as any,
-    });
-
-    expect(prompt).toContain('reply exactly `图片已生成`');
-    expect(prompt).toContain('提示词没通过内容审核 —— 换个说法、去掉敏感内容再试。');
-    expect(prompt).toContain(
-      '图片没生成出来,不是你的操作有误 —— 这次是 Open Design 自己的问题,我们已经记下了。重试一般能恢复;反复出现的话联系我们。',
-    );
-    // OPEND-2577: an internal code is a support ticket, not a next step.
-    expect(prompt).not.toContain('错误代码');
-    expect(prompt).not.toContain('图片生成服务暂时不可用');
-    expect(prompt).toContain('tool output and daemon logs');
-    expect(prompt).not.toContain('surface the actual stderr / exit status');
-  });
-
   it('keeps clarification on demand and leaves task-type routing to od-default', () => {
     expect(DISCOVERY_AND_PHILOSOPHY).toContain(
       'A first turn, a new project, a discovery stage, or an unfilled metadata field does not by itself require a form.',
@@ -283,7 +265,7 @@ describe('composeSystemPrompt', () => {
     );
   });
 
-  it('does not include the HTML discovery layer for media surfaces', () => {
+  it('steers legacy image projects away from image generation', () => {
     const prompt = composeSystemPrompt({
       metadata: {
         kind: 'image',
@@ -294,6 +276,8 @@ describe('composeSystemPrompt', () => {
 
     expect(prompt).not.toContain('# OD core directives');
     expect(prompt).not.toContain('<question-form id="discovery"');
-    expect(prompt).toContain('## Media generation contract');
+    expect(prompt).not.toContain('## Media generation contract');
+    expect(prompt).not.toContain('media generate');
+    expect(prompt).toContain('Image generation is no longer available');
   });
 });

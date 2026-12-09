@@ -62,16 +62,6 @@ describe('active skill clarification policy', () => {
       forbidden: ['ALWAYS ask or recommend', 'Only after those are clear'],
     },
     {
-      path: 'design-templates/image-poster/SKILL.md',
-      required: 'Ask only when the choice would materially change',
-      forbidden: ['(unknown\n— ask)'],
-    },
-    {
-      path: 'plugins/_official/examples/image-poster/SKILL.md',
-      required: 'Ask only when the choice would materially change',
-      forbidden: ['(unknown\n— ask)'],
-    },
-    {
       path: 'design-templates/contact-widget/SKILL.md',
       required: 'Ask one\n   consolidated form only if a missing value would materially change',
       forbidden: ['Ask the user for: primary color'],

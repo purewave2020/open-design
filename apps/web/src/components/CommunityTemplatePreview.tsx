@@ -70,7 +70,6 @@ const COMMUNITY_TYPES: Partial<Record<CreationTypeId, TemplateType>> = {
   prototype: 'Prototype',
   deck: 'Slides',
   document: 'Document',
-  image: 'Image',
   webgl: 'WebGL',
   'live-artifact': 'Live Artifact',
 };
@@ -78,7 +77,7 @@ const COMMUNITY_TYPES: Partial<Record<CreationTypeId, TemplateType>> = {
 // Grouping is Community-specific; priority comes only from the shared order.
 // Empty categories keep their entry rather than depending on the catalogue.
 const COMMUNITY_INLINE_TYPES: ReadonlySet<TemplateType> = new Set([
-  'Prototype', 'Slides', 'Document', 'Image',
+  'Prototype', 'Slides', 'Document',
 ]);
 
 export const TEMPLATE_TYPE_ORDER: TemplateType[] = CREATION_TYPE_ORDER.flatMap((id) => {

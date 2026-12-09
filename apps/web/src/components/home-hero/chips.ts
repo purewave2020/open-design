@@ -262,25 +262,6 @@ export const HOME_HERO_CHIPS: ReadonlyArray<HomeHeroChip> = [
     },
   },
   {
-    id: 'image',
-    label: 'Image',
-    icon: 'image',
-    group: 'create',
-    description: 'Posters, graphics & art',
-    action: {
-      kind: 'apply-scenario',
-      pluginId: 'od-media-generation',
-      projectKind: 'image',
-      automaticDefault: true,
-      inputs: {
-        mediaKind: 'image',
-        subject: 'a polished product concept',
-        style: 'cinematic, high-quality, on-brand',
-        aspect: '16:9',
-      },
-    },
-  },
-  {
     id: 'create-plugin',
     label: 'Create plugin',
     icon: 'edit',
@@ -327,9 +308,8 @@ export { CREATION_TYPE_ORDER as CREATE_RAIL_ORDER } from '../creation-type-order
 // other create type in this exact order, so no artifact kind loses its
 // discoverable entry to the fold. The two lists together cover
 // `CREATE_RAIL_ORDER`; `TypePillRow.more-order.test.tsx` pins both.
-export const HOME_TYPE_ROW_IDS: readonly string[] = ['prototype', 'deck', 'image'];
+export const HOME_TYPE_ROW_IDS: readonly string[] = ['prototype', 'deck', 'document'];
 export const HOME_TYPE_ROW_MORE_IDS: readonly string[] = [
-  'document',
   'web-clone',
   'live-artifact',
   'webgl',

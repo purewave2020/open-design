@@ -15,7 +15,7 @@ it('loads the deck framework lazily for Discovery while preserving the existing 
   expect(resolveOdNextDeckFrameworkMode({ taskType: 'ppt', hasExistingDeckArtifact: true })).toBe('legacy_compatible');
 });
 
-it('ships seven loadable main Skills without restoring the retired machine protocol', async () => {
+it('ships six loadable main Skills without restoring the retired machine protocol', async () => {
   const resolved = await resolvePluginFolder({ folder, folderId: 'od-next-strategy', sourceKind: 'bundled', source: folder, trust: 'bundled' });
   if (!resolved.ok) throw Error(resolved.errors.join(';'));
   const binding = createBundledStrategyBindingV2({ plugin: resolved.record, taskType: 'discovery' });
@@ -32,7 +32,9 @@ it('ships seven loadable main Skills without restoring the retired machine proto
   expect(assets.taskSkill).toContain('Only for a request that authorizes producing or editing an artifact');
   expect(assets.taskSkill).toContain('production-ready');
   expect(assets.taskSkill).not.toMatch(/requiredDeliverables|runtime-state|planContractHash/);
-  expect(DELIVERABLE_SKILLS).toHaveLength(7);
+  // Image generation was removed, so there is no image main Skill.
+  expect(DELIVERABLE_SKILLS).toHaveLength(6);
+  expect(DELIVERABLE_SKILLS.map((skill) => skill.id)).not.toContain('image');
   for (const skill of DELIVERABLE_SKILLS) {
     expect(assets.taskSkill).toContain(`${assets.taskProfileRoot}/${skill.id}.md`);
     const body = await readFile(path.join(folder, `assets/task-profiles/${skill.id}.md`), 'utf8');

@@ -1609,21 +1609,18 @@ export const zhTW: Dict = {
   "useEverywhere.section.cli.bullet1":
     "`od`（無參數）— 啟動 daemon 並開啟網頁 UI。",
   "useEverywhere.section.cli.bullet2":
-    "`od media generate ...` — 透過統一的媒體協定產生圖片／影片／音訊位元組。",
-  "useEverywhere.section.cli.bullet3":
     "`od run ...` — 從提示 + 技能啟動一次專案執行。",
-  "useEverywhere.section.cli.bullet4":
+  "useEverywhere.section.cli.bullet3":
     "`od plugin install <source>` / `od plugin apply <id>` — 安裝並套用社群外掛。",
-  "useEverywhere.section.cli.bullet5":
+  "useEverywhere.section.cli.bullet4":
     "`od skills list` / `od design-systems list` — 檢視本機可用的項目。",
-  "useEverywhere.section.cli.bullet6":
+  "useEverywhere.section.cli.bullet5":
     "`od status` / `od doctor` — 驗證 daemon 健康狀態並偵測您 PATH 上的 Agent CLI。",
-  "useEverywhere.section.cli.snippet1": "產生影像（委派給已設定的媒體提供者）",
-  "useEverywhere.section.cli.snippet2":
+  "useEverywhere.section.cli.snippet1":
     "以無頭模式執行情境外掛，並以 JSON 行的形式串流事件",
-  "useEverywhere.section.cli.snippet3": "盤點本機可用的技能與設計系統",
-  "useEverywhere.section.cli.snippet4": "透過 CLI 檢查已植入的成品",
-  "useEverywhere.section.cli.snippet5":
+  "useEverywhere.section.cli.snippet2": "盤點本機可用的技能與設計系統",
+  "useEverywhere.section.cli.snippet3": "透過 CLI 檢查已植入的成品",
+  "useEverywhere.section.cli.snippet4":
     "驗證環境 + 已偵測到的 Agent（Claude、Codex、Cursor、…）",
   "useEverywhere.section.cli.footer":
     "所有子指令都接受 `--daemon-url http://127.0.0.1:<port>`，以指定某個正在執行的 daemon — 在執行沙箱化的第二個執行個體進行測試時很有用。",

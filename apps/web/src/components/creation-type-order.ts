@@ -4,7 +4,6 @@ export const CREATION_TYPE_ORDER = [
   'prototype',
   'deck',
   'document',
-  'image',
   'web-clone',
   'webgl',
   'live-artifact',

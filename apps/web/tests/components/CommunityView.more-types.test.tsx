@@ -103,7 +103,6 @@ describe('CommunityView — 更多 is a fixed list (OPEND-3098)', () => {
       'prototype',
       'deck',
       'document',
-      'image',
     ]);
     const popover = openMore();
     expect(
@@ -135,15 +134,14 @@ describe('CommunityView — 更多 is a fixed list (OPEND-3098)', () => {
     fireEvent.click(screen.getByTestId('community-type-tab-live-artifact-more'));
 
     expect(screen.queryByTestId('community-type-tabs-popover')).toBeNull();
-    // The picked kind is promoted inline after 图片 so the selection is visible.
+    // The picked kind is promoted inline after 文档 so the selection is visible.
     expect(inlineTabs().map((tab) => tab.getAttribute('data-chip'))).toEqual([
       'prototype',
       'deck',
       'document',
-      'image',
       'live-artifact',
     ]);
-    expect(inlineTabs()[4]!.classList.contains('is-active')).toBe(true);
+    expect(inlineTabs()[3]!.classList.contains('is-active')).toBe(true);
     expect(cards()).toHaveLength(0);
     expect(screen.getByTestId('community-empty-state')).toBeTruthy();
     expect(screen.getByText('No Live Artifact templates yet')).toBeTruthy();
