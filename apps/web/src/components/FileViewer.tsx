@@ -352,6 +352,11 @@ import {
   readManualEditOuterHtml,
   readManualEditStyles,
 } from '../edit-mode/source-patches';
+import {
+  localizeManualEditPatch,
+  parseManualEditFragmentTargetId,
+  resolveManualEditFragmentFile,
+} from '../edit-mode/fragment-targets';
 import { MANUAL_EDIT_STYLE_PROPS, type ManualEditBridgeMessage, type ManualEditHistoryEntry, type ManualEditPatch, type ManualEditStyles, type ManualEditTarget } from '../edit-mode/types';
 import { isRenderableSketchJson, SketchPreview } from './SketchPreview';
 import {
@@ -9383,6 +9388,10 @@ function HtmlViewer({
   useExperienceError(manualEditError, 'manual_edit', projectId);
   const [manualEditSaving, setManualEditSaving] = useState(false);
   const manualEditSavingRef = useRef(false);
+  // Sources of runtime-loaded HTML fragments (src/modules/<name>/<name>.html)
+  // whose nodes are being edited, keyed by project path. A ref, not state: the
+  // bridge message handler closes over an older render.
+  const manualEditFragmentSourcesRef = useRef<Map<string, string>>(new Map());
   const manualEditPendingStyleRef = useRef<ManualEditPendingStyleSave | null>(null);
   const manualEditStyleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const manualEditPreviewVersionRef = useRef(0);
@@ -13240,6 +13249,7 @@ function HtmlViewer({
 
   useEffect(() => {
     if (!manualEditMode) {
+      manualEditFragmentSourcesRef.current.clear();
       setManualEditTargets([]);
       setSelectedManualEditTarget(null);
       setManualEditHoverTarget(null);
@@ -13276,6 +13286,7 @@ function HtmlViewer({
       ) return;
       if (data.type === 'od-edit-targets' && Array.isArray(data.targets)) {
         setManualEditTargets(data.targets);
+        prefetchManualEditFragmentSources(data.targets);
         // Target broadcasts can be briefly empty while the iframe/save path is
         // settling; keep the user's inspector selection unless a fresh copy is
         // available to update its metadata.
@@ -13401,8 +13412,83 @@ function HtmlViewer({
     return manualEditPreviewVersionRef.current;
   }
 
+  // Prototype modules render markup loaded from HTML fragments at runtime
+  // (src/modules/<name>/<name>.html). The edit bridge tags those nodes with
+  // `<fragment>::path-…` ids; their reads and writes go to the fragment file,
+  // never to this viewer's own HTML source.
+  function manualEditFragmentFor(id: string | null | undefined): { file: string; localId: string } | null {
+    if (!id) return null;
+    const parsed = parseManualEditFragmentTargetId(id);
+    if (!parsed) return null;
+    const fragmentFile = resolveManualEditFragmentFile(file.name, parsed.file);
+    if (!fragmentFile || fragmentFile === file.name) return null;
+    return { file: fragmentFile, localId: parsed.localId };
+  }
+
+  // `base` is this viewer's source; fragment targets read from their cached
+  // fragment source instead (empty until loaded, so reads fall back to the
+  // live target snapshot).
+  function manualEditTargetSource(base: string, id: string): { source: string; id: string } {
+    const fragment = manualEditFragmentFor(id);
+    if (!fragment) return { source: base, id };
+    return { source: manualEditFragmentSourcesRef.current.get(fragment.file) ?? '', id: fragment.localId };
+  }
+
+  function readManualEditTargetFields(base: string, id: string) {
+    const target = manualEditTargetSource(base, id);
+    return readManualEditFields(target.source, target.id);
+  }
+
+  function readManualEditTargetStyles(base: string, id: string): ManualEditStyles {
+    const target = manualEditTargetSource(base, id);
+    return readManualEditStyles(target.source, target.id);
+  }
+
+  function readManualEditTargetAttributes(base: string, id: string): Record<string, string> {
+    const target = manualEditTargetSource(base, id);
+    return readManualEditAttributes(target.source, target.id);
+  }
+
+  function readManualEditTargetOuterHtml(base: string, id: string): string {
+    const target = manualEditTargetSource(base, id);
+    return readManualEditOuterHtml(target.source, target.id);
+  }
+
+  function manualEditHistoryStyleSnapshotForTarget(base: string, patch: ManualEditPatch) {
+    if (!('id' in patch)) return manualEditHistoryStyleSnapshot(base, patch);
+    const target = manualEditTargetSource(base, patch.id);
+    return manualEditHistoryStyleSnapshot(target.source, localizeManualEditPatch(patch, target.id));
+  }
+
+  async function loadManualEditFragmentSource(fragmentFile: string): Promise<string | null> {
+    const cached = manualEditFragmentSourcesRef.current.get(fragmentFile);
+    if (cached !== undefined) return cached;
+    const text = await fetchProjectFileText(projectId, fragmentFile, {
+      cache: 'no-store',
+      cacheBustKey: Date.now(),
+      workspaceContext,
+    });
+    if (text == null) return null;
+    // A save may have landed while this read was in flight; keep that copy.
+    const current = manualEditFragmentSourcesRef.current.get(fragmentFile);
+    if (current !== undefined) return current;
+    manualEditFragmentSourcesRef.current.set(fragmentFile, text);
+    return text;
+  }
+
+  function prefetchManualEditFragmentSources(targets: ManualEditTarget[]) {
+    const pending = new Set<string>();
+    for (const target of targets) {
+      const fragment = manualEditFragmentFor(target.id);
+      if (fragment && !manualEditFragmentSourcesRef.current.has(fragment.file)) pending.add(fragment.file);
+    }
+    pending.forEach((fragmentFile) => {
+      void loadManualEditFragmentSource(fragmentFile);
+    });
+  }
+
   function inspectorManualEditStyles(target: ManualEditTarget, baseSource: string): ManualEditStyles {
-    const inlineStyles = readManualEditStyles(baseSource, target.id);
+    const inlineStyles = readManualEditTargetStyles(baseSource, target.id);
     return mergeManualEditInspectorStyles(inlineStyles, target.styles);
   }
 
@@ -13411,14 +13497,14 @@ function HtmlViewer({
     savedStyles: Partial<ManualEditStyles>,
     savedSource: string,
   ) {
-    if (id !== '__body__' && !readManualEditOuterHtml(savedSource, id)) {
+    if (id !== '__body__' && !readManualEditTargetOuterHtml(savedSource, id)) {
       setManualEditError('The selected target no longer exists in the saved source. Refreshing the preview.');
       setSelectedManualEditTarget(null);
       setManualEditFrozenSource(null);
       setReloadKey((key) => key + 1);
       return;
     }
-    const sourceStyles = readManualEditStyles(savedSource, id);
+    const sourceStyles = readManualEditTargetStyles(savedSource, id);
     const supersededStyles = manualEditPendingStyleRef.current?.id === id
       ? manualEditPendingStyleRef.current.styles
       : {};
@@ -13502,7 +13588,7 @@ function HtmlViewer({
         : manualEditTargets.find((item) => item.id === pending.id) ?? null;
     const sourceStyles = target
       ? inspectorManualEditStyles(target, base)
-      : readManualEditStyles(base, pending.id);
+      : readManualEditTargetStyles(base, pending.id);
     const resetStyles = MANUAL_EDIT_STYLE_PROPS.reduce<Partial<ManualEditStyles>>((acc, key) => {
       acc[key] = sourceStyles[key] ?? '';
       return acc;
@@ -13750,18 +13836,30 @@ function HtmlViewer({
     setManualEditDraft(nextDraft);
     setManualEditDraftDirty(false);
     setManualEditError(null);
+    // A node from a runtime-loaded fragment reads its fields from that
+    // fragment file. When it was not cached yet the draft above fell back to
+    // the live DOM; refresh it from source unless the user already changed it.
+    const fragment = manualEditFragmentFor(target.id);
+    if (!fragment || manualEditFragmentSourcesRef.current.has(fragment.file)) return;
+    const loaded = await loadManualEditFragmentSource(fragment.file);
+    if (loaded == null || selectedManualEditTargetIdRef.current !== target.id) return;
+    const refreshedDraft = manualEditDraftForTarget(target, sourceRef.current ?? '');
+    if (manualEditSelectionDraftRef.current?.draft === nextDraft) {
+      manualEditSelectionDraftRef.current = { id: target.id, draft: refreshedDraft };
+    }
+    setManualEditDraft((current) => (current === nextDraft ? refreshedDraft : current));
   }
 
   function manualEditDraftForTarget(target: ManualEditTarget, base: string): ManualEditDraft {
-    const fields = readManualEditFields(base, target.id);
+    const fields = readManualEditTargetFields(base, target.id);
     return {
       text: fields.text ?? target.fields.text ?? target.text,
       href: fields.href ?? target.fields.href ?? '',
       src: fields.src ?? target.fields.src ?? '',
       alt: fields.alt ?? target.fields.alt ?? '',
       styles: inspectorManualEditStyles(target, base),
-      attributesText: JSON.stringify(readManualEditAttributes(base, target.id), null, 2),
-      outerHtml: readManualEditOuterHtml(base, target.id) || target.outerHtml,
+      attributesText: JSON.stringify(readManualEditTargetAttributes(base, target.id), null, 2),
+      outerHtml: readManualEditTargetOuterHtml(base, target.id) || target.outerHtml,
       fullSource: base,
     };
   }
@@ -13806,7 +13904,7 @@ function HtmlViewer({
     draft: ManualEditDraft,
     base: string,
   ): { patch: ManualEditPatch; label: string } | null {
-    const fields = readManualEditFields(base, target.id);
+    const fields = readManualEditTargetFields(base, target.id);
     if (target.kind === 'text' || target.kind === 'token') {
       const currentText = fields.text ?? target.fields.text ?? target.text;
       if (draft.text !== currentText) {
@@ -13830,7 +13928,7 @@ function HtmlViewer({
       }
       return null;
     }
-    const currentOuterHtml = readManualEditOuterHtml(base, target.id) || target.outerHtml;
+    const currentOuterHtml = readManualEditTargetOuterHtml(base, target.id) || target.outerHtml;
     if (draft.outerHtml !== currentOuterHtml) {
       return { patch: { id: target.id, kind: 'set-outer-html', html: draft.outerHtml }, label: t('manualEdit.applyHtml') };
     }
@@ -13860,19 +13958,21 @@ function HtmlViewer({
     else setManualEditPageStylesOpen(false);
   }
 
-  function syncRetainedManualEditDocument(savedSource: string, patch: ManualEditPatch): void {
+  // Returns whether the live document already shows the saved revision (text
+  // and style edits mirrored through the bridge).
+  function syncRetainedManualEditDocument(savedSource: string, patch: ManualEditPatch): boolean {
     // The write has committed. Refresh the hidden canonical URL exactly once
     // for this persisted revision; keystrokes and live preview messages do not
     // navigate it.
     requestManualEditUrlStandbyRefresh(savedSource);
     let liveDocumentMatchesSavedSource = false;
     if (patch.kind === 'set-text') {
-      const savedText = readManualEditFields(savedSource, patch.id).text;
+      const savedText = readManualEditTargetFields(savedSource, patch.id).text;
       liveDocumentMatchesSavedSource = savedText !== undefined
         && previewTextToIframe(patch.id, savedText);
     } else if (patch.kind === 'set-style') {
       const targetStillExists = patch.id === '__body__'
-        || Boolean(readManualEditOuterHtml(savedSource, patch.id));
+        || Boolean(readManualEditTargetOuterHtml(savedSource, patch.id));
       const livePreview = manualEditLiveStylesRef.current.get(patch.id);
       liveDocumentMatchesSavedSource = targetStillExists
         && livePreview !== undefined
@@ -13886,19 +13986,20 @@ function HtmlViewer({
     }
     if (!liveDocumentMatchesSavedSource) {
       manualEditPersistedDocumentRef.current = null;
-      return;
+      return false;
     }
     manualEditPersistedDocumentRef.current = {
       sourceFingerprint: previewSourceFingerprint(savedSource),
       reloadKey,
     };
+    return true;
   }
 
   function reconcileRetainedManualEditHistoryDocument(
     savedSource: string,
     patch: ManualEditPatch,
   ): ManualEditPatch {
-    const restoredStyles = manualEditHistoryStyleSnapshot(savedSource, patch);
+    const restoredStyles = manualEditHistoryStyleSnapshotForTarget(savedSource, patch);
     if (patch.kind !== 'set-style' || !restoredStyles) return patch;
     const version = nextManualEditPreviewVersion();
     const previousPreview = manualEditLiveStylesRef.current.get(patch.id);
@@ -13928,7 +14029,7 @@ function HtmlViewer({
       ? manualEditSelectionDraftRef.current.draft
       : manualEditDraftForTarget(selectedManualEditTarget, sourceRef.current ?? '');
     const base = sourceRef.current ?? '';
-    const currentOuterHtml = readManualEditOuterHtml(base, selectedManualEditTarget.id);
+    const currentOuterHtml = readManualEditTargetOuterHtml(base, selectedManualEditTarget.id);
     if (snapshot.outerHtml && currentOuterHtml && snapshot.outerHtml !== currentOuterHtml) {
       const ok = await applyManualEdit(
         { id: selectedManualEditTarget.id, kind: 'set-outer-html', html: snapshot.outerHtml },
@@ -13980,6 +14081,18 @@ function HtmlViewer({
     setManualEditSaving(true);
     setManualEditError(null);
     try {
+      const fragment = 'id' in patch ? manualEditFragmentFor(patch.id) : null;
+      if (fragment && 'id' in patch) {
+        const outcome = await applyManualEditToFragment(patch, label, fragment);
+        if (outcome !== 'ok') {
+          finish('failed', outcome);
+          return false;
+        }
+        setManualEditError(null);
+        finish('success');
+        await onFileSaved?.();
+        return true;
+      }
       const baseSource = sourceRef.current;
       const result = applyManualEditPatch(baseSource, patch);
       if (!result.ok) {
@@ -14096,6 +14209,143 @@ function HtmlViewer({
     }
   }
 
+  // Edits to nodes from a runtime-loaded HTML fragment persist to that
+  // fragment file. This viewer's source (and so its srcDoc) does not change, so
+  // anything the bridge did not already mirror live needs an explicit reload.
+  async function applyManualEditToFragment(
+    patch: Extract<ManualEditPatch, { id: string }>,
+    label: string,
+    fragment: { file: string; localId: string },
+  ): Promise<'ok' | 'source_unavailable' | 'patch_invalid' | 'source_conflict' | 'save_failed'> {
+    const baseSource = await loadManualEditFragmentSource(fragment.file);
+    if (baseSource == null) {
+      setManualEditError(`Could not load ${fragment.file} for editing.`);
+      return 'source_unavailable';
+    }
+    const result = applyManualEditPatch(baseSource, localizeManualEditPatch(patch, fragment.localId));
+    if (!result.ok) {
+      setManualEditError(result.error ?? 'Could not apply edit.');
+      return 'patch_invalid';
+    }
+    const persisted = await fetchProjectFileText(projectId, fragment.file, {
+      cache: 'no-store',
+      cacheBustKey: Date.now(),
+      workspaceContext,
+    });
+    if (persisted != null && persisted !== baseSource) {
+      manualEditFragmentSourcesRef.current.set(fragment.file, persisted);
+      setManualEditHistory([]);
+      setManualEditUndone([]);
+      manualEditPersistedDocumentRef.current = null;
+      setReloadKey((key) => key + 1);
+      setManualEditError(`${fragment.file} changed outside manual edit mode. Reloaded the preview; apply the edit again.`);
+      return 'source_conflict';
+    }
+    if (patch.kind !== 'set-style') {
+      await capturePreviewScrollPosition();
+    }
+    const saved = await writeProjectTextFileDetailed(projectId, fragment.file, result.source, {
+      versionSource: 'manual',
+      versionLabel: label,
+    }, workspaceContext);
+    if (!saved.ok) {
+      setManualEditError(describeManualEditSaveFailure(`Could not save ${fragment.file}`, saved));
+      return 'save_failed';
+    }
+    manualEditFragmentSourcesRef.current.set(fragment.file, result.source);
+    const entry: ManualEditHistoryEntry = {
+      id: `${Date.now()}-${manualEditHistory.length}`,
+      label,
+      patch,
+      beforeSource: baseSource,
+      afterSource: result.source,
+      createdAt: Date.now(),
+      fileName: fragment.file,
+    };
+    setManualEditHistory((current) => [entry, ...current]);
+    setManualEditUndone([]);
+    if (patch.kind === 'set-text') {
+      setSelectedManualEditTarget((current) => current?.id === patch.id
+        ? { ...current, text: patch.value, fields: { ...current.fields, text: patch.value } }
+        : current);
+      setManualEditDraft((current) => ({ ...current, text: patch.value }));
+    } else if (patch.kind === 'set-link') {
+      setSelectedManualEditTarget((current) => current?.id === patch.id
+        ? { ...current, text: patch.text, fields: { ...current.fields, text: patch.text, href: patch.href } }
+        : current);
+      setManualEditDraft((current) => ({ ...current, text: patch.text, href: patch.href }));
+    } else if (patch.kind === 'set-image') {
+      setSelectedManualEditTarget((current) => current?.id === patch.id
+        ? { ...current, fields: { ...current.fields, src: patch.src, alt: patch.alt } }
+        : current);
+      setManualEditDraft((current) => ({ ...current, src: patch.src, alt: patch.alt }));
+    } else if (patch.kind === 'remove-element') {
+      if (manualEditPendingStyleRef.current?.id === patch.id) {
+        manualEditPendingStyleRef.current = null;
+        clearManualEditStyleTimer();
+      }
+      selectedManualEditTargetIdRef.current = null;
+      manualEditSelectionDraftRef.current = null;
+      setSelectedManualEditTarget(null);
+      setManualEditTargets((current) => current.filter((target) => target.id !== patch.id));
+      setManualEditDraft(emptyManualEditDraft(sourceRef.current ?? ''));
+      setManualEditDraftDirty(false);
+      postSelectedManualEditTargetToIframe(null);
+    }
+    if (patch.kind !== 'remove-element' && selectedManualEditTargetIdRef.current === patch.id) {
+      setManualEditDraftDirty(true);
+    }
+    const viewerSource = sourceRef.current ?? '';
+    if (patch.kind === 'set-style') {
+      reconcileManualEditStyleSave(patch.id, patch.styles, viewerSource);
+    }
+    if (!syncRetainedManualEditDocument(viewerSource, patch)) {
+      setReloadKey((key) => key + 1);
+    }
+    return 'ok';
+  }
+
+  // Undo/redo of a fragment edit: same conflict guard as the viewer's own
+  // history, written to the fragment file the entry recorded.
+  async function writeManualEditFragmentHistory(
+    entry: ManualEditHistoryEntry,
+    expectedSource: string,
+    nextSource: string,
+    versionLabel: string,
+  ): Promise<'ok' | 'source_conflict' | 'save_failed'> {
+    const fragmentFile = entry.fileName ?? '';
+    const persisted = await fetchProjectFileText(projectId, fragmentFile, {
+      cache: 'no-store',
+      cacheBustKey: Date.now(),
+      workspaceContext,
+    });
+    if (persisted != null && persisted !== expectedSource) {
+      manualEditFragmentSourcesRef.current.set(fragmentFile, persisted);
+      setManualEditHistory([]);
+      setManualEditUndone([]);
+      manualEditPersistedDocumentRef.current = null;
+      setReloadKey((key) => key + 1);
+      setManualEditError(`${fragmentFile} changed outside manual edit mode. History was cleared to avoid overwriting newer content.`);
+      return 'source_conflict';
+    }
+    await capturePreviewScrollPosition();
+    const saved = await writeProjectTextFileDetailed(projectId, fragmentFile, nextSource, {
+      versionSource: 'manual',
+      versionLabel,
+    }, workspaceContext);
+    if (!saved.ok) {
+      setManualEditError(describeManualEditSaveFailure(`Could not save ${fragmentFile}`, saved));
+      return 'save_failed';
+    }
+    manualEditFragmentSourcesRef.current.set(fragmentFile, nextSource);
+    const viewerSource = sourceRef.current ?? '';
+    const livePatch = reconcileRetainedManualEditHistoryDocument(viewerSource, entry.patch);
+    if (!syncRetainedManualEditDocument(viewerSource, livePatch)) {
+      setReloadKey((key) => key + 1);
+    }
+    return 'ok';
+  }
+
   async function confirmManualEditHistorySource(expectedSource: string, message: string): Promise<boolean> {
     const persisted = await fetchProjectFileText(projectId, file.name, {
       cache: 'no-store',
@@ -14143,6 +14393,23 @@ function HtmlViewer({
     manualEditSavingRef.current = true;
     setManualEditSaving(true);
     try {
+      if (latest.fileName) {
+        const outcome = await writeManualEditFragmentHistory(
+          latest,
+          latest.afterSource,
+          latest.beforeSource,
+          `Undo ${latest.label}`,
+        );
+        if (outcome !== 'ok') {
+          finish('failed', outcome);
+          return;
+        }
+        setManualEditHistory(rest);
+        setManualEditUndone((current) => [latest, ...current]);
+        finish('success');
+        await onFileSaved?.();
+        return;
+      }
       if (!(await confirmManualEditHistorySource(
         latest.afterSource,
         'The file changed outside manual edit mode. History was cleared to avoid overwriting newer content.',
@@ -14207,6 +14474,23 @@ function HtmlViewer({
     manualEditSavingRef.current = true;
     setManualEditSaving(true);
     try {
+      if (latest.fileName) {
+        const outcome = await writeManualEditFragmentHistory(
+          latest,
+          latest.beforeSource,
+          latest.afterSource,
+          `Redo ${latest.label}`,
+        );
+        if (outcome !== 'ok') {
+          finish('failed', outcome);
+          return;
+        }
+        setManualEditUndone(rest);
+        setManualEditHistory((current) => [latest, ...current]);
+        finish('success');
+        await onFileSaved?.();
+        return;
+      }
       if (!(await confirmManualEditHistorySource(
         latest.beforeSource,
         'The file changed outside manual edit mode. History was cleared to avoid overwriting newer content.',

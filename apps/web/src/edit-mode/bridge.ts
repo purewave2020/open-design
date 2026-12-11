@@ -1,3 +1,5 @@
+import { MANUAL_EDIT_FRAGMENT_FILE_ATTR, MANUAL_EDIT_FRAGMENT_ID_SEPARATOR } from './fragment-targets';
+
 export const MANUAL_EDIT_DISCOVERY_SELECTOR =
   'main, nav, section, article, aside, header, footer, div, h1, h2, h3, h4, h5, h6, p, a, button, img, ul, ol, li, dl, dt, dd, table, thead, tbody, tfoot, tr, td, th, caption, blockquote, figure, figcaption, label, summary, pre, code, strong, em, b, i, small, mark, span';
 export const MANUAL_EDIT_SOURCE_PATH_ATTR = 'data-od-source-path';
@@ -30,7 +32,23 @@ export function isManualEditHostNode(el: Element): boolean {
   return el.matches(MANUAL_EDIT_HOST_NODE_SELECTOR);
 }
 
+/**
+ * Source path of a node the edit bridge tagged while it was loaded from a
+ * runtime HTML fragment (see ./fragment-targets). Such ids name the fragment
+ * file, so they win over any authored data-od-id, which only means something
+ * inside that fragment.
+ */
+export function manualEditFragmentSourcePath(el: Element): string {
+  const sourcePath = el.getAttribute(MANUAL_EDIT_SOURCE_PATH_ATTR) || '';
+  return sourcePath.indexOf(MANUAL_EDIT_FRAGMENT_ID_SEPARATOR) > 0 ? sourcePath : '';
+}
+
 export function manualEditStableIdForElement(el: Element): string {
+  const fragmentId = manualEditFragmentSourcePath(el);
+  if (fragmentId) {
+    if (el.getAttribute('data-od-runtime-id') !== fragmentId) el.setAttribute('data-od-runtime-id', fragmentId);
+    return fragmentId;
+  }
   const explicit = el.getAttribute('data-od-id');
   if (explicit) return explicit;
   const generated = el.getAttribute(MANUAL_EDIT_SOURCE_PATH_ATTR) || el.getAttribute('data-od-runtime-id') || manualEditDomPathForElement(el);
@@ -174,6 +192,8 @@ export function buildManualEditBridge(enabled: boolean): string {
   var discoverySelector = ${JSON.stringify(MANUAL_EDIT_DISCOVERY_SELECTOR)};
   var hostNodeSelector = ${JSON.stringify(MANUAL_EDIT_HOST_NODE_SELECTOR)};
   var sourcePathAttr = ${JSON.stringify(MANUAL_EDIT_SOURCE_PATH_ATTR)};
+  var fragmentFileAttr = ${JSON.stringify(MANUAL_EDIT_FRAGMENT_FILE_ATTR)};
+  var fragmentIdSeparator = ${JSON.stringify(MANUAL_EDIT_FRAGMENT_ID_SEPARATOR)};
   var styleProps = ['fontFamily','fontSize','fontWeight','color','textAlign','lineHeight','letterSpacing','width','height','minHeight','gap','flexDirection','justifyContent','alignItems','backgroundColor','opacity','padding','paddingTop','paddingRight','paddingBottom','paddingLeft','margin','marginTop','marginRight','marginBottom','marginLeft','border','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderStyle','borderColor','borderRadius','transform','display'];
   function isHostNode(el){
     return !!(el && el.matches && el.matches(hostNodeSelector));
@@ -191,6 +211,11 @@ export function buildManualEditBridge(enabled: boolean): string {
     return parts.length ? 'path-' + parts.join('-') : '';
   }
   function stableId(el){
+    var fragmentSourcePath = el.getAttribute(sourcePathAttr) || '';
+    if (fragmentSourcePath.indexOf(fragmentIdSeparator) > 0) {
+      if (el.getAttribute('data-od-runtime-id') !== fragmentSourcePath) el.setAttribute('data-od-runtime-id', fragmentSourcePath);
+      return fragmentSourcePath;
+    }
     var explicit = el.getAttribute('data-od-id');
     if (explicit) return explicit;
     var generated = el.getAttribute(sourcePathAttr) || el.getAttribute('data-od-runtime-id') || domPath(el);
@@ -201,6 +226,158 @@ export function buildManualEditBridge(enabled: boolean): string {
     if (!el || !el.hasAttribute || isHostNode(el)) return false;
     return !!(el.hasAttribute('data-od-id') || el.hasAttribute(sourcePathAttr));
   }
+  // Prototype modules insert markup fetched from HTML fragments
+  // (src/modules/<name>/<name>.html through src/core/template.js). Those nodes
+  // are not in the previewed file's source, so the srcDoc source-path pass
+  // never reached them and a click could only resolve to the shell's mount
+  // point. Tag fragment nodes as they are fetched with their fragment file and
+  // a fragment-local source path; the host writes their edits back to that
+  // fragment. This runs whether or not Edit is on: the srcDoc is shared by
+  // every mode and fragments load once, at boot.
+  var bridgeInitialBaseHref = '';
+  try { bridgeInitialBaseHref = String(document.baseURI || ''); } catch (_) {}
+  var targetsRefreshTimer = null;
+  function decodePathSegment(segment){
+    try { return decodeURIComponent(segment); } catch (_) { return segment; }
+  }
+  function relativeFragmentPath(url, baseHref){
+    var base;
+    try { base = new URL('.', baseHref); } catch (_) { return null; }
+    if (base.origin !== url.origin) return null;
+    var baseParts = base.pathname.split('/');
+    baseParts.pop();
+    var urlParts = url.pathname.split('/');
+    var fileName = urlParts.pop();
+    if (!fileName) return null;
+    var shared = 0;
+    while (shared < baseParts.length && shared < urlParts.length && baseParts[shared] === urlParts[shared]) shared++;
+    var parts = [];
+    for (var up = shared; up < baseParts.length; up++) parts.push('..');
+    for (var down = shared; down < urlParts.length; down++) parts.push(decodePathSegment(urlParts[down]));
+    parts.push(decodePathSegment(fileName));
+    return { path: parts.join('/'), ups: baseParts.length - shared };
+  }
+  function fragmentFileForUrl(url){
+    var currentBaseHref = '';
+    try { currentBaseHref = String(document.baseURI || ''); } catch (_) {}
+    var best = null;
+    [currentBaseHref, bridgeInitialBaseHref].forEach(function(baseHref){
+      if (!baseHref) return;
+      var candidate = relativeFragmentPath(url, baseHref);
+      if (candidate && (!best || candidate.ups < best.ups)) best = candidate;
+    });
+    return best ? best.path : '';
+  }
+  function fragmentRequestUrl(input, init){
+    try {
+      var method = (init && init.method) || (input && typeof input === 'object' && typeof input.method === 'string' ? input.method : 'GET');
+      if (String(method).toUpperCase() !== 'GET') return null;
+      var raw = typeof input === 'string'
+        ? input
+        : input && typeof input.url === 'string'
+          ? input.url
+          : input && typeof input.href === 'string'
+            ? input.href
+            : '';
+      if (!raw) return null;
+      var url = new URL(raw, document.baseURI);
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+      return /\\.html?$/i.test(url.pathname) ? url : null;
+    } catch (_) {
+      return null;
+    }
+  }
+  function fragmentLeadingMarkup(text){
+    var rest = String(text || '').replace(/^\\s+/, '');
+    while (rest.indexOf('<!--') === 0) {
+      var end = rest.indexOf('-->');
+      if (end < 0) break;
+      rest = rest.slice(end + 3).replace(/^\\s+/, '');
+    }
+    return rest.slice(0, 16).toLowerCase();
+  }
+  function sameTopLevelShape(a, b){
+    if (!a || !b || a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i].tagName !== b[i].tagName) return false;
+    }
+    return true;
+  }
+  function fragmentElementPath(el, root){
+    var parts = [];
+    var node = el;
+    while (node && node !== root) {
+      var parent = node.parentNode;
+      if (!parent || !parent.children) return '';
+      parts.unshift(Array.prototype.indexOf.call(parent.children, node));
+      node = parent;
+    }
+    return node === root && parts.length ? 'path-' + parts.join('-') : '';
+  }
+  function annotateFragmentHtml(text, file){
+    var lead = fragmentLeadingMarkup(text);
+    if (lead.indexOf('<!doctype') === 0 || lead.indexOf('<html') === 0) return null;
+    if (typeof DOMParser === 'undefined') return null;
+    var template = document.createElement('template');
+    template.innerHTML = text;
+    var root = template.content;
+    // The host patches a fragment by parsing it as a document body. Only tag
+    // fragments whose top level survives that parse unchanged (no leading
+    // <style>/<link>, no bare table rows) so every path round-trips.
+    var parsed = new DOMParser().parseFromString(text, 'text/html');
+    if (!parsed.body || !sameTopLevelShape(root.children, parsed.body.children)) return null;
+    var nodes = root.querySelectorAll(discoverySelector);
+    var tagged = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      var path = fragmentElementPath(nodes[i], root);
+      if (!path) continue;
+      var id = file + fragmentIdSeparator + path;
+      nodes[i].setAttribute(fragmentFileAttr, file);
+      nodes[i].setAttribute(sourcePathAttr, id);
+      nodes[i].setAttribute('data-od-runtime-id', id);
+      tagged++;
+    }
+    return tagged ? template.innerHTML : null;
+  }
+  function scheduleTargetsRefresh(){
+    if (targetsRefreshTimer) clearTimeout(targetsRefreshTimer);
+    // The module inserts the fragment right after it reads the response.
+    targetsRefreshTimer = setTimeout(function(){
+      targetsRefreshTimer = null;
+      postTargets();
+    }, 150);
+  }
+  function annotateFragmentResponse(response, url){
+    if (!response || !response.ok || typeof response.clone !== 'function') return response;
+    var contentType = '';
+    try { contentType = String(response.headers.get('content-type') || ''); } catch (_) {}
+    if (contentType && !/text\\/html/i.test(contentType)) return response;
+    var file = fragmentFileForUrl(url);
+    if (!file) return response;
+    return response.clone().text().then(function(text){
+      var annotated = annotateFragmentHtml(text, file);
+      if (annotated === null) return response;
+      var headers = new Headers(response.headers);
+      headers.delete('content-length');
+      var next = new Response(annotated, { status: response.status, statusText: response.statusText, headers: headers });
+      try { Object.defineProperty(next, 'url', { value: response.url, configurable: true }); } catch (_) {}
+      scheduleTargetsRefresh();
+      return next;
+    }, function(){ return response; });
+  }
+  function installFragmentAnnotation(){
+    var nativeFetch = window.fetch;
+    if (typeof nativeFetch !== 'function' || nativeFetch.__odEditFragmentAnnotation) return;
+    var annotatedFetch = function(input, init){
+      var result = nativeFetch.apply(window, arguments);
+      var url = fragmentRequestUrl(input, init);
+      if (!url || !result || typeof result.then !== 'function') return result;
+      return result.then(function(response){ return annotateFragmentResponse(response, url); });
+    };
+    annotatedFetch.__odEditFragmentAnnotation = true;
+    window.fetch = annotatedFetch;
+  }
+  installFragmentAnnotation();
   function markBrandKitTarget(el, id, kind, label){
     if (!el || !el.setAttribute || isHostNode(el)) return;
     if (!el.hasAttribute('data-od-id')) el.setAttribute('data-od-id', id);
@@ -297,7 +474,7 @@ export function buildManualEditBridge(enabled: boolean): string {
     var attrs = {};
     for (var i = 0; i < el.attributes.length; i++) {
       var attr = el.attributes[i];
-      if (!attr || attr.name.indexOf('data-od-runtime') === 0 || attr.name === 'data-od-edit-selected') continue;
+      if (!attr || attr.name.indexOf('data-od-runtime') === 0 || attr.name === 'data-od-edit-selected' || attr.name === fragmentFileAttr) continue;
       attrs[attr.name] = attr.value;
     }
     return attrs;
@@ -477,7 +654,7 @@ export function buildManualEditBridge(enabled: boolean): string {
       alignmentGuides: alignmentGuidesFor(ownRect, parentRect),
       isLayoutContainer: isLayoutContainer(el),
       isHidden: hidden,
-      outerHtml: includeOuterHtml ? (el.outerHTML || '').replace(/\\sdata-od-runtime-id="[^"]*"/g, '').replace(/\\sdata-od-source-path="[^"]*"/g, '').replace(/\\sdata-od-id="path-[^"]*"/g, '').replace(/\\sdata-od-edit-selected="[^"]*"/g, '') : ''
+      outerHtml: includeOuterHtml ? (el.outerHTML || '').replace(/\\sdata-od-runtime-id="[^"]*"/g, '').replace(/\\sdata-od-source-path="[^"]*"/g, '').replace(/\\sdata-od-source-file="[^"]*"/g, '').replace(/\\sdata-od-id="path-[^"]*"/g, '').replace(/\\sdata-od-edit-selected="[^"]*"/g, '') : ''
     };
   }
   function allTargets(){

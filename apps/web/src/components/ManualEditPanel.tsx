@@ -541,7 +541,10 @@ function looksCodeLikeLabel(value: string): boolean {
 }
 
 function looksGeneratedIdentifier(value: string): boolean {
-  return /^path(?:-\d+)+$/i.test(value) || /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value);
+  return /^path(?:-\d+)+$/i.test(value)
+    // Nodes from runtime-loaded HTML fragments: `<fragment>.html::path-…`.
+    || /\.html?::path(?:-\d+)+$/i.test(value)
+    || /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value);
 }
 
 function PageInspector({

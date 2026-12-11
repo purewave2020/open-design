@@ -125,6 +125,12 @@ export interface ManualEditHistoryEntry {
   beforeSource: string;
   afterSource: string;
   createdAt: number;
+  /**
+   * Project path of the runtime-loaded HTML fragment this entry edited (see
+   * ./fragment-targets). Absent for edits to the viewed file
+   * itself; before/afterSource are that fragment's source when set.
+   */
+  fileName?: string;
 }
 
 export interface ManualEditTargetMessage {
