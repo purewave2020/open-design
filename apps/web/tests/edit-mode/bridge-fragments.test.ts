@@ -151,6 +151,51 @@ describe('manual edit bridge: runtime-loaded HTML fragments', () => {
     expect(await fetchText(dom, './src/modules/weather/weather.html', { method: 'POST' })).toBe(WEATHER_FRAGMENT);
   });
 
+  it('re-tags a frozen copy of fragment markup that replaced the live render', async () => {
+    const { dom, posts } = bootPreview({
+      [`${PROJECT_RAW}src/modules/weather/weather.html`]: { body: WEATHER_FRAGMENT },
+    });
+    doms.push(dom);
+    await fetchText(dom, './src/modules/weather/weather.html');
+
+    // Entering Edit right after load: the host restores the URL preview's DOM
+    // (rendered by the app, never seen by this bridge) over the srcDoc body.
+    const frozen = WEATHER_FRAGMENT
+      .replace('data-field="city">--', 'data-field="city">北京')
+      .replace('<p class="now-date" data-od-id="authored-date">--</p>', '<p class="now-date" data-od-id="authored-date">2026</p><div class="runtime-extra">x</div>');
+    dom.window.document.body.innerHTML = `<main id="app" data-od-id="path-0">${frozen}</main>`;
+    const win = dom.window as unknown as { __odEditReapplyFragmentAnnotations: () => number };
+    expect(win.__odEditReapplyFragmentAnnotations()).toBeGreaterThan(0);
+
+    const city = dom.window.document.querySelector('h2.now-city')!;
+    expect(city.getAttribute('data-od-source-path')).toBe('src/modules/weather/weather.html::path-0-1-0');
+    expect(city.getAttribute('data-od-source-file')).toBe('src/modules/weather/weather.html');
+    expect(dom.window.document.querySelector('.runtime-extra')!.hasAttribute('data-od-source-path')).toBe(false);
+    expect(dom.window.document.querySelector('main')!.hasAttribute('data-od-source-file')).toBe(false);
+    // Idempotent once tagged.
+    expect(win.__odEditReapplyFragmentAnnotations()).toBe(0);
+
+    dom.window.dispatchEvent(new dom.window.MessageEvent('message', {
+      data: { type: 'od-edit-mode', enabled: true },
+    }));
+    city.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true }));
+    expect(posts.find((message) => message.type === 'od-edit-select')?.target?.id)
+      .toBe('src/modules/weather/weather.html::path-0-1-0');
+  });
+
+  it('does not tag unrelated nodes that only share a tag with a fragment root', async () => {
+    const { dom } = bootPreview({
+      [`${PROJECT_RAW}src/modules/weather/weather.html`]: { body: WEATHER_FRAGMENT },
+    });
+    doms.push(dom);
+    await fetchText(dom, './src/modules/weather/weather.html');
+
+    dom.window.document.body.innerHTML = '<main id="app"><section class="other"><h1>Other</h1></section></main>';
+    const win = dom.window as unknown as { __odEditReapplyFragmentAnnotations: () => number };
+    expect(win.__odEditReapplyFragmentAnnotations()).toBe(0);
+    expect(dom.window.document.querySelector('[data-od-source-file]')).toBeNull();
+  });
+
   it('selects a fragment node instead of the shell mount point', async () => {
     const { dom, posts } = bootPreview({
       [`${PROJECT_RAW}src/modules/weather/weather.html`]: { body: WEATHER_FRAGMENT },

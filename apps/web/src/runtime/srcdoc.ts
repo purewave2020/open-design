@@ -2563,6 +2563,12 @@ function meaningfulDomFallbackTarget(el) {
     if (typeof state.hash === 'string' && state.hash.length <= 4096 && state.hash !== window.location.hash) {
       try { window.history.replaceState(null, '', state.hash || 'about:srcdoc'); } catch (_) {}
     }
+    // Nodes from runtime-loaded HTML fragments get their edit identity from
+    // the manual-edit bridge as they are fetched; the restored frozen copy
+    // never went through it, so let that bridge re-tag it.
+    if (typeof window.__odEditReapplyFragmentAnnotations === 'function') {
+      try { window.__odEditReapplyFragmentAnnotations(); } catch (_) {}
+    }
     if (active()) setTimeout(postTargets, 0);
   }
   var runtimeStateRestoreSequence = 0;

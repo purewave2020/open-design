@@ -237,6 +237,8 @@ export function buildManualEditBridge(enabled: boolean): string {
   var bridgeInitialBaseHref = '';
   try { bridgeInitialBaseHref = String(document.baseURI || ''); } catch (_) {}
   var targetsRefreshTimer = null;
+  // Annotated copy of every fragment seen so far, keyed by fragment file.
+  var fragmentTemplates = [];
   function decodePathSegment(segment){
     try { return decodeURIComponent(segment); } catch (_) { return segment; }
   }
@@ -337,13 +339,75 @@ export function buildManualEditBridge(enabled: boolean): string {
       nodes[i].setAttribute('data-od-runtime-id', id);
       tagged++;
     }
-    return tagged ? template.innerHTML : null;
+    if (!tagged) return null;
+    rememberFragmentTemplate(file, root);
+    return template.innerHTML;
+  }
+  // The preview body can be replaced after a fragment was inserted: entering
+  // Edit restores the URL preview's frozen DOM into this document (and replays
+  // that restore while the artifact boots). When Edit is opened right after
+  // load, the fragment lands in the replaced, detached #app and the visible
+  // copy never passed through this bridge. Re-tag such copies from the
+  // annotated templates: a node whose tag and id/classes match a fragment
+  // root, then child by child while tags keep matching. Children generated at
+  // runtime beyond the template stay untagged, as on a live render.
+  function rememberFragmentTemplate(file, root){
+    var copy = root.cloneNode(true);
+    for (var i = 0; i < fragmentTemplates.length; i++) {
+      if (fragmentTemplates[i].file === file) {
+        fragmentTemplates[i].root = copy;
+        return;
+      }
+    }
+    fragmentTemplates.push({ file: file, root: copy });
+  }
+  function fragmentRootMatches(template, candidate){
+    if (candidate.tagName !== template.tagName) return false;
+    var id = template.getAttribute('id');
+    if (id) return candidate.getAttribute('id') === id;
+    var classes = (template.getAttribute('class') || '').split(/\\s+/).filter(Boolean);
+    if (!classes.length || !candidate.classList) return false;
+    for (var i = 0; i < classes.length; i++) {
+      if (!candidate.classList.contains(classes[i])) return false;
+    }
+    return true;
+  }
+  function copyFragmentAnnotations(template, target){
+    if (!target || target.tagName !== template.tagName || isHostNode(target)) return 0;
+    var copied = 0;
+    var id = template.getAttribute(sourcePathAttr);
+    if (id && !target.hasAttribute(sourcePathAttr)) {
+      target.setAttribute(fragmentFileAttr, template.getAttribute(fragmentFileAttr) || '');
+      target.setAttribute(sourcePathAttr, id);
+      target.setAttribute('data-od-runtime-id', id);
+      copied++;
+    }
+    for (var i = 0; i < template.children.length; i++) {
+      copied += copyFragmentAnnotations(template.children[i], target.children[i]);
+    }
+    return copied;
+  }
+  function reapplyFragmentAnnotations(){
+    if (!document.body || !fragmentTemplates.length) return 0;
+    var copied = 0;
+    for (var f = 0; f < fragmentTemplates.length; f++) {
+      var roots = fragmentTemplates[f].root.children;
+      for (var r = 0; r < roots.length; r++) {
+        var candidates = document.body.getElementsByTagName(roots[r].tagName);
+        for (var c = 0; c < candidates.length; c++) {
+          if (candidates[c].hasAttribute(sourcePathAttr) || !fragmentRootMatches(roots[r], candidates[c])) continue;
+          copied += copyFragmentAnnotations(roots[r], candidates[c]);
+        }
+      }
+    }
+    return copied;
   }
   function scheduleTargetsRefresh(){
     if (targetsRefreshTimer) clearTimeout(targetsRefreshTimer);
     // The module inserts the fragment right after it reads the response.
     targetsRefreshTimer = setTimeout(function(){
       targetsRefreshTimer = null;
+      reapplyFragmentAnnotations();
       postTargets();
     }, 150);
   }
@@ -378,6 +442,12 @@ export function buildManualEditBridge(enabled: boolean): string {
     window.fetch = annotatedFetch;
   }
   installFragmentAnnotation();
+  // Called by the selection bridge after it restores a runtime-state snapshot.
+  window.__odEditReapplyFragmentAnnotations = function(){
+    var copied = reapplyFragmentAnnotations();
+    if (copied) scheduleTargetsRefresh();
+    return copied;
+  };
   function markBrandKitTarget(el, id, kind, label){
     if (!el || !el.setAttribute || isHostNode(el)) return;
     if (!el.hasAttribute('data-od-id')) el.setAttribute('data-od-id', id);
@@ -659,6 +729,7 @@ export function buildManualEditBridge(enabled: boolean): string {
   }
   function allTargets(){
     annotateBrandKitRuntimeTargets();
+    reapplyFragmentAnnotations();
     var nodes = document.body ? document.body.querySelectorAll(discoverySelector) : [];
     var targets = [];
     for (var i = 0; i < nodes.length; i++) {

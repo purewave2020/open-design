@@ -657,6 +657,34 @@ describe('selection bridge — empty annotation surface (#890)', () => {
     expect(restoredMain?.getAttribute('data-od-source-path')).toBe('path-0');
   });
 
+  it('lets the manual-edit bridge re-tag fragment nodes after each runtime-state restore', async () => {
+    const { win } = setupBridgeDom('<main id="app"></main>', 'inspect', [], 'runtime-state-generation');
+    const reapply = vi.fn(() => 0);
+    (win as unknown as { __odEditReapplyFragmentAnnotations: () => number }).__odEditReapplyFragmentAnnotations = reapply;
+    win.dispatchEvent(
+      new win.MessageEvent('message', {
+        data: {
+          type: 'od:preview-runtime-state-restore',
+          id: 'restore-fragment-page',
+          generation: 'runtime-state-generation',
+          state: {
+            version: 1,
+            hash: '',
+            bodyHtml: '<main id="app"><section class="m-weather"><h1>Weather</h1></section></main>',
+            roots: [],
+            htmlAttrs: {},
+            bodyAttrs: {},
+            entries: [],
+          },
+        },
+      }),
+    );
+
+    await new Promise<void>((resolve) => win.setTimeout(resolve, 120));
+    expect(win.document.querySelector('.m-weather h1')?.textContent).toBe('Weather');
+    expect(reapply).toHaveBeenCalled();
+  });
+
   it('keeps emitted annotated target identities round-trippable through their selector', async () => {
     const cases = [
       { attrs: 'data-od-id="hero" data-screen-label="Home"', elementId: 'hero', selector: '[data-od-id="hero"]' },
