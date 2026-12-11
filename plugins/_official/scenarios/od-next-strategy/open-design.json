@@ -3,7 +3,7 @@
   "specVersion": "1.0.0",
   "name": "od-next-strategy",
   "title": "OD Next Strategy V2",
-  "version": "3.3.10",
+  "version": "3.3.11",
   "publishedAt": "2026-08-14T10:44:00Z",
   "description": "Bundled, inactive OD Next planning and Build strategy content.",
   "license": "MIT",
@@ -47,7 +47,7 @@
           {
             "taskType": "prototype",
             "path": "./assets/task-profiles/prototype.md",
-            "version": "3.2.0",
+            "version": "3.3.0",
             "rollout": "active",
             "projectKinds": [
               "prototype"
@@ -100,7 +100,7 @@
             "resources": [
               {
                 "path": "./assets/task-profiles/prototype.md",
-                "version": "3.2.0"
+                "version": "3.3.0"
               },
               {
                 "path": "./assets/task-profiles/ppt.md",

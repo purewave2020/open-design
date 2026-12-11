@@ -108,8 +108,9 @@ export function detectOdNextLayoutPrimitives(
     return 'linked';
   }
   // The prototype source layout copies the primitives into the project's own
-  // stylesheet tree and links them from the app shell.
-  if (/<link[^>]+href=["'](?:\.\/)?src\/styles\/layout\.css["']/.test(html)) {
+  // stylesheet tree and links them from every page (`../` from a platform
+  // folder of pages).
+  if (/<link[^>]+href=["'](?:\.{1,2}\/)*src\/styles\/layout\.css["']/.test(html)) {
     return 'linked';
   }
   return 'absent';

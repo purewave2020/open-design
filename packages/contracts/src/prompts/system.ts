@@ -513,8 +513,8 @@ export function composeSystemPrompt({
     );
   }
 
-  // Prototype source layout: app-shell index.html plus feature modules under
-  // src/. Only a run that writes files can deliver it; text-artifact runs keep
+  // Prototype source layout: one standalone HTML file per page, with CSS and
+  // JS under src/. Only a run that writes files can deliver it; text-artifact runs keep
   // the single-document contract. Same gate as the daemon composer.
   if (
     !isAskMode &&
@@ -674,7 +674,7 @@ function screenRuleLines(
   const out: string[] = [];
   if (metadata.kind === 'prototype' || metadata.kind === 'template' || metadata.kind === 'other') {
     out.push(
-      '- **screen-file-first rule**: each distinct user-facing screen or surface MUST be delivered as its own module or file unless the user explicitly asks for a single-page scroll or single-file artifact. Do not combine landing pages, product app screens, dashboards, history, pricing, settings, mobile app, tablet app, desktop app, or OS widget surfaces into one long page. When the prototype source layout section is present, each screen is a module folder under `src/modules/` (its own `.html` fragment, `.css`, and `.js`) mounted by the `index.html` app shell. Otherwise each screen is its own HTML file and `index.html` is a launcher/overview that links to the screen files; it may summarize the product and show screen cards, but it must not contain the full design for every screen.',
+      '- **screen-file-first rule**: each distinct user-facing screen or surface MUST be delivered as its own HTML file unless the user explicitly asks for a single-page scroll or single-file artifact. Do not combine landing pages, product app screens, dashboards, history, pricing, settings, mobile app, tablet app, desktop app, or OS widget surfaces into one long page. When the prototype source layout section is present, each screen is its own complete, standalone HTML page at the project root (`index.html` is the first screen) with its CSS and JS under `src/pages/<page>/`; controls, sections, dialogs, and other pieces that cannot stand alone stay inside the page that shows them and never get an HTML file. Otherwise each screen is its own HTML file and `index.html` is a launcher/overview that links to the screen files; it may summarize the product and show screen cards, but it must not contain the full design for every screen.',
     );
     out.push(
       '- **product-realism rule**: final artifacts must look like real end-user product UI. Do not render project metadata, screen counts, target counts, state counts, "demo only" labels, "settings" panels for choosing platforms, "full design target" badges, viewport/device selector controls, theme/style knobs, platform output maps, behavior-spec sections, or design-process cards inside the product unless the user explicitly asks for a design spec/dashboard. Any navigation/tabs inside the artifact must be real product navigation, not designer controls for switching generated mockups.',
@@ -686,7 +686,7 @@ function screenRuleLines(
       '- **app-specific modules rule**: include domain-specific in-app modules/components by default (cards, panels, controls, charts, lists, quick actions, status modules, mini players, checkout/cart summaries, etc. as appropriate). These are product UI modules, not OS home-screen widgets. Give each major module a clear purpose, states, and responsive behavior instead of generic card grids.',
     );
     out.push(
-      '- **CJX-ready UX rule**: the artifact must be implementation-ready, not a static screenshot. Structure CSS tokens/components/responsive sections clearly; include real JavaScript behavior for meaningful UX such as tabs, dialogs, drawers, filters, generation/copy actions, validation, playback controls, or state transitions. When the prototype source layout section is present, CSS and JavaScript live in its module files, never in one self-contained `index.html`. Otherwise, if keeping a self-contained `index.html`, put the CSS/JS in clearly labelled blocks; for complex UX, generate `css/` and `js/` files when useful.',
+      '- **CJX-ready UX rule**: the artifact must be implementation-ready, not a static screenshot. Structure CSS tokens/components/responsive sections clearly; include real JavaScript behavior for meaningful UX such as tabs, dialogs, drawers, filters, generation/copy actions, validation, playback controls, or state transitions. When the prototype source layout section is present, CSS and JavaScript live in its `src/` files, never inline in the page files. Otherwise, if keeping a self-contained `index.html`, put the CSS/JS in clearly labelled blocks; for complex UX, generate `css/` and `js/` files when useful.',
     );
     out.push(
       '- **interaction-fidelity rule**: when the requested screen includes user input, generation, copying, validation, login, checkout, filtering, or any action verb, build real interactive controls for that screen. Do not substitute static text rows, prefilled-only mockups, screenshot-like device frames, or decorative state cards for editable inputs and working actions.',

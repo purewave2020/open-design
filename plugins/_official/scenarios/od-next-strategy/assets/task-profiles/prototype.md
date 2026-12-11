@@ -1,4 +1,4 @@
-# OD Next Prototype Task Profile v3.2.0
+# OD Next Prototype Task Profile v3.3.0
 
 > Rollout: active
 
@@ -36,20 +36,24 @@ visual consistency, responsive behavior, and reference adherence.
 
 ## Artifact contract
 
-For prototype work, deliver editable source as a build-free front-end
-project with a stable runnable entry: root `index.html` is the app shell, and
-every functional module lives in its own folder under `src/modules/<name>/`
-with its own HTML fragment, CSS, and JS, following the host prototype source
-layout. Use the `prototype-source-layout` instruction when it is in context;
-otherwise read `.od-frames/prototype-source-layout.md` before writing any
-file. Never deliver a new prototype as one HTML file with every screen,
-style, and script inlined, unless the user explicitly asks for a single file.
-When editing an existing prototype, preserve its entry and structure; modules
-you add follow the layout. This requirement does not apply to independent
-media files requested within a prototype project. Required deliverables name
-the source entry, the modules, and any user-requested derived package.
-Buttons, navigation, forms, and primary controls implement the declared flow
-rather than acting as decoration.
+For prototype work, deliver editable source as a build-free, multi-page
+front-end project following the host prototype source layout. Only a page
+gets an HTML file: root `index.html` is the first page, and every page file
+is a complete document that opens, renders fully styled, and works on its
+own. Each page's CSS and JS live under `src/pages/<page>/`. Controls,
+components, sections, dialogs, and other pieces that cannot stand alone never
+get an HTML file: their markup sits in the page that shows them, and shared
+components are CSS and JS only under `src/components/<name>/`. Use the
+`prototype-source-layout` instruction when it is in context; otherwise read
+`.od-frames/prototype-source-layout.md` before writing any file. Never
+deliver a new prototype as one HTML file with every screen, style, and script
+inlined, unless the user explicitly asks for a single file. When editing an
+existing prototype, preserve its entry and structure; pages you add follow
+the layout. This requirement does not apply to independent media files
+requested within a prototype project. Required deliverables name the entry
+page, the other pages, and any user-requested derived package. Buttons,
+navigation, forms, and primary controls implement the declared flow rather
+than acting as decoration.
 
 The default delivery is a prototype that opens, runs, and remains editable:
 core flows genuinely work end-to-end from the entry point, and buttons,
@@ -150,11 +154,14 @@ record them in the Design Spec:
   focus the primary action rather than a detached node.
 - Inline actions that rebuild or move an item also restore focus to the newly
   rendered equivalent control, with a visible fallback if a filter removes it.
-- Drive button-based view changes and success redirects from local state and
-  invoke the view renderer directly. Do not depend on assigning `location.hash`
-  or native document navigation to update the view in a sandbox. URL metadata
-  is optional; a rejected URL update must not block navigation, committed
-  results, or a return path that preserves the user's filters.
+- Drive view changes inside a page (tabs, steps, filters, sub-views) from
+  local state and invoke the view renderer directly; never route them through
+  `location.hash`. Move to another page only through a real link or the
+  layout's `App.core.nav.go(...)`, never by assigning `location`. A page
+  opened without its expected parameters or shared state still renders from
+  its defaults. URL metadata is optional; a rejected URL update must not block
+  navigation, committed results, or a return path that preserves the user's
+  filters.
 - Commit each local mutation to the same state that renders the interface;
   derive lists, filtered results, totals, availability, and chart labels from
   that committed state before showing success. Saving a copied list alone
@@ -172,7 +179,8 @@ record them in the Design Spec:
   when the suggestion abbreviates a longer title. Clearing search restores
   the applicable list and filters.
 - Prototype actions must work inside the product's sandboxed preview without
-  native form submission or navigation. For local add/save actions use a
+  native form submission; page changes go only through links or the layout's
+  navigation helper. For local add/save actions use a
   `type="button"` click handler and an Enter key handler that invoke the same
   local update; do not depend only on a form submit event. Keep an in-memory
   fallback when localStorage is unavailable, and do not promise persistence
@@ -215,27 +223,27 @@ fact and quotes its source in `device-frame-shell`.
 | A phone / mobile app with no platform named | `.od-frames/neutral.html` |
 | Web app, landing page, responsive site, desktop app, tablet | no shell — the page is the product |
 
-- Use the selected shell's markup and CSS as the app-shell skeleton: the
-  shell markup stays in `index.html`, and the product's mount point (for
-  example `<main id="app"></main>`) goes inside the `APP CONTENT START` /
-  `APP CONTENT END` slot. The app mounts in `.phone-content` and nowhere
-  else; feature modules render into that mount point.
+- Use the selected shell's markup and CSS as every page's skeleton: each
+  page file carries the shell markup, and that page's own content goes inside
+  the `APP CONTENT START` / `APP CONTENT END` slot. The app lives in
+  `.phone-content` and nowhere else.
 - Keep the shell's `--phone-*` declarations in a separate `:root` block from
   product tokens. Preserve the bundled `var(--phone-*, fallback)` values in
   the shell CSS: replacing product tokens must never collapse the handset's
   width, height, bezel, or safe areas. Do not depend on the preview host to
   supply these values.
 - Start a new handheld output by copying the entire selected shell file to
-  `index.html`, then move its `<style>` block unchanged into
-  `src/styles/device-frame.css` (linked before the product stylesheets),
-  replace its APP CONTENT slot with the app mount point, and put product
-  styles and behavior in the module files. Do not reconstruct the shell from
-  memory or copy only its body: its styles, safe-area variables, system
-  chrome, and responsive fallback are required together. Keep them intact
-  when adding layout.css.
-- One handset persists across the whole prototype. Screen navigation and hash
-  routes swap the content inside the screen; a new handset per route appears
-  only when the user asks for a side-by-side board.
+  `index.html` and to each further page file, then move its `<style>` block
+  unchanged into `src/styles/device-frame.css` once (linked before the
+  product stylesheets on every page), fill each page's APP CONTENT slot with
+  that page's markup, and put product styles and behavior under `src/`. Do
+  not reconstruct the shell from memory or copy only its body: its styles,
+  safe-area variables, system chrome, and responsive fallback are required
+  together. Keep them intact when adding layout.css.
+- One handset persists across the whole prototype. Every page repeats the
+  same shell, so moving between pages changes only the content inside the
+  screen; several handsets on one page appear only when the user asks for a
+  side-by-side board.
 - Keep the shell's hardware and system chrome intact: metallic bezel, outer
   radius deeper than the screen radius, side keys, the platform's camera
   treatment, SVG status glyphs with a clock, and the home indicator as the
@@ -341,13 +349,16 @@ Treat functional inline SVGs as one component contract before writing markup:
 
 ### Keep dynamic structure and data separate
 
-For dynamic UI, prefer separating DOM structure from data. Use `textContent`
-for plain text and DOM properties or `setAttribute` for attributes. When
-generating HTML, prefer template literals with `${...}` for complex fragments
-instead of long concatenation chains with nested quote delimiters; escape data
-for its insertion context. Reuse a render function for repeated fragments only
-when their structure and meaning match. Keep simple code simple; do not add
-abstractions solely to follow this guidance.
+For dynamic UI, prefer separating DOM structure from data. Under the
+prototype source layout the structure is a `<template>` in the page's markup
+that the script clones and fills; it is never an HTML string in JavaScript.
+Use `textContent` for plain text and DOM properties or `setAttribute` for
+attributes. Outside that layout, when generating HTML, prefer template
+literals with `${...}` for complex fragments instead of long concatenation
+chains with nested quote delimiters; escape data for its insertion context.
+Reuse a render function for repeated fragments only when their structure and
+meaning match. Keep simple code simple; do not add abstractions solely to
+follow this guidance.
 
 ### Design usable forms and feedback
 
@@ -457,4 +468,4 @@ Spec are frozen. Do not split one interaction loop across Children.
 
 Apply these requirements only to this output. Reuse the complete same-version Skill already in context; read it when absent. Companion deliverables follow their own Skills. Keep the requested output scope and ordinary prose plan; no machine contract is required.
 
-For every new prototype, follow the prototype source layout (the `prototype-source-layout` instruction, or .od-frames/prototype-source-layout.md): app-shell index.html plus one folder per functional module under src/modules/, each with its own HTML fragment, CSS, and JS. For handheld prototypes, use the appropriate existing shell in .od-frames/ (iphone.html, android.html, neutral.html) and read .od-frames/layout.css for layout primitives. Preserve existing artifacts and user-edited shells.
+For every new prototype, follow the prototype source layout (the `prototype-source-layout` instruction, or .od-frames/prototype-source-layout.md): one complete, standalone HTML file per page (index.html is the first page), each page's CSS and JS under src/pages/<page>/, and shared components as CSS and JS only under src/components/; nothing that cannot stand alone as a page gets an HTML file. For handheld prototypes, use the appropriate existing shell in .od-frames/ (iphone.html, android.html, neutral.html) and read .od-frames/layout.css for layout primitives. Preserve existing artifacts and user-edited shells.

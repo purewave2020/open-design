@@ -1,4 +1,4 @@
-export const DELIVERABLE_SKILL_CATALOG_VERSION = '2.5.0';
+export const DELIVERABLE_SKILL_CATALOG_VERSION = '2.6.0';
 
 /** Main deliverable catalog. Describes outputs; never a machine-plan admission gate. */
 export const DELIVERABLE_SKILL_IDS = [
@@ -21,7 +21,7 @@ export interface DeliverableSkillDefinition {
   routes: readonly { id: DeliverableProductionRoute; kind: string; extensions: readonly string[] }[];
 }
 export const DELIVERABLE_SKILLS: readonly DeliverableSkillDefinition[] = [
-  { id: 'prototype', title: 'Prototype', description: 'Websites, application interfaces, and interaction flows, delivered as a build-free front-end project (app-shell index.html plus feature modules under src/, each with its own HTML fragment, CSS, and JS); the default deliverable when a production request names no other type; excludes reference-page recreation, source-backed refreshable views, manuals, presentations, and other outputs selected only because they use HTML.', version: '3.2.0', routes: [{ id: 'prototype-html', kind: 'prototype', extensions: ['html', 'css', 'js'] }] },
+  { id: 'prototype', title: 'Prototype', description: 'Websites, application interfaces, and interaction flows, delivered as a build-free multi-page front-end project (one complete, standalone HTML file per page; components, sections, and dialogs have no HTML file of their own; CSS and JS under src/); the default deliverable when a production request names no other type; excludes reference-page recreation, source-backed refreshable views, manuals, presentations, and other outputs selected only because they use HTML.', version: '3.3.0', routes: [{ id: 'prototype-html', kind: 'prototype', extensions: ['html', 'css', 'js'] }] },
   { id: 'ppt', title: 'Presentation', description: 'Reports and presentations delivered as HTML slides, including slide layout and navigation without a separate prototype Skill; the product provides PDF/PPTX export.', version: '3.1.0', routes: [{ id: 'ppt-html', kind: 'presentation', extensions: ['html'] }] },
   { id: 'document', title: 'Document', description: 'Reports, manuals, and long-form content delivered as formatted HTML documents; do not promise DOCX.', version: '3.1.1', routes: [{ id: 'document-html', kind: 'document', extensions: ['html'] }] },
   { id: 'web-clone', title: 'Web Clone', description: 'Recreate a specified reference page from a URL, screenshot, supplied HTML, or source code, preserving requested structure and behavior plus source attribution and authorization boundaries.', version: '3.1.1', routes: [{ id: 'web-clone-html', kind: 'prototype', extensions: ['html'] }] },

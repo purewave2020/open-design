@@ -140,8 +140,8 @@ export interface OdNextStrategyStableRequestContextV2 {
    */
   layoutPrimitivesCss?: string | undefined;
   /**
-   * Quote the host prototype source layout (app-shell `index.html` plus
-   * feature modules under `src/`) as an instruction. The daemon sets it for
+   * Quote the host prototype source layout (one standalone HTML file per
+   * page, CSS and JS under `src/`) as an instruction. The daemon sets it for
    * prototype runs; Discovery reads the staged
    * `.od-frames/prototype-source-layout.md` only when it selects the
    * prototype Skill. Ignored for text-artifact execution, which cannot write
@@ -571,10 +571,10 @@ export function composeOdNextStrategyStableRequestContextV2(
   }
   if (context.prototypeSourceLayout && executionProfile === 'filesystem') {
     // Static, host-owned layout convention shared with the legacy prompt
-    // paths and the web workspace's fragment rule; like the deck protocol it
+    // paths; like the deck protocol it
     // is not plugin or user input.
     blocks.push(
-      `<od-next-context kind="instruction" name="prototype-source-layout">\n${escaped("Apply this host layout when creating a new prototype or adding modules to one. Its presence does not request a prototype or override the user's requested deliverable.\n\n" + renderPrototypeSourceLayoutDirective())}\n</od-next-context>`,
+      `<od-next-context kind="instruction" name="prototype-source-layout">\n${escaped("Apply this host layout when creating a new prototype or adding pages to one. Its presence does not request a prototype or override the user's requested deliverable.\n\n" + renderPrototypeSourceLayoutDirective())}\n</od-next-context>`,
     );
   }
   if (context.metadata) {

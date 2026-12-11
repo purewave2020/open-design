@@ -4,7 +4,7 @@ Run this before delivering the project files. P0 = must pass; P1 = should pass; 
 
 ## P0 — must pass
 
-- [ ] **Front-end project layout.** `index.html` is the app shell only (stylesheet links, topnav, empty `<main id="content">`, pagefoot, one `<script type="module">`); every section lives in `src/modules/<name>/` with its own `.html` fragment, `.css`, and `.js`; no inline `<style>` or product `<script>` blocks; all paths relative.
+- [ ] **One complete HTML file per page.** Every `.html` file is a page that opens on its own, fully styled: stylesheet links, topnav, all of its sections inside `<main id="content">`, pagefoot, and only deferred classic scripts (no `type="module"`). No section, component, or dialog has an `.html` file of its own; no inline `<style>` or product `<script>` blocks; all paths relative.
 - [ ] **No raw hex outside the `:root` token block in `src/styles/tokens.css`.** Every color is `var(--bg)` / `var(--fg)` / `var(--muted)` / `var(--border)` / `var(--accent)` / `var(--surface)` (or a `color-mix()` of those). Grep `#[0-9a-fA-F]{3,8}` outside `:root{}` should return nothing.
 - [ ] **All headings use `var(--font-display)`.** No sans-serif `<h1>` / `<h2>`. Inter / Roboto / system-sans never serve as a display face.
 - [ ] **Accent appears at most twice per screen.** Count: eyebrow color, primary CTA fill, anything else? If three or more, demote one to `var(--fg)` or `var(--muted)`.

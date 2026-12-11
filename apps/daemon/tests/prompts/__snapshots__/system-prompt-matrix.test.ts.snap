@@ -14,7 +14,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 60752,
+    "totalChars": 60921,
   },
   "ask-mode-full-context": {
     "sections": [
@@ -35,7 +35,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 19762,
+    "totalChars": 19901,
   },
   "codex-image-dispatcher": {
     "sections": [
@@ -48,7 +48,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 25689,
+    "totalChars": 25715,
   },
   "critique-enabled": {
     "sections": [
@@ -71,7 +71,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 65665,
+    "totalChars": 70559,
   },
   "deck-kind-no-skill": {
     "sections": [
@@ -87,7 +87,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 88816,
+    "totalChars": 88872,
   },
   "deck-kind-with-skill-seed": {
     "sections": [
@@ -103,7 +103,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 59578,
+    "totalChars": 59634,
   },
   "design-ds-fixture-fallback": {
     "sections": [
@@ -126,7 +126,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 90186,
+    "totalChars": 95080,
   },
   "design-full-stack": {
     "sections": [
@@ -156,7 +156,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 73178,
+    "totalChars": 78211,
   },
   "design-minimal": {
     "sections": [
@@ -173,7 +173,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 94387,
+    "totalChars": 99281,
   },
   "design-no-ds-multitarget": {
     "sections": [
@@ -190,7 +190,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 71119,
+    "totalChars": 76152,
   },
   "example-prompt": {
     "sections": [
@@ -207,7 +207,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 69366,
+    "totalChars": 74399,
   },
   "freeform-other": {
     "sections": [
@@ -225,7 +225,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 98443,
+    "totalChars": 103476,
   },
   "freeform-other-no-deck-signal": {
     "sections": [
@@ -241,7 +241,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 68289,
+    "totalChars": 73322,
   },
   "media-image": {
     "sections": [
@@ -254,7 +254,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 25687,
+    "totalChars": 25713,
   },
   "memory-hooks-off": {
     "sections": [
@@ -272,7 +272,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 95892,
+    "totalChars": 100786,
   },
   "plan-mode": {
     "sections": [
@@ -289,7 +289,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 72248,
+    "totalChars": 77281,
   },
   "plugin-stages": {
     "sections": [
@@ -308,7 +308,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 94483,
+    "totalChars": 99377,
   },
   "skip-discovery-brief": {
     "sections": [
@@ -325,7 +325,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 68877,
+    "totalChars": 73910,
   },
   "slim-design-full-stack": {
     "sections": [
@@ -352,7 +352,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 48717,
+    "totalChars": 53654,
   },
   "slim-freeform-no-deck-signal": {
     "sections": [
@@ -364,7 +364,7 @@ exports[`composeSystemPrompt — scenario × section golden matrix > keeps the s
       "comment-identity-edit",
       "role-marker-guard",
     ],
-    "totalChars": 40772,
+    "totalChars": 45709,
   },
 }
 `;

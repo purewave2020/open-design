@@ -1,6 +1,6 @@
 # Web prototype layouts
 
-**8 paste-ready section skeletons.** Each layout becomes one section module: its `<section>` goes into `src/modules/<name>/<name>.html` and is mounted into `<main id="content">` of the app shell built from `assets/template.html`. Don't write sections from scratch — pick the closest layout, paste, swap copy.
+**8 paste-ready section skeletons.** Paste each chosen `<section>`, in reading order, straight into `<main id="content">` of the page file built from `assets/template.html`; a section never gets an HTML file of its own. Don't write sections from scratch — pick the closest layout, paste, swap copy.
 
 ## Pre-flight (do this once before pasting anything)
 
@@ -15,7 +15,7 @@
 
 > `section` `container` `hero` `hero-center` `hero-split` `hero-cta` `eyebrow` `lead` `h1` `h2` `h3` `meta` `num` `btn` `btn-primary` `btn-secondary` `btn-ghost` `btn-arrow` `card` `card-flat` `card-rule` `feature` `feature-mark` `stat` `stat-num` `stat-label` `stat-unit` `quote` `quote-mark` `quote-author` `pill` `tag` `field` `input` `textarea` `ds-table` `num-col` `ph-img` `content-img` `square` `portrait` `wide` `rule` `rule-strong` `grid-2` `grid-3` `grid-4` `grid-2-1` `grid-1-2` `row` `row-between` `stack` `log-row` `pull` `topnav` `pagefoot`
 
-If you reach for a class not on this list, define it in `src/styles/base.css` or the section module's CSS first or use `style="…"` inline. Never invent a global class on a `<section>` that isn't backed by CSS.
+If you reach for a class not on this list, define it in `src/styles/base.css` or the page's own CSS (`src/pages/<page>/<page>.css`) first or use `style="…"` inline. Never invent a global class on a `<section>` that isn't backed by CSS.
 
 ---
 

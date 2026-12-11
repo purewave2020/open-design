@@ -33,9 +33,14 @@ platform targets, fidelity, optional OS-widget or landing-page options, a
 design system, and optionally a rendering template from
 `/api/design-templates`.
 
-A new prototype is delivered as a build-free front-end project: an app-shell
-`index.html` plus one folder per functional module under `src/modules/`, each
-with its own HTML fragment, CSS, and JS. The single source for that layout is
+A new prototype is delivered as a build-free, multi-page front-end project.
+Only a page gets an HTML file: `index.html` is the first page, and every page
+file is a complete document that opens and works on its own (in the preview
+or straight from disk). Each page's CSS and JS live under `src/pages/<page>/`;
+components, sections, and dialogs never get an HTML file, their markup sits
+in the page that shows them and shared components are CSS and JS only under
+`src/components/<name>/`. Scripts are classic deferred scripts on an `App`
+namespace, not ES modules. The single source for that layout is
 `packages/contracts/src/prompts/prototype-source-layout.ts`. The Home composer
 selects Prototype by default, and OD Next Discovery falls back to prototype
 when a production request names no other deliverable.
