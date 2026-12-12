@@ -85,6 +85,16 @@ function triggerDownload(blob: Blob, filename: string): void {
 
 export type DownloadExportResult = 'desktop' | 'cancelled' | 'download';
 
+/**
+ * PoissonDesign 下载原始文件: the artifact's source exactly as written — no
+ * inlining, no export wrapper — under its own file name.
+ */
+export async function exportRawSourceFile(source: string, fileName: string): Promise<DownloadExportResult> {
+  const base = fileName.split('/').filter(Boolean).pop() || 'index.html';
+  const type = /\.html?$/i.test(base) ? 'text/html;charset=utf-8' : 'text/plain;charset=utf-8';
+  return saveExportDownload(new Blob([source], { type }), base);
+}
+
 /** Keep the native save result associated with this exact blob, including cancellation. */
 async function saveExportDownload(blob: Blob, filename: string): Promise<DownloadExportResult> {
   const url = URL.createObjectURL(blob);

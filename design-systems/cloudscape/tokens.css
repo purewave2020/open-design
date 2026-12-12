@@ -1,0 +1,63 @@
+/* design-systems/cloudscape/tokens.css
+ * Structured token bindings for Cloudscape (AWS).
+ * cloud consoles, data tables, guided workflows.
+ */
+
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-warm: #f4f4f4;
+  --fg: #000716;
+  --fg-2: #414d5c;
+  --muted: #5f6b7a;
+  --meta: #0972d3;
+  --border: #b6bec9;
+  --border-soft: #e9ebed;
+  --accent: #0972d3;
+  --accent-on: #ffffff;
+  --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+  --success: #037f0c;
+  --warn: #8d6605;
+  --danger: #d91515;
+  --font-display: "Open Sans", "Helvetica Neue", Roboto, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: "Open Sans", "Helvetica Neue", Roboto, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: Monaco, Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 20px;
+  --text-3xl: 24px;
+  --text-4xl: 42px;
+  --leading-body: 1.43;
+  --leading-tight: 1.25;
+  --tracking-display: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 96px;
+  --section-y-tablet: 64px;
+  --section-y-phone: 48px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 1px 1px rgba(0, 7, 22, 0.12), 0 4px 20px rgba(0, 7, 22, 0.1);
+  --focus-ring: 0 0 0 3px rgba(9, 114, 211, 0.4);
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-max: 1200px;
+  --container-gutter-desktop: 32px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 16px;
+}

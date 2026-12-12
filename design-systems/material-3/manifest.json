@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "material-3",
+  "name": "Material Design 3",
+  "category": "Professional & Corporate",
+  "description": "Google Material Design 3 — dynamic color (Material You), cross-platform consistency and the most detailed public specs.",
+  "source": {
+    "type": "bundled",
+    "origin": "PoissonDesign built-in big-company design system (Google)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  }
+}

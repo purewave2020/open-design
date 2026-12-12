@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "tdesign",
+  "name": "TDesign",
+  "category": "Professional & Corporate",
+  "description": "Tencent TDesign — one system across Web, mini-programs and mobile with enterprise-grade specs.",
+  "source": {
+    "type": "bundled",
+    "origin": "PoissonDesign built-in big-company design system (腾讯 Tencent)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  }
+}

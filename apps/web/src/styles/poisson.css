@@ -377,6 +377,109 @@ html .workspace-shell--pd .entry-shell .entry:not(.entry--rail-open) .entry-main
   color: var(--text-faint);
 }
 
+/* 问题文档 #7 — 批量操作: rows read as checkboxes, the selection bar sits at
+   the foot of the sidebar in place of the account row. */
+.pd-batch-check {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c4c8ce;
+  border-radius: 4px;
+  background: #fff;
+  color: #fff;
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+}
+.pd-batch-check.is-checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.pd-batch-check.is-mixed {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+.pd-sidebar .entry-nav-rail__recent-row.is-batch .entry-nav-rail__recent-item {
+  cursor: pointer;
+}
+.pd-sidebar .entry-nav-rail__recent-row.is-batch.is-selected .entry-nav-rail__recent-item,
+.pd-sidebar .entry-nav-rail__recent-row.is-batch.is-selected .entry-nav-rail__recent-item:hover:not(:disabled) {
+  background: var(--pd-active-bg);
+  color: var(--pd-active-ink);
+}
+.pd-sidebar .entry-nav-rail__recent-row.is-batch.is-active:not(.is-selected) .entry-nav-rail__recent-item {
+  background: transparent;
+  color: var(--pd-row-ink);
+}
+.pd-sidebar .entry-nav-rail__recent-row.is-batch .entry-nav-rail__recent-item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pd-sidebar__batch {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--pd-line);
+  background: var(--pd-sidebar-bg);
+}
+.pd-sidebar__batch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pd-sidebar__batch-all {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 6px 0 10px;
+  border: 0;
+  border-radius: var(--pd-radius-row);
+  background: transparent;
+  color: var(--pd-row-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.pd-sidebar__batch-all:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+.pd-sidebar__batch-delete {
+  appearance: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid color-mix(in srgb, #e5484d 55%, #fff);
+  border-radius: var(--pd-radius-row);
+  background: #fff;
+  color: #e5484d;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out);
+}
+.pd-sidebar__batch-delete:hover:not(:disabled) {
+  background: color-mix(in srgb, #e5484d 8%, #fff);
+}
+.pd-sidebar__batch-delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pd-sidebar__foot.is-batch {
+  display: none;
+}
+
 /* Account row + its menu (全部项目 / 设置 / 登录 …). */
 .pd-sidebar__foot {
   position: relative;
@@ -486,7 +589,8 @@ html .workspace-shell--pd .entry-shell .entry:not(.entry--rail-open) .entry-main
 /* ---------- Home (01 开始设计) ---------- */
 
 .workspace-shell--pd .home-hero {
-  --home-hero-composer-width: 760px;
+  /* 问题文档 #2: the Home composer grows up to 980px. */
+  --home-hero-composer-width: 980px;
   gap: 0;
 }
 /* The draft centres the start block in the page. */
@@ -688,6 +792,30 @@ html .workspace-shell--pd .entry-shell .entry:not(.entry--rail-open) .entry-main
 }
 .workspace-shell--pd .composer-shell:focus-within {
   border-color: color-mix(in srgb, var(--accent) 55%, #fff);
+}
+
+/* 问题文档 #2 — what the user types (and the placeholder standing in for it)
+   reads in the regular weight, on the Home composer and in the chat composer.
+   The chat composer is portalled to <body> (`.chat-composer-fixed-layer`), so
+   it is outside `.workspace-shell--pd` and is addressed by its own layer. */
+.workspace-shell--pd .home-hero__lexical .composer-editable,
+.workspace-shell--pd .home-hero__lexical .composer-input-placeholder,
+.workspace-shell--pd .home-hero__lexical .home-hero__carousel-text,
+.workspace-shell--pd .composer-input-editor [contenteditable='true'],
+.workspace-shell--pd .composer-input-editor .composer-editable,
+.chat-composer-fixed-layer .composer-input-editor [contenteditable='true'],
+.chat-composer-fixed-layer .composer-input-editor .composer-editable,
+.chat-composer-fixed-layer .composer-input-placeholder,
+.chat-composer-fixed-layer .composer-input-wrap .home-hero__carousel-text {
+  font-weight: 400;
+}
+/* The chat composer stops growing at 980px too and stays centred once the
+   column is wider than that (the canvas folded away). */
+.chat-composer-fixed-layer > .composer {
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto;
+  box-sizing: border-box;
 }
 
 /* Right pane: 设计文件 + file tabs, then the viewer toolbar. */

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "nutui",
+  "name": "NutUI",
+  "category": "Professional & Corporate",
+  "description": "JD NutUI — mobile e-commerce components sharing the visual language of the JD app.",
+  "source": {
+    "type": "bundled",
+    "origin": "PoissonDesign built-in big-company design system (京东 JD.com)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  }
+}

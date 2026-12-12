@@ -4087,7 +4087,23 @@ export const ChatComposer = forwardRef<ChatComposerHandle, Props>(
                 <ComposerRunIcon className="composer-run-glyph" />
               </button>
             ) : null}
-            {showStopButton ? (
+            {showStopButton && POISSON_COMPOSER ? (
+              /* PoissonDesign: while a design runs the send button turns into a
+                 neutral pause / stop mark; hovering paints it red, clicking
+                 ends the run (问题文档 #2). */
+              <button
+                type="button"
+                className="composer-send stop pd-composer-stop od-tooltip"
+                data-testid="pd-composer-stop"
+                onClick={onStop}
+                aria-label={t('chat.stop')}
+                title={t('chat.stop')}
+                data-tooltip={t('chat.stop')}
+              >
+                <span className="pd-composer-stop__glyph" aria-hidden />
+              </button>
+            ) : null}
+            {showStopButton && !POISSON_COMPOSER ? (
               <button
                 type="button"
                 className="composer-send stop od-tooltip"

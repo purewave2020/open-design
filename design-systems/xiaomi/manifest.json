@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "xiaomi",
+  "name": "MIUI / Xiaomi Design",
+  "category": "Professional & Corporate",
+  "description": "Xiaomi MIUI / HyperOS design — a system-level language unifying hardware and software across scenarios.",
+  "source": {
+    "type": "bundled",
+    "origin": "PoissonDesign built-in big-company design system (小米 Xiaomi)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  }
+}

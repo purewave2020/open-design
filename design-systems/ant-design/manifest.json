@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "ant-design",
+  "name": "Ant Design",
+  "category": "Professional & Corporate",
+  "description": "Ant Group Ant Design — the de facto standard for Chinese B2B products, with the richest component set and ecosystem.",
+  "source": {
+    "type": "bundled",
+    "origin": "PoissonDesign built-in big-company design system (蚂蚁集团 Ant Group)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  }
+}

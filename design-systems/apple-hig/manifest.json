@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "apple-hig",
+  "name": "Human Interface Guidelines",
+  "category": "Professional & Corporate",
+  "description": "Apple Human Interface Guidelines — meticulous interaction detail, native feel and authoritative accessibility guidance.",
+  "source": {
+    "type": "bundled",
+    "origin": "PoissonDesign built-in big-company design system (Apple)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  }
+}

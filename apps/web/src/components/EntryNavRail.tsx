@@ -416,6 +416,8 @@ export function RailRecentSection({
   workspaceContext,
   analyticsPage,
   label,
+  batch,
+  allowMoveToTeam = true,
 }: {
   projects: Project[];
   onOpen?: (id: string) => void | Promise<unknown>;
@@ -440,6 +442,18 @@ export function RailRecentSection({
   collapsible?: boolean;
   /** Replaces the folder glyph for rows without a live run status. */
   leadingGlyph?: ReactNode;
+  /** PoissonDesign sidebar (问题文档 #7): 批量操作 in each row's ⋮ menu and,
+   *  while `active`, a checkbox per row. The selection lives with the caller. */
+  batch?: {
+    label: string;
+    active: boolean;
+    selectedIds: ReadonlySet<string>;
+    onStart: (projectId: string) => void;
+    onToggle: (projectId: string) => void;
+  };
+  /** `false` drops 转入团队空间 from the row menu (PoissonDesign: 重命名 /
+   *  批量操作 / 删除 only). */
+  allowMoveToTeam?: boolean;
 }) {
   const [storedOpen, setOpen] = useState(readStoredRecentOpen);
   const open = collapsible ? storedOpen : true;
@@ -452,7 +466,8 @@ export function RailRecentSection({
   // an exact Workspace identity and the right to share. Only the member's
   // own private projects can be moved into the shared collection.
   const moveToTeamAvailable =
-    workspaceContextHasWorkspaceIdentity(workspaceContext)
+    allowMoveToTeam
+    && workspaceContextHasWorkspaceIdentity(workspaceContext)
     && workspaceContext?.permissions.canShareProjects === true;
   const isSharedProject: SharedProjectPredicate = isShared ?? (() => false);
   const ownedBySelf = (projectId: string) => projectOwnedBySelf({
@@ -642,6 +657,13 @@ export function RailRecentSection({
                     onDuplicate={onDuplicate ? (target) => { void duplicateFlow.duplicate(target); } : undefined}
                     onMoveToTeam={requestMoveToTeam}
                     onDelete={onDelete ? deleteFlow.request : undefined}
+                    batch={batch ? {
+                      label: batch.label,
+                      active: batch.active,
+                      selected: batch.selectedIds.has(project.id),
+                      onStart: (target) => batch.onStart(target.id),
+                      onToggle: (target) => batch.onToggle(target.id),
+                    } : undefined}
                   />
                 </li>
               );

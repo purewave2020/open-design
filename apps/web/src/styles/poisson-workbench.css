@@ -9,6 +9,13 @@
   /* One head height for the chat column and the canvas so both rules line up. */
   --pd-head-height: 56px;
   --pd-danger: #e5484d;
+  /* The PoissonDesign logo's own gradient (poisson-logo.svg), used for the
+     "still designing" sweeps and scan lines (问题文档 #4). */
+  --pd-logo-1: #00ffd8;
+  --pd-logo-2: #00b1ff;
+  --pd-logo-3: #0097ba;
+  --pd-logo-4: #7aecff;
+  --pd-logo-gradient: linear-gradient(90deg, var(--pd-logo-1), var(--pd-logo-2) 55%, var(--pd-logo-3));
 }
 
 /* ---------- Shared bits ---------- */
@@ -275,7 +282,14 @@
 
 /* ---------- 1.5 Visible, draggable divider between chat and canvas ---------- */
 
+/* 问题文档 #1: one grey rule from the top of the window to the bottom between
+   the chat and the canvas. viewer/routines.css hides this strip app-wide
+   (`.app .split-resize-handle::after { display: none }`), so bring it back. */
+.workspace-shell--pd .app .split-resize-handle::after,
 .workspace-shell--pd .split-resize-handle::after {
+  display: block;
+  top: 0;
+  bottom: 0;
   background: var(--pd-line-strong);
   opacity: 1;
 }
@@ -308,7 +322,10 @@
   justify-content: space-between;
   gap: 16px;
   min-height: 64px;
-  padding: 14px 24px 6px;
+  /* 问题文档 #3: no inline padding — the topbar already sits on the same 20px
+     inset as the 页面 / 文件 / 设计系统 tabs, so the project name starts on the
+     tabs' left edge and the actions end on their right edge. */
+  padding: 14px 0 6px;
   border-bottom: 0;
 }
 .workspace-shell--pd .pd-df-topbar .df-topbar-left {
@@ -384,6 +401,33 @@
   color: var(--text-strong);
 }
 .pd-df-refresh.is-spinning svg {
+  animation: pd-spin 800ms linear infinite;
+}
+.pd-df-download {
+  appearance: none;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px;
+  border: 1px solid var(--pd-line-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: #404040;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+}
+.pd-df-download:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--pd-line-strong));
+  color: var(--accent-strong);
+}
+.pd-df-download:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.pd-df-download.is-busy svg {
   animation: pd-spin 800ms linear infinite;
 }
 .pd-df-tabs {
@@ -616,30 +660,32 @@
 
 /* ---------- 1.6 Live generation ---------- */
 
+/* 问题文档 #4: 正在设计中 — a light chip at the bottom-left of the preview,
+   brand ink, a pulsing dot in the logo's gradient. */
 .pd-live-badge {
   position: absolute;
-  top: 10px;
   left: 10px;
+  bottom: 10px;
   z-index: 4;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   height: 24px;
   padding: 0 10px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 92%, transparent);
-  color: #fff;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--accent-strong);
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 30%, transparent);
+  box-shadow: 0 2px 8px rgba(0, 151, 186, 0.16);
   pointer-events: none;
 }
 .pd-live-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--pd-logo-gradient);
   animation: pd-pulse 1.2s ease-in-out infinite;
 }
 @keyframes pd-pulse {
@@ -661,11 +707,13 @@
   inset: 0;
   background: linear-gradient(
     100deg,
-    transparent 30%,
-    color-mix(in srgb, var(--accent) 16%, transparent) 50%,
-    transparent 70%
+    transparent 25%,
+    rgba(0, 255, 216, 0.18) 42%,
+    rgba(0, 177, 255, 0.24) 50%,
+    rgba(122, 236, 255, 0.18) 58%,
+    transparent 75%
   );
-  animation: pd-shimmer 1.6s linear infinite;
+  animation: pd-shimmer 1.8s linear infinite;
   pointer-events: none;
 }
 @keyframes pd-shimmer {
@@ -695,27 +743,184 @@
   content: '';
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: inset 0 0 0 2px rgba(0, 177, 255, 0.35);
 }
 .pd-live-layer .pd-live-badge--viewer {
   top: 12px;
+  bottom: auto;
   left: 50%;
   transform: translateX(-50%);
 }
+/* A band of light in the logo's colours sweeping down the live page, led by
+   a bright gradient edge. */
 .pd-live-scan {
   position: absolute;
   left: 0;
   right: 0;
-  top: -140px;
-  height: 140px;
+  top: -160px;
+  height: 160px;
+  background:
+    linear-gradient(180deg, transparent, rgba(0, 177, 255, 0.08) 55%, rgba(0, 255, 216, 0.22)),
+    linear-gradient(90deg, rgba(0, 255, 216, 0.10), rgba(0, 177, 255, 0.12), rgba(0, 151, 186, 0.10));
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 70%);
+  mask-image: linear-gradient(180deg, transparent, #000 70%);
+  animation: pd-scan 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.pd-live-scan::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--pd-logo-gradient);
+  box-shadow: 0 0 12px rgba(0, 177, 255, 0.55);
+}
+.pd-building-host {
+  position: relative;
+}
+.pd-building-host > .pd-live-layer {
+  z-index: 5;
+}
+
+/* 问题文档 #4: the canvas is in, the run is writing design files, but there
+   is no page yet — a skeleton window under a sweep of light. */
+.pd-designing-host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 360px;
+}
+.pd-designing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+}
+.pd-designing__window {
+  position: relative;
+  width: min(320px, 70vw);
+  aspect-ratio: 16 / 10;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border: 1px solid var(--pd-line-strong);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(0, 151, 186, 0.10);
+}
+.pd-designing__bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--pd-line);
+}
+.pd-designing__bar > span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d9dde2;
+}
+.pd-designing__bar > i {
+  width: 34%;
+  height: 5px;
+  margin-left: 8px;
+  border-radius: 3px;
+  background: #eef0f3;
+}
+.pd-designing__body {
+  display: flex;
+  height: calc(100% - 18px);
+}
+.pd-designing__side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 26%;
+  padding: 10px 8px;
+  background: linear-gradient(180deg, rgba(0, 255, 216, 0.10), rgba(0, 177, 255, 0.06));
+}
+.pd-designing__side > b {
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(0, 151, 186, 0.18);
+}
+.pd-designing__main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+.pd-designing__main > b {
+  height: 6px;
+  border-radius: 3px;
+  background: #eef0f3;
+}
+.pd-designing__main > b.is-title {
+  width: 46%;
+  height: 9px;
+  background: rgba(0, 177, 255, 0.18);
+}
+.pd-designing__main > b.is-line {
+  width: 72%;
+}
+.pd-designing__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+.pd-designing__cards > b {
+  height: 42px;
+  border-radius: 6px;
+  background: #f3f5f7;
+}
+.pd-designing__sweep {
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
-    180deg,
-    transparent,
-    color-mix(in srgb, var(--accent) 10%, transparent) 70%,
-    color-mix(in srgb, var(--accent) 34%, transparent)
+    100deg,
+    transparent 20%,
+    rgba(0, 255, 216, 0.22) 40%,
+    rgba(0, 177, 255, 0.28) 50%,
+    rgba(122, 236, 255, 0.22) 60%,
+    transparent 80%
   );
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
-  animation: pd-scan 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: pd-shimmer 1.8s linear infinite;
+}
+.pd-designing__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #202020;
+}
+.pd-designing__sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.pd-designing__dots {
+  display: inline-flex;
+  gap: 5px;
+  margin-top: 8px;
+}
+.pd-designing__dots > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pd-logo-gradient);
+  animation: pd-dot 1.2s ease-in-out infinite;
+}
+.pd-designing__dots > i:nth-child(2) { animation-delay: 0.15s; }
+.pd-designing__dots > i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pd-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
 }
 @keyframes pd-scan {
   from { top: -140px; }
@@ -724,7 +929,9 @@
 @media (prefers-reduced-motion: reduce) {
   .pd-live-scan,
   .df-card.is-live .df-card-thumb::after,
-  .pd-live-dot {
+  .pd-live-dot,
+  .pd-designing__sweep,
+  .pd-designing__dots > i {
     animation: none;
   }
 }
@@ -790,6 +997,102 @@
 }
 .workspace-shell--pd .viewer-toolbar-file-actions .chrome-action-with-label > span {
   display: none;
+}
+
+/* 问题文档 #5 — [刷新][演示][导出] | [批注][标记][编辑][评论 n] [⋮].
+   The first group and ⋮ never leave the bar; when the canvas is dragged
+   narrow the zoom, the comment / mark / edit tools and then the viewport
+   picker step aside first (⋮ still reaches all of them). */
+.pd-viewer-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+.pd-viewer-divider {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 16px;
+  margin: 0 6px;
+  background: var(--pd-line-strong);
+}
+.workspace-shell--pd .html-viewer .viewer-toolbar-actions {
+  flex: 0 0 auto;
+}
+.workspace-shell--pd .html-viewer .viewer-toolbar-left {
+  min-width: 0;
+}
+@container (max-width: 760px) {
+  .workspace-shell--pd .html-viewer .viewer-toolbar-inline-actions,
+  .workspace-shell--pd .html-viewer .pd-viewer-zoom {
+    display: none;
+  }
+}
+@container (max-width: 560px) {
+  .workspace-shell--pd .html-viewer .viewer-preview-toolbar-inline {
+    display: none;
+  }
+}
+.pd-export-menu {
+  min-width: 232px;
+}
+
+/* ---------- 问题文档 #1 Chat preview cards: at most two, then 更多 ---------- */
+
+.pd-artifact-more {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--pd-line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent-strong);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+}
+.pd-artifact-more:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--pd-line-strong));
+  background: var(--accent-tint);
+}
+.pd-artifact-more svg {
+  transition: transform 140ms var(--ease-out);
+}
+
+/* ---------- 问题文档 #2 Composer stop: neutral at rest, red on hover ---------- */
+
+.composer-row .composer-send.stop.pd-composer-stop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #f0f1f3;
+  color: #3f3f46;
+  box-shadow: none;
+  transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+.composer-row .composer-send.stop.pd-composer-stop:hover,
+.composer-row .composer-send.stop.pd-composer-stop:focus-visible {
+  background: color-mix(in srgb, var(--pd-danger) 12%, #fff);
+  color: var(--pd-danger);
+}
+.pd-composer-stop__glyph {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: currentColor;
 }
 
 /* ---------- 2.2 Composer "/" and "@" palettes ---------- */

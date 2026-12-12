@@ -8,6 +8,7 @@ import { PoissonLogo, PoissonMark } from './PoissonLogo';
 import { poissonCopy } from './copy';
 
 const COLLAPSED_STORAGE_KEY = 'pd.sidebar.collapsed';
+const EMPTY_IDS: ReadonlySet<string> = new Set();
 
 function readStoredCollapsed(): boolean {
   if (typeof window === 'undefined') return false;
@@ -80,6 +81,8 @@ export interface PoissonSidebarProps {
   onRefreshProjects: () => Promise<unknown> | void;
   onRenameProject?: (id: string, name: string) => void;
   onDeleteProject?: (id: string) => Promise<boolean | void> | boolean | void;
+  /** Unused by the PoissonDesign row menu (问题文档 #7 dropped 复制项目);
+   *  kept so callers need not change. */
   onDuplicateProject?: (id: string) => Promise<void> | void;
   onOpenAllProjects: () => void;
   onOpenSettings: () => void;
@@ -110,7 +113,6 @@ export function PoissonSidebar(props: PoissonSidebarProps) {
     onRefreshProjects,
     onRenameProject,
     onDeleteProject,
-    onDuplicateProject,
     onOpenAllProjects,
     onOpenSettings,
     onSignIn,
@@ -123,6 +125,70 @@ export function PoissonSidebar(props: PoissonSidebarProps) {
   const [refreshing, setRefreshing] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const accountRef = useRef<HTMLDivElement | null>(null);
+  // 问题文档 #7 — 批量操作: null while the list reads normally; otherwise the
+  // ids picked for 批量删除.
+  const [batchIds, setBatchIds] = useState<Set<string> | null>(null);
+  const [batchConfirmOpen, setBatchConfirmOpen] = useState(false);
+  const [batchDeleting, setBatchDeleting] = useState(false);
+  const [batchFailed, setBatchFailed] = useState(0);
+  const batchActive = batchIds !== null;
+  const selectedCount = batchIds?.size ?? 0;
+  const allSelected = batchActive && projects.length > 0 && selectedCount === projects.length;
+
+  // Projects that leave the list (deleted elsewhere, refreshed) leave the
+  // selection too, and an emptied list ends the batch.
+  useEffect(() => {
+    if (!batchIds) return;
+    const present = new Set(projects.map((project) => project.id));
+    if (present.size === 0) {
+      setBatchIds(null);
+      return;
+    }
+    if ([...batchIds].some((id) => !present.has(id))) {
+      setBatchIds(new Set([...batchIds].filter((id) => present.has(id))));
+    }
+  }, [projects, batchIds]);
+
+  useEffect(() => {
+    if (collapsed) setBatchIds(null);
+  }, [collapsed]);
+
+  const exitBatch = useCallback(() => {
+    setBatchIds(null);
+    setBatchConfirmOpen(false);
+    setBatchFailed(0);
+  }, []);
+
+  const toggleBatchId = useCallback((id: string) => {
+    setBatchIds((current) => {
+      const next = new Set(current ?? []);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
+
+  const runBatchDelete = useCallback(async () => {
+    if (!batchIds || batchIds.size === 0 || !onDeleteProject || batchDeleting) return;
+    setBatchDeleting(true);
+    setBatchFailed(0);
+    let failed = 0;
+    for (const id of batchIds) {
+      try {
+        const result = await onDeleteProject(id);
+        if (result === false) failed += 1;
+      } catch {
+        failed += 1;
+      }
+    }
+    setBatchDeleting(false);
+    if (failed > 0) {
+      setBatchFailed(failed);
+      return;
+    }
+    exitBatch();
+    void Promise.resolve(onRefreshProjects()).catch(() => {});
+  }, [batchIds, batchDeleting, exitBatch, onDeleteProject, onRefreshProjects]);
 
   useEffect(() => {
     try {
@@ -253,7 +319,16 @@ export function PoissonSidebar(props: PoissonSidebarProps) {
               onOpen={onOpenProject}
               onRename={onRenameProject}
               onDelete={onDeleteProject}
-              onDuplicate={onDuplicateProject}
+              /* 问题文档 #7: the row menu is 重命名 / 批量操作 / 删除 — no 复制项目,
+                 no 转入团队空间. */
+              allowMoveToTeam={false}
+              batch={onDeleteProject ? {
+                label: copy.batchActions,
+                active: batchActive,
+                selectedIds: batchIds ?? EMPTY_IDS,
+                onStart: (id) => setBatchIds(new Set([id])),
+                onToggle: toggleBatchId,
+              } : undefined}
               workspaceContext={workspaceContext}
               analyticsPage="home"
               label={copy.history}
@@ -269,7 +344,91 @@ export function PoissonSidebar(props: PoissonSidebarProps) {
         </div>
       )}
 
-      <div className="pd-sidebar__foot" ref={accountRef}>
+      {batchActive && !collapsed ? (
+        <div className="pd-sidebar__batch" data-testid="pd-sidebar-batch">
+          <div className="pd-sidebar__batch-row">
+            <button
+              type="button"
+              role="checkbox"
+              aria-checked={allSelected ? true : selectedCount > 0 ? 'mixed' : false}
+              className="pd-sidebar__batch-all"
+              data-testid="pd-sidebar-batch-all"
+              onClick={() => setBatchIds(allSelected ? new Set() : new Set(projects.map((project) => project.id)))}
+            >
+              <span
+                className={`pd-batch-check${allSelected ? ' is-checked' : selectedCount > 0 ? ' is-mixed' : ''}`}
+                aria-hidden
+              >
+                {allSelected ? <Icon name="check" size={11} strokeWidth={2.4} /> : null}
+              </span>
+              <span>{copy.selectAll.replace('{n}', String(selectedCount))}</span>
+            </button>
+            <button
+              type="button"
+              className="pd-sidebar__icon-btn"
+              aria-label={copy.exitBatch}
+              title={copy.exitBatch}
+              data-testid="pd-sidebar-batch-exit"
+              onClick={exitBatch}
+            >
+              <Icon name="close" size={14} />
+            </button>
+          </div>
+          <button
+            type="button"
+            className="pd-sidebar__batch-delete"
+            data-testid="pd-sidebar-batch-delete"
+            disabled={selectedCount === 0}
+            onClick={() => {
+              setBatchFailed(0);
+              setBatchConfirmOpen(true);
+            }}
+          >
+            <Icon name="trash" size={14} />
+            <span>{copy.batchDelete}</span>
+          </button>
+        </div>
+      ) : null}
+
+      {batchConfirmOpen ? (
+        <div
+          className="pd-confirm-backdrop"
+          role="presentation"
+          onClick={(event) => {
+            if (event.target === event.currentTarget && !batchDeleting) setBatchConfirmOpen(false);
+          }}
+        >
+          <div className="pd-confirm" role="alertdialog" aria-modal="true" aria-labelledby="pd-batch-delete-title">
+            <h2 className="pd-confirm__title" id="pd-batch-delete-title">{copy.batchDeleteTitle}</h2>
+            <p className="pd-confirm__body">
+              {batchFailed > 0
+                ? copy.batchDeleteFailed.replace('{n}', String(batchFailed))
+                : copy.batchDeleteBody.replace('{n}', String(selectedCount))}
+            </p>
+            <div className="pd-confirm__actions">
+              <button
+                type="button"
+                className="pd-btn"
+                disabled={batchDeleting}
+                onClick={() => setBatchConfirmOpen(false)}
+              >
+                {copy.cancel}
+              </button>
+              <button
+                type="button"
+                className="pd-btn pd-btn--danger"
+                disabled={batchDeleting || selectedCount === 0}
+                data-testid="pd-sidebar-batch-confirm"
+                onClick={() => void runBatchDelete()}
+              >
+                {batchDeleting ? copy.deleting : copy.delete}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <div className={`pd-sidebar__foot${batchActive && !collapsed ? ' is-batch' : ''}`} ref={accountRef}>
         <button
           type="button"
           className="pd-sidebar__account"

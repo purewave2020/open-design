@@ -485,3 +485,52 @@ export function parseBuilderState(
 export function hasBuilderMarker(body: string): boolean {
   return BUILDER_MARKER_RE.test(body ?? '');
 }
+
+/* ---------------- imported spec documents (问题文档 #6) ---------------- */
+
+/** A design spec (Markdown) imported into the visual builder. */
+export interface SpecDoc {
+  name: string;
+  content: string;
+}
+
+const SPECS_START = '<!-- poisson-ds-specs:start -->';
+const SPECS_END = '<!-- poisson-ds-specs:end -->';
+const SPECS_BLOCK_RE = /<!-- poisson-ds-specs:start -->[\s\S]*?<!-- poisson-ds-specs:end -->\n?/;
+const SPEC_DOC_RE = /<!-- poisson-ds-spec:(.+?) -->\n([\s\S]*?)\n<!-- poisson-ds-spec-end -->/g;
+
+function cleanSpecName(name: string): string {
+  return name.replace(/-->/g, '').replace(/[\r\n]+/g, ' ').trim() || 'spec.md';
+}
+
+/**
+ * Appends the imported specs to a DESIGN.md as their own section, so agents
+ * read them with the rest of the system, inside markers the builder can lift
+ * back out when the system is edited again.
+ */
+export function appendSpecDocs(designMd: string, specs: readonly SpecDoc[]): string {
+  const base = designMd.replace(SPECS_BLOCK_RE, '').replace(/\s+$/, '');
+  const docs = specs.filter((spec) => spec.content.trim().length > 0);
+  if (docs.length === 0) return `${base}\n`;
+  const body = docs
+    .map((spec) => `<!-- poisson-ds-spec:${cleanSpecName(spec.name)} -->\n${spec.content.replace(/<!-- poisson-ds-spec-end -->/g, '').trim()}\n<!-- poisson-ds-spec-end -->`)
+    .join('\n\n');
+  return `${base}\n\n${SPECS_START}\n## 9. 设计规范（导入）\n\n${body}\n${SPECS_END}\n`;
+}
+
+/** The specs a DESIGN.md carries from an earlier import (newest write wins). */
+export function parseSpecDocs(body: string | null | undefined): SpecDoc[] {
+  const block = SPECS_BLOCK_RE.exec(body ?? '')?.[0];
+  if (!block) return [];
+  const docs: SpecDoc[] = [];
+  SPEC_DOC_RE.lastIndex = 0;
+  for (let match = SPEC_DOC_RE.exec(block); match; match = SPEC_DOC_RE.exec(block)) {
+    docs.push({ name: match[1]!.trim(), content: match[2]! });
+  }
+  return docs;
+}
+
+/** DESIGN.md without the imported-spec block and the builder's HTML comments. */
+export function designMdForReading(body: string | null | undefined): string {
+  return (body ?? '').replace(SPECS_BLOCK_RE, '').replace(/<!--[\s\S]*?-->/g, '').trim();
+}

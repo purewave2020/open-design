@@ -1,0 +1,63 @@
+/* design-systems/weui/tokens.css
+ * Structured token bindings for WeUI (微信 WeChat).
+ * native mini-program feel, light and restrained, WeChat green.
+ */
+
+:root {
+  --bg: #ededed;
+  --surface: #ffffff;
+  --surface-warm: #f7f7f7;
+  --fg: #1a1a1a;
+  --fg-2: #737373;
+  --muted: #b2b2b2;
+  --meta: #576b95;
+  --border: #e5e5e5;
+  --border-soft: #f2f2f2;
+  --accent: #07c160;
+  --accent-on: #ffffff;
+  --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+  --success: #07c160;
+  --warn: #fa9d3b;
+  --danger: #fa5151;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 17px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 22px;
+  --text-3xl: 24px;
+  --text-4xl: 30px;
+  --leading-body: 1.41;
+  --leading-tight: 1.4;
+  --tracking-display: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 96px;
+  --section-y-tablet: 64px;
+  --section-y-phone: 48px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --focus-ring: 0 0 0 3px rgba(7, 193, 96, 0.3);
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-max: 1200px;
+  --container-gutter-desktop: 32px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 16px;
+}

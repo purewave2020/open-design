@@ -1,9 +1,14 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useWorkspaceContext } from '../../collab/useWorkspaceContext';
 import {
   createDesignSystemDraft,
+  designSystemStaticUrl,
+  ensureDesignSystemWorkspace,
   fetchDesignSystem,
+  fetchDesignSystemFiles,
+  syncDesignSystemAssetsFromWorkspace,
   updateDesignSystemDraft,
+  uploadProjectFiles,
 } from '../../providers/registry';
 import { useBrandExtract } from '../../runtime/useBrandExtract';
 import { getProject } from '../../state/projects';
@@ -11,6 +16,7 @@ import type { DesignSystemSummary, Project } from '../../types';
 import { Icon } from '../Icon';
 import { RemixIcon } from '../RemixIcon';
 import {
+  appendSpecDocs,
   BUILDER_PRESETS,
   buildDesignMd,
   DEFAULT_BUILDER_STATE,
@@ -19,10 +25,19 @@ import {
   isHex,
   normalizeHex,
   parseBuilderState,
+  parseSpecDocs,
   PRIMARY_SWATCHES,
   type BuilderState,
   type BuilderTokens,
+  type SpecDoc,
 } from './ds-builder-model';
+
+/** Where imported icons / images land inside the design system. */
+const GRAPHICS_DIR = 'assets/graphics';
+const GRAPHIC_FILE_RE = /\.(svg|png|jpe?g|gif|webp|avif)$/i;
+const SPEC_FILE_RE = /\.(md|markdown|txt)$/i;
+const MAX_GRAPHIC_BYTES = 5 * 1024 * 1024;
+const MAX_SPEC_BYTES = 512 * 1024;
 
 export interface PoissonDesignSystemBuilderProps {
   mode: 'create' | 'edit';
@@ -327,6 +342,25 @@ export function PoissonDesignSystemBuilder({
   const [error, setError] = useState<string | null>(null);
   const [importUrl, setImportUrl] = useState('');
   const [importing, setImporting] = useState(false);
+  // 问题文档 #6: 图形 (icons / images) and 规范 (Markdown specs) can be imported.
+  const [specs, setSpecs] = useState<SpecDoc[]>([]);
+  const [graphics, setGraphics] = useState<File[]>([]);
+  const [existingGraphics, setExistingGraphics] = useState<string[]>([]);
+  const [importNote, setImportNote] = useState<string | null>(null);
+  // A design system created here whose graphics upload then failed: the next
+  // save updates it instead of creating a second one.
+  const [savedId, setSavedId] = useState<string | null>(null);
+  const graphicsInputRef = useRef<HTMLInputElement | null>(null);
+  const specsInputRef = useRef<HTMLInputElement | null>(null);
+  const graphicPreviews = useMemo(
+    () => graphics.map((file) => ({ file, url: typeof URL !== 'undefined' && URL.createObjectURL ? URL.createObjectURL(file) : '' })),
+    [graphics],
+  );
+  useEffect(() => () => {
+    for (const preview of graphicPreviews) {
+      if (preview.url) URL.revokeObjectURL(preview.url);
+    }
+  }, [graphicPreviews]);
   const tokens = useMemo(() => deriveTokens(state), [state]);
   const set = <K extends keyof BuilderState>(key: K, value: BuilderState[K]) =>
     setState((prev) => ({ ...prev, [key]: value }));
@@ -343,16 +377,62 @@ export function PoissonDesignSystemBuilder({
             name: system.title,
             description: system.summary ?? '',
           }));
+          setSpecs(parseSpecDocs(detail.body));
         }
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
+    void fetchDesignSystemFiles(system.id, workspaceContext).then((files) => {
+      if (cancelled) return;
+      setExistingGraphics(
+        files
+          .filter((file) => file.kind !== 'folder' && file.path.startsWith('assets/') && GRAPHIC_FILE_RE.test(file.path))
+          .map((file) => file.path),
+      );
+    });
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, system?.id]);
+
+  function addGraphicFiles(list: FileList | null) {
+    if (!list) return;
+    const picked = [...list];
+    const accepted = picked.filter((file) => GRAPHIC_FILE_RE.test(file.name) && file.size <= MAX_GRAPHIC_BYTES);
+    setImportNote(accepted.length < picked.length ? '部分文件未导入：仅支持 5MB 以内的 SVG / PNG / JPG / GIF / WebP 图片。' : null);
+    setGraphics((prev) => {
+      const names = new Set(prev.map((file) => file.name));
+      return [...prev, ...accepted.filter((file) => !names.has(file.name))];
+    });
+  }
+
+  async function addSpecFiles(list: FileList | null) {
+    if (!list) return;
+    const picked = [...list];
+    const accepted = picked.filter((file) => SPEC_FILE_RE.test(file.name) && file.size <= MAX_SPEC_BYTES);
+    setImportNote(accepted.length < picked.length ? '部分文件未导入：仅支持 512KB 以内的 Markdown（.md）文件。' : null);
+    const docs = await Promise.all(accepted.map(async (file) => ({ name: file.name, content: await file.text() })));
+    setSpecs((prev) => {
+      const byName = new Map(prev.map((doc) => [doc.name, doc]));
+      for (const doc of docs) byName.set(doc.name, doc);
+      return [...byName.values()];
+    });
+  }
+
+  /** Icons / images go into the system's `assets/` through its workspace
+   *  project — the same path agent-written assets take to the canonical copy. */
+  async function uploadGraphics(designSystemId: string): Promise<boolean> {
+    if (graphics.length === 0) return true;
+    const workspace = await ensureDesignSystemWorkspace(designSystemId, workspaceContext);
+    if (!workspace) return false;
+    const result = await uploadProjectFiles(workspace.project.id, graphics, GRAPHICS_DIR, workspaceContext);
+    if (result.uploaded.length === 0) return false;
+    const synced = await syncDesignSystemAssetsFromWorkspace(designSystemId, workspaceContext);
+    if (!synced) return false;
+    return result.failed.length === 0;
+  }
 
   const canSave = state.name.trim().length > 0 && !saving && !loading;
 
@@ -361,14 +441,21 @@ export function PoissonDesignSystemBuilder({
     setSaving(true);
     setError(null);
     try {
-      const body = buildDesignMd(state);
+      const body = appendSpecDocs(buildDesignMd(state), specs);
       const title = state.name.trim();
       const summary = state.description.trim() || undefined;
-      if (mode === 'edit' && system) {
-        const updated = await updateDesignSystemDraft(system.id, { title, summary, body }, workspaceContext);
+      const existingId = mode === 'edit' && system ? system.id : savedId;
+      if (existingId) {
+        const updated = await updateDesignSystemDraft(existingId, { title, summary, body }, workspaceContext);
         if (!updated) throw new Error('保存失败，请稍后重试。');
+        if (!(await uploadGraphics(updated.id))) {
+          if (mode !== 'edit') setSavedId(updated.id);
+          throw new Error('设计体系已保存，但图形素材上传失败，请重试。');
+        }
+        setGraphics([]);
         await onSystemsRefresh?.();
-        onSaved?.(updated.id);
+        if (mode === 'edit') onSaved?.(updated.id);
+        else onCreated?.(updated.id);
       } else {
         const created = await createDesignSystemDraft({
           title,
@@ -380,6 +467,12 @@ export function PoissonDesignSystemBuilder({
           body,
         }, workspaceContext);
         if (!created) throw new Error('创建失败，请稍后重试。');
+        if (!(await uploadGraphics(created.id))) {
+          setSavedId(created.id);
+          await onSystemsRefresh?.();
+          throw new Error('设计体系已创建，但图形素材上传失败，请重试。');
+        }
+        setGraphics([]);
         await onSystemsRefresh?.();
         onCreated?.(created.id);
       }
@@ -423,7 +516,7 @@ export function PoissonDesignSystemBuilder({
         </button>
         <div className="pdb-top__titles">
           <h1 className="pdb-top__title">{title}</h1>
-          <p className="pdb-top__sub">调整颜色、字体、圆角与密度，右侧实时预览设计体系效果。</p>
+          <p className="pdb-top__sub">调整颜色、字体、圆角与密度，导入图形与规范，右侧实时预览设计体系效果。</p>
         </div>
         <span className="pdb-top__spacer" />
         {error ? <span className="pdb-top__error" role="alert">{error}</span> : null}
@@ -620,6 +713,90 @@ export function PoissonDesignSystemBuilder({
                 onChange={(value) => set('elevation', value)}
               />
             </Field>
+          </Section>
+
+          <Section title="图形">
+            <p className="pdb-note">导入图标与图片素材（SVG / PNG / JPG / GIF / WebP），保存后写入设计体系的 assets 目录。</p>
+            <input
+              ref={graphicsInputRef}
+              type="file"
+              accept=".svg,.png,.jpg,.jpeg,.gif,.webp,.avif,image/*"
+              multiple
+              hidden
+              data-testid="pdb-graphics-input"
+              onChange={(event) => {
+                addGraphicFiles(event.target.files);
+                event.target.value = '';
+              }}
+            />
+            <button type="button" className="pd-btn pdb-import-btn" onClick={() => graphicsInputRef.current?.click()}>
+              <RemixIcon name="image-add-line" size={15} />
+              导入图标 / 图片
+            </button>
+            {graphicPreviews.length > 0 || existingGraphics.length > 0 ? (
+              <div className="pdb-assets" data-testid="pdb-graphics">
+                {existingGraphics.map((path) => (
+                  <div key={path} className="pdb-asset is-saved" title={path}>
+                    <img src={system ? designSystemStaticUrl(system.id, path, workspaceContext) : ''} alt="" />
+                    <span>{path.split('/').pop()}</span>
+                  </div>
+                ))}
+                {graphicPreviews.map(({ file, url }) => (
+                  <div key={file.name} className="pdb-asset" title={file.name}>
+                    {url ? <img src={url} alt="" /> : null}
+                    <span>{file.name}</span>
+                    <button
+                      type="button"
+                      className="pdb-asset__remove"
+                      aria-label={`移除 ${file.name}`}
+                      onClick={() => setGraphics((prev) => prev.filter((item) => item !== file))}
+                    >
+                      <Icon name="close" size={12} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </Section>
+
+          <Section title="规范">
+            <p className="pdb-note">导入设计规范 Markdown 文件（.md），内容会写入 DESIGN.md 的「设计规范」章节，生成设计时一并遵循。</p>
+            <input
+              ref={specsInputRef}
+              type="file"
+              accept=".md,.markdown,.txt,text/markdown,text/plain"
+              multiple
+              hidden
+              data-testid="pdb-specs-input"
+              onChange={(event) => {
+                void addSpecFiles(event.target.files);
+                event.target.value = '';
+              }}
+            />
+            <button type="button" className="pd-btn pdb-import-btn" onClick={() => specsInputRef.current?.click()}>
+              <RemixIcon name="upload-2-line" size={15} />
+              导入规范文件
+            </button>
+            {specs.length > 0 ? (
+              <ul className="pdb-specs" data-testid="pdb-specs">
+                {specs.map((spec) => (
+                  <li key={spec.name} className="pdb-spec">
+                    <RemixIcon name="file-text-line" size={14} />
+                    <span title={spec.name}>{spec.name}</span>
+                    <span className="pdb-spec__size">{Math.max(1, Math.round(spec.content.length / 1024))} KB</span>
+                    <button
+                      type="button"
+                      className="pdb-asset__remove"
+                      aria-label={`移除 ${spec.name}`}
+                      onClick={() => setSpecs((prev) => prev.filter((item) => item.name !== spec.name))}
+                    >
+                      <Icon name="close" size={12} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {importNote ? <p className="pdb-note pdb-note--warn" role="status">{importNote}</p> : null}
           </Section>
 
           {mode === 'create' && onImported ? (

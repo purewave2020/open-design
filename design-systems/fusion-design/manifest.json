@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "fusion-design",
+  "name": "Fusion Design",
+  "category": "Professional & Corporate",
+  "description": "Alibaba Fusion Design — middle-platform scenarios with modular theme configuration.",
+  "source": {
+    "type": "bundled",
+    "origin": "PoissonDesign built-in big-company design system (阿里巴巴 Alibaba)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  }
+}

@@ -1,0 +1,63 @@
+/* design-systems/carbon/tokens.css
+ * Structured token bindings for Carbon Design System (IBM).
+ * rational grid, square geometry, IBM Plex, data density.
+ */
+
+:root {
+  --bg: #ffffff;
+  --surface: #f4f4f4;
+  --surface-warm: #e8e8e8;
+  --fg: #161616;
+  --fg-2: #393939;
+  --muted: #525252;
+  --meta: #6f6f6f;
+  --border: #8d8d8d;
+  --border-soft: #e0e0e0;
+  --accent: #0f62fe;
+  --accent-on: #ffffff;
+  --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+  --success: #24a148;
+  --warn: #f1c21b;
+  --danger: #da1e28;
+  --font-display: "IBM Plex Sans", "IBM Plex Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-2xl: 32px;
+  --text-3xl: 42px;
+  --text-4xl: 54px;
+  --leading-body: 1.43;
+  --leading-tight: 1.2;
+  --tracking-display: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 96px;
+  --section-y-tablet: 64px;
+  --section-y-phone: 48px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --focus-ring: 0 0 0 2px #0f62fe;
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-max: 1200px;
+  --container-gutter-desktop: 32px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 16px;
+}

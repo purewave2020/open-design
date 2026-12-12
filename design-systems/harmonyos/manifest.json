@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "harmonyos",
+  "name": "HarmonyOS Design",
+  "category": "Professional & Corporate",
+  "description": "Huawei HarmonyOS Design — all-scenario distributed design, atomic services and the HarmonyOS ecosystem.",
+  "source": {
+    "type": "bundled",
+    "origin": "PoissonDesign built-in big-company design system (华为 Huawei)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  }
+}

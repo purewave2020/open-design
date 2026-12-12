@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "element-plus",
+  "name": "Element Plus",
+  "category": "Professional & Corporate",
+  "description": "Ele.me Element Plus — the first choice in the Vue ecosystem; quick to learn with a rich community.",
+  "source": {
+    "type": "bundled",
+    "origin": "PoissonDesign built-in big-company design system (饿了么 Ele.me)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  }
+}

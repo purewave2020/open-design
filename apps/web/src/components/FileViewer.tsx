@@ -210,6 +210,7 @@ import {
   exportProjectAsZip,
   exportProjectImageDataUrl,
   exportProjectScreenshotPdf,
+  exportRawSourceFile,
   exportSnapshotAsPdf,
   exportReactComponentAsHtml,
   exportReactComponentAsZip,
@@ -10002,6 +10003,9 @@ function HtmlViewer({
   // PoissonDesign: the file actions portal into this toolbar seat instead of
   // the workspace tab row.
   const [localFileActionsHost, setLocalFileActionsHost] = useState<HTMLElement | null>(null);
+  // 问题文档 #5: 复制源码 feedback inside the PoissonDesign export dropdown.
+  const [pdSourceCopied, setPdSourceCopied] = useState<'copied' | 'failed' | null>(null);
+  const pdViewerCopy = poissonCopy(locale);
   const fileActionsPortalHost = POISSON_TOOLBAR && localFileActionsHost
     ? localFileActionsHost
     : chromeActionsHost;
@@ -17729,29 +17733,36 @@ function HtmlViewer({
           ) : null}
         </div>
         <div className="viewer-toolbar-actions">
+          {POISSON_TOOLBAR ? (
+            /* 问题文档 #5: 刷新 / 演示 / 导出 (and the ⋮ after them) stay on the
+               bar however narrow the canvas gets; the tools after the divider
+               are the ones that step aside first. */
+            <div className="pd-viewer-primary" data-testid="pd-viewer-primary">
+              {showPreviewToolbarControls ? (
+                <button
+                  type="button"
+                  className="viewer-action viewer-action-icon od-tooltip"
+                  data-testid="pd-viewer-reload"
+                  onClick={reloadHtmlPreview}
+                  title={t('fileViewer.reload')}
+                  data-tooltip={t('fileViewer.reload')}
+                  data-tooltip-placement="bottom"
+                  aria-label={`${t('fileViewer.reloadAria')} ${t('fileViewer.preview')}`}
+                >
+                  <RemixIcon name="refresh-line" size={15} />
+                </button>
+              ) : null}
+              <div
+                className="viewer-toolbar-file-actions"
+                data-testid="pd-viewer-file-actions"
+                ref={setLocalFileActionsHost}
+              />
+            </div>
+          ) : null}
           {showPreviewToolbarControls ? (
             <div className="viewer-toolbar-inline-actions">
               {POISSON_TOOLBAR ? (
-                <>
-                  <button
-                    type="button"
-                    className="viewer-action viewer-action-icon od-tooltip"
-                    data-testid="pd-viewer-reload"
-                    onClick={reloadHtmlPreview}
-                    title={t('fileViewer.reload')}
-                    data-tooltip={t('fileViewer.reload')}
-                    data-tooltip-placement="bottom"
-                    aria-label={`${t('fileViewer.reloadAria')} ${t('fileViewer.preview')}`}
-                  >
-                    <RemixIcon name="refresh-line" size={15} />
-                  </button>
-                  <div
-                    className="viewer-toolbar-file-actions"
-                    data-testid="pd-viewer-file-actions"
-                    ref={setLocalFileActionsHost}
-                  />
-                  <span className="viewer-toolbar-tool-divider" aria-hidden />
-                </>
+                <span className="pd-viewer-divider" data-testid="pd-viewer-divider" aria-hidden />
               ) : null}
               {!POISSON_TOOLBAR && mode === 'preview' ? (
                 <button
@@ -18342,7 +18353,123 @@ function HtmlViewer({
                       />
                       </>
                     ) : null}
-                    {unifiedActionTab === 'export' && rawCanDownload ? (
+                    {unifiedActionTab === 'export' && rawCanDownload && POISSON_TOOLBAR ? (
+                      /* 问题文档 #5: the PoissonDesign export dropdown —
+                         导出为 PDF / 导出为图片 / 下载全部原型文件（ZIP）/
+                         下载原始文件 / 复制源码 (+ PPTX for decks, Markdown for
+                         .md files). */
+                      <div className="chrome-unified-panel pd-export-menu" data-testid="pd-export-menu">
+                        <button
+                          type="button"
+                          className="share-menu-item"
+                          role="menuitem"
+                          disabled={viewerOnly}
+                          title={viewerOnly ? viewerOnlyDisabledTitle : undefined}
+                          onClick={() => runExportFormat('pdf')}
+                        >
+                          <span className="share-menu-icon"><RemixIcon name="file-line" size={15} /></span>
+                          <span>{pdViewerCopy.exportPdf}</span>
+                        </button>
+                        {showImageExport ? (
+                          <button
+                            type="button"
+                            className="share-menu-item"
+                            role="menuitem"
+                            onClick={() => runExportFormat('image')}
+                          >
+                            <span className="share-menu-icon"><RemixIcon name="image-line" size={15} /></span>
+                            <span>{pdViewerCopy.exportImage}</span>
+                          </button>
+                        ) : null}
+                        {showPptxExport ? (
+                          <button
+                            type="button"
+                            className="share-menu-item"
+                            role="menuitem"
+                            disabled={!canPptx}
+                            title={streaming ? t('fileViewer.exportPptxBusy') : t('fileViewer.exportPptxHint')}
+                            onClick={() => {
+                              setDeployMenuOpen(false);
+                              setPptxExportMode('editable');
+                              setPptxExportModalOpen(true);
+                            }}
+                          >
+                            <span className="share-menu-icon"><RemixIcon name="file-ppt-line" size={15} /></span>
+                            <span>{t('fileViewer.exportPptx')}</span>
+                          </button>
+                        ) : null}
+                        <button
+                          type="button"
+                          className="share-menu-item"
+                          role="menuitem"
+                          disabled={viewerOnly}
+                          title={viewerOnly ? viewerOnlyDisabledTitle : undefined}
+                          data-testid="pd-export-zip"
+                          onClick={() => runExportFormat('zip')}
+                        >
+                          <span className="share-menu-icon"><RemixIcon name="file-zip-line" size={15} /></span>
+                          <span>{pdViewerCopy.exportZipAll}</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="share-menu-item"
+                          role="menuitem"
+                          disabled={viewerOnly || source === null}
+                          title={viewerOnly ? viewerOnlyDisabledTitle : undefined}
+                          data-testid="pd-export-raw"
+                          onClick={() => {
+                            setDeployMenuOpen(false);
+                            fireShareExport('html', () => exportRawSourceFile(source ?? '', file.name));
+                          }}
+                        >
+                          <span className="share-menu-icon"><RemixIcon name="download-line" size={15} /></span>
+                          <span>{pdViewerCopy.downloadRaw}</span>
+                        </button>
+                        {showMarkdownExport ? (
+                          <button
+                            type="button"
+                            className="share-menu-item"
+                            role="menuitem"
+                            onClick={() => {
+                              setDeployMenuOpen(false);
+                              fireShareExport('markdown', () => exportAsMd(source ?? '', exportTitle));
+                            }}
+                          >
+                            <span className="share-menu-icon"><RemixIcon name="file-line" size={15} /></span>
+                            <span>{t('fileViewer.exportMd')}</span>
+                          </button>
+                        ) : null}
+                        <button
+                          type="button"
+                          className="share-menu-item"
+                          role="menuitem"
+                          disabled={viewerOnly || source === null}
+                          title={viewerOnly ? viewerOnlyDisabledTitle : undefined}
+                          data-testid="pd-export-copy-source"
+                          onClick={() => {
+                            void copyToClipboard(source ?? '').then((ok) => {
+                              setPdSourceCopied(ok ? 'copied' : 'failed');
+                              window.setTimeout(() => {
+                                setPdSourceCopied(null);
+                                if (ok) setDeployMenuOpen(false);
+                              }, 900);
+                            });
+                          }}
+                        >
+                          <span className="share-menu-icon">
+                            <RemixIcon name={pdSourceCopied === 'copied' ? 'check-line' : 'file-copy-line'} size={15} />
+                          </span>
+                          <span>
+                            {pdSourceCopied === 'copied'
+                              ? pdViewerCopy.sourceCopied
+                              : pdSourceCopied === 'failed'
+                                ? pdViewerCopy.sourceCopyFailed
+                                : pdViewerCopy.copySource}
+                          </span>
+                        </button>
+                      </div>
+                    ) : null}
+                    {unifiedActionTab === 'export' && rawCanDownload && !POISSON_TOOLBAR ? (
                       <div className="chrome-unified-panel">
                   <button
                     type="button"

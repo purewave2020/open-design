@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "carbon",
+  "name": "Carbon Design System",
+  "category": "Professional & Corporate",
+  "description": "IBM Carbon — complex enterprise scenarios, data-dense interfaces and an A11y benchmark.",
+  "source": {
+    "type": "bundled",
+    "origin": "PoissonDesign built-in big-company design system (IBM)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  }
+}

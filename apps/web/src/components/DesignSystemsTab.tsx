@@ -63,6 +63,10 @@ import { poissonCopy } from './poisson/copy';
 import { PoissonDesignSystemBuilder } from './poisson/PoissonDesignSystemBuilder';
 import { PoissonBodyOverlay } from './poisson/PoissonBodyOverlay';
 import { poissonLegacyUi } from './poisson/flags';
+import { PoissonDesignSystemGrid } from './poisson/PoissonDesignSystemGrid';
+import { PoissonDesignSystemDimensions } from './poisson/PoissonDesignSystemDimensions';
+import { officialDesignSystem, isChineseLocale } from './poisson/official-design-systems';
+import { RemixIcon } from './RemixIcon';
 import type { TrackingWorkspaceScope } from '@open-design/contracts/analytics';
 
 interface Props {
@@ -95,6 +99,9 @@ const CATEGORY_ORDER = [
 
 type SurfaceFilter = 'all' | Surface;
 type DesignSystemCollection = 'mine' | 'team' | 'official' | 'enterprise';
+// PoissonDesign (问题文档 #6): design systems as a card grid; a card opens the
+// system's detail (主题 / 组件 / 图形 / 规范) in place of the master / detail split.
+const POISSON_DS_GRID = !poissonLegacyUi();
 const EMPTY_TEAM_SHARED_IDS: ReadonlySet<string> = new Set();
 const EMPTY_TEAM_SHARED_META: ReadonlyMap<string, { canUnshare?: boolean }> = new Map();
 type DesignSystemActionKind = 'edit' | 'publish' | 'default' | 'delete';
@@ -278,6 +285,11 @@ export function DesignSystemsTab({
   // The master-detail selection — which row renders in the right preview pane.
   // Distinct from `selectedId`, which is the global *default* design system.
   const [previewId, setPreviewId] = useState<string | null>(null);
+  // PoissonDesign: the system whose detail is open over the grid (null = grid).
+  const [pdOpenId, setPdOpenId] = useState<string | null>(null);
+  useEffect(() => {
+    setPdOpenId(null);
+  }, [designSystemCollection]);
   // A one-shot design-system id another surface asked us to preselect (e.g. the
   // brand-extraction "ready" prompt navigating here). Read+cleared from
   // sessionStorage exactly once; applied by the effect below once the system
@@ -415,6 +427,7 @@ export function DesignSystemsTab({
       setDesignSystemCollection(teamSharedIds.has(sys.id) ? 'team' : 'mine');
     }
     setPreviewId(pendingFocus);
+    if (POISSON_DS_GRID) setPdOpenId(pendingFocus);
     setPendingFocus(null);
   }, [pendingFocus, systems, teamSharedIds]);
 
@@ -1093,6 +1106,11 @@ export function DesignSystemsTab({
           />
         </div>
       </div>
+      {POISSON_DS_GRID ? (
+        <div className="pd-ds-page" data-testid="design-systems-tab">
+          {renderPoissonPage()}
+        </div>
+      ) : (
       <div className={styles.root} data-testid="design-systems-tab">
       <aside className={styles.sidebar}>
         {showPresetFilters ? (
@@ -1160,8 +1178,79 @@ export function DesignSystemsTab({
         {renderPreview()}
       </section>
       </div>
+      )}
     </>
   );
+
+  function renderPoissonPage() {
+    if (designSystemCollection === 'enterprise') {
+      return (
+        <ComingSoon
+          title={t('dsManager.enterpriseDsTitle')}
+          body={t('dsManager.enterpriseDsBody')}
+          comingSoonLabel={t('dsManager.comingSoonBadge')}
+        />
+      );
+    }
+    const openSystem = pdOpenId
+      ? activeSystems.find((system) => system.id === pdOpenId)
+        ?? systems.find((system) => system.id === pdOpenId)
+        ?? null
+      : null;
+    if (openSystem) {
+      return renderSystemDetail(openSystem, () => setPdOpenId(null));
+    }
+    return (
+      <PoissonDesignSystemGrid
+        collection={designSystemCollection}
+        systems={activeSystems}
+        defaultId={selectedId}
+        onOpen={(system) => {
+          handleSelectSystem(system);
+          setPdOpenId(system.id);
+        }}
+        subtitleFor={(system) => (
+          isUserSystem(system)
+            ? (designSystemLogoHost(system) || t('brandDetail.designSystem'))
+            : (system.summary?.trim() || localizeDesignSystemCategory(locale, system.category || 'Uncategorized'))
+        )}
+        statusLabelFor={(system) => (
+          isUserSystem(system)
+            ? ((system.status ?? 'draft') === 'published' ? t('dsManager.statusPublished') : t('dsManager.statusDraft'))
+            : null
+        )}
+      />
+    );
+  }
+
+  function renderSystemDetail(system: DesignSystemSummary, pdOnBack?: () => void) {
+    return (
+      <DesignSystemDetail
+        key={system.id}
+        system={system}
+        workspaceContext={workspaceContext}
+        resourceReadIdentity={resourceReadIdentity}
+        isDefault={system.id === selectedId}
+        busy={busyId === system.id}
+        actionBusy={busyAction?.systemId === system.id ? busyAction.action : null}
+        t={t}
+        onEdit={handleEditSystem}
+        onVisualEdit={poissonLegacyUi() ? undefined : (target) => setPdEditingSystem(target)}
+        onMakeDefault={handleMakeDefaultClick}
+        onTogglePublished={togglePublished}
+        onDelete={deleteSystem}
+        onSystemsRefresh={onSystemsRefresh}
+        onActionFeedback={notifyAction}
+        onShareToTeam={handleShareToTeam}
+        isTeamShared={teamSharedIds.has(system.id)}
+        sharing={sharingId === system.id}
+        onUnshareFromTeam={handleUnshareFromTeam}
+        canUnshareFromTeam={teamSharedMeta.get(system.id)?.canUnshare === true}
+        unsharing={unsharingId === system.id}
+        pdOnBack={pdOnBack}
+      />
+    );
+  }
 
   function renderSidebarList() {
     if (designSystemCollection === 'enterprise') {
@@ -1226,31 +1315,7 @@ export function DesignSystemsTab({
     }
 
     if (selectedSystem) {
-      return (
-        <DesignSystemDetail
-          key={selectedSystem.id}
-          system={selectedSystem}
-          workspaceContext={workspaceContext}
-          resourceReadIdentity={resourceReadIdentity}
-          isDefault={selectedSystem.id === selectedId}
-          busy={busyId === selectedSystem.id}
-          actionBusy={busyAction?.systemId === selectedSystem.id ? busyAction.action : null}
-          t={t}
-          onEdit={handleEditSystem}
-          onVisualEdit={poissonLegacyUi() ? undefined : (system) => setPdEditingSystem(system)}
-          onMakeDefault={handleMakeDefaultClick}
-          onTogglePublished={togglePublished}
-          onDelete={deleteSystem}
-          onSystemsRefresh={onSystemsRefresh}
-          onActionFeedback={notifyAction}
-          onShareToTeam={handleShareToTeam}
-          isTeamShared={teamSharedIds.has(selectedSystem.id)}
-          sharing={sharingId === selectedSystem.id}
-          onUnshareFromTeam={handleUnshareFromTeam}
-          canUnshareFromTeam={teamSharedMeta.get(selectedSystem.id)?.canUnshare === true}
-          unsharing={unsharingId === selectedSystem.id}
-        />
-      );
+      return renderSystemDetail(selectedSystem);
     }
 
     // Empty scope — invite the relevant next action. The official scope only
@@ -1489,6 +1554,9 @@ interface DetailProps {
    *  in `team-resource-share.ts`), so a member never sees an action the
    *  daemon would 403 on. */
   canUnshareFromTeam?: boolean;
+  /** PoissonDesign (问题文档 #6): render the four-dimension detail opened from
+   *  the card grid, with a way back to the grid. */
+  pdOnBack?: () => void;
   /** Whether an unshare request for this system is in flight. */
   unsharing?: boolean;
 }
@@ -1514,6 +1582,7 @@ function DesignSystemDetail({
   onUnshareFromTeam,
   canUnshareFromTeam,
   unsharing,
+  pdOnBack,
 }: DetailProps) {
   const analytics = useAnalytics();
   const { locale: pdLocale } = useI18n();
@@ -1822,6 +1891,55 @@ function DesignSystemDetail({
       ) : null}
     </>
   );
+
+  if (pdOnBack) {
+    const pdCopy = poissonCopy(pdLocale);
+    const official = officialDesignSystem(system.id);
+    const zh = isChineseLocale(pdLocale);
+    const swatches = (system.swatches ?? []).filter(Boolean).slice(0, 6);
+    return (
+      <div className="pd-dsd" data-testid={`design-system-detail-${system.id}`}>
+        <button type="button" className="pd-dsd__back" onClick={pdOnBack} data-testid="pd-dsd-back">
+          <RemixIcon name="arrow-left-line" size={15} />
+          <span>{pdCopy.dsBack}</span>
+        </button>
+        <header className="pd-dsd__head">
+          <span className="pd-dsd__cover" aria-hidden>
+            {swatches.length > 0
+              ? swatches.map((color, index) => <span key={`${color}-${index}`} style={{ background: color }} />)
+              : <span className="pd-dsd__cover-empty"><RemixIcon name="palette-line" size={22} /></span>}
+          </span>
+          <div className="pd-dsd__titles">
+            <h2 className="pd-dsd__title">
+              <span>{official?.name ?? system.title}</span>
+              {badgeSlot}
+            </h2>
+            {official ? <span className="pd-dsd__company">{zh ? official.company : official.companyEn}</span> : null}
+            <p className="pd-dsd__summary">
+              {official ? (zh ? official.highlight : official.highlightEn) : (system.summary?.trim() || '')}
+            </p>
+          </div>
+          <div className="pd-dsd__actions">{actionsSlot}</div>
+        </header>
+        {downloadFailed ? (
+          <div className={styles.missingProjectNotice}>{t('dsManager.downloadFailed')}</div>
+        ) : null}
+        {kit || detailResolved ? (
+          <PoissonDesignSystemDimensions
+            system={system}
+            kit={kit}
+            detail={detail}
+            workspaceContext={resourceReadContext}
+          />
+        ) : (
+          <DesignSystemDetailSkeleton
+            label={t('designSystemPicker.loadingPreview')}
+            dataTestId={`design-system-detail-loading-${system.id}`}
+          />
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className={styles.detail} data-testid={`design-system-detail-${system.id}`}>

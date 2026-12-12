@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "arco-design",
+  "name": "Arco Design",
+  "category": "Professional & Corporate",
+  "description": "ByteDance Arco Design — modern visuals, flexible theme customization and a clean token hierarchy.",
+  "source": {
+    "type": "bundled",
+    "origin": "PoissonDesign built-in big-company design system (字节跳动 ByteDance)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  }
+}

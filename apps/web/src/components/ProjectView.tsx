@@ -323,6 +323,7 @@ import { AvatarMenu } from './AvatarMenu';
 import { Icon } from './Icon';
 import { PoissonChatTitle } from './poisson/PoissonChatTitle';
 import { poissonBrandName, poissonLegacyUi } from './poisson/flags';
+import { runIsWritingDesignFiles, shouldDeferCanvas } from './poisson/canvas-visibility';
 
 // PoissonDesign chat head (title + … menu) instead of the dropdown / history /
 // collapse controls.
@@ -2844,6 +2845,13 @@ export function ProjectView({
   useEffect(() => {
     if (workspaceFocused) setCanvasCollapsed(false);
   }, [workspaceFocused]);
+  // 问题文档 #4: a task with no design output yet keeps the canvas folded away
+  // until the run starts writing design files. Asking for the canvas (展开画布)
+  // overrides that for this project.
+  const [pdCanvasRequested, setPdCanvasRequested] = useState(false);
+  useEffect(() => {
+    setPdCanvasRequested(false);
+  }, [project.id]);
   // Read by `renderPreferredChatPanelWidth` instead of closing over
   // `workspaceFocused` directly, so that callback's identity (and therefore
   // the ResizeObserver effect keyed on it, below) doesn't need to depend on
@@ -14635,6 +14643,23 @@ export function ProjectView({
     rejectedComposerSend = fundingRejectedComposerSend.draft;
   }
 
+  // 问题文档 #4 — canvas engine on demand (PoissonDesign only).
+  const pdRunInFlight = currentConversationStreaming || currentConversationHasActiveRun;
+  const pdCanvasDeferred = POISSON_CHAT_HEAD
+    && !workspaceFocused
+    && !pdCanvasRequested
+    && shouldDeferCanvas({
+      filesKnown: committedFilesGeneration > 0 || emptyLookBeforeFirstListing,
+      files: projectFiles,
+      liveArtifactCount: liveArtifacts.length,
+      writingDesignFiles: runIsWritingDesignFiles({
+        messages,
+        files: projectFiles,
+        runInFlight: pdRunInFlight,
+      }),
+    });
+  const effectiveCanvasCollapsed = canvasCollapsed || pdCanvasDeferred;
+
   // The `.app` shell belongs to the caller, not to this component: App.tsx
   // owns the `div.app` around every project-route surface, so switching
   // between them never replays the `.app` entrance animation.
@@ -14652,7 +14677,8 @@ export function ProjectView({
         ref={splitRef}
         className={[
           projectSplitClassName(workspaceFocused),
-          canvasCollapsed && !workspaceFocused ? 'split-canvas-collapsed' : '',
+          effectiveCanvasCollapsed && !workspaceFocused ? 'split-canvas-collapsed' : '',
+          pdCanvasDeferred ? 'pd-canvas-deferred' : '',
           resizingChatPanel && !workspaceFocused ? 'is-resizing-chat' : '',
         ].filter(Boolean).join(' ')}
         style={projectSplitStyle(workspaceFocused, splitLeftPanelWidth, workspacePanelTrack)}
@@ -14696,8 +14722,11 @@ export function ProjectView({
                 readOnly={Boolean(projectMutationReadOnly)}
                 onRename={onRenameProject ? (name) => onRenameProject(project.id, name) : undefined}
                 onDelete={onDeleteProject ? () => onDeleteProject(project.id) : undefined}
-                canvasCollapsed={canvasCollapsed}
-                onExpandCanvas={() => setCanvasCollapsed(false)}
+                canvasCollapsed={effectiveCanvasCollapsed}
+                onExpandCanvas={() => {
+                  setCanvasCollapsed(false);
+                  setPdCanvasRequested(true);
+                }}
               />
               ) : null}
               <div className={historyDockStyles.dock} ref={setHistoryPortalTarget} data-testid="chat-history-dock" />
@@ -15075,7 +15104,7 @@ export function ProjectView({
           className="comment-float-host"
           data-testid="comment-float-host"
         />
-        {!workspaceFocused && !canvasCollapsed ? (
+        {!workspaceFocused && !effectiveCanvasCollapsed ? (
           <div
             className="split-resize-handle"
             role="separator"

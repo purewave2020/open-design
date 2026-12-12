@@ -1,0 +1,63 @@
+/* design-systems/lightning/tokens.css
+ * Structured token bindings for Lightning Design System (Salesforce).
+ * enterprise SaaS, CRM density, clear brand blue.
+ */
+
+:root {
+  --bg: #f3f3f3;
+  --surface: #ffffff;
+  --surface-warm: #fafaf9;
+  --fg: #181818;
+  --fg-2: #3e3e3c;
+  --muted: #706e6b;
+  --meta: #0b5cab;
+  --border: #c9c9c9;
+  --border-soft: #e5e5e5;
+  --accent: #0176d3;
+  --accent-on: #ffffff;
+  --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+  --success: #2e844a;
+  --warn: #dd7a01;
+  --danger: #ba0517;
+  --font-display: "Salesforce Sans", -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: "Salesforce Sans", -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: Consolas, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 28px;
+  --text-4xl: 32px;
+  --leading-body: 1.5;
+  --leading-tight: 1.25;
+  --tracking-display: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 96px;
+  --section-y-tablet: 64px;
+  --section-y-phone: 48px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 2px 2px rgba(0, 0, 0, 0.1);
+  --focus-ring: 0 0 0 3px rgba(1, 118, 211, 0.4);
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-max: 1200px;
+  --container-gutter-desktop: 32px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 16px;
+}

@@ -1,0 +1,63 @@
+/* design-systems/harmonyos/tokens.css
+ * Structured token bindings for HarmonyOS Design (华为 Huawei).
+ * all-scenario distributed design, atomic services, large radii.
+ */
+
+:root {
+  --bg: #f1f3f5;
+  --surface: #ffffff;
+  --surface-warm: #f8f9fa;
+  --fg: #182431;
+  --fg-2: #4c5a66;
+  --muted: #8a939c;
+  --meta: #0a59f7;
+  --border: #e1e3e6;
+  --border-soft: #eceef0;
+  --accent: #0a59f7;
+  --accent-on: #ffffff;
+  --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+  --success: #64bb5c;
+  --warn: #ed6f21;
+  --danger: #e84026;
+  --font-display: "HarmonyOS Sans SC", "HarmonyOS Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: "HarmonyOS Sans SC", "HarmonyOS Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 38px;
+  --leading-body: 1.5;
+  --leading-tight: 1.3;
+  --tracking-display: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 96px;
+  --section-y-tablet: 64px;
+  --section-y-phone: 48px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --focus-ring: 0 0 0 3px rgba(10, 89, 247, 0.3);
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-max: 1200px;
+  --container-gutter-desktop: 32px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 16px;
+}

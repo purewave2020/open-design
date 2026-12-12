@@ -16,7 +16,7 @@
  */
 import { useId, useState } from 'react';
 import { VisuallyHidden } from '@open-design/components';
-import { useT } from '../i18n';
+import { useI18n, useT } from '../i18n';
 import type { Dict } from '../i18n/types';
 import { projectFileUrl } from '../providers/registry';
 import { useProjectCollabContext } from '../collab/collab-context';
@@ -36,10 +36,15 @@ import { RemixIcon } from './RemixIcon';
 import shareEntryStyles from './share/ShareEntry.module.css';
 import { HtmlProjectCoverFrame } from './project-cover';
 import { ARTIFACT_ANCHOR_ATTR, artifactAnchorId } from './chat/AnchoredMenuShell';
+import { poissonCopy } from './poisson/copy';
 import { poissonLegacyUi } from './poisson/flags';
 
 // PoissonDesign has no share / publish flow on the artifact card.
 const POISSON_SHOW_SHARE = poissonLegacyUi();
+// PoissonDesign (问题文档 #1): no 导出 corner on the chat preview cards, and a
+// turn shows at most two previews until 更多 opens the rest.
+const POISSON_SHOW_CARD_EXPORT = poissonLegacyUi();
+const POISSON_CARD_LIMIT: number | null = poissonLegacyUi() ? null : 2;
 
 interface Props {
   entries: FileOpEntry[];
@@ -484,10 +489,17 @@ export function ArtifactCards({
   onExport?: ((name: string, anchorId: string) => void) | undefined;
 }) {
   const anchorScope = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const { locale } = useI18n();
+  const [showAll, setShowAll] = useState(false);
   if (items.length === 0) return null;
-  return (
+  const hiddenCount = POISSON_CARD_LIMIT === null ? 0 : Math.max(0, items.length - POISSON_CARD_LIMIT);
+  const visibleItems = hiddenCount > 0 && !showAll && POISSON_CARD_LIMIT !== null
+    ? items.slice(0, POISSON_CARD_LIMIT)
+    : items;
+  const pdCopy = poissonCopy(locale);
+  const cards = (
     <div className="artifact-cards" data-testid="artifact-cards">
-      {items.map((item) => (
+      {visibleItems.map((item) => (
         <ArtifactCard
           key={item.name}
           item={item}
@@ -499,6 +511,22 @@ export function ArtifactCards({
         />
       ))}
     </div>
+  );
+  if (hiddenCount === 0) return cards;
+  return (
+    <>
+      {cards}
+      <button
+        type="button"
+        className="pd-artifact-more"
+        aria-expanded={showAll}
+        data-testid="pd-artifact-more"
+        onClick={() => setShowAll((value) => !value)}
+      >
+        <span>{showAll ? pdCopy.collapsePreviews : pdCopy.morePreviews.replace('{n}', String(hiddenCount))}</span>
+        <Icon name="chevron-down" size={13} style={showAll ? { transform: 'rotate(180deg)' } : undefined} />
+      </button>
+    </>
   );
 }
 
@@ -656,7 +684,7 @@ function ArtifactCard({
           data-testid={`artifact-card-open-${item.name}`}
         />
       ) : null}
-      {pending && !showPublish ? null : (
+      {(pending && !showPublish) || (!POISSON_SHOW_SHARE && !POISSON_SHOW_CARD_EXPORT) ? null : (
         <span className="artifact-card-acts">
           {/* PoissonDesign: no share / publish entry on the artifact card. */}
           {POISSON_SHOW_SHARE && showPublish && onPublish ? (

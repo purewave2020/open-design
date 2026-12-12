@@ -1,0 +1,63 @@
+/* design-systems/material-3/tokens.css
+ * Structured token bindings for Material Design 3 (Google).
+ * dynamic color, tonal surfaces, expressive rounded shapes.
+ */
+
+:root {
+  --bg: #fef7ff;
+  --surface: #ffffff;
+  --surface-warm: #f3edf7;
+  --fg: #1d1b20;
+  --fg-2: #49454f;
+  --muted: #625b71;
+  --meta: #7d5260;
+  --border: #cac4d0;
+  --border-soft: #e7e0ec;
+  --accent: #6750a4;
+  --accent-on: #ffffff;
+  --accent-hover: color-mix(in oklab, var(--accent), black 8%);
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+  --success: #386a20;
+  --warn: #7d5700;
+  --danger: #b3261e;
+  --font-display: "Roboto Flex", Roboto, "Noto Sans SC", sans-serif;
+  --font-body: Roboto, "Noto Sans SC", Arial, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 22px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 45px;
+  --text-4xl: 57px;
+  --leading-body: 1.5;
+  --leading-tight: 1.2;
+  --tracking-display: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 96px;
+  --section-y-tablet: 64px;
+  --section-y-phone: 48px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 1px 3px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --focus-ring: 0 0 0 3px rgba(103, 80, 164, 0.32);
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-max: 1200px;
+  --container-gutter-desktop: 32px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 16px;
+}

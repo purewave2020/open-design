@@ -15,6 +15,7 @@ import {
 } from '../collab/workspace-identity';
 import { useProjectCollabContext } from '../collab/collab-context';
 import { buildSrcdoc } from '../runtime/srcdoc';
+import { downloadProjectArchive } from '../runtime/exports';
 import type { LiveArtifactWorkspaceEntry, ProjectFile, ProjectFileKind, ProjectFolder } from '../types';
 import {
   createFileSystemReadError,
@@ -43,6 +44,7 @@ import type { RunProgressStep } from '../runtime/run-progress';
 import { isPrototypeHtmlFragmentPath } from '@open-design/contracts';
 import type { DesignSystemSummary } from '../types';
 import { PoissonFileTree } from './poisson/PoissonFileTree';
+import { PoissonDesigningPlaceholder, PoissonLiveScan } from './poisson/PoissonDesigning';
 import { poissonCopy } from './poisson/copy';
 import { poissonBrandName, poissonLegacyUi } from './poisson/flags';
 
@@ -594,6 +596,12 @@ export function DesignFilesPanel({
     () => (buildPreviewName ? files.find((file) => file.name === buildPreviewName) ?? null : null),
     [buildPreviewName, files],
   );
+  // PoissonDesign (问题文档 #4): a run in flight with no page anywhere yet.
+  const pdDesigningWithoutPage = !POISSON_LEGACY_TABS
+    && running
+    && !buildPreviewFile
+    && pdPageCount === 0
+    && liveArtifacts.length === 0;
   // A long run must not trap the user away from their files. The topbar's
   // preview switch flips this both ways; it resets when the next run starts.
   const [buildPreviewDismissed, setBuildPreviewDismissed] = useState(false);
@@ -1139,12 +1147,6 @@ export function DesignFilesPanel({
         data-testid={`design-file-row-${f.name}`}
         className={`df-card ${isSelected ? 'selected' : ''}${pdLiveFileNames.has(f.name) ? ' is-live' : ''}`}
       >
-        {pdLiveFileNames.has(f.name) ? (
-          <span className="pd-live-badge" data-testid="pd-card-live-badge">
-            <span className="pd-live-dot" aria-hidden />
-            {pdCopy.liveGenerating}
-          </span>
-        ) : null}
         <span
           className="df-card-check"
           onClick={(e) => {
@@ -1181,6 +1183,14 @@ export function DesignFilesPanel({
             file={f}
             filesRefreshKey={filesRefreshKey}
           />
+          {/* 问题文档 #4: still being designed — a 正在设计中 chip on the
+              preview, over the logo-gradient sweep (poisson-workbench.css). */}
+          {pdLiveFileNames.has(f.name) ? (
+            <span className="pd-live-badge" data-testid="pd-card-live-badge">
+              <span className="pd-live-dot" aria-hidden />
+              {pdCopy.liveGenerating}
+            </span>
+          ) : null}
         </button>
         <div className="df-card-meta">
           <div className="df-card-meta-text">
@@ -1229,7 +1239,7 @@ export function DesignFilesPanel({
               </button>
             )}
             <span className="df-card-sub">
-              {categoryLabel(category, t)} · {relativeTime(f.mtime, t)}
+              {!POISSON_LEGACY_TABS && pdLiveFileNames.has(f.name) ? pdCopy.liveGenerating : categoryLabel(category, t)} · {relativeTime(f.mtime, t)}
             </span>
           </div>
           {viewerOnly ? (
@@ -1449,7 +1459,45 @@ export function DesignFilesPanel({
     }
   }
 
-  const fileActions = viewerOnly ? null : (
+  // PoissonDesign (问题文档 #3): the project row ends in 下载 — the whole
+  // prototype as a ZIP — instead of the … project menu.
+  const [pdDownloading, setPdDownloading] = useState(false);
+  async function pdDownloadPrototype() {
+    if (pdDownloading) return;
+    setPdDownloading(true);
+    trackFileManagerClick(analytics.track, {
+      page_name: 'file_manager',
+      area: 'file_manager',
+      element: 'download_as_zip',
+      project_id: projectId,
+      project_kind: projectKind,
+    });
+    try {
+      await downloadProjectArchive({
+        projectId,
+        fallbackTitle: projectName || rootDirName || 'prototype',
+        workspaceContext,
+      });
+    } finally {
+      setPdDownloading(false);
+    }
+  }
+  const pdDownloadAction = (
+    <button
+      type="button"
+      className={`pd-df-download${pdDownloading ? ' is-busy' : ''}`}
+      data-testid="pd-df-download"
+      disabled={pdDownloading || viewerOnly}
+      title={viewerOnly ? t('fileViewer.readonlySharedNoExport') : pdCopy.downloadPrototype}
+      aria-label={pdCopy.downloadPrototype}
+      onClick={() => void pdDownloadPrototype()}
+    >
+      <RemixIcon name={pdDownloading ? 'loader-4-line' : 'download-line'} size={15} />
+      <span>{pdCopy.download}</span>
+    </button>
+  );
+
+  const fileActions = !POISSON_LEGACY_TABS ? pdDownloadAction : viewerOnly ? null : (
     <div className="df-actions">
       {LIBRARY_UI_VISIBLE && onSelectFromLibrary ? (
         <button
@@ -1802,7 +1850,10 @@ export function DesignFilesPanel({
                Watching it take shape beats a grid of file cards whose only news
                is that a file appeared. Falls back to the grid the moment the run
                ends, or when the topbar's preview switch is turned off. */
-            <div className="df-empty" data-testid="design-files-building-host">
+            <div
+              className={`df-empty${POISSON_LEGACY_TABS ? '' : ' pd-building-host'}`}
+              data-testid="design-files-building-host"
+            >
               <DesignFilesBuildingState
                 projectId={projectId}
                 file={buildPreviewFile}
@@ -1810,6 +1861,15 @@ export function DesignFilesPanel({
                 steps={runSteps ?? []}
                 workspaceContext={workspaceContext}
               />
+              {/* 问题文档 #4: the page is still being designed — a scan in the
+                  logo's gradient walks over the live preview. */}
+              {POISSON_LEGACY_TABS ? null : <PoissonLiveScan />}
+            </div>
+          ) : pdDesigningWithoutPage ? (
+            /* 问题文档 #4: the run is writing design files but there is no page
+               to render yet — the canvas says it is designing. */
+            <div className="df-empty pd-designing-host" data-testid="design-files-designing">
+              <PoissonDesigningPlaceholder />
             </div>
           ) : files.length === 0 && liveArtifacts.length === 0 && (folders?.length ?? 0) === 0 && !filesAuthoritative ? (
             emptyLookBeforeFirstListing ? renderEmptyState(true) : (
@@ -1823,7 +1883,7 @@ export function DesignFilesPanel({
             </div>
             )
           ) : null}
-          {buildPreviewFile && running && !buildPreviewDismissed ? null
+          {(buildPreviewFile && running && !buildPreviewDismissed) || pdDesigningWithoutPage ? null
           : files.length === 0 && liveArtifacts.length === 0 && (folders?.length ?? 0) === 0 && filesAuthoritative ? (
             downloadPending ? (
               // A shared project whose local mirror has not caught up yet

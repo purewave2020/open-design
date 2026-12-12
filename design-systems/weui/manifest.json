@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "weui",
+  "name": "WeUI",
+  "category": "Professional & Corporate",
+  "description": "WeChat WeUI — native mini-program experience, light and restrained, the WeChat ecosystem standard.",
+  "source": {
+    "type": "bundled",
+    "origin": "PoissonDesign built-in big-company design system (微信 WeChat)"
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html"
+  }
+}

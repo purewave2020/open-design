@@ -13,6 +13,7 @@ import type { ProjectDisplayStatus, WorkspaceCollabContext } from '@open-design/
 
 import { useT } from '../../i18n';
 import { Icon } from '../Icon';
+import { RemixIcon } from '../RemixIcon';
 import {
   hasAwaitingReplyTag,
   hasCompletionNotice,
@@ -153,6 +154,7 @@ export function RailRecentRow({
   onDuplicate,
   onMoveToTeam,
   onDelete,
+  batch,
 }: {
   project: Project;
   /** The project whose view is on screen (PoissonDesign sidebar). */
@@ -188,8 +190,19 @@ export function RailRecentRow({
    *  own — the confirmation is the shared project delete dialog, the same one
    *  the project cards open. */
   onDelete?: (project: Project) => void;
+  /** PoissonDesign sidebar (问题文档 #7): 批量操作. `onStart` puts the item in
+   *  the ⋮ menu; while `active`, the row reads as a checkbox that `onToggle`
+   *  flips instead of opening the project, and the ⋮ steps aside. */
+  batch?: {
+    label: string;
+    active: boolean;
+    selected: boolean;
+    onStart: (project: Project) => void;
+    onToggle: (project: Project) => void;
+  };
 }) {
   const t = useT();
+  const batchActive = batch?.active === true;
   useEffect(() => {
     if (runStatus) reportProjectFailure({ id: project.id,
       status: { value: runStatus, runId, updatedAt: project.status?.updatedAt } }, 'recent_rail');
@@ -222,7 +235,17 @@ export function RailRecentRow({
       return;
     }
     const rect = rootRef.current?.getBoundingClientRect();
-    if (rect) setMenuAnchor({ top: rect.top + rect.height / 2, left: rect.right + POPUP_GAP_PX });
+    // The same project can be listed by two rails at once (the PoissonDesign
+    // sidebar and the entry rail it hides, which stays mounted for its logic).
+    // Both rows see the shared claim; the hidden one measures as an empty box
+    // at the viewport origin and used to paint a second, half-clipped menu in
+    // the top-left corner (问题文档 #7 样式错位). Only a row on screen anchors;
+    // where `checkVisibility` is missing the row anchors as it always did.
+    const row = rootRef.current as (HTMLDivElement & { checkVisibility?: () => boolean }) | null;
+    const rendered = typeof row?.checkVisibility === 'function' ? row.checkVisibility() : true;
+    if (rect && rendered) {
+      setMenuAnchor({ top: rect.top + rect.height / 2, left: rect.right + POPUP_GAP_PX });
+    }
   }, [menuOpen]);
   const [renaming, setRenaming] = useState(false);
   const [draftName, setDraftName] = useState(project.name);
@@ -278,16 +301,19 @@ export function RailRecentRow({
     onRename?.(project.id, next);
   }
 
-  const hasMenu = Boolean(onRename || onDuplicate || onDelete || (moveToTeamAvailable && onMoveToTeam));
+  const hasMenu = !batchActive
+    && Boolean(onRename || onDuplicate || onDelete || batch || (moveToTeamAvailable && onMoveToTeam));
   const foreignTitle = ownedBySelf ? undefined : t('recentProjects.ownOnlyMutation');
 
   return (
     <div
       ref={rootRef}
-      className={`entry-nav-rail__recent-row${active ? ' is-active' : ''}`}
+      className={`entry-nav-rail__recent-row${active ? ' is-active' : ''}${batchActive ? ' is-batch' : ''}${batchActive && batch?.selected ? ' is-selected' : ''}`}
       onPointerEnter={(event) => {
         // Touch has no hover to leave; the panel would stick until the next tap.
         if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+        // Picking rows for a batch: no preview floating over the list.
+        if (batchActive) return;
         // An OPEN MENU OUTRANKS A HOVER (per product: 弹窗和 hover 的预览互斥,
         // and the menu is the one the user asked for by clicking). Without this
         // the two fought: the menu is portalled clear of the rail, so the trip
@@ -328,8 +354,18 @@ export function RailRecentRow({
         <button
           type="button"
           className="entry-nav-rail__recent-item"
-          aria-current={active ? 'page' : undefined}
-          onClick={() => { void onOpen?.(project.id); }}
+          aria-current={active && !batchActive ? 'page' : undefined}
+          role={batchActive ? 'checkbox' : undefined}
+          aria-checked={batchActive ? batch?.selected === true : undefined}
+          disabled={batchActive && !ownedBySelf}
+          title={batchActive ? foreignTitle : undefined}
+          onClick={() => {
+            if (batchActive && batch) {
+              batch.onToggle(project);
+              return;
+            }
+            void onOpen?.(project.id);
+          }}
           /* No `title`: the OS tooltip it produced opened right where the hover
              preview does and covered it (per product: hover 这的文本的气泡去掉).
              The full name lives in that preview now — a surface we control,
@@ -347,7 +383,15 @@ export function RailRecentRow({
               ball is the design draft's 10px (P0-24 design reply 2026-10-26),
               centred in the same slot so every name keeps one left edge. */}
           <span className="entry-nav-rail__recent-icon">
-            {runStatus && hasRunStatusGlyph(runStatus)
+            {batchActive ? (
+              <span
+                className={`pd-batch-check${batch?.selected ? ' is-checked' : ''}`}
+                data-testid="entry-nav-recent-check"
+                aria-hidden
+              >
+                {batch?.selected ? <Icon name="check" size={11} strokeWidth={2.4} /> : null}
+              </span>
+            ) : runStatus && hasRunStatusGlyph(runStatus)
               // PoissonDesign rows (a custom lead glyph): only live / blocking
               // states take over the slot; settled runs keep the bubble.
               && !(leadingGlyph && (runStatus === 'succeeded' || runStatus === 'incomplete' || runStatus === 'canceled')) ? (
@@ -433,6 +477,20 @@ export function RailRecentRow({
             >
               <RenameMark />
               <span>{t('designs.menuRename')}</span>
+            </button>
+          ) : null}
+          {batch ? (
+            <button
+              type="button"
+              role="menuitem"
+              data-testid="entry-nav-recent-batch"
+              onClick={() => {
+                releasePopup(project.id, 'menu');
+                batch.onStart(project);
+              }}
+            >
+              <RemixIcon name="list-check-2" size={14} />
+              <span>{batch.label}</span>
             </button>
           ) : null}
           {onDuplicate ? (
