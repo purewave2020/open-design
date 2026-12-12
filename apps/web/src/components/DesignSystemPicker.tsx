@@ -27,7 +27,7 @@ import { Icon } from './Icon';
 import { ComposerPaletteIcon } from './chat/primitives/icons';
 
 // Mirror DesignSystemsTab's user/official split so the picker's grouping lines
-// up exactly with the "你的体系 / 官方预设" tabs in the Design Systems tab.
+// up exactly with the "我的体系 / 官方预设" tabs in the Design Systems tab.
 function isUserSystem(system: DesignSystemSummary): boolean {
   return system.source === 'user' || system.isEditable === true;
 }

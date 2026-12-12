@@ -110,6 +110,23 @@
   color: #10b0b0;
 }
 
+/* PoissonDesign (问题2 #6): 24px type chips; the selected one is a light brand
+   tint instead of the ink pill. */
+.pd .chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 1;
+}
+.pd .chip.chipActive,
+.pd .chip.chipActive:hover {
+  background: var(--pd-active-bg, #e7fafa);
+  border-color: color-mix(in srgb, var(--accent, #00b0b0) 35%, #fff);
+  color: var(--pd-active-ink, #006f74);
+}
+
 .sectionHeader {
   padding: 8px 12px 4px;
   font-size: 12px;

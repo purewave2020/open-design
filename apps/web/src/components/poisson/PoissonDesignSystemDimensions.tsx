@@ -11,6 +11,7 @@
  * the DESIGN.md body, `tokens.css`, and the package's file list.
  */
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import type { WorkspaceCollabContext } from '@open-design/contracts';
 import { useI18n } from '../../i18n';
 import {
@@ -24,6 +25,7 @@ import type { DesignSystemDetail, DesignSystemSummary } from '../../types';
 import { RemixIcon } from '../RemixIcon';
 import { isUserSystem } from '../design-system-metadata';
 import { poissonCopy, type PoissonCopy } from './copy';
+import { PoissonComponentCatalog, catalogThemeFrom, type CatalogTheme } from './PoissonComponentCatalog';
 import {
   deriveTokens,
   designMdForReading,
@@ -209,19 +211,38 @@ function ThemeView({
   );
 }
 
+/**
+ * A component / baseline file of the system. 问题2 #12: viewing it opens a
+ * drawer over the detail instead of leaving the page for a new window.
+ */
 function FileCard({
   path,
   url,
   preview,
-  openLabel,
+  viewLabel,
+  onView,
 }: {
   path: string;
   url: string;
   preview: boolean;
-  openLabel: string;
+  viewLabel: string;
+  onView: (path: string) => void;
 }) {
   return (
-    <div className="pd-dsd__file">
+    <div
+      className="pd-dsd__file"
+      role="button"
+      tabIndex={0}
+      title={`${viewLabel} ${path}`}
+      data-testid={`pd-dsd-file-${path}`}
+      onClick={() => onView(path)}
+      onKeyDown={(event) => {
+        if (['Enter', ' '].includes(event.key)) {
+          event.preventDefault();
+          onView(path);
+        }
+      }}
+    >
       {preview ? (
         <span className="pd-dsd__file-thumb">
           {/* Static fixture pages: no scripts, no same-origin access. */}
@@ -233,13 +254,105 @@ function FileCard({
         </span>
       )}
       <span className="pd-dsd__file-meta">
-        <span className="pd-dsd__file-name" title={path}>{baseName(path)}</span>
+        <span className="pd-dsd__file-name">{baseName(path)}</span>
         <span className="pd-dsd__file-path">{path}</span>
       </span>
-      <a className="pd-dsd__file-open" href={url} target="_blank" rel="noreferrer noopener" title={openLabel} aria-label={`${openLabel} ${path}`}>
-        <RemixIcon name="external-link-line" size={14} />
-      </a>
+      <span className="pd-dsd__file-open" aria-hidden>
+        <RemixIcon name="eye-line" size={14} />
+      </span>
     </div>
+  );
+}
+
+/** 问题2 #12: a file of the system, read in a drawer on the right. */
+function FileDrawer({
+  path,
+  url,
+  systemId,
+  workspaceContext,
+  copy,
+  onClose,
+}: {
+  path: string;
+  url: string;
+  systemId: string;
+  workspaceContext?: WorkspaceCollabContext | null;
+  copy: PoissonCopy;
+  onClose: () => void;
+}) {
+  const isPage = /\.html?$/i.test(path);
+  const [text, setText] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    setText(undefined);
+    if (isPage) return undefined;
+    let cancelled = false;
+    void fetchDesignSystemStaticText(systemId, path, workspaceContext).then((next) => {
+      if (!cancelled) setText(next);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isPage, path, systemId, workspaceContext]);
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (['Escape', 'Esc'].includes(event.key)) onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+  if (typeof document === 'undefined') return null;
+  return createPortal(
+    <div
+      className="pd-drawer-backdrop"
+      data-testid="pd-dsd-drawer"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <aside className="pd-drawer" role="dialog" aria-modal="true" aria-label={path}>
+        <header className="pd-drawer__head">
+          <span className="pd-drawer__icon" aria-hidden>
+            <RemixIcon name={isPage ? 'pages-line' : 'file-code-line'} size={16} />
+          </span>
+          <div className="pd-drawer__titles">
+            <b title={path}>{baseName(path)}</b>
+            <span title={path}>{path}</span>
+          </div>
+          <a
+            className="pd-icon-btn"
+            href={url}
+            target="_blank"
+            rel="noreferrer noopener"
+            title={copy.dsdOpen}
+            aria-label={copy.dsdOpen}
+          >
+            <RemixIcon name="external-link-line" size={15} />
+          </a>
+          <button
+            type="button"
+            className="pd-icon-btn"
+            onClick={onClose}
+            title={copy.dsdClose}
+            aria-label={copy.dsdClose}
+            data-testid="pd-dsd-drawer-close"
+          >
+            <RemixIcon name="close-line" size={16} />
+          </button>
+        </header>
+        <div className="pd-drawer__body">
+          {isPage ? (
+            <iframe className="pd-drawer__frame" src={url} title={path} sandbox="allow-scripts" />
+          ) : text === undefined ? (
+            <Empty>{copy.loading}</Empty>
+          ) : text === null || text.trim() === '' ? (
+            <Empty>{copy.dsdSpecEmpty}</Empty>
+          ) : (
+            <pre className="pd-drawer__code">{text}</pre>
+          )}
+        </div>
+      </aside>
+    </div>,
+    document.body,
   );
 }
 
@@ -247,10 +360,16 @@ function ComponentsView({
   files,
   urlFor,
   copy,
+  theme,
+  zh,
+  onView,
 }: {
   files: string[];
   urlFor: (path: string) => string;
   copy: PoissonCopy;
+  theme: CatalogTheme;
+  zh: boolean;
+  onView: (path: string) => void;
 }) {
   const common = files.filter((path) => /(^|\/)components?(\.manifest)?\.(html|json)$/i.test(path) || /^components\//i.test(path));
   const business = files.filter((path) => /^system\/artifacts\/.+\.html?$/i.test(path) || /^(business|patterns|blocks)\//i.test(path));
@@ -260,19 +379,36 @@ function ComponentsView({
     || /^templates?\//i.test(path)
     || /(^|\/)(tokens\.css|design-tokens\.json|tailwind-v4\.css)$/i.test(path)
   ));
-  const card = (path: string) => (
-    <FileCard key={path} path={path} url={urlFor(path)} preview={/\.html?$/i.test(path)} openLabel={copy.dsdOpen} />
+  const cards = (paths: string[]) => (
+    <div className="pd-dsd__files">
+      {paths.map((path) => (
+        <FileCard
+          key={path}
+          path={path}
+          url={urlFor(path)}
+          preview={/\.html?$/i.test(path)}
+          viewLabel={copy.dsdView}
+          onView={onView}
+        />
+      ))}
+    </div>
   );
   return (
     <div className="pd-dsd__pane" data-testid="pd-dsd-components">
+      {/* 问题2 #12: the representative components of each group, in this
+          system's own look, ahead of the files it ships with. */}
+      <Section title={copy.dsdCatalog}>
+        <p className="pd-dsd__hint pd-dsd__hint--section">{copy.dsdCatalogHint}</p>
+        <PoissonComponentCatalog theme={theme} zh={zh} />
+      </Section>
       <Section title={copy.dsdCommonComponents} count={common.length}>
-        {common.length > 0 ? <div className="pd-dsd__files">{common.map(card)}</div> : <Empty>{copy.dsdNoCommon}</Empty>}
+        {common.length > 0 ? cards(common) : <Empty>{copy.dsdNoCommon}</Empty>}
       </Section>
       <Section title={copy.dsdBusinessComponents} count={business.length}>
-        {business.length > 0 ? <div className="pd-dsd__files">{business.map(card)}</div> : <Empty>{copy.dsdNoBusiness}</Empty>}
+        {business.length > 0 ? cards(business) : <Empty>{copy.dsdNoBusiness}</Empty>}
       </Section>
       <Section title={copy.dsdBaselineFiles} count={baseline.length}>
-        {baseline.length > 0 ? <div className="pd-dsd__files">{baseline.map(card)}</div> : <Empty>{copy.dsdNoBaseline}</Empty>}
+        {baseline.length > 0 ? cards(baseline) : <Empty>{copy.dsdNoBaseline}</Empty>}
       </Section>
     </div>
   );
@@ -452,6 +588,13 @@ export function PoissonDesignSystemDimensions({
   }, [hasTokensFile, system.id, workspaceContext]);
   const tokens = useMemo(() => parseCssTokens(tokensText), [tokensText]);
   const urlFor = (path: string) => designSystemStaticUrl(system.id, path, workspaceContext);
+  const catalogTheme = useMemo(
+    () => catalogThemeFrom({ kit, tokens, body, swatches: system.swatches ?? [] }),
+    [kit, tokens, body, system.swatches],
+  );
+  const zh = locale === 'zh-CN' || locale === 'zh-TW';
+  // 问题2 #12: the component / baseline file open in the drawer.
+  const [drawerPath, setDrawerPath] = useState<string | null>(null);
 
   const tabs: Array<{ id: Dimension; label: string }> = [
     { id: 'theme', label: copy.dimTheme },
@@ -486,12 +629,29 @@ export function PoissonDesignSystemDimensions({
       {dimension === 'theme' ? (
         <ThemeView kit={kit} system={system} tokens={tokens} body={body} copy={copy} />
       ) : dimension === 'components' ? (
-        <ComponentsView files={files} urlFor={urlFor} copy={copy} />
+        <ComponentsView
+          files={files}
+          urlFor={urlFor}
+          copy={copy}
+          theme={catalogTheme}
+          zh={zh}
+          onView={setDrawerPath}
+        />
       ) : dimension === 'graphics' ? (
         <GraphicsView kit={kit} files={files} urlFor={urlFor} copy={copy} />
       ) : (
         <SpecsView system={system} body={body} files={files} workspaceContext={workspaceContext} copy={copy} />
       )}
+      {drawerPath ? (
+        <FileDrawer
+          path={drawerPath}
+          url={urlFor(drawerPath)}
+          systemId={system.id}
+          workspaceContext={workspaceContext}
+          copy={copy}
+          onClose={() => setDrawerPath(null)}
+        />
+      ) : null}
     </div>
   );
 }

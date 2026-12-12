@@ -570,6 +570,14 @@ export function DesignFilesPanel({
     if (!running || !runStartedAt || !Number.isFinite(runStartedAt)) return new Set<string>();
     return new Set(files.filter((file) => file.mtime >= runStartedAt).map((file) => file.name));
   }, [files, running, runStartedAt]);
+  // 问题2 #9: a page's thumbnail loads its stylesheets and scripts once. A run
+  // often writes the page before the CSS it links, so the thumbnail is drawn
+  // unstyled and stayed that way. The newest non-HTML file's mtime tells the
+  // thumbnails to reload when any of those assets appear or change.
+  const pageAssetStamp = useMemo(
+    () => files.reduce((latest, file) => (file.kind === 'html' ? latest : Math.max(latest, file.mtime)), 0),
+    [files],
+  );
   async function pdRefresh() {
     if (pdRefreshing) return;
     setPdRefreshing(true);
@@ -612,7 +620,8 @@ export function DesignFilesPanel({
   const [dropReadError, setDropReadError] = useState<string | null>(null);
   const dragDepthRef = useRef(0);
   const [hover, setHover] = useState<string | null>(null);
-  const [menuPos, setMenuPos] = useState<{ name: string; top: number; left: number } | null>(null);
+  // `tree`: opened from the 文件 tree, which has no inline rename or local-path row.
+  const [menuPos, setMenuPos] = useState<{ name: string; top: number; left: number; tree?: boolean } | null>(null);
   const MENU_ESTIMATED_HEIGHT = 180;
   const MENU_SAFE_PADDING = 8;
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -906,8 +915,12 @@ export function DesignFilesPanel({
   }
 
   function openMenuFor(name: string, el: HTMLElement) {
-    const rect = el.closest('.df-row-menu')?.getBoundingClientRect();
-    if (!rect) return;
+    // 问题2 #4: the 文件 tree's ⋯ is a `.pd-tree-menu` button; looking only for
+    // `.df-row-menu` found nothing there, so its menu never opened.
+    const anchor = el.closest<HTMLElement>('.df-row-menu, .pd-tree-menu');
+    const rect = anchor?.getBoundingClientRect();
+    if (!anchor || !rect) return;
+    const fromTree = anchor.classList.contains('pd-tree-menu');
 
     const viewportHeight = window.innerHeight;
     const spaceBelow = viewportHeight - rect.bottom;
@@ -927,7 +940,7 @@ export function DesignFilesPanel({
 
     const left = Math.max(MENU_SAFE_PADDING, rect.right - 160);
 
-    setMenuPos({ name, top, left });
+    setMenuPos({ name, top, left, tree: fromTree });
   }
 
   async function copyLocalPath(fileName: string) {
@@ -1148,7 +1161,7 @@ export function DesignFilesPanel({
         className={`df-card ${isSelected ? 'selected' : ''}${pdLiveFileNames.has(f.name) ? ' is-live' : ''}`}
       >
         <span
-          className="df-card-check"
+          className={`df-card-check${POISSON_LEGACY_TABS ? '' : ' pd-df-card-check'}`}
           onClick={(e) => {
             e.stopPropagation();
             if (viewerOnly) return; // read-only viewer cannot batch-select files
@@ -1167,8 +1180,13 @@ export function DesignFilesPanel({
             }
           }}
         >
-          {viewerOnly ? null : (
+          {viewerOnly ? null : POISSON_LEGACY_TABS ? (
             <RemixIcon name={isSelected ? 'checkbox-line' : 'checkbox-blank-line'} size={14} />
+          ) : (
+            /* 问题2 #3: the same checkbox as the sidebar's 批量操作 rows. */
+            <span className={`pd-batch-check${isSelected ? ' is-checked' : ''}`} aria-hidden>
+              {isSelected ? <Icon name="check" size={11} strokeWidth={2.4} /> : null}
+            </span>
           )}
         </span>
         <button
@@ -1182,6 +1200,7 @@ export function DesignFilesPanel({
             projectId={projectId}
             file={f}
             filesRefreshKey={filesRefreshKey}
+            assetStamp={pageAssetStamp}
           />
           {/* 问题文档 #4: still being designed — a 正在设计中 chip on the
               preview, over the logo-gradient sweep (poisson-workbench.css). */}
@@ -1492,8 +1511,8 @@ export function DesignFilesPanel({
       aria-label={pdCopy.downloadPrototype}
       onClick={() => void pdDownloadPrototype()}
     >
-      <RemixIcon name={pdDownloading ? 'loader-4-line' : 'download-line'} size={15} />
-      <span>{pdCopy.download}</span>
+      {/* 问题2 #3: an icon button, no label. */}
+      <RemixIcon name={pdDownloading ? 'loader-4-line' : 'download-line'} size={16} />
     </button>
   );
 
@@ -1746,8 +1765,7 @@ export function DesignFilesPanel({
                   aria-label={pdCopy.refresh}
                   onClick={() => void pdRefresh()}
                 >
-                  <RemixIcon name="refresh-line" size={15} />
-                  <span>{pdCopy.refresh}</span>
+                  <RemixIcon name="refresh-line" size={16} />
                 </button>
               </>
             )}
@@ -1804,7 +1822,7 @@ export function DesignFilesPanel({
               ) : null}
             </div>
           ) : null}
-          {hasSelection ? (
+          {hasSelection && POISSON_LEGACY_TABS ? (
             <div className="df-batch-bar" data-testid="design-files-batch-bar">
               <span className="df-batch-count">
                 {t('designFiles.downloadSelected', { n: selected.size })}
@@ -2017,10 +2035,85 @@ export function DesignFilesPanel({
                           ) : null}
                         </div>
                       ) : (
-                        <div className="pd-tree-empty">{pdCopy.noDesignSystem}</div>
+                        /* 问题2 #5: no design system yet — a default picture and a
+                           one-click create that builds the system from the styles
+                           of the files this task has already written. */
+                        <div className="pd-ds-empty" data-testid="pd-project-ds-empty">
+                          <PoissonDesignSystemEmptyArt />
+                          <p className="pd-ds-empty__title">{pdCopy.noDesignSystem}</p>
+                          <p className="pd-ds-empty__sub">{pdCopy.noDesignSystemHint}</p>
+                          {onCreateDesignSystemFromProject && !viewerOnly ? (
+                            <button
+                              type="button"
+                              className="pd-btn pd-btn--primary"
+                              data-testid="pd-ds-create-from-project"
+                              disabled={createDesignSystemFromProjectBusy || files.length === 0}
+                              onClick={() => {
+                                trackFileManagerClick(analytics.track, {
+                                  page_name: 'file_manager',
+                                  area: 'file_manager',
+                                  element: 'create_design_system_from_project',
+                                  project_id: projectId,
+                                  project_kind: projectKind,
+                                });
+                                onCreateDesignSystemFromProject();
+                              }}
+                            >
+                              <RemixIcon
+                                name={createDesignSystemFromProjectBusy ? 'loader-4-line' : 'sparkling-line'}
+                                size={15}
+                              />
+                              <span>{pdCopy.createDesignSystemFromProject}</span>
+                            </button>
+                          ) : null}
+                        </div>
                       )}
                     </div>
                   )}
+                  {/* 问题2 #3: the selection bar sits at the foot of the panel,
+                      on the same left / right edges as the tabs. */}
+                  {hasSelection ? (
+                    <div className="pd-df-batch-bar" data-testid="design-files-batch-bar">
+                      <span className="pd-df-batch-bar__count">
+                        {pdCopy.selectedCount.replace('{n}', String(selected.size))}
+                      </span>
+                      <div className="pd-df-batch-bar__actions">
+                        <button
+                          type="button"
+                          title={t('designFiles.downloadSelected', { n: selected.size })}
+                          onClick={() => {
+                            trackFileManagerClick(analytics.track, {
+                              page_name: 'file_manager',
+                              area: 'file_manager',
+                              element: 'download_as_zip',
+                              project_id: projectId,
+                              project_kind: projectKind,
+                            });
+                            void handleBatchDownload();
+                          }}
+                        >
+                          <RemixIcon name="download-line" size={15} />
+                          <span>{t('designFiles.download')}</span>
+                        </button>
+                        {viewerOnly ? null : (
+                          <button
+                            type="button"
+                            className="is-danger"
+                            data-testid="design-files-batch-delete"
+                            disabled={deleting}
+                            title={t('designFiles.deleteSelected', { n: selected.size })}
+                            onClick={() => void handleBatchDelete()}
+                          >
+                            <RemixIcon name="delete-bin-line" size={15} />
+                            <span>{t('designFiles.delete')}</span>
+                          </button>
+                        )}
+                        <button type="button" onClick={clearSelection}>
+                          {t('designFiles.clearSelection')}
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
                 </>
               )}
               {POISSON_LEGACY_TABS ? (<>
@@ -2211,6 +2304,9 @@ export function DesignFilesPanel({
           >
             {t('designFiles.openInTab')}
           </button>
+          {/* The 文件 tree renames nowhere inline and has no use for a server
+              path: its menu is 打开 / 下载 / 删除. */}
+          {menuPos.tree ? null : (
           <button
             type="button"
             onClick={(e) => {
@@ -2220,6 +2316,8 @@ export function DesignFilesPanel({
           >
             {t('common.rename')}
           </button>
+          )}
+          {menuPos.tree ? null : (
           <button
             type="button"
             disabled={!files.some((file) => file.name === menuPos.name && file.localPath)}
@@ -2234,6 +2332,7 @@ export function DesignFilesPanel({
               ? t('designFiles.copiedLocalPath')
               : t('designFiles.copyLocalPath')}
           </button>
+          )}
           <a
             href={projectFileUrl(projectId, menuPos.name, workspaceContext)}
             download={menuPos.name}
@@ -2333,10 +2432,13 @@ function HtmlCardThumbnail({
   projectId,
   file,
   filesRefreshKey,
+  assetStamp = 0,
 }: {
   projectId: string;
   file: ProjectFile;
   filesRefreshKey: number;
+  /** Newest mtime among the project's non-HTML files; a change reloads the frame. */
+  assetStamp?: number;
 }) {
   const {
     workspaceContext,
@@ -2493,7 +2595,9 @@ function HtmlCardThumbnail({
       ) : (
         <iframe
           title={file.name}
-          srcDoc={srcDoc}
+          // A new asset stamp changes the srcdoc, so the frame reloads and picks
+          // up stylesheets that did not exist when it was first drawn.
+          srcDoc={`${srcDoc}<!-- od-assets ${assetStamp} -->`}
           sandbox="allow-scripts allow-downloads"
           loading="lazy"
           style={{
@@ -2509,6 +2613,22 @@ function HtmlCardThumbnail({
         />
       )}
     </div>
+  );
+}
+
+/** 问题2 #5: the 设计系统 tab's default picture — a palette card and a type sample. */
+function PoissonDesignSystemEmptyArt() {
+  return (
+    <svg className="pd-ds-empty__art" viewBox="0 0 160 104" width="160" height="104" aria-hidden focusable="false">
+      <rect x="1" y="1" width="158" height="102" rx="12" fill="#fff" stroke="#e6e8eb" />
+      <rect x="14" y="14" width="40" height="40" rx="8" fill="#00b0b0" />
+      <rect x="60" y="14" width="40" height="40" rx="8" fill="#7ad7d7" />
+      <rect x="106" y="14" width="40" height="40" rx="8" fill="#e7fafa" stroke="#cfeeee" />
+      <text x="14" y="84" fontSize="22" fontWeight="600" fill="#1f2329" fontFamily="system-ui, sans-serif">Aa</text>
+      <rect x="50" y="70" width="64" height="6" rx="3" fill="#eef0f3" />
+      <rect x="50" y="82" width="44" height="6" rx="3" fill="#eef0f3" />
+      <rect x="122" y="70" width="24" height="18" rx="6" fill="#00b0b0" opacity="0.85" />
+    </svg>
   );
 }
 

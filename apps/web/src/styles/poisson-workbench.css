@@ -249,6 +249,17 @@
 .pd-chat-title__spacer {
   flex: 1 1 auto;
 }
+/* 问题2 #1: the chat column starts flush against the sidebar, so the head's
+   rule runs from the sidebar to the canvas with no gap (the upstream shell
+   insets the chat card 8px from the left). */
+.workspace-shell--pd .app .split-chat-slot {
+  padding-left: 0;
+}
+/* 问题2 #1: the chat composer's focus ring is the 新建任务 (Home) card's. */
+body .chat-composer-fixed-layer .composer-shell:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 55%, #fff);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
+}
 
 /* ---------- 1.1 Canvas head: same height, 全屏 / 收起 on the right ---------- */
 
@@ -278,6 +289,12 @@
 .split.split-canvas-collapsed > .workspace {
   visibility: hidden;
   pointer-events: none;
+}
+/* 问题2 #1: with the canvas folded away the transcript keeps to the
+   composer's column (a 980px card with an 8px inset, so a 964px box), and the
+   messages line up with the input box's left and right edges. */
+.workspace-shell--pd .split.split-canvas-collapsed .chat-log {
+  padding-inline: max(18px, calc((100% - 964px) / 2));
 }
 
 /* ---------- 1.5 Visible, draggable divider between chat and canvas ---------- */
@@ -343,9 +360,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 18px;
+  /* 问题2 #3 */
+  font-size: 16px;
   font-weight: 600;
-  line-height: 28px;
+  line-height: 24px;
   color: #202020;
 }
 .pd-df-search {
@@ -381,47 +399,33 @@
 .pd-df-search input::-webkit-search-cancel-button {
   cursor: pointer;
 }
-.pd-df-refresh {
-  appearance: none;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: #404040;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.pd-df-refresh:hover {
-  background: var(--pd-fill);
-  color: var(--text-strong);
-}
-.pd-df-refresh.is-spinning svg {
-  animation: pd-spin 800ms linear infinite;
-}
+/* 问题2 #3: 刷新 and 下载 are one pair of icon buttons, no labels. */
+.pd-df-refresh,
 .pd-df-download {
   appearance: none;
+  width: 34px;
   height: 34px;
+  flex: 0 0 34px;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 0 12px;
+  justify-content: center;
+  padding: 0;
   border: 1px solid var(--pd-line-strong);
   border-radius: 8px;
   background: #fff;
   color: #404040;
   font: inherit;
-  font-size: 13px;
   cursor: pointer;
-  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out), color 120ms var(--ease-out);
 }
+.pd-df-refresh:hover,
 .pd-df-download:hover:not(:disabled) {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--pd-line-strong));
+  background: #fff;
   color: var(--accent-strong);
+}
+.pd-df-refresh.is-spinning svg {
+  animation: pd-spin 800ms linear infinite;
 }
 .pd-df-download:disabled {
   opacity: 0.6;
@@ -481,6 +485,89 @@
   flex-direction: column;
   gap: 4px;
   margin-bottom: 16px;
+}
+/* 问题2 #3: a page card's checkbox is the sidebar's (批量操作), with no chip of
+   its own; a selected card is outlined in the brand colour. */
+.workspace-shell--pd .df-card-check.pd-df-card-check {
+  top: 10px;
+  left: 10px;
+  width: 18px;
+  height: 18px;
+  background: transparent;
+  box-shadow: none;
+}
+.workspace-shell--pd .df-card-check.pd-df-card-check:hover {
+  background: transparent;
+}
+.workspace-shell--pd .pd-df-card-check .pd-batch-check {
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.16);
+}
+.workspace-shell--pd .df-card.selected,
+.workspace-shell--pd .df-card.selected:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+/* 问题2 #3: the selection bar sits at the foot of the panel, on the same left
+   and right edges as the 页面 / 文件 / 设计系统 tabs (the panel body's inset).
+   `margin-top: auto` drops it to the bottom of a short list; `sticky` keeps it
+   there while a long one scrolls under it. */
+.pd-df-batch-bar {
+  position: sticky;
+  /* The sticky box already stops at the body's 20px bottom padding. */
+  bottom: 0;
+  z-index: 4;
+  flex: 0 0 auto;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 8px 6px 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, #fff);
+  border-radius: 10px;
+  background: var(--pd-active-bg);
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.08);
+  animation: pd-fade-in 160ms var(--ease-out);
+}
+.pd-df-batch-bar__count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pd-active-ink);
+  white-space: nowrap;
+}
+.pd-df-batch-bar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.pd-df-batch-bar__actions button {
+  appearance: none;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #404040;
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pd-df-batch-bar__actions button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--text-strong);
+}
+.pd-df-batch-bar__actions button.is-danger,
+.pd-df-batch-bar__actions button.is-danger:hover:not(:disabled) {
+  color: var(--pd-danger);
+}
+.pd-df-batch-bar__actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* 文件: directory tree */
@@ -596,6 +683,33 @@
   padding: 48px 0;
   text-align: center;
   font-size: 13px;
+  color: var(--text-soft);
+}
+/* 问题2 #5: 设计系统 tab with no system yet — a default picture, a line of
+   explanation and the one-click create. */
+.pd-ds-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 48px 16px;
+  text-align: center;
+}
+.pd-ds-empty__art {
+  margin-bottom: 12px;
+  filter: drop-shadow(0 8px 20px rgba(0, 151, 186, 0.10));
+}
+.pd-ds-empty__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #202020;
+}
+.pd-ds-empty__sub {
+  max-width: 360px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--text-soft);
 }
 
@@ -926,11 +1040,24 @@
   from { top: -140px; }
   to { top: 100%; }
 }
+/* 问题2 #7 / #8: the sweeps are the only sign that a design is still being
+   produced, so they keep running (slower) when the system asks for reduced
+   motion. base.css cuts every animation to one 0.01ms pass in that mode —
+   and Windows reports it whenever its animation effects are switched off —
+   which froze the 正在设计中 band in place and parked the page scan out of
+   sight. The decorative pulses still stop. */
 @media (prefers-reduced-motion: reduce) {
-  .pd-live-scan,
+  .pd-live-layer .pd-live-scan,
+  .pd-building-host .pd-live-scan {
+    animation-duration: 4.2s !important;
+    animation-iteration-count: infinite !important;
+  }
   .df-card.is-live .df-card-thumb::after,
+  .pd-designing__window .pd-designing__sweep {
+    animation-duration: 2.8s !important;
+    animation-iteration-count: infinite !important;
+  }
   .pd-live-dot,
-  .pd-designing__sweep,
   .pd-designing__dots > i {
     animation: none;
   }
@@ -1022,14 +1149,25 @@
 .workspace-shell--pd .html-viewer .viewer-toolbar-left {
   min-width: 0;
 }
-@container (max-width: 760px) {
-  .workspace-shell--pd .html-viewer .viewer-toolbar-inline-actions,
+/* 问题2 #2: 注释 / 标记 / 编辑 / 评论 stay on the bar whenever there is room
+   for them (the whole bar needs ~660px with labels, ~580px once the mode tabs
+   go icon-only). The zoom steps aside first, then the viewport picker, and
+   the tools themselves only on a very narrow canvas; ⋮ reaches all of them. */
+@container (max-width: 600px) {
+  .workspace-shell--pd .html-viewer .viewer-toolbar-inline-actions {
+    display: inline-flex;
+  }
   .workspace-shell--pd .html-viewer .pd-viewer-zoom {
     display: none;
   }
 }
-@container (max-width: 560px) {
+@container (max-width: 520px) {
   .workspace-shell--pd .html-viewer .viewer-preview-toolbar-inline {
+    display: none;
+  }
+}
+@container (max-width: 420px) {
+  .workspace-shell--pd .html-viewer .viewer-toolbar-inline-actions {
     display: none;
   }
 }
@@ -1070,10 +1208,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  min-width: 28px;
-  height: 28px;
-  min-height: 28px;
+  /* 问题2 #7: 32px, the send button's size. */
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -1089,8 +1228,8 @@
 }
 .pd-composer-stop__glyph {
   display: block;
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 2px;
   background: currentColor;
 }

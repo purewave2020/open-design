@@ -259,7 +259,7 @@ describe('DesignSystemPicker', () => {
       .filter(Boolean);
     expect(listText).toEqual([
       '不指定设计系统',
-      '你的体系',
+      '我的体系',
       'Personal Brand',
       '团队',
       'Team Brand',

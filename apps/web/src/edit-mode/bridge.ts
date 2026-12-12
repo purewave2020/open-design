@@ -1558,10 +1558,14 @@ html[data-od-edit-mode] [data-od-editing="true"] {
   z-index: 2147483646;
   pointer-events: none;
   font: 11px/1.2 Inter, system-ui, sans-serif;
+  /* The selection outline reads in the same blue as the comment / assistant
+     picker's target outline (.comment-target-overlay, #1677ff) instead of
+     whatever --selected / --accent the page itself defines. */
+  --od-edit-guide-color: #1677ff;
 }
 [data-od-edit-guides-layer] .od-edit-guide-box {
   position: fixed;
-  border: 1px solid var(--selected, var(--accent, CanvasText));
+  border: 1px solid var(--od-edit-guide-color);
   box-sizing: border-box;
 }
 [data-od-edit-guides-layer] .od-edit-guide-box-hover {
@@ -1569,6 +1573,7 @@ html[data-od-edit-mode] [data-od-editing="true"] {
 }
 [data-od-edit-guides-layer] .od-edit-guide-box-selected {
   border-style: solid;
+  border-width: 2px;
 }
 [data-od-edit-guides-layer] .od-edit-guide-handle {
   position: fixed;
@@ -1576,9 +1581,9 @@ html[data-od-edit-mode] [data-od-editing="true"] {
   height: 10px;
   margin-left: -5px;
   margin-top: -5px;
-  border: 2px solid var(--selected, var(--accent, CanvasText));
+  border: 2px solid var(--od-edit-guide-color);
   border-radius: 999px;
-  background: Canvas;
+  background: #fff;
   box-sizing: border-box;
 }
 [data-od-edit-guides-layer] .od-edit-guide-line {

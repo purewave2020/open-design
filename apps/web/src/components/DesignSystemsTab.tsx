@@ -66,7 +66,6 @@ import { poissonLegacyUi } from './poisson/flags';
 import { PoissonDesignSystemGrid } from './poisson/PoissonDesignSystemGrid';
 import { PoissonDesignSystemDimensions } from './poisson/PoissonDesignSystemDimensions';
 import { officialDesignSystem, isChineseLocale } from './poisson/official-design-systems';
-import { RemixIcon } from './RemixIcon';
 import type { TrackingWorkspaceScope } from '@open-design/contracts/analytics';
 
 interface Props {
@@ -226,7 +225,7 @@ export function DesignSystemsTab({
   const [designSystemCollection, setDesignSystemCollection] = useState<DesignSystemCollection>('mine');
   // The 团队 collection is a team-workspace surface (B's resource plane is
   // team-only): signed-out / personal-workspace users get no team tab, and a
-  // sign-out while on it falls back to 你的体系 (#5517 signed-out form).
+  // sign-out while on it falls back to 我的体系 (#5517 signed-out form).
   const workspaceState = useWorkspaceContext();
   const { context: workspaceContext } = workspaceState;
   const resourceReadIdentity = resolveWorkspaceResourceReadIdentity(workspaceState);
@@ -986,6 +985,15 @@ export function DesignSystemsTab({
     );
   }
 
+  // 问题2 #11: an open system's detail is a page of its own over the content
+  // column, like the builder — the 设计体系 header and the 我的体系 / 官方预设
+  // row are not drawn above it.
+  const pdDetailSystem = POISSON_DS_GRID && pdOpenId && designSystemCollection !== 'enterprise'
+    ? activeSystems.find((system) => system.id === pdOpenId)
+      ?? systems.find((system) => system.id === pdOpenId)
+      ?? null
+    : null;
+
   if (pdEditingSystem) {
     return (
       <PoissonBodyOverlay className="pd-ds-builder-host">
@@ -1000,6 +1008,27 @@ export function DesignSystemsTab({
           onSystemsRefresh={refreshSystems}
         />
       </PoissonBodyOverlay>
+    );
+  }
+
+  if (pdDetailSystem) {
+    return (
+      <>
+        {actionToast ? (
+          <div className="design-systems-toast-anchor">
+            <Toast
+              message={actionToast.message}
+              tone={actionToast.tone}
+              ttlMs={40000}
+              role={actionToast.tone === 'error' ? 'alert' : 'status'}
+              onDismiss={() => setActionToast(null)}
+            />
+          </div>
+        ) : null}
+        <PoissonBodyOverlay className="pd-ds-builder-host pd-ds-detail-host">
+          {renderSystemDetail(pdDetailSystem, () => setPdOpenId(null))}
+        </PoissonBodyOverlay>
+      </>
     );
   }
 
@@ -1896,47 +1925,58 @@ function DesignSystemDetail({
     const pdCopy = poissonCopy(pdLocale);
     const official = officialDesignSystem(system.id);
     const zh = isChineseLocale(pdLocale);
-    const swatches = (system.swatches ?? []).filter(Boolean).slice(0, 6);
+    const company = official ? (zh ? official.company : official.companyEn) : '';
+    const summary = official ? (zh ? official.highlight : official.highlightEn) : (system.summary?.trim() || '');
     return (
-      <div className="pd-dsd" data-testid={`design-system-detail-${system.id}`}>
-        <button type="button" className="pd-dsd__back" onClick={pdOnBack} data-testid="pd-dsd-back">
-          <RemixIcon name="arrow-left-line" size={15} />
-          <span>{pdCopy.dsBack}</span>
-        </button>
-        <header className="pd-dsd__head">
-          <span className="pd-dsd__cover" aria-hidden>
-            {swatches.length > 0
-              ? swatches.map((color, index) => <span key={`${color}-${index}`} style={{ background: color }} />)
-              : <span className="pd-dsd__cover-empty"><RemixIcon name="palette-line" size={22} /></span>}
-          </span>
-          <div className="pd-dsd__titles">
-            <h2 className="pd-dsd__title">
+      // 问题2 #11: the head of the 新建设计体系 builder — back, title and
+      // description on the left, the system's actions on the right — over a
+      // rule that separates it from the content.
+      <div className="pd-dsd pd-dsd--page" data-testid={`design-system-detail-${system.id}`}>
+        <header className="pd-dsd__top">
+          <button
+            type="button"
+            className="pd-icon-btn"
+            onClick={pdOnBack}
+            aria-label={pdCopy.dsdBackAria}
+            title={pdCopy.dsdBackAria}
+            data-testid="pd-dsd-back"
+          >
+            <Icon name="arrow-left" size={16} />
+          </button>
+          <div className="pd-dsd__top-titles">
+            <h1 className="pd-dsd__top-title">
               <span>{official?.name ?? system.title}</span>
               {badgeSlot}
-            </h2>
-            {official ? <span className="pd-dsd__company">{zh ? official.company : official.companyEn}</span> : null}
-            <p className="pd-dsd__summary">
-              {official ? (zh ? official.highlight : official.highlightEn) : (system.summary?.trim() || '')}
-            </p>
+            </h1>
+            {company || summary ? (
+              <p className="pd-dsd__top-sub" title={summary || undefined}>
+                {[company, summary].filter(Boolean).join(' · ')}
+              </p>
+            ) : null}
           </div>
+          <span className="pd-dsd__top-spacer" />
           <div className="pd-dsd__actions">{actionsSlot}</div>
         </header>
-        {downloadFailed ? (
-          <div className={styles.missingProjectNotice}>{t('dsManager.downloadFailed')}</div>
-        ) : null}
-        {kit || detailResolved ? (
-          <PoissonDesignSystemDimensions
-            system={system}
-            kit={kit}
-            detail={detail}
-            workspaceContext={resourceReadContext}
-          />
-        ) : (
-          <DesignSystemDetailSkeleton
-            label={t('designSystemPicker.loadingPreview')}
-            dataTestId={`design-system-detail-loading-${system.id}`}
-          />
-        )}
+        <div className="pd-dsd__scroll">
+          <div className="pd-dsd__content">
+            {downloadFailed ? (
+              <div className={styles.missingProjectNotice}>{t('dsManager.downloadFailed')}</div>
+            ) : null}
+            {kit || detailResolved ? (
+              <PoissonDesignSystemDimensions
+                system={system}
+                kit={kit}
+                detail={detail}
+                workspaceContext={resourceReadContext}
+              />
+            ) : (
+              <DesignSystemDetailSkeleton
+                label={t('designSystemPicker.loadingPreview')}
+                dataTestId={`design-system-detail-loading-${system.id}`}
+              />
+            )}
+          </div>
+        </div>
       </div>
     );
   }

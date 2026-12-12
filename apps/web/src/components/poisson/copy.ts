@@ -56,6 +56,10 @@ const ZH = {
   noPages: '暂无设计页面',
   noMatches: '没有匹配的文件',
   noDesignSystem: '当前任务未使用设计系统',
+  // 问题2 #5 / #3
+  noDesignSystemHint: '可以根据当前任务已输出的页面样式，一键创建设计系统。',
+  createDesignSystemFromProject: '一键创建设计系统',
+  selectedCount: '已选择 {n} 项',
   viewDesignSystem: '查看设计系统',
   liveGenerating: '正在设计中',
   liveUpdating: '正在设计中',
@@ -108,11 +112,8 @@ const ZH = {
   dsDefault: '默认',
   dsBack: '全部设计体系',
   dsEmptyMine: '还没有设计体系，点击右上角「创建设计体系」开始。',
-  dsBuiltinTitle: '官方内置 20 套大厂设计体系',
   dsQuickNav: '快速导航',
   dsQuickNavAll: '全部',
-  dsGroupIntl: '国外 10 家',
-  dsGroupCn: '国内 10 家',
   dsNoMatch: '没有匹配的设计体系',
   dsMorePresets: '更多风格预设（{n}）',
   dimTheme: '主题',
@@ -147,6 +148,12 @@ const ZH = {
   dsdNoImages: '暂无图片素材，可在编辑设计体系时导入。',
   dsdSpecFiles: '设计 md 文件',
   dsdSpecEmpty: '这个文件没有内容',
+  // 问题2 #11 / #12
+  dsdBackAria: '返回全部设计体系',
+  dsdCatalog: '组件库',
+  dsdCatalogHint: '按当前体系的配色、圆角与字体渲染的常用组件。',
+  dsdView: '查看',
+  dsdClose: '关闭',
 } as const;
 
 export type PoissonCopy = { [K in keyof typeof ZH]: string };
@@ -196,6 +203,9 @@ const EN: PoissonCopy = {
   noPages: 'No design pages yet',
   noMatches: 'No matching files',
   noDesignSystem: 'This task does not use a design system',
+  noDesignSystemHint: 'Create one in a click from the styles of the pages this task has produced.',
+  createDesignSystemFromProject: 'Create design system',
+  selectedCount: '{n} selected',
   viewDesignSystem: 'View design system',
   liveGenerating: 'Designing',
   liveUpdating: 'Designing',
@@ -240,11 +250,8 @@ const EN: PoissonCopy = {
   dsDefault: 'Default',
   dsBack: 'All design systems',
   dsEmptyMine: 'No design systems yet — use “Create design system” to start one.',
-  dsBuiltinTitle: '20 built-in design systems from the big companies',
   dsQuickNav: 'Quick picks',
   dsQuickNavAll: 'All',
-  dsGroupIntl: 'Global (10)',
-  dsGroupCn: 'China (10)',
   dsNoMatch: 'No matching design systems',
   dsMorePresets: 'More style presets ({n})',
   dimTheme: 'Theme',
@@ -279,6 +286,11 @@ const EN: PoissonCopy = {
   dsdNoImages: 'No images yet — import them when editing the design system.',
   dsdSpecFiles: 'Design Markdown files',
   dsdSpecEmpty: 'This file is empty',
+  dsdBackAria: 'Back to all design systems',
+  dsdCatalog: 'Component library',
+  dsdCatalogHint: 'Common components drawn with this system’s colors, radii and fonts.',
+  dsdView: 'View',
+  dsdClose: 'Close',
 };
 
 export function poissonCopy(locale: Locale): PoissonCopy {

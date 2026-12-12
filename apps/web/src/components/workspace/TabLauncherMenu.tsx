@@ -7,6 +7,7 @@ import type { ProjectFile, ProjectFileKind } from '../../types';
 import type { WorkspaceContextItem } from '@open-design/contracts';
 import type { TabLauncherClickProps } from '@open-design/contracts/analytics';
 import type { LauncherAction, LauncherContext } from './tab-launcher';
+import { poissonLegacyUi } from '../poisson/flags';
 import styles from './TabLauncherMenu.module.css';
 
 type TranslateFn = (key: keyof Dict, vars?: Record<string, string | number>) => string;
@@ -66,6 +67,10 @@ export function TabLauncherMenu({
   onClose,
 }: Props) {
   const t = useT();
+  // PoissonDesign (问题2 #6): 24px type chips with a light selected state, no
+  // 新建 section, and HTML pages at the top of 打开文件.
+  const pd = !poissonLegacyUi();
+  const menuActions = pd ? [] : actions;
   const menuRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<HTMLUListElement | null>(null);
@@ -117,17 +122,21 @@ export function TabLauncherMenu({
   const presentKinds = useMemo(() => {
     const seen = new Set<ProjectFileKind>();
     for (const f of files) seen.add(f.kind);
-    return [...seen];
-  }, [files]);
+    const kinds = [...seen];
+    return pd ? [...kinds.filter((k) => k === 'html'), ...kinds.filter((k) => k !== 'html')] : kinds;
+  }, [files, pd]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return files.filter((f) => {
+    const matched = files.filter((f) => {
       if (kindFilter !== 'all' && f.kind !== kindFilter) return false;
       if (!q) return true;
       return f.name.toLowerCase().includes(q);
     });
-  }, [files, query, kindFilter]);
+    if (!pd) return matched;
+    // HTML pages first, everything else after; each group keeps its order.
+    return [...matched.filter((f) => f.kind === 'html'), ...matched.filter((f) => f.kind !== 'html')];
+  }, [files, query, kindFilter, pd]);
 
   const tabResults = useMemo(() => {
     if (kindFilter !== 'all') return [] as WorkspaceContextItem[];
@@ -196,10 +205,10 @@ export function TabLauncherMenu({
       const tab = tabResults[tabIndex] ?? null;
       if (tab) {
         chooseTab(tab);
-      } else if (actions[0]) {
+      } else if (menuActions[0]) {
         // No file matches the query but "Create new" actions exist — Enter
         // triggers the first action so the keyboard path is never a dead end.
-        runLauncherAction(actions[0]);
+        runLauncherAction(menuActions[0]);
       }
     }
   }
@@ -209,7 +218,7 @@ export function TabLauncherMenu({
   return createPortal(
     <div
       ref={menuRef}
-      className={styles.menu}
+      className={pd ? `${styles.menu} ${styles.pd}` : styles.menu}
       style={{ top: pos.top, left: pos.left }}
       role="dialog"
       aria-label={t('workspace.newTab')}
@@ -261,11 +270,11 @@ export function TabLauncherMenu({
       ) : null}
 
       <div className={styles.scrollBody} data-testid="tab-launcher-scroll-body">
-        {actions.length > 0 ? (
+        {menuActions.length > 0 ? (
           <section className={styles.section}>
             <div className={styles.sectionHeader}>{t('workspace.createNew')}</div>
             <ul className={styles.list}>
-              {actions.map((action, index) => (
+              {menuActions.map((action, index) => (
                 <li key={action.id}>
                   <button
                     type="button"

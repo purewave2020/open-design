@@ -3,8 +3,9 @@
  * grid of cards — no master / detail split and nothing picked by default. A
  * card opens the system's detail (主题 / 组件 / 图形 / 规范).
  *
- * 官方预设 leads with the twenty built-in big-company systems, split into 国外
- * and 国内, with the doc's quick navigation as filters; every other bundled
+ * 官方预设 leads with the twenty built-in big-company systems — the Chinese
+ * ones first, then the rest, in one grid with no 官方内置 / 国内 / 国外 headings
+ * (问题2 #10) — with the doc's quick navigation as filters; every other bundled
  * preset stays reachable under 更多风格预设.
  */
 import { useMemo, useState } from 'react';
@@ -150,15 +151,12 @@ export function PoissonDesignSystemGrid({
   const visibleOfficial = (region: 'intl' | 'cn') => OFFICIAL_DESIGN_SYSTEMS
     .filter((entry) => entry.region === region && byId.has(entry.id))
     .filter((entry) => !quickNavIds || quickNavIds.has(entry.id));
-  const intl = visibleOfficial('intl');
-  const cn = visibleOfficial('cn');
+  // 问题2 #10: the Chinese systems lead the list.
+  const official = [...visibleOfficial('cn'), ...visibleOfficial('intl')];
   const others = systems.filter((system) => !OFFICIAL_DESIGN_SYSTEM_IDS.has(system.id));
 
   return (
     <div className="pd-dsg" data-testid="pd-ds-grid">
-      <div className="pd-dsg__intro">
-        <span className="pd-dsg__intro-title">{copy.dsBuiltinTitle}</span>
-      </div>
       <div className="pd-dsg__nav" role="tablist" aria-label={copy.dsQuickNav} data-testid="pd-ds-quicknav">
         <span className="pd-dsg__nav-label">{copy.dsQuickNav}</span>
         {[{ id: 'all', label: copy.dsQuickNavAll, labelEn: copy.dsQuickNavAll }, ...OFFICIAL_QUICK_NAV].map((nav) => (
@@ -174,21 +172,11 @@ export function PoissonDesignSystemGrid({
           </button>
         ))}
       </div>
-      {intl.length > 0 ? (
-        <section className="pd-dsg__group" aria-label={copy.dsGroupIntl}>
-          <h3 className="pd-dsg__group-title">{copy.dsGroupIntl}<span>{intl.length}</span></h3>
-          <div className="pd-dsg__cards">{intl.map(renderOfficial)}</div>
-        </section>
-      ) : null}
-      {cn.length > 0 ? (
-        <section className="pd-dsg__group" aria-label={copy.dsGroupCn}>
-          <h3 className="pd-dsg__group-title">{copy.dsGroupCn}<span>{cn.length}</span></h3>
-          <div className="pd-dsg__cards">{cn.map(renderOfficial)}</div>
-        </section>
-      ) : null}
-      {intl.length === 0 && cn.length === 0 ? (
+      {official.length > 0 ? (
+        <div className="pd-dsg__cards" data-testid="pd-ds-official-cards">{official.map(renderOfficial)}</div>
+      ) : (
         <p className="pd-dsg__none">{copy.dsNoMatch}</p>
-      ) : null}
+      )}
       {others.length > 0 && quickNav === 'all' ? (
         <section className={`pd-dsg__group pd-dsg__more${moreOpen ? ' is-open' : ''}`}>
           <button
