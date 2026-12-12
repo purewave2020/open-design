@@ -134,6 +134,12 @@ import { APP_CHROME_FILE_ACTIONS_ID } from './AppChromeHeader';
 import { FileViewer, LiveArtifactViewer } from './FileViewer';
 import { useIframeKeepAlivePool } from './IframeKeepAlivePool';
 import { Icon, type IconName } from './Icon';
+import { RemixIcon } from './RemixIcon';
+import { poissonCopy } from './poisson/copy';
+import { poissonLegacyUi } from './poisson/flags';
+
+// PoissonDesign moves 全屏 / 收起 to the right end of the canvas head.
+const POISSON_LEGACY_FOCUS_EXPAND = poissonLegacyUi();
 import { projectIsSharedWithWorkspace } from '../collab/project-shared-status';
 import { FileSyncBadge, type FileSyncBadgeState } from '../collab/FileSyncBadge';
 import { Toast } from './Toast';
@@ -300,6 +306,10 @@ interface Props {
   hiddenPluginActionPaths?: Set<string>;
   focusMode?: boolean;
   onFocusModeChange?: (next: boolean) => void;
+  /** PoissonDesign: fold the canvas (this pane) away so the chat takes the row. */
+  onCollapseCanvas?: () => void;
+  /** The design system the project designs with (设计系统 tab of 设计文件). */
+  projectDesignSystem?: DesignSystemSummary | null;
   designSystemProject?: DesignSystemSummary | null;
   designSystemBrandId?: string | null;
   /**
@@ -632,7 +642,7 @@ const COMMUNITY_PAGE_PRESETS: ProjectPagePreset[] = [
   {
     id: 'community-open-design-landing',
     category: 'prototype',
-    title: pageText('OpenDesign Landing', 'OpenDesign 落地页', 'OpenDesign 落地頁'),
+    title: pageText('PoissonDesign Landing', 'PoissonDesign 落地页', 'PoissonDesign 落地頁'),
     description: pageText(
       'Editorial landing page with a strong hero, proof points, and product narrative.',
       '带强主视觉、信任证明和产品叙事的编辑风落地页。',
@@ -1215,6 +1225,8 @@ export function FileWorkspace({
   hiddenPluginActionPaths,
   focusMode = false,
   onFocusModeChange,
+  onCollapseCanvas,
+  projectDesignSystem = null,
   designSystemProject = null,
   designSystemBrandId = null,
   designSystemEditable = true,
@@ -3395,6 +3407,9 @@ export function FileWorkspace({
       }
       projectName={projectName}
       projectDir={resolvedDir}
+      liveBuilding={Boolean(
+        runInFlight && runStartedAt && Number.isFinite(runStartedAt) && file.mtime >= runStartedAt,
+      )}
       agents={handoffAgents}
       artifactId={handoffArtifactId}
       artifactKind={handoffArtifactKind}
@@ -3919,7 +3934,10 @@ export function FileWorkspace({
       ) : null}
       <SketchEnginePrewarm />
       <div className="ws-tabs-shell">
-        {onFocusModeChange && focusMode ? (
+        {/* PoissonDesign: 全屏 / 收起 live at the right end of this row
+            (pd-canvas-controls below); the old left-edge expand chevron is
+            retired. */}
+        {onFocusModeChange && focusMode && POISSON_LEGACY_FOCUS_EXPAND ? (
           <button
             type="button"
             className="icon-only ws-focus-expand od-tooltip"
@@ -4131,6 +4149,39 @@ export function FileWorkspace({
             data-app-chrome-file-actions="true"
             hidden={!viewerFileActive}
           />
+          {!POISSON_LEGACY_FOCUS_EXPAND && (onFocusModeChange || onCollapseCanvas) ? (
+            <div className="pd-canvas-controls" data-testid="pd-canvas-controls">
+              {onFocusModeChange ? (
+                <button
+                  type="button"
+                  className="pd-icon-btn od-tooltip"
+                  data-testid="workspace-focus-toggle"
+                  aria-pressed={focusMode}
+                  aria-label={focusMode ? poissonCopy(locale).exitFullscreen : poissonCopy(locale).fullscreen}
+                  title={focusMode ? poissonCopy(locale).exitFullscreen : poissonCopy(locale).fullscreen}
+                  data-tooltip={focusMode ? poissonCopy(locale).exitFullscreen : poissonCopy(locale).fullscreen}
+                  data-tooltip-placement="bottom"
+                  onClick={() => onFocusModeChange(!focusMode)}
+                >
+                  <RemixIcon name={focusMode ? 'fullscreen-exit-line' : 'fullscreen-line'} size={16} />
+                </button>
+              ) : null}
+              {onCollapseCanvas ? (
+                <button
+                  type="button"
+                  className="pd-icon-btn od-tooltip"
+                  data-testid="pd-collapse-canvas"
+                  aria-label={poissonCopy(locale).collapseCanvas}
+                  title={poissonCopy(locale).collapseCanvas}
+                  data-tooltip={poissonCopy(locale).collapseCanvas}
+                  data-tooltip-placement="bottom"
+                  onClick={onCollapseCanvas}
+                >
+                  <Icon name="layout-right" size={16} />
+                </button>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </div>
       {!initialMaterializationPending && launcherOpen ? (
@@ -4312,6 +4363,10 @@ export function FileWorkspace({
             reloading={reloading}
             running={runInFlight}
             runStartedAt={runStartedAt}
+            projectName={projectName}
+            projectDesignSystem={projectDesignSystem}
+            onOpenDesignSystem={(designSystemId) =>
+              navigate({ kind: 'design-system-detail', designSystemId })}
             runSteps={runSteps}
             files={visibleFiles}
             folders={projectFolders}
@@ -7025,7 +7080,7 @@ function initialPrototypePage(title: string, body = DEFAULT_PROTOTYPE_PAGE_BODY)
   <main>
     <section class="hero">
       <div>
-        <div class="eyebrow">OpenDesign</div>
+        <div class="eyebrow">PoissonDesign</div>
         <h1>${safeTitle}</h1>
         <p>${safeBody}</p>
       </div>
@@ -7151,7 +7206,7 @@ function initialSlidesPage(title: string, body = DEFAULT_SLIDES_PAGE_BODY): stri
   <div class="deck-shell">
     <main class="deck-stage" id="deck-stage">
       <section class="slide active cover" data-screen-label="01 Cover">
-        <div class="kicker">OpenDesign deck</div>
+        <div class="kicker">PoissonDesign deck</div>
         <h1>${safeTitle}</h1>
         <p class="body">${safeBody}</p>
         <div class="num">01</div>
@@ -7289,7 +7344,7 @@ function initialDocumentPage(title: string, body = DEFAULT_DOCUMENT_PAGE_BODY): 
 </head>
 <body>
   <article>
-    <div class="meta">OpenDesign document</div>
+    <div class="meta">PoissonDesign document</div>
     <h1>${safeTitle}</h1>
     <p>${safeBody}</p>
     <h2>Purpose</h2>

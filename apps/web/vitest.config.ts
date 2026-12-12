@@ -14,6 +14,10 @@ export default defineConfig({
     // Keep this above the shared Testing Library asyncUtilTimeout so failed
     // waits retain Testing Library's assertion/DOM diagnostics.
     testTimeout: 5_000,
-    setupFiles: ['./tests/setup/jsdom-lexical.ts', './tests/setup/coalesced-get-reset.ts'],
+    setupFiles: [
+      './tests/setup/poisson-legacy-ui.ts',
+      './tests/setup/jsdom-lexical.ts',
+      './tests/setup/coalesced-get-reset.ts',
+    ],
   },
 });

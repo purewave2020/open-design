@@ -321,6 +321,12 @@ import { historyWithApiAttachmentContext } from '../api-attachment-context';
 import { filterImplicitProducedFiles } from '../produced-files';
 import { AvatarMenu } from './AvatarMenu';
 import { Icon } from './Icon';
+import { PoissonChatTitle } from './poisson/PoissonChatTitle';
+import { poissonBrandName, poissonLegacyUi } from './poisson/flags';
+
+// PoissonDesign chat head (title + … menu) instead of the dropdown / history /
+// collapse controls.
+const POISSON_CHAT_HEAD = !poissonLegacyUi();
 import { useWorkspaceTabsDockRef } from './workspaceTabsDock';
 import { localizePluginTitle } from './plugins-home/localization';
 import { DesignSystemPicker } from './DesignSystemPicker';
@@ -997,6 +1003,8 @@ interface Props {
   ) => void;
   onProjectsRefresh: () => void;
   onDeleteProject?: (id: string) => Promise<boolean> | boolean;
+  /** PoissonDesign chat head … menu: rename the task (project). */
+  onRenameProject?: (id: string, name: string) => Promise<unknown> | unknown;
   onChangeDefaultDesignSystem?: (designSystemId: string | null) => void;
   onDesignSystemsRefresh?: () => Promise<void> | void;
   onCreateProjectFromDesignSystem?: (designSystemId: string, title: string) => Promise<void> | void;
@@ -2184,6 +2192,7 @@ export function ProjectView({
   onProjectChange,
   onProjectsRefresh,
   onDeleteProject,
+  onRenameProject,
   onChangeDefaultDesignSystem,
   onDesignSystemsRefresh,
   onCreateProjectFromDesignSystem,
@@ -2828,6 +2837,13 @@ export function ProjectView({
   const [liveArtifacts, setLiveArtifacts] = useState<LiveArtifactSummary[]>([]);
   const [liveArtifactEvents, setLiveArtifactEvents] = useState<LiveArtifactEventItem[]>([]);
   const [workspaceFocused, setWorkspaceFocused] = useState(false);
+  // PoissonDesign: the canvas (right pane) can be folded away so the chat
+  // takes the full width. Mutually exclusive with `workspaceFocused`
+  // (canvas full screen).
+  const [canvasCollapsed, setCanvasCollapsed] = useState(false);
+  useEffect(() => {
+    if (workspaceFocused) setCanvasCollapsed(false);
+  }, [workspaceFocused]);
   // Read by `renderPreferredChatPanelWidth` instead of closing over
   // `workspaceFocused` directly, so that callback's identity (and therefore
   // the ResizeObserver effect keyed on it, below) doesn't need to depend on
@@ -14636,6 +14652,7 @@ export function ProjectView({
         ref={splitRef}
         className={[
           projectSplitClassName(workspaceFocused),
+          canvasCollapsed && !workspaceFocused ? 'split-canvas-collapsed' : '',
           resizingChatPanel && !workspaceFocused ? 'is-resizing-chat' : '',
         ].filter(Boolean).join(' ')}
         style={projectSplitStyle(workspaceFocused, splitLeftPanelWidth, workspacePanelTrack)}
@@ -14669,19 +14686,35 @@ export function ProjectView({
                   dropdown → history dock (order 1) → collapse (order 2). The
                   dropdown portals in after these, so CSS `order` fixes the
                   visual sequence. */}
+              {/* PoissonDesign chat head: task title + … (重命名 / 删除).
+                  The docked tab dropdown and the history dock stay mounted
+                  for their logic but are hidden (poisson.css); the collapse
+                  control moved to the canvas head as 全屏 / 收起. */}
+              {POISSON_CHAT_HEAD ? (
+              <PoissonChatTitle
+                title={currentProject.name}
+                readOnly={Boolean(projectMutationReadOnly)}
+                onRename={onRenameProject ? (name) => onRenameProject(project.id, name) : undefined}
+                onDelete={onDeleteProject ? () => onDeleteProject(project.id) : undefined}
+                canvasCollapsed={canvasCollapsed}
+                onExpandCanvas={() => setCanvasCollapsed(false)}
+              />
+              ) : null}
               <div className={historyDockStyles.dock} ref={setHistoryPortalTarget} data-testid="chat-history-dock" />
-              <button
-                type="button"
-                className="split-chat-collapse od-tooltip"
-                onClick={() => setWorkspaceFocused(true)}
-                title={t('chat.collapsePane')}
-                aria-label={t('chat.collapsePane')}
-                data-tooltip={t('chat.collapsePane')}
-                data-tooltip-placement="bottom"
-                data-testid="chat-collapse-toggle"
-              >
-                <Icon name="panel-left" size={16} />
-              </button>
+              {POISSON_CHAT_HEAD ? null : (
+                <button
+                  type="button"
+                  className="split-chat-collapse od-tooltip"
+                  onClick={() => setWorkspaceFocused(true)}
+                  title={t('chat.collapsePane')}
+                  aria-label={t('chat.collapsePane')}
+                  data-tooltip={t('chat.collapsePane')}
+                  data-tooltip-placement="bottom"
+                  data-testid="chat-collapse-toggle"
+                >
+                  <Icon name="panel-left" size={16} />
+                </button>
+              )}
             </div>
           ) : null}
           {activeConversationId || conversationLoadError || emptyConversationReadOnlySettled || seedConversationId !== null || projectCollab.materializationPending || projectCollab.contentUpdatePending ? (
@@ -15042,7 +15075,7 @@ export function ProjectView({
           className="comment-float-host"
           data-testid="comment-float-host"
         />
-        {!workspaceFocused ? (
+        {!workspaceFocused && !canvasCollapsed ? (
           <div
             className="split-resize-handle"
             role="separator"
@@ -15133,6 +15166,13 @@ export function ProjectView({
           activePluginActionPaths={activePluginActionPaths}
           focusMode={workspaceFocused}
           onFocusModeChange={setWorkspaceFocused}
+          onCollapseCanvas={POISSON_CHAT_HEAD ? () => {
+            setWorkspaceFocused(false);
+            setCanvasCollapsed(true);
+          } : undefined}
+          projectDesignSystem={chatDesignSystemSummary ?? (projectDesignSystemId
+            ? designSystems.find((d) => d.id === projectDesignSystemId) ?? null
+            : null)}
           designSystemProject={designSystemProject}
           designSystemBrandId={designSystemBrandId}
           designSystemEditable={designSystemEditable}
@@ -15878,7 +15918,7 @@ function latestDesignSystemActivityEvents(messages: ChatMessage[]): AgentEvent[]
 }
 
 function pluginWorkflowTitle(action: PluginFolderAgentAction): string {
-  return action === 'publish' ? 'Publish repo' : 'OpenDesign PR';
+  return action === 'publish' ? 'Publish repo' : `${poissonBrandName()} PR`;
 }
 
 function pluginWorkflowCliCommand(action: PluginFolderAgentAction, relativePath: string): string {

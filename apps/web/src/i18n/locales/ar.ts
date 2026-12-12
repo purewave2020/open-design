@@ -1063,7 +1063,7 @@ export const ar: Dict = {
   'workspaceTabs.project': 'المشروع',
   'workspaceTabs.pluginDetails': 'تفاصيل الإضافة',
   'workspaceTabs.marketplace': 'المتجر',
-  'homeHero.title': 'لننشئ {word}',
+  'homeHero.title': "ماذا تريد أن تنشئ؟",
   "homeHero.titleUnselected": "ماذا تريد أن تنشئ؟",
   'homeHero.titleWords': 'نماذج أولية,عروضًا تقديمية,مستندات',
   'homeHero.subtitle': 'العمل الجيد يبدأ من هنا',

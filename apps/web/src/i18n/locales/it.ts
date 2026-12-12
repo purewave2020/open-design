@@ -1052,7 +1052,7 @@ export const it: Dict = {
   'workspaceTabs.project': 'Progetto',
   'workspaceTabs.pluginDetails': 'Dettagli del plugin',
   'workspaceTabs.marketplace': 'Marketplace',
-  'homeHero.title': 'Creiamo {word}',
+  'homeHero.title': "Cosa vorresti creare?",
   "homeHero.titleUnselected": "Cosa vorresti creare?",
   'homeHero.titleWords': 'prototipi,presentazioni,documenti',
   'homeHero.subtitle': 'Il bel lavoro inizia qui',

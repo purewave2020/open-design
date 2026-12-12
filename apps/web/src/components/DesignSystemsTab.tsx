@@ -59,6 +59,10 @@ import { Toast } from './Toast';
 import type { DesignSystemDetail, DesignSystemSummary, ProjectTemplate, Surface } from '../types';
 import styles from './DesignSystemsTab.module.css';
 import { workspaceAnalyticsDimensions } from '../analytics/workspace';
+import { poissonCopy } from './poisson/copy';
+import { PoissonDesignSystemBuilder } from './poisson/PoissonDesignSystemBuilder';
+import { PoissonBodyOverlay } from './poisson/PoissonBodyOverlay';
+import { poissonLegacyUi } from './poisson/flags';
 import type { TrackingWorkspaceScope } from '@open-design/contracts/analytics';
 
 interface Props {
@@ -199,6 +203,8 @@ export function DesignSystemsTab({
   const [searchExpanded, setSearchExpanded] = useState(false);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const [busyAction, setBusyAction] = useState<{ systemId: string; action: DesignSystemActionKind } | null>(null);
+  // PoissonDesign: a user design system opened in the visual builder (编辑).
+  const [pdEditingSystem, setPdEditingSystem] = useState<DesignSystemSummary | null>(null);
   const busyId = busyAction?.systemId ?? null;
   const [actionToast, setActionToast] = useState<{ message: string; tone: DesignKitActionFeedbackTone } | null>(null);
   const notifyAction = (tone: DesignKitActionFeedbackTone, message: string) => {
@@ -967,6 +973,23 @@ export function DesignSystemsTab({
     );
   }
 
+  if (pdEditingSystem) {
+    return (
+      <PoissonBodyOverlay className="pd-ds-builder-host">
+        <PoissonDesignSystemBuilder
+          mode="edit"
+          system={pdEditingSystem}
+          onBack={() => setPdEditingSystem(null)}
+          onSaved={() => {
+            setPdEditingSystem(null);
+            notifyAction('success', t('ds.actionDone'));
+          }}
+          onSystemsRefresh={refreshSystems}
+        />
+      </PoissonBodyOverlay>
+    );
+  }
+
   return (
     <>
       {actionToast ? (
@@ -991,6 +1014,7 @@ export function DesignSystemsTab({
       <header className={styles.pageHeader} data-testid="design-systems-page-header">
         <div className={styles.pageTitleBlock}>
           <h1 className={styles.pageTitle}>{t('entry.navDesignSystems')}</h1>
+          <p className={styles.pageDescription}>{poissonCopy(locale).pageDesignSystemsSubtitle}</p>
         </div>
         <div className={styles.headerTools} data-testid="design-systems-header-tools">
           {onCreate ? (
@@ -1009,7 +1033,7 @@ export function DesignSystemsTab({
               data-testid="design-systems-create"
             >
               <Icon name="plus" />
-              {t('dsManager.createAction')}
+              {poissonCopy(locale).createDesignSystem}
             </Button>
           ) : null}
         </div>
@@ -1213,6 +1237,7 @@ export function DesignSystemsTab({
           actionBusy={busyAction?.systemId === selectedSystem.id ? busyAction.action : null}
           t={t}
           onEdit={handleEditSystem}
+          onVisualEdit={poissonLegacyUi() ? undefined : (system) => setPdEditingSystem(system)}
           onMakeDefault={handleMakeDefaultClick}
           onTogglePublished={togglePublished}
           onDelete={deleteSystem}
@@ -1444,6 +1469,8 @@ interface DetailProps {
   actionBusy: DesignSystemActionKind | null;
   t: ReturnType<typeof useI18n>['t'];
   onEdit?: (system: DesignSystemSummary) => void;
+  /** PoissonDesign: open the system in the visual builder. */
+  onVisualEdit?: (system: DesignSystemSummary) => void;
   onMakeDefault: (system: DesignSystemSummary) => void;
   onTogglePublished: (system: DesignSystemSummary) => void | Promise<void>;
   onDelete: (system: DesignSystemSummary) => void | Promise<void>;
@@ -1475,6 +1502,7 @@ function DesignSystemDetail({
   actionBusy,
   t,
   onEdit,
+  onVisualEdit,
   onMakeDefault,
   onTogglePublished,
   onDelete,
@@ -1488,6 +1516,7 @@ function DesignSystemDetail({
   unsharing,
 }: DetailProps) {
   const analytics = useAnalytics();
+  const { locale: pdLocale } = useI18n();
   const resourceReadIdentityKey = workspaceResourceReadIdentityKey(resourceReadIdentity);
   const resourceReadIdentityRef = useRef(resourceReadIdentity);
   resourceReadIdentityRef.current = resourceReadIdentity;
@@ -1723,12 +1752,39 @@ function DesignSystemDetail({
 
   const actionsSlot = (
     <>
+      {/* PoissonDesign: a user's own design system can be edited (visual
+          builder) and deleted straight from the detail head. */}
+      {isUser && onVisualEdit && canManageTeamSynced ? (
+        <Button
+          variant="primary"
+          className={styles.actionButton}
+          onClick={() => onVisualEdit(system)}
+          disabled={busy}
+          data-testid="pd-ds-edit"
+        >
+          <Icon name="pencil" />
+          {poissonCopy(pdLocale).editDesignSystem}
+        </Button>
+      ) : null}
+      {isUser && onVisualEdit && canManageTeamSynced ? (
+        <Button
+          variant="secondary"
+          className={`${styles.actionButton} pd-ds-delete-btn`}
+          onClick={() => void onDelete(system)}
+          disabled={busy}
+          aria-busy={actionBusy === 'delete' || undefined}
+          data-testid="pd-ds-delete"
+        >
+          <Icon name={actionBusy === 'delete' ? 'spinner' : 'trash'} />
+          {poissonCopy(pdLocale).deleteDesignSystem}
+        </Button>
+      ) : null}
       {/* "Edit with agent" opens the authoring flow against the system's
           backing project — a real write surface, so it is fully hidden (not
           just disabled) for a teamSynced system the caller may not manage. */}
       {isUser && onEdit && canManageTeamSynced ? (
         <Button
-          variant="primary"
+          variant={onVisualEdit ? 'secondary' : 'primary'}
           className={styles.actionButton}
           onClick={() => {
             emitEditClick('edit_with_agent', 'general');

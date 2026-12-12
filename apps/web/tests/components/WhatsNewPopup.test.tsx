@@ -83,6 +83,10 @@ afterEach(() => {
 });
 
 beforeEach(() => {
+  // The app opens in zh-CN by default now; these cases read the English copy
+  // unless a case picks its own locale below.
+  window.localStorage.setItem('open-design:locale', 'en');
+  window.localStorage.setItem('open-design:locale-source', 'manual');
   // A highlight id the user has not seen yet → decision resolves to "show".
   window.localStorage.setItem(WHATS_NEW_LAST_SEEN_STORAGE_KEY, 'highlight-0-15-0');
   appVersion.current = RUNNING_APP_VERSION;

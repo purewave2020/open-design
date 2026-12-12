@@ -125,7 +125,7 @@ const FOUR_STEP_FORM: QuestionForm = {
 
 function mount(): HTMLElement {
   return render(
-    <I18nProvider>
+    <I18nProvider initial="en">
       <QuestionFormView form={FOUR_STEP_FORM} interactive onSubmit={() => undefined} />
     </I18nProvider>,
   ).container;

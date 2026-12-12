@@ -5,6 +5,9 @@ export type InlineMentionKind =
   | 'file'
   | 'workspace'
   | 'connector'
+  // PoissonDesign: a design system picked from "/" and a person / agent from "@".
+  | 'design-system'
+  | 'member'
   | 'unknown';
 
 export interface InlineMentionEntity {

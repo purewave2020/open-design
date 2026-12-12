@@ -12,17 +12,21 @@ import '../src/components/TestCampaignModal.module.css';
 import '../src/components/HoverTouchpointOverlay.module.css';
 import '../src/components/ProductionCampaignBadge.module.css';
 import '../src/components/OnboardingWelcome.module.css';
+// PoissonDesign skin: last, so it layers over every component stylesheet.
+import '../src/styles/poisson.css';
+import '../src/styles/poisson-workbench.css';
+import '../src/styles/poisson-ds-builder.css';
 
 export const metadata: Metadata = {
-  title: 'OpenDesign',
+  title: 'PoissonDesign',
   icons: {
-    icon: '/app-icon.png',
+    icon: '/poisson-logo.svg',
     apple: '/app-icon.png',
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f7f7f7',
+  themeColor: '#ffffff',
 };
 
 /**
@@ -37,11 +41,11 @@ export const viewport: Viewport = {
  * Keep the accent variable mix ratios in sync with `accentVars()` in
  * `src/state/appearance.ts`; this script cannot import application modules.
  */
-const themeInitScript = `(function(){document.documentElement.setAttribute('data-theme','light');try{var c=JSON.parse(localStorage.getItem('open-design:config')||'{}');var a=typeof c.accentColor==='string'&&/^#[0-9a-fA-F]{6}$/.test(c.accentColor.trim())?c.accentColor.trim().toLowerCase():'#10b0b0';if(c.configMigrationVersion!==4&&(a==='#87ea5c'||a==='#c96442'||a==='#353535'))a='#10b0b0';var s=document.documentElement.style;s.setProperty('--accent',a);s.setProperty('--accent-strong','color-mix(in srgb, '+a+' 82%, var(--text-strong))');s.setProperty('--accent-soft','color-mix(in srgb, '+a+' 12%, var(--bg-subtle))');s.setProperty('--accent-tint','color-mix(in srgb, '+a+' 6%, var(--bg-panel))');s.setProperty('--accent-hover','color-mix(in srgb, '+a+' 86%, var(--text-strong))');}catch(e){}})();`;
+const themeInitScript = `(function(){document.documentElement.setAttribute('data-theme','light');try{var c=JSON.parse(localStorage.getItem('open-design:config')||'{}');var a=typeof c.accentColor==='string'&&/^#[0-9a-fA-F]{6}$/.test(c.accentColor.trim())?c.accentColor.trim().toLowerCase():'#00b0b0';if(c.configMigrationVersion!==4&&(a==='#87ea5c'||a==='#c96442'||a==='#353535'))a='#00b0b0';if(a==='#10b0b0')a='#00b0b0';var s=document.documentElement.style;s.setProperty('--accent',a);s.setProperty('--accent-strong','color-mix(in srgb, '+a+' 62%, var(--text-strong))');s.setProperty('--accent-soft','color-mix(in srgb, '+a+' 18%, var(--bg))');s.setProperty('--accent-tint','color-mix(in srgb, '+a+' 9%, var(--bg))');s.setProperty('--accent-hover','color-mix(in srgb, '+a+' 88%, var(--text-strong))');}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html lang='zh-CN' suppressHydrationWarning>
       {/* eslint-disable-next-line @next/next/no-sync-scripts */}
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: intentional theme-init inline script to prevent FOUC */}

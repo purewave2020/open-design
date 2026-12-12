@@ -12,6 +12,7 @@
 // the exact same view-model the Community grid uses — no third modal, no
 // duplicated data shaping.
 
+import { poissonBrandName } from './poisson/flags';
 import type {
   InstalledPluginRecord,
   WorkspaceCollabContext,
@@ -153,7 +154,7 @@ function templateAuthor(
   const named = record.manifest?.author?.name?.trim();
   if (named) return named;
   return record.sourceKind === 'bundled' || record.sourceKind === 'marketplace'
-    ? 'Open Design'
+    ? poissonBrandName()
     : t('chat.you');
 }
 

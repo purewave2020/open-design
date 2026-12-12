@@ -28,8 +28,9 @@ import { uk } from './locales/uk';
 import { tr } from './locales/tr';
 import { th } from './locales/th';
 import { it } from './locales/it';
-import { getOpenDesignHost } from '@open-design/host';
 import { LOCALES, type Dict, type Locale } from './types';
+import { rebrandText } from '../components/poisson/brand';
+import { poissonLegacyUi } from '../components/poisson/flags';
 
 export { LOCALES, LOCALE_LABEL } from './types';
 export type { Locale } from './types';
@@ -57,6 +58,22 @@ const DICTS: Record<Locale, Dict> = {
   'th': th,
   'it': it,
 };
+
+// PoissonDesign brand: every user-facing "OpenDesign" / "Open Design" in the
+// bundled dictionaries reads as the PoissonDesign product name. Social
+// handles (@OpenDesignHQ) and lower-case URLs / ids are left alone. Done once,
+// in place, at module load so every `t()` path (context, fallback,
+// tForLanguageTag) sees the same text.
+for (const dict of poissonLegacyUi() ? [] : Object.values(DICTS)) {
+  const entries = dict as unknown as Record<string, unknown>;
+  for (const key of Object.keys(entries)) {
+    const value = entries[key];
+    if (typeof value === 'string') {
+      const next = rebrandText(value);
+      if (next !== value) entries[key] = next;
+    }
+  }
+}
 
 const LS_KEY = 'open-design:locale';
 // Marker that says "the value in LS_KEY came from a deliberate user
@@ -115,29 +132,15 @@ export function tForLanguageTag(
   };
 }
 
-// Read the OS locale the desktop host attached to its client descriptor.
-// Packaged desktop builds need this because Chromium otherwise reports
-// en-US through navigator.language regardless of the OS setting. We go
-// through `getOpenDesignHost` rather than reading the bridge global by
-// name so the web/preload boundary stays single-source (see the
-// `host bridge boundary` guard test).
-function readDesktopHostOsLocale(): string | undefined {
-  if (typeof window === 'undefined') return undefined;
-  const host = getOpenDesignHost();
-  const value = host?.client?.osLocale;
-  return typeof value === 'string' && value.length > 0 ? value : undefined;
-}
+// PoissonDesign ships Chinese-first: a fresh install opens in 简体中文
+// whatever the OS / browser language says. An explicit pick saved from
+// Settings (tagged as manual) still wins, so anyone can switch away and stay
+// switched. Exported so tests can pin the priority chain without spinning up
+// the full I18nProvider.
+export const DEFAULT_LOCALE: Locale = 'zh-CN';
 
-// First-run defaults to the user's OS / browser language when possible.
-// Priority: explicit user pick saved to localStorage (only when tagged
-// as manual) > OS locale that the desktop host injected (packaged
-// Electron) > navigator.languages > 'en'. The source tag matters
-// because untagged localStorage values are treated as legacy /
-// auto-detected — they don't override a fresh OS locale read.
-// Exported so tests can pin the priority chain without spinning up the
-// full I18nProvider.
 export function detectInitialLocale(): Locale {
-  if (typeof window === 'undefined') return 'en';
+  if (typeof window === 'undefined') return DEFAULT_LOCALE;
   let storedLocale: string | null = null;
   let storedSource: string | null = null;
   try {
@@ -153,15 +156,7 @@ export function detectInitialLocale(): Locale {
   ) {
     return storedLocale as Locale;
   }
-  const hostOsLocale = readDesktopHostOsLocale();
-  if (hostOsLocale) {
-    const fromHost = resolveSystemLocale([hostOsLocale]);
-    if (fromHost) return fromHost;
-  }
-  const detected = resolveSystemLocale(
-    navigator.languages?.length ? navigator.languages : [navigator.language],
-  );
-  return detected ?? 'en';
+  return DEFAULT_LOCALE;
 }
 
 interface I18nContextValue {

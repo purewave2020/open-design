@@ -97,7 +97,7 @@ function renderInsideStackingContext() {
   document.body.appendChild(host);
 
   render(
-    <I18nProvider>
+    <I18nProvider initial="en">
       <div className="composer-shell">
         <DesignSystemPreviewModal system={SYSTEM} onClose={() => {}} />
       </div>
@@ -130,7 +130,7 @@ describe('DesignSystemPreviewModal layering', () => {
     workspaceContextState.loading = true;
 
     render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <DesignSystemPreviewModal
           system={{ ...SYSTEM, projectId: 'project-clay' }}
           onClose={() => {}}
@@ -159,7 +159,7 @@ describe('DesignSystemPreviewModal layering', () => {
     };
 
     render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         {createElement(DesignSystemPreviewModal, props)}
       </I18nProvider>,
     );
@@ -180,7 +180,7 @@ describe('DesignSystemPreviewModal layering', () => {
 
   it('opens chip previews on the rich kit tab while keeping Showcase HTML-backed', async () => {
     render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <DesignSystemPreviewModal
           system={{ ...SYSTEM, projectId: 'project-clay' }}
           initialViewId="kit"

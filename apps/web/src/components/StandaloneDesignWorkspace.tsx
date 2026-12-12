@@ -20,7 +20,7 @@ const STARTER_HTML = `<!doctype html>
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Open Design</title>
+    <title>PoissonDesign</title>
     <style>
       body { margin: 0; padding: 48px; font-family: system-ui, sans-serif; background: #f4f7fb; color: #17243b; }
       main { max-width: 760px; margin: 0 auto; padding: 48px; border: 1px solid #dfe4ec; border-radius: 18px; background: white; }

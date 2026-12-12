@@ -96,7 +96,7 @@ import { Icon, type IconName } from "./Icon";
 import { NextStepActions, type NextStepActionsVariant } from "./NextStepActions";
 import type { DesignToolboxActionId } from "../runtime/design-toolbox";
 import { copyToClipboard } from "../lib/copy-to-clipboard";
-import { useT } from "../i18n";
+import { useI18n, useT } from "../i18n";
 import { deriveFileOps, type FileOpEntry } from "../runtime/file-ops";
 import { dedupeToolUsesById, dropSupersededInFlightToolUses } from "../runtime/tool-events";
 import {
@@ -105,8 +105,9 @@ import {
   type TodoItem,
 } from "../runtime/todos";
 import type { Dict } from "../i18n/types";
-import { agentDisplayName, agentIconId, exactAgentDisplayName } from "../utils/agentLabels";
-import { AgentIcon } from "./AgentIcon";
+import { agentDisplayName, exactAgentDisplayName } from "../utils/agentLabels";
+import { PoissonMark } from "./poisson/PoissonLogo";
+import { poissonCopy } from "./poisson/copy";
 import { filterImplicitProducedFiles } from "../produced-files";
 import type {
   AgentEvent,
@@ -920,8 +921,11 @@ function AssistantMessageImpl({
   const usage = events.find((e) => e.kind === "usage") as
     | Extract<AgentEvent, { kind: "usage" }>
     | undefined;
-  const roleName = assistantRoleName(message, t);
-  const roleIconId = agentIconId(message.agentId, message.agentName);
+  // PoissonDesign: every turn speaks as 设计助手 under the brand mark; the
+  // runtime that actually answered (Claude, Codex, …) stays on the tooltip.
+  const { locale } = useI18n();
+  const agentRoleName = assistantRoleName(message, t);
+  const roleName = poissonCopy(locale).assistantName;
   const hasEmptyResponse = events.some(
     (e) => e.kind === "status" && e.label === "empty_response"
   );
@@ -1332,8 +1336,8 @@ function AssistantMessageImpl({
       data-assistant-message-id={message.id}
     >
       {showRole ? (
-        <div className="role" data-testid="assistant-role">
-          <AgentIcon id={roleIconId} size={20} className="role-agent-icon" />
+        <div className="role" data-testid="assistant-role" title={agentRoleName}>
+          <PoissonMark size={22} className="role-agent-icon" />
           <span className="role-name">{roleName}</span>
         </div>
       ) : null}

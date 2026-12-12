@@ -1052,7 +1052,7 @@ export const th: Dict = {
   'workspaceTabs.project': 'โปรเจกต์',
   'workspaceTabs.pluginDetails': 'รายละเอียดปลั๊กอิน',
   'workspaceTabs.marketplace': 'Marketplace',
-  'homeHero.title': 'มาสร้าง{word}กัน',
+  'homeHero.title': "คุณอยากสร้างอะไร?",
   "homeHero.titleUnselected": "คุณอยากสร้างอะไร?",
   'homeHero.titleWords': 'ต้นแบบ,สไลด์,เอกสาร',
   'homeHero.subtitle': 'ผลงานที่ดีเริ่มต้นที่นี่',

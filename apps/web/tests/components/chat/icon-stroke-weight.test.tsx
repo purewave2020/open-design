@@ -211,7 +211,7 @@ describe('聊天面板描边图标的笔画粗细', () => {
   it('引用芯片那枚气泡:13px 的格子里落在 0.948px', () => {
     const displayPx = cssWidth('components/chat/QuotedRefs.module.css', '.icon');
     const { container } = render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <QuotedRefs quotes={[{ id: 'q1', text: '一段引文', messageId: 'm1' }]} onClear={() => {}} />
       </I18nProvider>,
     );

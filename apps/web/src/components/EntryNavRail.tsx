@@ -399,8 +399,12 @@ function readStoredRecentOpen(): boolean {
  * can never disagree about what "recent" means. Rows open the project through
  * the same pull-first opener the grid uses.
  */
-function RailRecentSection({
+export function RailRecentSection({
   projects,
+  activeProjectId = null,
+  headerAction,
+  collapsible = true,
+  leadingGlyph,
   onOpen,
   onRename,
   onDelete,
@@ -425,8 +429,20 @@ function RailRecentSection({
   workspaceContext?: WorkspaceCollabContext | null;
   analyticsPage: TrackingWorkspacePage;
   label: string;
+  /** PoissonDesign sidebar: the project whose view is on screen, painted as
+   *  the selected row. */
+  activeProjectId?: string | null;
+  /** PoissonDesign sidebar: a trailing control in the section head (the
+   *  历史任务 refresh button). */
+  headerAction?: ReactNode;
+  /** `false` keeps the list always open and renders a plain heading instead of
+   *  the disclosure button. */
+  collapsible?: boolean;
+  /** Replaces the folder glyph for rows without a live run status. */
+  leadingGlyph?: ReactNode;
 }) {
-  const [open, setOpen] = useState(readStoredRecentOpen);
+  const [storedOpen, setOpen] = useState(readStoredRecentOpen);
+  const open = collapsible ? storedOpen : true;
   // The row actions report under the project-collection page the rail is
   // standing on; every other entry view files under Home, where the rail's
   // list is the recent-projects surface.
@@ -578,6 +594,7 @@ function RailRecentSection({
 
   return (
     <div className="entry-nav-rail__recent">
+      {collapsible ? (
       <button
         type="button"
         className="entry-nav-rail__recent-head"
@@ -593,6 +610,12 @@ function RailRecentSection({
           <Icon name={open ? 'chevron-down' : 'chevron-right'} size={14} />
         </span>
       </button>
+      ) : (
+        <div className="entry-nav-rail__recent-head is-static">
+          <span className="entry-nav-rail__recent-title">{label}</span>
+          {headerAction}
+        </div>
+      )}
       {/* The canonical disclosure pair (index.css / composio.css): the outer
           grid animates 0fr → 1fr, the inner box carries the clip. `hidden` on
           the wrapper would skip the transition entirely. */}
@@ -604,6 +627,8 @@ function RailRecentSection({
                 <li key={project.id} data-project-id={project.id}>
                   <RailRecentRow
                     project={project}
+                    active={activeProjectId === project.id}
+                    leadingGlyph={leadingGlyph}
                     workspaceContext={workspaceContext}
                     runStatus={runStatusByProjectId.get(project.id)}
                     ownedBySelf={ownedBySelf(project.id)}

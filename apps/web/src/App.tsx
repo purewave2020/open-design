@@ -79,6 +79,13 @@ import {
   WorkspaceTabsBar,
 } from './components/WorkspaceTabsBar';
 import { WorkspaceTopRightAccountCluster } from './components/EntryNavRail';
+import { PoissonSidebar } from './components/poisson/PoissonSidebar';
+import { PoissonDesignSystemBuilder } from './components/poisson/PoissonDesignSystemBuilder';
+import { poissonLegacyUi } from './components/poisson/flags';
+
+// 新建设计体系 opens the PoissonDesign visual builder instead of the
+// OpenDesign source-import flow (website / GitHub / Figma).
+const POISSON_DS_BUILDER = !poissonLegacyUi();
 import { ProjectWorkspaceRecoveryTip } from './components/ProjectWorkspaceRecoveryTip';
 import {
   DesignSystemCreationFlow,
@@ -5714,6 +5721,21 @@ function AppInner() {
     }, CREATION_HANDOFF_SETTLE_DEADLINE_MS);
     return () => window.clearTimeout(timer);
   }, [pendingCreationProjectId]);
+  // PoissonDesign workbench: one persistent left sidebar for Home, the design
+  // system pages and the project view. Onboarding keeps its full-screen frame.
+  const poissonSidebarVisible =
+    (route.kind === 'home' && route.view !== 'onboarding')
+    || route.kind === 'project'
+    || route.kind === 'design-system-create'
+    || route.kind === 'design-system-detail';
+  const poissonSidebarDestination: 'new-task' | 'design-systems' | null =
+    route.kind === 'home' && route.view === 'home'
+      ? 'new-task'
+      : (route.kind === 'home' && route.view === 'design-systems')
+        || route.kind === 'design-system-create'
+        || route.kind === 'design-system-detail'
+        ? 'design-systems'
+        : null;
   let appMain: ReactNode;
   const pendingFirstRunOnboardingRoute =
     route.kind === 'home' &&
@@ -5811,7 +5833,25 @@ function AppInner() {
       />
     );
   } else if (route.kind === 'design-system-create') {
-    appMain = (
+    appMain = POISSON_DS_BUILDER ? (
+      <div className="pd-ds-builder-host">
+        <PoissonDesignSystemBuilder
+          mode="create"
+          onBack={handleDesignSystemCreateBack}
+          onCreated={() => navigate({ kind: 'home', view: 'design-systems' })}
+          onImported={(projectId, project, conversationId) => {
+            if (project) {
+              setProjects((curr) => [
+                project,
+                ...curr.filter((p) => p.id !== project.id),
+              ]);
+            }
+            navigate({ kind: 'project', projectId, conversationId: conversationId ?? null, fileName: null });
+          }}
+          onSystemsRefresh={refreshDesignSystems}
+        />
+      </div>
+    ) : (
       <DesignSystemCreationFlow
         onBack={handleDesignSystemCreateBack}
         designSystems={enabledDS}
@@ -6060,6 +6100,7 @@ function AppInner() {
           onProjectRenameSettled={handleProjectRenameSettled}
           onProjectsRefresh={refreshProjects}
           onDeleteProject={handleDeleteProject}
+          onRenameProject={handleRenameProject}
           onChangeDefaultDesignSystem={handleChangeDefaultDesignSystem}
           onDesignSystemsRefresh={refreshDesignSystems}
           onCreateProjectFromDesignSystem={handleCreateProjectFromDesignSystem}
@@ -6163,7 +6204,7 @@ function AppInner() {
   return (
     <>
       <div
-        className={`workspace-shell workspace-shell--${clientType}`}
+        className={`workspace-shell workspace-shell--${clientType}${poissonSidebarVisible ? ' workspace-shell--pd' : ''}`}
         data-client-type={clientType}
         data-host-platform={hostPlatform}
       >
@@ -6227,6 +6268,30 @@ function AppInner() {
           && activeProjectWorkspaceContext
           && projectRouteWorkspaceContext.failure === 'unavailable' ? (
           <ProjectWorkspaceRecoveryTip />
+        ) : null}
+        {poissonSidebarVisible ? (
+          <PoissonSidebar
+            activeDestination={poissonSidebarDestination}
+            activeProjectId={route.kind === 'project' ? route.projectId : null}
+            projects={workspaceChromeProjects}
+            workspaceContext={workspaceContext}
+            signedIn={amrLoginStatus?.loggedIn === true}
+            userName={amrLoginStatus?.user?.name?.trim() || amrLoginStatus?.user?.email || null}
+            userImage={amrLoginStatus?.user?.image ?? null}
+            canInvite={Boolean(workspaceContext && workspaceContext.workspaceType === 'team')}
+            onNewTask={() => navigate({ kind: 'home', view: 'home' })}
+            onOpenDesignSystems={() => navigate({ kind: 'home', view: 'design-systems' })}
+            onOpenProject={(id) => handleOpenProject(id)}
+            onRefreshProjects={refreshProjects}
+            onRenameProject={(id, name) => { void handleRenameProject(id, name); }}
+            onDeleteProject={handleDeleteProject}
+            onDuplicateProject={async (id) => { await handleDuplicateProject(id); }}
+            onOpenAllProjects={() => navigate({ kind: 'home', view: 'drafts' })}
+            onOpenSettings={() => openSettings()}
+            onSignIn={() => navigate({ kind: 'home', view: 'onboarding' })}
+            onSignOut={handleActiveCloudSignOut}
+            onInvite={() => navigate({ kind: 'home', view: 'members' })}
+          />
         ) : null}
         <div className="workspace-shell__body">
           {appMain}

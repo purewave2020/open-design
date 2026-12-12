@@ -114,6 +114,7 @@ import {
 import { parseEntryIndexConflictDetails, PublicFilePublishError } from '../collab/public-file-publish';
 import { clientRequestIdHeaders, withDaemonFailure } from '../analytics/failure-detail';
 import { randomUUID } from '../utils/uuid';
+import { rebrandText } from '../components/poisson/brand';
 
 /**
  * `coalescedGet` ttl for reads that may only JOIN a request still on the wire.
@@ -886,11 +887,11 @@ export async function fetchDesignSystemsResult(
       ok: true,
       // Mapped per caller: readers sharing one catalog read still resolve the
       // Team-shared flag against their own Team-index witness.
-      designSystems: designSystems.map((system) => (
-        teamSharedIds.has(system.id)
-          ? { ...system, teamShared: true }
-          : system
-      )),
+      // PoissonDesign: bundled / generated summaries say "OpenDesign".
+      designSystems: designSystems.map((system) => {
+        const branded = { ...system, summary: rebrandText(system.summary) };
+        return teamSharedIds.has(system.id) ? { ...branded, teamShared: true } : branded;
+      }),
     };
   } catch {
     return { ok: false };
@@ -969,7 +970,10 @@ export async function ensureDesignSystemWorkspace(
 function parseDesignSystemDetail(json: unknown): DesignSystemDetail | null {
   if (!json || typeof json !== 'object') return null;
   const wrapper = json as { designSystem?: DesignSystemDetail };
-  return wrapper.designSystem ?? (json as DesignSystemDetail);
+  const detail = wrapper.designSystem ?? (json as DesignSystemDetail);
+  return detail && typeof detail.summary === 'string'
+    ? { ...detail, summary: rebrandText(detail.summary) }
+    : detail;
 }
 
 export interface DesignSystemDraftInput {

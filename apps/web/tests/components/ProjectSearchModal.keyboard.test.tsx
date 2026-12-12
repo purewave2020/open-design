@@ -55,7 +55,7 @@ function renderPalette(
   workspaceContext: WorkspaceCollabContext | null = null,
 ) {
   render(
-    <I18nProvider>
+    <I18nProvider initial="en">
       <ProjectSearchModal
         projects={projects}
         workspaceContext={workspaceContext}

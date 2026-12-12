@@ -1052,7 +1052,7 @@ export const ru: Dict = {
   'workspaceTabs.project': 'Проект',
   'workspaceTabs.pluginDetails': 'Сведения о плагине',
   'workspaceTabs.marketplace': 'Маркетплейс',
-  'homeHero.title': 'Давайте создадим {word}',
+  'homeHero.title': "Что вы хотите создать?",
   "homeHero.titleUnselected": "Что вы хотите создать?",
   'homeHero.titleWords': 'прототипы,презентации,документы',
   'homeHero.subtitle': 'Хорошая работа начинается здесь',

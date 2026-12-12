@@ -1,3 +1,4 @@
+import { poissonBrandName } from './poisson/flags';
 import { openExternalUrl } from "../providers/registry";
 // InlineModelSwitcher — top-bar chip exposing CLI/BYOK + model picker.
 //
@@ -169,11 +170,11 @@ function markAmrReminderSeen(): void {
 }
 
 function displayAgentName(agent: Pick<AgentInfo, 'id' | 'name'>): string {
-  return agent.id === 'amr' ? 'OpenDesign' : agent.name;
+  return agent.id === 'amr' ? poissonBrandName() : agent.name;
 }
 
 function displayAgentChipName(agent: Pick<AgentInfo, 'id' | 'name'>): string {
-  return agent.id === 'amr' ? 'OpenDesign' : displayAgentName(agent);
+  return agent.id === 'amr' ? poissonBrandName() : displayAgentName(agent);
 }
 
 export function InlineModelSwitcher({

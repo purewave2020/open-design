@@ -46,6 +46,13 @@ const pendingNormalization = new Set([
   'apps/web/src/components/WorkspaceQuotaPopover.module.css',
 ]);
 
+/**
+ * The PoissonDesign skin (`styles/poisson.css`) follows the platform design
+ * draft's type ladder — regular 400 body copy with 500 / 600 emphasis — and
+ * overrides the ladder above on purpose, so it is not held to it.
+ */
+const designSkinExemptions = new Set(['apps/web/src/styles/poisson.css']);
+
 function cssFiles(root: string): string[] {
   return readdirSync(root, { withFileTypes: true }).flatMap((entry) => {
     const path = `${root}/${entry.name}`;
@@ -138,7 +145,11 @@ describe('product UI font-weight normalization', () => {
   });
 
   it('uses the consolidated weight ladder outside font metadata', () => {
-    const violations = files.filter((file) => !isPending(file)).flatMap(ladderViolations);
+    const isDesignSkin = (file: string) =>
+      designSkinExemptions.has(relative(repoRoot, file).replace(/\\/g, '/'));
+    const violations = files
+      .filter((file) => !isPending(file) && !isDesignSkin(file))
+      .flatMap(ladderViolations);
     expect(violations).toEqual([]);
   });
 

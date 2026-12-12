@@ -48,7 +48,7 @@ afterEach(cleanup);
 
 function renderStrip(overrides: Partial<Parameters<typeof QueuedSendStrip>[0]> = {}) {
   render(
-    <I18nProvider>
+    <I18nProvider initial="en">
       <QueuedSendStrip
         items={[{ id: 'q1', prompt: '把首屏文案改短一点' }]}
         onEdit={() => {}}

@@ -1052,7 +1052,7 @@ export const tr: Dict = {
   'workspaceTabs.project': 'Proje',
   'workspaceTabs.pluginDetails': 'Plugin ayrıntıları',
   'workspaceTabs.marketplace': 'Pazar Yeri',
-  'homeHero.title': 'Hadi {word} oluşturalım',
+  'homeHero.title': "Ne oluşturmak istersiniz?",
   "homeHero.titleUnselected": "Ne oluşturmak istersiniz?",
   'homeHero.titleWords': 'prototipler,sunumlar,belgeler',
   'homeHero.subtitle': 'İyi işler burada başlar',

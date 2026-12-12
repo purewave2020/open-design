@@ -1052,7 +1052,7 @@ export const id: Dict = {
   'workspaceTabs.project': 'Proyek',
   'workspaceTabs.pluginDetails': 'Detail plugin',
   'workspaceTabs.marketplace': 'Marketplace',
-  'homeHero.title': 'Mari membuat {word}',
+  'homeHero.title': "Apa yang ingin Anda buat?",
   "homeHero.titleUnselected": "Apa yang ingin Anda buat?",
   'homeHero.titleWords': 'prototipe,presentasi,dokumen',
   'homeHero.subtitle': 'Karya yang baik dimulai di sini',

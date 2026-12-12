@@ -106,6 +106,12 @@ import {
   type CaretRect,
 } from './composer/LexicalComposerInput';
 import { CaretFloatingLayer } from './composer/CaretFloatingLayer';
+import { PoissonMark } from './poisson/PoissonLogo';
+import { poissonLegacyUi } from './poisson/flags';
+
+// The 工作目录 picker under the Home composer is off in PoissonDesign.
+const POISSON_SHOW_WORKDIR_PICKER = poissonLegacyUi();
+import { poissonCopy } from './poisson/copy';
 import { PlaceholderCarousel } from './home-hero/PlaceholderCarousel';
 import {
   buildPlaceholderScenarios,
@@ -1320,6 +1326,11 @@ export const HomeHero = forwardRef<HomeHeroHandle, Props>(function HomeHero(
     onRemoveFile(index);
   }
 
+  // PoissonDesign: the example / preset list sits folded behind 更多示例.
+  const [moreExamplesOpen, setMoreExamplesOpen] = useState(false);
+  const hasMoreExamples =
+    (examplePluginPresets.length > 0 && Boolean(activeChipId)) || activePromptExamples.length > 0;
+
   function usePromptExample(example: string) {
     trackHomeChatComposerClick(analytics.track, {
       page_name: 'home',
@@ -1565,6 +1576,10 @@ export const HomeHero = forwardRef<HomeHeroHandle, Props>(function HomeHero(
       }
     >
       {isDock ? null : referralNotice}
+      {/* Stays mounted: it owns the signed-out invite → sign-in hand-off the
+          header invitation drives. The PoissonDesign skin hides the banner
+          itself (poisson.css); invite / sign-in live in the sidebar's account
+          menu. */}
       {isDock ? null : <div className={referralNoticeStyles.inviteSurface} data-home-invite-surface>{inviteSurface}</div>}
       {/* Hero header: one plain question. The animated pixel-scan wordmark that
           used to stand here is gone (per product) — the headline carries the
@@ -1579,6 +1594,7 @@ export const HomeHero = forwardRef<HomeHeroHandle, Props>(function HomeHero(
           headlines (a narrow "?") are left alone. */}
       {isDock ? null : (
         <>
+          <PoissonMark size={44} className="pd-hero-mark" />
           <h1
             className={
               'home-hero__title' +
@@ -2452,7 +2468,10 @@ export const HomeHero = forwardRef<HomeHeroHandle, Props>(function HomeHero(
           and the design system sits beside the type pill (per product:
           绿色 pill 后面跟设计系统 icon). */}
       <div className="home-hero__workdir-row">
-        {workdirSlot ? workdirSlot : onPickWorkingDir ? (
+        {/* PoissonDesign: no local working-directory picker on 新建任务 —
+            projects live in managed storage. The email-user project picker
+            (workdirSlot) is a different control and stays. */}
+        {workdirSlot ? workdirSlot : POISSON_SHOW_WORKDIR_PICKER && onPickWorkingDir ? (
           <WorkingDirPicker
             className="home-hero__working-dir-picker"
             /* Docked at the foot of the community view, a downward panel opens
@@ -2517,7 +2536,7 @@ export const HomeHero = forwardRef<HomeHeroHandle, Props>(function HomeHero(
         {/* Only the OVERFLOW: with several projects referenced at once the
             trigger can name one, so the rest ride beside it rather than
             disappearing. A single pick — the normal case — leaves this empty. */}
-        {(workdirSlot ? contextWorkspaceItems : workdirOverflowItems).map((item) => (
+        {(workdirSlot || !POISSON_SHOW_WORKDIR_PICKER ? contextWorkspaceItems : workdirOverflowItems).map((item) => (
           <ContextChipHoverCard
             key={`ctx-workspace-${item.id}`}
             className="home-hero__active-chip home-hero__active-chip--context"
@@ -2574,49 +2593,94 @@ export const HomeHero = forwardRef<HomeHeroHandle, Props>(function HomeHero(
 
       {isDock ? null : recommendationSlot}
 
-      {isDock ? null : examplePluginPresets.length > 0 && activeChipId ? (
-        <PluginPromptPresets
-          chipId={activeChipId}
-          plugins={examplePluginPresets}
-          activePluginId={activePluginRecord?.id ?? null}
-          pendingPluginId={pendingPluginId}
-          locale={locale}
-          onPick={pickExamplePluginPreset}
-          onPreview={onOpenPluginDetails}
-          pulseFirstPreset={guidePulseFirstPreset}
-          workspaceContext={workspaceContext}
-        />
-      ) : activePromptExamples.length > 0 ? (
-        <div
-          className="home-hero__prompt-examples"
-          data-testid="home-hero-prompt-examples"
-        >
-          <div
-            className={`home-hero__prompt-examples-grid${activeChipId === 'web-clone' ? ' home-hero__prompt-examples-grid--sites' : ''}`}
-          >
-            {activePromptExamples.map((example, index) =>
-              webCloneExampleSite(example) ? (
-                <WebClonePromptExampleCard
-                  key={example}
-                  example={example}
-                  pulse={guidePulseFirstPreset && index === 0}
-                  onPick={usePromptExample}
-                />
-              ) : (
-                <button
-                  key={example}
-                  type="button"
-                  className={`home-hero__prompt-example${guidePulseFirstPreset && index === 0 ? ' home-hero__attention-sheen' : ''}`}
-                  data-testid="home-hero-prompt-example"
-                  onClick={() => usePromptExample(example)}
-                >
-                  <span>{example}</span>
-                </button>
-              ),
-            )}
+      {/* PoissonDesign: three starter requests lead (design draft 01 开始设计);
+          the example / plugin preset list moves behind a 更多示例 disclosure
+          below them instead of sitting open under the composer. */}
+      {isDock ? null : (
+        <div className="pd-suggestions" data-testid="pd-home-suggestions">
+          <p className="pd-suggestions__label">{poissonCopy(locale).suggestionsLabel}</p>
+          <div className="pd-suggestions__grid">
+            {([
+              ['layout', poissonCopy(locale).suggestionAdmin],
+              ['smartphone', poissonCopy(locale).suggestionMobile],
+              ['bar-chart-box', poissonCopy(locale).suggestionDashboard],
+            ] as const).map(([icon, text]) => (
+              <button
+                key={text}
+                type="button"
+                className="pd-suggestions__card"
+                onClick={() => usePromptExample(text)}
+              >
+                <span className="pd-suggestions__icon" aria-hidden><Icon name={icon} size={16} /></span>
+                <span className="pd-suggestions__text">{text}</span>
+                <span className="pd-suggestions__chevron" aria-hidden><Icon name="chevron-right" size={14} /></span>
+              </button>
+            ))}
           </div>
         </div>
-      ) : null}
+      )}
+
+      {isDock || !hasMoreExamples ? null : (
+        <div
+          className={`pd-more-examples${moreExamplesOpen ? ' is-open' : ''}`}
+          data-testid="pd-more-examples"
+        >
+          <button
+            type="button"
+            className="pd-more-examples__toggle"
+            aria-expanded={moreExamplesOpen}
+            onClick={() => setMoreExamplesOpen((open) => !open)}
+          >
+            <span>{poissonCopy(locale).moreExamples}</span>
+            <Icon name={moreExamplesOpen ? 'chevron-up' : 'chevron-down'} size={14} />
+          </button>
+          <div className="pd-more-examples__body">
+            {examplePluginPresets.length > 0 && activeChipId ? (
+              <PluginPromptPresets
+                chipId={activeChipId}
+                plugins={examplePluginPresets}
+                activePluginId={activePluginRecord?.id ?? null}
+                pendingPluginId={pendingPluginId}
+                locale={locale}
+                onPick={pickExamplePluginPreset}
+                onPreview={onOpenPluginDetails}
+                pulseFirstPreset={guidePulseFirstPreset}
+                workspaceContext={workspaceContext}
+              />
+            ) : activePromptExamples.length > 0 ? (
+              <div
+                className="home-hero__prompt-examples"
+                data-testid="home-hero-prompt-examples"
+              >
+                <div
+                  className={`home-hero__prompt-examples-grid${activeChipId === 'web-clone' ? ' home-hero__prompt-examples-grid--sites' : ''}`}
+                >
+                  {activePromptExamples.map((example, index) =>
+                    webCloneExampleSite(example) ? (
+                      <WebClonePromptExampleCard
+                        key={example}
+                        example={example}
+                        pulse={guidePulseFirstPreset && index === 0}
+                        onPick={usePromptExample}
+                      />
+                    ) : (
+                      <button
+                        key={example}
+                        type="button"
+                        className={`home-hero__prompt-example${guidePulseFirstPreset && index === 0 ? ' home-hero__attention-sheen' : ''}`}
+                        data-testid="home-hero-prompt-example"
+                        onClick={() => usePromptExample(example)}
+                      >
+                        <span>{example}</span>
+                      </button>
+                    ),
+                  )}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      )}
 
       {error ? (
         <div role="alert" className="home-hero__error">

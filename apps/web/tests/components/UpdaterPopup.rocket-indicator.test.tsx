@@ -53,7 +53,7 @@ function downloadedStatus(
 
 function renderIndicator() {
   return render(
-    <I18nProvider>
+    <I18nProvider initial="en">
       <UpdaterPopup />
     </I18nProvider>,
   );

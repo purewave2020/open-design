@@ -570,6 +570,20 @@ function hasProbeSatisfyingAuth(agentId: string, env: RuntimeEnv): boolean {
   return false;
 }
 
+// `codex login status` is itself the authoritative signal: it exits 0 when a
+// credential is configured and exits non-zero with "Not logged in" when none
+// is. Its healthy output must not go through the generic classifier, because
+// codex-cli 0.17x prints the API-key case as
+//   "API key configured - sk-…\nAuthentication is checked when you send a request."
+// and the word "Authentication" matches AGENT_AUTH_FAILURE_RE, so every
+// API-key install was reported as "not authenticated". Older CLIs printed
+// "Logged in using an API key - sk-…", which never tripped the regex.
+export function isCodexLoginStatusFailureText(text: string): boolean {
+  const value = String(text || '');
+  if (!value.trim()) return false;
+  return /\bnot logged[ _-]?in\b/i.test(value) || /\bnot authenticated\b/i.test(value);
+}
+
 // Classify an auth-probe's combined output into a missing-auth result, or
 // null when the output does not look like an auth failure. Agents with a
 // tailored classifier use only that (null === authenticated); every other
@@ -583,6 +597,11 @@ function classifyProbedAuthFailure(
 ): AgentAuthProbeResult | null {
   if (TAILORED_AUTH_AGENTS.has(classifierId)) {
     return classifyAgentAuthFailure(classifierId, text);
+  }
+  if (classifierId === 'codex') {
+    return isCodexLoginStatusFailureText(text)
+      ? { status: 'missing', message: genericAuthGuidance(agentName) }
+      : null;
   }
   if (classifyAgentServiceFailure(text) === 'AGENT_AUTH_REQUIRED') {
     return { status: 'missing', message: genericAuthGuidance(agentName) };

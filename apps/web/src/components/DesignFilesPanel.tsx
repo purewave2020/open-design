@@ -40,6 +40,17 @@ import { BuildPreviewToggle } from './design-files/BuildPreviewToggle';
 import { DesignFilesBuildingState } from './design-files/DesignFilesBuildingState';
 import { selectBuildPreviewHtmlEntry } from './auto-open-file';
 import type { RunProgressStep } from '../runtime/run-progress';
+import { isPrototypeHtmlFragmentPath } from '@open-design/contracts';
+import type { DesignSystemSummary } from '../types';
+import { PoissonFileTree } from './poisson/PoissonFileTree';
+import { poissonCopy } from './poisson/copy';
+import { poissonBrandName, poissonLegacyUi } from './poisson/flags';
+
+// PoissonDesign shows 设计文件 as three tabs (页面 / 文件 / 设计系统); the
+// per-kind category tabs and folder breadcrumbs it replaces stay in the code
+// path behind this switch.
+const POISSON_LEGACY_TABS = poissonLegacyUi();
+type PoissonFilesTab = 'pages' | 'files' | 'design-system';
 
 type TranslateFn = (key: keyof Dict, vars?: Record<string, string | number>) => string;
 
@@ -136,6 +147,11 @@ interface Props {
   hiddenPluginActionPaths?: Set<string>;
   navState?: DesignFilesNavState;
   onNavStateChange?: (state: DesignFilesNavState) => void;
+  /** Project (task) name, shown as the head of the panel. */
+  projectName?: string;
+  /** The design system this project designs with (设计系统 tab). */
+  projectDesignSystem?: DesignSystemSummary | null;
+  onOpenDesignSystem?: (designSystemId: string) => void;
 }
 
 interface ActionNotice {
@@ -498,6 +514,7 @@ export function DesignFilesPanel({
   files,
   folders,
   liveArtifacts,
+  onRefreshFiles,
   onOpenFile,
   onOpenLiveArtifact,
   onRenameFile,
@@ -522,9 +539,46 @@ export function DesignFilesPanel({
   hiddenPluginActionPaths = new Set(),
   navState,
   onNavStateChange,
+  projectName,
+  projectDesignSystem = null,
+  onOpenDesignSystem,
 }: Props) {
   const { workspaceContext } = useProjectCollabContext();
   const t = useT();
+  const { locale } = useI18n();
+  const pdCopy = poissonCopy(locale);
+  const [pdTab, setPdTab] = useState<PoissonFilesTab>('pages');
+  const [pdQuery, setPdQuery] = useState('');
+  const [pdRefreshing, setPdRefreshing] = useState(false);
+  // Pages = every standalone HTML page of the project, at any depth (module
+  // fragments that an app shell mounts are not pages of their own).
+  const pdPages = useMemo(() => {
+    const needle = pdQuery.trim().toLowerCase();
+    return files
+      .filter((file) => file.kind === 'html' && !isPrototypeHtmlFragmentPath(file.path ?? file.name))
+      .filter((file) => !needle || file.name.toLowerCase().includes(needle))
+      .sort((a, b) => b.mtime - a.mtime);
+  }, [files, pdQuery]);
+  const pdPageCount = useMemo(
+    () => files.filter((file) => file.kind === 'html' && !isPrototypeHtmlFragmentPath(file.path ?? file.name)).length,
+    [files],
+  );
+  // Files the run in flight has written: drawn as being generated, live.
+  const pdLiveFileNames = useMemo(() => {
+    if (!running || !runStartedAt || !Number.isFinite(runStartedAt)) return new Set<string>();
+    return new Set(files.filter((file) => file.mtime >= runStartedAt).map((file) => file.name));
+  }, [files, running, runStartedAt]);
+  async function pdRefresh() {
+    if (pdRefreshing) return;
+    setPdRefreshing(true);
+    const started = Date.now();
+    try {
+      await onRefreshFiles();
+    } finally {
+      const rest = Math.max(0, 450 - (Date.now() - started));
+      window.setTimeout(() => setPdRefreshing(false), rest);
+    }
+  }
   const analytics = useAnalytics();
   // The page the run is currently building, if it has produced one. Only HTML
   // qualifies: there is nothing to watch take shape in a markdown file or an
@@ -560,7 +614,11 @@ export function DesignFilesPanel({
   const [installNotice, setInstallNotice] = useState<ActionNotice | null>(null);
   const [renaming, setRenaming] = useState<{ name: string; draft: string; saving: boolean } | null>(null);
   const [copiedLocalPath, setCopiedLocalPath] = useState<string | null>(null);
-  const [currentDir, setCurrentDir] = useState<string>(() => navState?.currentDir ?? '');
+  // PoissonDesign browses folders as a tree, so the panel itself stays at
+  // the project root (uploads / pastes land there).
+  const [currentDir, setCurrentDir] = useState<string>(() =>
+    POISSON_LEGACY_TABS ? navState?.currentDir ?? '' : '',
+  );
   const [projectMenuOpen, setProjectMenuOpen] = useState(false);
   const projectMenuRef = useRef<HTMLDivElement | null>(null);
 
@@ -1079,8 +1137,14 @@ export function DesignFilesPanel({
       <div
         key={f.name}
         data-testid={`design-file-row-${f.name}`}
-        className={`df-card ${isSelected ? 'selected' : ''}`}
+        className={`df-card ${isSelected ? 'selected' : ''}${pdLiveFileNames.has(f.name) ? ' is-live' : ''}`}
       >
+        {pdLiveFileNames.has(f.name) ? (
+          <span className="pd-live-badge" data-testid="pd-card-live-badge">
+            <span className="pd-live-dot" aria-hidden />
+            {pdCopy.liveGenerating}
+          </span>
+        ) : null}
         <span
           className="df-card-check"
           onClick={(e) => {
@@ -1604,9 +1668,41 @@ export function DesignFilesPanel({
         </div>
       ) : null}
       <div className="df-main">
-        <div className="df-topbar">
-          <div className="df-topbar-left">{breadcrumbs}</div>
+        <div className="df-topbar pd-df-topbar">
+          <div className="df-topbar-left">
+            {POISSON_LEGACY_TABS ? breadcrumbs : (
+              <h2 className="pd-df-title" title={projectName || rootDirName || ''} data-testid="pd-df-title">
+                {projectName || rootDirName || t('designFiles.crumbs')}
+              </h2>
+            )}
+          </div>
           <div className="df-topbar-right">
+            {POISSON_LEGACY_TABS ? null : (
+              <>
+                <label className="pd-df-search">
+                  <RemixIcon name="search-line" size={15} />
+                  <input
+                    type="search"
+                    value={pdQuery}
+                    placeholder={pdCopy.searchFiles}
+                    aria-label={pdCopy.searchFiles}
+                    data-testid="pd-df-search"
+                    onChange={(event) => setPdQuery(event.target.value)}
+                  />
+                </label>
+                <button
+                  type="button"
+                  className={`pd-df-refresh${pdRefreshing ? ' is-spinning' : ''}`}
+                  data-testid="pd-df-refresh"
+                  title={pdCopy.refresh}
+                  aria-label={pdCopy.refresh}
+                  onClick={() => void pdRefresh()}
+                >
+                  <RemixIcon name="refresh-line" size={15} />
+                  <span>{pdCopy.refresh}</span>
+                </button>
+              </>
+            )}
             {/* Only while there is something to preview: a run in flight that
                 has already written a page. Outside that window the pane has
                 one view, and a switch with nothing on its other side would be
@@ -1750,6 +1846,124 @@ export function DesignFilesPanel({
             )
           ) : (
             <>
+              {POISSON_LEGACY_TABS
+                || (files.length === 0 && liveArtifacts.length === 0 && (folders?.length ?? 0) === 0 && !filesAuthoritative)
+                ? null : (
+                <>
+                  <div className="pd-df-tabs" role="tablist" data-testid="design-files-tabs">
+                    {([
+                      ['pages', pdCopy.tabPages, pdPageCount + liveArtifacts.length],
+                      ['files', pdCopy.tabFiles, files.length],
+                      ['design-system', pdCopy.tabDesignSystem, null],
+                    ] as const).map(([id, label, count]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        role="tab"
+                        aria-selected={pdTab === id}
+                        className={`pd-df-tab${pdTab === id ? ' is-active' : ''}`}
+                        data-testid={`design-files-tab-${id}`}
+                        onClick={() => setPdTab(id)}
+                      >
+                        <span>{label}</span>
+                        {count !== null ? <span className="pd-df-tab-count">{count}</span> : null}
+                      </button>
+                    ))}
+                  </div>
+                  {pdTab === 'pages' ? (
+                    <div className="df-section pd-df-section" key="pd-pages">
+                      {liveArtifacts.length > 0 && !pdQuery.trim() ? (
+                        <div className="pd-df-live-artifacts">
+                          {liveArtifacts.map((artifact) => (
+                            <button
+                              key={artifact.tabId}
+                              type="button"
+                              data-testid={`design-file-row-${artifact.tabId}`}
+                              className="df-row df-row-live-artifact"
+                              onClick={() => onOpenLiveArtifact(artifact.tabId)}
+                            >
+                              <span className="df-row-icon" data-kind="live-artifact" aria-hidden>◉</span>
+                              <span className="df-row-name-wrap">
+                                <span className="df-row-name" title={artifact.title}>{artifact.title}</span>
+                                <span className="df-row-sub">
+                                  <span>{t('designFiles.kindLiveArtifact')}</span>
+                                  <LiveArtifactBadges compact status={artifact.status} refreshStatus={artifact.refreshStatus} />
+                                </span>
+                              </span>
+                              <span className="df-row-time">
+                                {relativeTime(Date.parse(artifact.updatedAt) || Date.now(), t)}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      ) : null}
+                      {pdPages.length > 0 ? (
+                        <div className="df-card-grid">
+                          {limitGridEntries(pdPages).map((f) => renderPageCard(f, 'html'))}
+                          {renderGridSentinel(pdPages)}
+                        </div>
+                      ) : (
+                        <div className="pd-tree-empty">{pdQuery.trim() ? pdCopy.noMatches : pdCopy.noPages}</div>
+                      )}
+                    </div>
+                  ) : pdTab === 'files' ? (
+                    <div className="df-section pd-df-section" key="pd-files">
+                      <PoissonFileTree
+                        files={files}
+                        folders={folders}
+                        query={pdQuery}
+                        viewerOnly={viewerOnly}
+                        liveFileNames={pdLiveFileNames}
+                        emptyLabel={t('designFiles.empty')}
+                        noMatchLabel={pdCopy.noMatches}
+                        folderCountLabel={(n) => t('designFiles.folderCount', { n })}
+                        renderGlyph={(file) => categoryGlyph(fileCategory(file))}
+                        glyphKind={(file) => fileCategory(file)}
+                        formatSize={humanBytes}
+                        formatTime={(mtime) => relativeTime(mtime, t)}
+                        menuLabel={t('designFiles.rowMenu')}
+                        liveLabel={pdCopy.liveGenerating}
+                        onOpenFile={onOpenFile}
+                        onOpenMenu={openMenuFor}
+                      />
+                    </div>
+                  ) : (
+                    <div className="df-section pd-df-section" key="pd-design-system">
+                      {projectDesignSystem ? (
+                        <div className="pd-ds-card" data-testid="pd-project-design-system">
+                          <div className="pd-ds-card__swatches" aria-hidden>
+                            {(projectDesignSystem.swatches ?? []).slice(0, 6).map((color, index) => (
+                              <span key={`${color}-${index}`} style={{ background: color }} />
+                            ))}
+                            {(projectDesignSystem.swatches ?? []).length === 0 ? (
+                              <span className="pd-ds-card__swatch-empty"><RemixIcon name="palette-line" size={18} /></span>
+                            ) : null}
+                          </div>
+                          <div className="pd-ds-card__body">
+                            <div className="pd-ds-card__title">{projectDesignSystem.title}</div>
+                            {projectDesignSystem.summary ? (
+                              <div className="pd-ds-card__summary">{projectDesignSystem.summary}</div>
+                            ) : null}
+                            <div className="pd-ds-card__meta">{projectDesignSystem.category}</div>
+                          </div>
+                          {onOpenDesignSystem ? (
+                            <button
+                              type="button"
+                              className="pd-btn"
+                              onClick={() => onOpenDesignSystem(projectDesignSystem.id)}
+                            >
+                              {pdCopy.viewDesignSystem}
+                            </button>
+                          ) : null}
+                        </div>
+                      ) : (
+                        <div className="pd-tree-empty">{pdCopy.noDesignSystem}</div>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+              {POISSON_LEGACY_TABS ? (<>
               {availableTabs.length > 0 ? (
                 <div className="df-tabs" role="tablist" data-testid="design-files-tabs">
                   {availableTabs.map((tab) => (
@@ -1866,7 +2080,7 @@ export function DesignFilesPanel({
                               void handlePluginFolderAgentAction(folder.path, 'contribute')
                             }
                           >
-                            {sharingFolder === `contribute:${folder.path}` ? 'Sending…' : 'OpenDesign PR'}
+                            {sharingFolder === `contribute:${folder.path}` ? 'Sending…' : `${poissonBrandName()} PR`}
                           </button>
                         </div>
                       ) : null}
@@ -1902,6 +2116,7 @@ export function DesignFilesPanel({
                   </div>
                 ) : null,
               )}
+              </>) : null}
             </>
           )}
           {/* #5517 drops the always-on footer drop-hint strip — drag & drop

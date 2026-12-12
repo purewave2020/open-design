@@ -1,3 +1,4 @@
+import { poissonBrandName } from './poisson/flags';
 import { readCachedVisiblePlugins } from '../state/projects';
 import { usePageNavigationReady } from '../observability/navigation-timing';
 import {
@@ -2065,7 +2066,7 @@ export function ExtensionsMarketplace({
         skill={selectedSkill}
         author={
           scope === 'official'
-            ? 'OpenDesign'
+            ? poissonBrandName()
             : scope === 'team'
               ? 'Nexu Team'
               : t('chat.you')

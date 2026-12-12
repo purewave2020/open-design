@@ -1063,7 +1063,7 @@ export const fa: Dict = {
   'workspaceTabs.project': 'پروژه',
   'workspaceTabs.pluginDetails': 'جزئیات افزونه',
   'workspaceTabs.marketplace': 'بازارچه',
-  'homeHero.title': 'بیایید {word} بسازیم',
+  'homeHero.title': "چه چیزی می‌خواهید بسازید؟",
   "homeHero.titleUnselected": "چه چیزی می‌خواهید بسازید؟",
   'homeHero.titleWords': 'نمونه‌های اولیه,اسلایدها,اسناد',
   'homeHero.subtitle': 'کار خوب از اینجا آغاز می‌شود',

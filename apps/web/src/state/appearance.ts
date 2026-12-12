@@ -9,7 +9,10 @@ const ACCENT_VARS = [
   '--accent-hover',
 ] as const;
 
-export const DEFAULT_ACCENT_COLOR = '#10b0b0';
+export const DEFAULT_ACCENT_COLOR = '#00b0b0';
+/** The pre-PoissonDesign teal default. Installs that stored it explicitly are
+ *  read as "the default" so they pick up the platform teal. */
+export const LEGACY_DEFAULT_ACCENT_COLOR = '#10b0b0';
 export const ACCENT_SWATCHES = [
   DEFAULT_ACCENT_COLOR,
   '#0b7a7a',
@@ -29,17 +32,19 @@ export function normalizeAccentColor(value: unknown): string | null {
 }
 
 export function resolveAccentColor(value: unknown): string {
-  return normalizeAccentColor(value) ?? DEFAULT_ACCENT_COLOR;
+  const normalized = normalizeAccentColor(value);
+  if (!normalized || normalized === LEGACY_DEFAULT_ACCENT_COLOR) return DEFAULT_ACCENT_COLOR;
+  return normalized;
 }
 
 function accentVars(accentColor: string): Record<(typeof ACCENT_VARS)[number], string> {
   return {
     '--accent': accentColor,
     // Keep these mix ratios in sync with the pre-hydration script in app/layout.tsx.
-    '--accent-strong': `color-mix(in srgb, ${accentColor} 82%, var(--text-strong))`,
-    '--accent-soft': `color-mix(in srgb, ${accentColor} 12%, var(--bg-subtle))`,
-    '--accent-tint': `color-mix(in srgb, ${accentColor} 6%, var(--bg-panel))`,
-    '--accent-hover': `color-mix(in srgb, ${accentColor} 86%, var(--text-strong))`,
+    '--accent-strong': `color-mix(in srgb, ${accentColor} 62%, var(--text-strong))`,
+    '--accent-soft': `color-mix(in srgb, ${accentColor} 18%, var(--bg))`,
+    '--accent-tint': `color-mix(in srgb, ${accentColor} 9%, var(--bg))`,
+    '--accent-hover': `color-mix(in srgb, ${accentColor} 88%, var(--text-strong))`,
   };
 }
 

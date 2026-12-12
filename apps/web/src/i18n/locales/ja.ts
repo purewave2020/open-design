@@ -1052,7 +1052,7 @@ export const ja: Dict = {
   'workspaceTabs.project': 'プロジェクト',
   'workspaceTabs.pluginDetails': 'プラグインの詳細',
   'workspaceTabs.marketplace': 'マーケットプレイス',
-  'homeHero.title': '{word}をつくろう',
+  'homeHero.title': "何を作りたいですか？",
   "homeHero.titleUnselected": "何を作りたいですか？",
   'homeHero.titleWords': 'プロトタイプ,スライド,ドキュメント',
   'homeHero.subtitle': '良い作品は、ここから始まる',

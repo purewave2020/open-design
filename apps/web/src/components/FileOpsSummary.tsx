@@ -36,6 +36,10 @@ import { RemixIcon } from './RemixIcon';
 import shareEntryStyles from './share/ShareEntry.module.css';
 import { HtmlProjectCoverFrame } from './project-cover';
 import { ARTIFACT_ANCHOR_ATTR, artifactAnchorId } from './chat/AnchoredMenuShell';
+import { poissonLegacyUi } from './poisson/flags';
+
+// PoissonDesign has no share / publish flow on the artifact card.
+const POISSON_SHOW_SHARE = poissonLegacyUi();
 
 interface Props {
   entries: FileOpEntry[];
@@ -654,7 +658,8 @@ function ArtifactCard({
       ) : null}
       {pending && !showPublish ? null : (
         <span className="artifact-card-acts">
-          {showPublish && onPublish ? (
+          {/* PoissonDesign: no share / publish entry on the artifact card. */}
+          {POISSON_SHOW_SHARE && showPublish && onPublish ? (
             <button
               type="button"
               className={`artifact-card-act ${shareEntryStyles.card}`}

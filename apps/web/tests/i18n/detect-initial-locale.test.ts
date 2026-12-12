@@ -68,55 +68,35 @@ describe('detectInitialLocale priority chain', () => {
     expect(detectInitialLocale()).toBe('ja');
   });
 
-  it('ignores an untagged localStorage value when a fresh host locale is available', () => {
+  it('ignores an untagged localStorage value and opens in Chinese', () => {
     setStoredLocale('ja', 'untagged');
-    installHostWithOsLocale('zh-CN');
+    installHostWithOsLocale('en-US');
 
     expect(detectInitialLocale()).toBe('zh-CN');
   });
 
-  it('falls through to navigator when an unsupported locale was stored', () => {
+  it('opens in Chinese when an unsupported locale was stored', () => {
     setStoredLocale('xx-YY', 'manual');
     setNavigatorLanguages(['de-DE']);
 
-    expect(detectInitialLocale()).toBe('de');
+    expect(detectInitialLocale()).toBe('zh-CN');
   });
 
-  it('uses the desktop host OS locale when no localStorage pick exists', () => {
-    installHostWithOsLocale('zh-CN');
+  // PoissonDesign ships Chinese-first: neither the desktop host's OS locale
+  // nor the browser language moves a fresh install off 简体中文.
+  it('defaults to zh-CN whatever the host OS locale says', () => {
+    installHostWithOsLocale('ko-KR');
     setNavigatorLanguages(['en-US']);
 
     expect(detectInitialLocale()).toBe('zh-CN');
   });
 
-  it('routes packaged OS locale strings through resolveSystemLocale (zh-Hant → zh-TW)', () => {
-    installHostWithOsLocale('zh-Hant-TW');
-    setNavigatorLanguages(['en-US']);
-
-    expect(detectInitialLocale()).toBe('zh-TW');
-  });
-
-  it('falls back to navigator when host osLocale is missing or not a string', () => {
-    installHostWithOsLocale(undefined);
-    setNavigatorLanguages(['ko-KR']);
-    expect(detectInitialLocale()).toBe('ko');
-
-    installHostWithOsLocale(42);
-    setNavigatorLanguages(['fr-FR']);
-    expect(detectInitialLocale()).toBe('fr');
-  });
-
-  it('falls back to navigator when host osLocale is not in the supported set', () => {
-    installHostWithOsLocale('nl-NL');
-    setNavigatorLanguages(['pt-PT']);
-
-    expect(detectInitialLocale()).toBe('pt-BR');
-  });
-
-  it('falls back to en when nothing else is available', () => {
+  it('defaults to zh-CN whatever the browser language says', () => {
     clearHost();
-    setNavigatorLanguages([]);
+    setNavigatorLanguages(['fr-FR']);
+    expect(detectInitialLocale()).toBe('zh-CN');
 
-    expect(detectInitialLocale()).toBe('en');
+    setNavigatorLanguages([]);
+    expect(detectInitialLocale()).toBe('zh-CN');
   });
 });

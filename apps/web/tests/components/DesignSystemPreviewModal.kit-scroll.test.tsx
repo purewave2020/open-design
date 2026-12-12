@@ -78,7 +78,7 @@ describe('DesignSystemPreviewModal kit scrolling', () => {
 
   it('mounts the kit view inside the scrollable rich-kit wrapper', () => {
     render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <DesignSystemPreviewModal system={SYSTEM} initialViewId="kit" onClose={() => {}} />
       </I18nProvider>,
     );

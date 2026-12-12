@@ -146,7 +146,7 @@ describe('HomeHero intent rail', () => {
     renderHero({ onStartBlankProject: vi.fn() });
 
     expect(screen.queryByTestId('home-hero-template-picker')).toBeNull();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('What would you like to create?');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('What do you want to design today?');
     for (const id of HOME_TYPE_ROW_IDS) expect(screen.getByTestId(`home-hero-type-pill-${id}`)).toBeTruthy();
     expect(screen.queryByTestId('home-hero-template-section')).toBeNull();
     expect(screen.queryByTestId('home-hero-template-toggle')).toBeNull();

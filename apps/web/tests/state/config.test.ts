@@ -1477,7 +1477,7 @@ describe('loadConfig', () => {
   it('sets an explicit apiProtocol for new default configs', () => {
     expect(DEFAULT_CONFIG.apiProtocol).toBe('anthropic');
     expect(DEFAULT_CONFIG.configMigrationVersion).toBe(4);
-    expect(DEFAULT_CONFIG.accentColor).toBe('#10b0b0');
+    expect(DEFAULT_CONFIG.accentColor).toBe('#00b0b0');
   });
 
   // Long-lived installs carry whatever accent shipped as the default when they
@@ -1509,7 +1509,7 @@ describe('loadConfig', () => {
     expect(DEFAULT_CONFIG.configMigrationVersion).toBe(4);
     // #5517 把默认强调色改成中性灰,#c96442 随之进了 LEGACY_DEFAULT_ACCENT_COLORS;
     // 青色主题(v4)又把默认换成 #10b0b0,旧默认 #353535 也进了这张表。
-    expect(DEFAULT_CONFIG.accentColor).toBe('#10b0b0');
+    expect(DEFAULT_CONFIG.accentColor).toBe('#00b0b0');
   });
 });
 

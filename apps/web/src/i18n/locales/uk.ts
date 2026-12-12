@@ -1052,7 +1052,7 @@ export const uk: Dict = {
   'workspaceTabs.project': 'Проєкт',
   'workspaceTabs.pluginDetails': 'Деталі плагіна',
   'workspaceTabs.marketplace': 'Маркетплейс',
-  'homeHero.title': 'Створімо {word}',
+  'homeHero.title': "Що ви хочете створити?",
   "homeHero.titleUnselected": "Що ви хочете створити?",
   'homeHero.titleWords': 'прототипи,презентації,документи',
   'homeHero.subtitle': 'Гарна робота починається тут',

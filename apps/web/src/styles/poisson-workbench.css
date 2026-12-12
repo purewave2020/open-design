@@ -1,0 +1,984 @@
+/* ============================================================
+   PoissonDesign workbench — chat head, canvas head, split divider,
+   设计文件 (页面 / 文件 / 设计系统), live generation, viewer toolbar,
+   composer "/" and "@" palettes, shared buttons / menus / confirm.
+   Loaded right after poisson.css (app/layout.tsx).
+   ============================================================ */
+
+:root {
+  /* One head height for the chat column and the canvas so both rules line up. */
+  --pd-head-height: 56px;
+  --pd-danger: #e5484d;
+}
+
+/* ---------- Shared bits ---------- */
+
+.pd-icon-btn {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #595959;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+.pd-icon-btn:hover,
+.pd-icon-btn[aria-pressed='true'] {
+  background: var(--pd-fill);
+  color: var(--text-strong);
+}
+.pd-icon-btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline-offset: 1px;
+}
+
+.pd-btn {
+  appearance: none;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 1px solid var(--pd-line-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: #262626;
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+}
+.pd-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: #fafafa;
+}
+.pd-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.pd-btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.pd-btn--danger {
+  background: var(--pd-danger);
+  border-color: var(--pd-danger);
+  color: #fff;
+}
+.pd-btn--danger:hover:not(:disabled) {
+  background: #d93d42;
+  border-color: #d93d42;
+}
+.pd-btn--ghost-danger {
+  color: var(--pd-danger);
+}
+.pd-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pd-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  min-width: 148px;
+  padding: 6px;
+  border: 1px solid var(--pd-line-strong);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+.pd-menu__item {
+  appearance: none;
+  width: 100%;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.pd-menu__item:hover {
+  background: var(--pd-fill);
+  color: var(--text-strong);
+}
+.pd-menu__item--danger,
+.pd-menu__item--danger:hover {
+  color: var(--pd-danger);
+}
+
+.pd-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.32);
+  animation: pd-fade-in 120ms var(--ease-out);
+}
+.pd-confirm {
+  width: min(420px, calc(100vw - 32px));
+  padding: 20px 20px 16px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+}
+.pd-confirm__title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #202020;
+}
+.pd-confirm__body {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+.pd-confirm__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+@keyframes pd-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- 2.1 Chat head: title + … ---------- */
+
+.workspace-shell--pd .split-chat-tabs-dock {
+  box-sizing: border-box;
+  height: var(--pd-head-height);
+  min-height: var(--pd-head-height);
+  padding: 0 14px 0 20px;
+  gap: 4px;
+}
+/* The docked tab dropdown, the history dock and the old collapse control
+   stay mounted for their logic; the head shows only the task title. */
+.workspace-shell--pd .split-chat-tabs-dock .workspace-tabs-dropdown,
+.workspace-shell--pd .split-chat-tabs-dock [data-testid='chat-history-dock'],
+.workspace-shell--pd .split-chat-tabs-dock .split-chat-collapse {
+  display: none !important;
+}
+.pd-chat-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+}
+.pd-chat-title__text {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #202020;
+}
+.pd-chat-title__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 420px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, #fff);
+  border-radius: 8px;
+  outline: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #202020;
+}
+.pd-chat-title__menu-anchor {
+  position: relative;
+  flex: 0 0 auto;
+}
+.pd-chat-title__more {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #8c8c8c;
+  cursor: pointer;
+}
+.pd-chat-title__more:hover,
+.pd-chat-title__more[aria-expanded='true'] {
+  background: var(--pd-fill);
+  color: var(--text-strong);
+}
+.pd-chat-title__spacer {
+  flex: 1 1 auto;
+}
+
+/* ---------- 1.1 Canvas head: same height, 全屏 / 收起 on the right ---------- */
+
+.workspace-shell--pd .ws-tabs-shell {
+  box-sizing: border-box;
+  height: var(--pd-head-height);
+  min-height: var(--pd-head-height);
+  padding: 0 12px 0 16px;
+}
+.pd-canvas-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+.ws-tabs-file-actions:not([hidden]):not(:empty) + .pd-canvas-controls {
+  margin-left: 6px;
+  padding-left: 8px;
+  border-left: 1px solid var(--pd-line);
+}
+
+/* Canvas folded away: the chat takes the whole row. The workspace stays
+   mounted (tabs, previews keep their state) in a zero-width track. */
+.split.split-canvas-collapsed {
+  grid-template-columns: minmax(0, 1fr) 0px 0px;
+}
+.split.split-canvas-collapsed > .workspace {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- 1.5 Visible, draggable divider between chat and canvas ---------- */
+
+.workspace-shell--pd .split-resize-handle::after {
+  background: var(--pd-line-strong);
+  opacity: 1;
+}
+.workspace-shell--pd .split-resize-handle:hover::after,
+.workspace-shell--pd .split-resize-handle:focus-visible::after,
+.workspace-shell--pd .split.is-resizing-chat .split-resize-handle::after {
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--accent);
+}
+/* A short grip at the middle of the rule hints that it can be dragged. */
+.workspace-shell--pd .split-resize-handle::before {
+  background:
+    linear-gradient(var(--pd-line-strong), var(--pd-line-strong)) no-repeat
+    left 0 top 50% / 4px 28px;
+  border-radius: 2px;
+}
+.workspace-shell--pd .split-resize-handle:hover::before,
+.workspace-shell--pd .split.is-resizing-chat .split-resize-handle::before {
+  background:
+    linear-gradient(var(--accent), var(--accent)) no-repeat
+    left 0 top 50% / 4px 28px;
+}
+
+/* ---------- 1.2 / 1.3 设计文件: project row + 页面 / 文件 / 设计系统 ---------- */
+
+.workspace-shell--pd .pd-df-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 14px 24px 6px;
+  border-bottom: 0;
+}
+.workspace-shell--pd .pd-df-topbar .df-topbar-left {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.workspace-shell--pd .pd-df-topbar .df-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.pd-df-title {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #202020;
+}
+.pd-df-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 240px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--pd-line-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-soft);
+  cursor: text;
+  transition: border-color 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.pd-df-search:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 55%, #fff);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.pd-df-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+}
+.pd-df-search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+.pd-df-refresh {
+  appearance: none;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #404040;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.pd-df-refresh:hover {
+  background: var(--pd-fill);
+  color: var(--text-strong);
+}
+.pd-df-refresh.is-spinning svg {
+  animation: pd-spin 800ms linear infinite;
+}
+.pd-df-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 32px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid var(--pd-line);
+}
+.pd-df-tab {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 10px 0 12px;
+  border: 0;
+  background: transparent;
+  color: #595959;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.pd-df-tab:hover {
+  color: var(--text-strong);
+}
+.pd-df-tab.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+.pd-df-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.pd-df-tab-count {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-soft);
+}
+.pd-df-tab.is-active .pd-df-tab-count {
+  color: inherit;
+}
+.pd-df-live-artifacts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+/* 文件: directory tree */
+.pd-tree {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--pd-line);
+  border-radius: 10px;
+  background: #fff;
+}
+.pd-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding-right: 8px;
+  border-bottom: 1px solid var(--pd-line);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+.pd-tree-row:last-child {
+  border-bottom: 0;
+}
+.pd-tree-row:hover,
+.pd-tree-row:focus-visible {
+  background: #f7f9fa;
+  outline: none;
+}
+.pd-tree-row--dir {
+  font-weight: 500;
+}
+.pd-tree-caret {
+  width: 16px;
+  flex: 0 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-soft);
+  transition: transform 140ms var(--ease-out);
+}
+.pd-tree-caret.is-open {
+  transform: rotate(90deg);
+}
+.pd-tree-icon {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.pd-tree-icon--folder {
+  color: #d99a00;
+}
+.pd-tree-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pd-tree-meta,
+.pd-tree-time {
+  flex: 0 0 84px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+.pd-tree-time {
+  flex-basis: 96px;
+}
+.pd-tree-menu,
+.pd-tree-menu-slot {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+}
+.pd-tree-menu {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+  opacity: 0;
+}
+.pd-tree-row:hover .pd-tree-menu,
+.pd-tree-menu:focus-visible {
+  opacity: 1;
+}
+.pd-tree-menu:hover {
+  background: var(--pd-fill);
+  color: var(--text-strong);
+}
+.pd-tree-row.is-live .pd-tree-name {
+  color: var(--accent-strong);
+}
+.pd-tree-empty {
+  padding: 48px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+/* 设计系统 */
+.pd-ds-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 680px;
+  padding: 16px;
+  border: 1px solid var(--pd-line-strong);
+  border-radius: 12px;
+  background: #fff;
+}
+.pd-ds-card__swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 18px);
+  grid-auto-rows: 18px;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--pd-fill);
+}
+.pd-ds-card__swatches > span {
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.pd-ds-card__swatches > .pd-ds-card__swatch-empty {
+  grid-column: 1 / -1;
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  color: var(--text-soft);
+}
+.pd-ds-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pd-ds-card__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #202020;
+}
+.pd-ds-card__summary {
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.pd-ds-card__meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+/* ---------- 1.6 Live generation ---------- */
+
+.pd-live-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 92%, transparent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 30%, transparent);
+  pointer-events: none;
+}
+.pd-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pd-pulse 1.2s ease-in-out infinite;
+}
+@keyframes pd-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+.df-card.is-live {
+  position: relative;
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--pd-line));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.df-card.is-live .df-card-thumb {
+  position: relative;
+  overflow: hidden;
+}
+.df-card.is-live .df-card-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--accent) 16%, transparent) 50%,
+    transparent 70%
+  );
+  animation: pd-shimmer 1.6s linear infinite;
+  pointer-events: none;
+}
+@keyframes pd-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.pd-live-chip {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 500;
+}
+.workspace-shell--pd .viewer-body:has(> .pd-live-layer) {
+  position: relative;
+}
+.pd-live-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pd-live-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.pd-live-layer .pd-live-badge--viewer {
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.pd-live-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -140px;
+  height: 140px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 10%, transparent) 70%,
+    color-mix(in srgb, var(--accent) 34%, transparent)
+  );
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  animation: pd-scan 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes pd-scan {
+  from { top: -140px; }
+  to { top: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-live-scan,
+  .df-card.is-live .df-card-thumb::after,
+  .pd-live-dot {
+    animation: none;
+  }
+}
+
+/* ---------- 1.4 HTML viewer toolbar ---------- */
+
+.workspace-shell--pd .html-viewer > .viewer-toolbar {
+  min-height: 52px;
+  padding: 0 12px 0 16px;
+  gap: 12px;
+}
+.workspace-shell--pd .html-viewer .viewer-toolbar-left {
+  gap: 10px;
+}
+.workspace-shell--pd .pd-viewer-zoom .zoom-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: #404040;
+  font-size: 13px;
+}
+/* ⋮ carries 版本历史 / 截图到对话 / 视口 / 缩放: always on in the PD toolbar. */
+.workspace-shell--pd .html-viewer .viewer-toolbar-more {
+  display: inline-flex;
+}
+.viewer-toolbar-file-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.viewer-toolbar-file-actions:empty {
+  display: none;
+}
+.viewer-toolbar-file-actions .chrome-file-action-menus,
+.viewer-toolbar-file-actions .share-menu.chrome-share-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+/* 演示 / 下载 read as the same quiet icon buttons as the rest of the row. */
+.workspace-shell--pd .viewer-toolbar-file-actions .chrome-action,
+.workspace-shell--pd .viewer-toolbar-file-actions .chrome-action-unified[class*="toolbarSecondary"] {
+  --toolbar-action-background: transparent;
+  --toolbar-action-color: #595959;
+  width: auto;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: #595959;
+}
+.workspace-shell--pd .viewer-toolbar-file-actions .chrome-action:hover:not(:disabled),
+.workspace-shell--pd .viewer-toolbar-file-actions .chrome-action[aria-expanded='true'] {
+  --toolbar-action-background: var(--pd-fill);
+  background: var(--pd-fill);
+  color: var(--text-strong);
+}
+.workspace-shell--pd .viewer-toolbar-file-actions .chrome-action-with-label > span {
+  display: none;
+}
+
+/* ---------- 2.2 Composer "/" and "@" palettes ---------- */
+
+.pd-popover {
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  max-height: 380px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--pd-line-strong);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+  color: var(--text);
+}
+.pd-popover__tabs {
+  display: flex;
+  gap: 4px;
+  padding: 6px 10px 0;
+  border-bottom: 1px solid var(--pd-line);
+}
+.pd-popover__tab {
+  appearance: none;
+  position: relative;
+  padding: 7px 8px 9px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.pd-popover__tab:hover {
+  color: var(--text-strong);
+}
+.pd-popover__tab.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+.pd-popover__tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.pd-popover__list {
+  flex: 1 1 auto;
+  min-height: 64px;
+  overflow-y: auto;
+  padding: 6px;
+}
+.pd-popover__section {
+  padding: 8px 8px 4px;
+  font-size: 11px;
+  color: var(--text-soft);
+}
+.pd-popover__item {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pd-popover__item.is-active {
+  background: var(--accent-tint);
+}
+.pd-popover__icon {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: var(--pd-fill);
+  color: var(--text-muted);
+}
+.pd-popover__icon--skill { background: #e6f7f7; color: #00a3a3; }
+.pd-popover__icon--mcp { background: #f1ecff; color: #7c5cdb; }
+.pd-popover__icon--design-system { background: #fff4e5; color: #d98200; }
+.pd-popover__icon--file { background: #e9f2ff; color: #2f6fdb; }
+.pd-popover__swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 6px);
+  gap: 2px;
+}
+.pd-popover__swatches > span {
+  width: 6px;
+  height: 16px;
+  border-radius: 2px;
+}
+.pd-popover__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.pd-popover__label,
+.pd-popover__desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pd-popover__label {
+  font-weight: 500;
+  color: #262626;
+}
+.pd-popover__desc {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.pd-popover__kind {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--text-faint, #a3a3a3);
+}
+.pd-popover__badge {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+  font-size: 11px;
+}
+.pd-popover__empty {
+  padding: 24px 8px;
+  text-align: center;
+  color: var(--text-soft);
+}
+.pd-popover__foot {
+  padding: 6px 12px;
+  border-top: 1px solid var(--pd-line);
+  background: #fafbfc;
+  font-size: 11px;
+  color: var(--text-soft);
+}
+.pd-avatar {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pd-avatar--digital {
+  border-radius: 8px;
+}
+.pd-avatar__status {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #c0c4cc;
+}
+.pd-avatar__status.is-online { background: #22c55e; }
+.pd-avatar__status.is-busy { background: #f59e0b; }
+
+/* Pills for the new mention kinds. */
+[data-mention-kind='member'] {
+  --mention-pill-ink: #0f6fb8;
+  color: #0f6fb8;
+  background: #e8f3fd;
+}
+[data-mention-kind='design-system'] {
+  --mention-pill-ink: #b86e00;
+  color: #b86e00;
+  background: #fff4e5;
+}

@@ -249,7 +249,7 @@ const EDITOR_PROPS = {
 /** 会话面板:`ChatPane` 用 `chatSeam(...)` 把接缝抹在祖先上,这里用 `<ChatRoot>` 等价。 */
 const mountChatComposer = (): HTMLElement =>
   render(
-    <I18nProvider>
+    <I18nProvider initial="en">
       <div className="app">
         <ChatRoot>
           <div className="composer">
@@ -275,7 +275,7 @@ const mountChatComposer = (): HTMLElement =>
 /** 首页 hero:同一个编辑器,**不在**接缝里,外壳类名照 `HomeHero.tsx`。 */
 const mountHomeHero = (): HTMLElement =>
   render(
-    <I18nProvider>
+    <I18nProvider initial="en">
       <div className="app">
         <div className="home-hero__prompt-surface">
           <div className="home-hero__prompt-editor home-hero__lexical">
@@ -289,7 +289,7 @@ const mountHomeHero = (): HTMLElement =>
 /** 批注侧栏「新建评论」的动作行 —— 和会话面板共用 `.composer-row`,照 `FileViewer.tsx`。 */
 const mountCommentSide = (): HTMLElement =>
   render(
-    <I18nProvider>
+    <I18nProvider initial="en">
       <div className="app">
         <form className="comment-side-new-comment composer">
           <div className="composer-shell comment-side-new-comment-shell">

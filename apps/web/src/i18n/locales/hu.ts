@@ -1052,7 +1052,7 @@ export const hu: Dict = {
   'workspaceTabs.project': 'Projekt',
   'workspaceTabs.pluginDetails': 'Plugin részletei',
   'workspaceTabs.marketplace': 'Marketplace',
-  'homeHero.title': 'Készítsünk {word}',
+  'homeHero.title': "Mit szeretnél létrehozni?",
   "homeHero.titleUnselected": "Mit szeretnél létrehozni?",
   'homeHero.titleWords': 'prototípusokat,prezentációkat,dokumentumokat',
   'homeHero.subtitle': 'A jó munka itt kezdődik',

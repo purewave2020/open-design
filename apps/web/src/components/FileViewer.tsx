@@ -33,6 +33,8 @@ import {
 } from '@open-design/host';
 import { CenteredLoader } from './Loading';
 import { APP_CHROME_FILE_ACTIONS_ID, APP_CHROME_FILE_ACTIONS_SELECTOR } from './AppChromeHeader';
+import { poissonCopy } from './poisson/copy';
+import { poissonLegacyUi } from './poisson/flags';
 import {
   commentSendCompleted,
   commentSendSucceeded,
@@ -366,6 +368,11 @@ import {
   invalidateHtmlSourceSnapshotProject,
   setHtmlSourceSnapshot,
 } from './html-source-snapshot-cache';
+
+// PoissonDesign viewer toolbar: 刷新 / 演示 / 下载 sit in the preview toolbar
+// row (not the tab row), share and the coding-agent hand-off are hidden, and
+// version history lives in the ⋮ menu.
+const POISSON_TOOLBAR = !poissonLegacyUi();
 
 function resolveChromeActionsHost(): HTMLElement | null {
   return document.querySelector<HTMLElement>(APP_CHROME_FILE_ACTIONS_SELECTOR)
@@ -1833,6 +1840,8 @@ interface Props {
   ) => void;
   /** Prevent a second retained viewer from entering Manual Edit. */
   manualEditEntryAllowed?: boolean;
+  /** The run in flight is writing this file: show the live-generation layer. */
+  liveBuilding?: boolean;
 }
 
 function FileViewerLoadingSkeleton() {
@@ -1923,6 +1932,7 @@ export const FileViewer = memo(function FileViewer({
   onRetainActivityChange,
   onManualEditExitHandlerChange,
   manualEditEntryAllowed = true,
+  liveBuilding = false,
 }: Props) {
   const t = useT();
   // Survives a temporary HtmlViewer unmount while workspace authority refreshes.
@@ -2033,6 +2043,7 @@ export const FileViewer = memo(function FileViewer({
         onRetainActivityChange={onRetainActivityChange}
         onManualEditExitHandlerChange={onManualEditExitHandlerChange}
         manualEditEntryAllowed={manualEditEntryAllowed}
+        liveBuilding={liveBuilding}
       />
     );
   }
@@ -7303,6 +7314,7 @@ function HtmlViewer({
   onRetainActivityChange,
   onManualEditExitHandlerChange,
   manualEditEntryAllowed = true,
+  liveBuilding = false,
 }: {
   projectId: string;
   projectKind: TrackingProjectKind;
@@ -7352,6 +7364,7 @@ function HtmlViewer({
     handler: (() => Promise<boolean>) | null,
   ) => void;
   manualEditEntryAllowed?: boolean;
+  liveBuilding?: boolean;
 }) {
   const { locale, t } = useI18n();
   const iframeKeepAlivePool = useIframeKeepAlivePool();
@@ -9986,6 +9999,12 @@ function HtmlViewer({
   const [chromeActionsHost, setChromeActionsHost] = useState<HTMLElement | null>(
     () => (typeof document === 'undefined' ? null : resolveChromeActionsHost()),
   );
+  // PoissonDesign: the file actions portal into this toolbar seat instead of
+  // the workspace tab row.
+  const [localFileActionsHost, setLocalFileActionsHost] = useState<HTMLElement | null>(null);
+  const fileActionsPortalHost = POISSON_TOOLBAR && localFileActionsHost
+    ? localFileActionsHost
+    : chromeActionsHost;
   useLayoutEffect(() => {
     if (!workspaceActive || typeof document === 'undefined') return;
     setChromeActionsHost(resolveChromeActionsHost());
@@ -17576,6 +17595,7 @@ function HtmlViewer({
               <Icon name="panel-left" size={15} />
             </button>
           ) : null}
+          {POISSON_TOOLBAR ? null : (
           <button
             type="button"
             className="icon-only od-tooltip"
@@ -17587,6 +17607,7 @@ function HtmlViewer({
           >
             <Icon name="reload" size={14} />
           </button>
+          )}
           {/* Two-segment pill tablist: both destinations stay visible and the
               active one is legible at a glance. A single toggle that flips its
               own label reads as "what am I looking at now?" and forces the user
@@ -17623,6 +17644,48 @@ function HtmlViewer({
                 t={t}
               />
             </span>
+          ) : null}
+          {POISSON_TOOLBAR && showPreviewToolbarControls && source !== null && mode === 'preview' ? (
+            <div className="zoom-menu viewer-toolbar-zoom pd-viewer-zoom" ref={zoomMenuRef}>
+              <button
+                type="button"
+                className="viewer-action zoom-trigger od-tooltip"
+                aria-haspopup="menu"
+                aria-expanded={zoomMenuOpen}
+                title={t('fileViewer.resetZoom')}
+                data-tooltip={t('fileViewer.resetZoom')}
+                data-tooltip-placement="bottom"
+                data-testid="pd-viewer-zoom"
+                onClick={() => {
+                  fireArtifactToolbarClick('zoom_level_dropdown');
+                  setZoomMenuOpen((v) => !v);
+                }}
+              >
+                <span style={{ fontVariantNumeric: 'tabular-nums' }}>{previewZoomText}</span>
+                <Icon name="chevron-down" size={12} />
+              </button>
+              {zoomMenuOpen ? (
+                <div className="zoom-menu-popover" role="menu">
+                  {[50, 75, 100, 125, 150, 200].map((zoomLevel) => (
+                    <button
+                      key={`pd-zoom-${zoomLevel}`}
+                      type="button"
+                      className={`zoom-menu-item${zoomLevelActive(zoomLevel) ? ' active' : ''}`}
+                      role="menuitem"
+                      onClick={() => {
+                        setPreviewZoomCached(fileViewportKey, zoomLevel, 'manual');
+                        setZoomMode('manual');
+                        setZoom(zoomLevel);
+                        setZoomMenuOpen(false);
+                      }}
+                    >
+                      <span style={{ fontVariantNumeric: 'tabular-nums' }}>{zoomLevel}%</span>
+                      {zoomLevelActive(zoomLevel) ? <Icon name="check" size={13} /> : null}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
           ) : null}
           {showPreviewToolbarControls && showDeckNavigation && !showDeckFloatingNav ? (
             <span
@@ -17668,7 +17731,29 @@ function HtmlViewer({
         <div className="viewer-toolbar-actions">
           {showPreviewToolbarControls ? (
             <div className="viewer-toolbar-inline-actions">
-              {mode === 'preview' ? (
+              {POISSON_TOOLBAR ? (
+                <>
+                  <button
+                    type="button"
+                    className="viewer-action viewer-action-icon od-tooltip"
+                    data-testid="pd-viewer-reload"
+                    onClick={reloadHtmlPreview}
+                    title={t('fileViewer.reload')}
+                    data-tooltip={t('fileViewer.reload')}
+                    data-tooltip-placement="bottom"
+                    aria-label={`${t('fileViewer.reloadAria')} ${t('fileViewer.preview')}`}
+                  >
+                    <RemixIcon name="refresh-line" size={15} />
+                  </button>
+                  <div
+                    className="viewer-toolbar-file-actions"
+                    data-testid="pd-viewer-file-actions"
+                    ref={setLocalFileActionsHost}
+                  />
+                  <span className="viewer-toolbar-tool-divider" aria-hidden />
+                </>
+              ) : null}
+              {!POISSON_TOOLBAR && mode === 'preview' ? (
                 <button
                   type="button"
                   className="viewer-action viewer-action-icon od-tooltip"
@@ -17744,7 +17829,7 @@ function HtmlViewer({
                 <span className="viewer-comment-count" aria-hidden>{visibleSideComments.length}</span>
                 {!commentPanelOpen && hasUnreadSideComments ? <span data-testid="comment-unread-dot" aria-hidden style={{ background: 'var(--red)', borderRadius: '50%', height: 7, width: 7, position: 'absolute', right: 2, top: 2 }} /> : null}
               </button>
-              {source !== null && mode === 'preview' ? (
+              {!POISSON_TOOLBAR && source !== null && mode === 'preview' ? (
                 <div className="zoom-menu viewer-toolbar-zoom" ref={zoomMenuRef}>
                   <button
                     type="button"
@@ -17820,6 +17905,22 @@ function HtmlViewer({
                   >
                     <RemixIcon name="history-line" size={15} />
                     <span>{t('fileViewer.versions.entry')}</span>
+                  </button>
+                ) : null}
+                {POISSON_TOOLBAR && mode === 'preview' ? (
+                  <button
+                    type="button"
+                    className="viewer-toolbar-more-item"
+                    role="menuitem"
+                    data-testid="edit-screenshot-to-chat-button"
+                    disabled={viewerOnly}
+                    onClick={() => {
+                      setToolbarMoreOpen(false);
+                      void handleScreenshotToChat();
+                    }}
+                  >
+                    <RemixIcon name="camera-line" size={15} />
+                    <span>{t('fileViewer.editScreenshotToChat')}</span>
                   </button>
                 ) : null}
                 {showPreviewToolbarControls ? (
@@ -17956,7 +18057,7 @@ function HtmlViewer({
         </div>
       </div>
       {((filePrimaryActions: ReactNode) => (
-        chromeActionsHost
+        fileActionsPortalHost
           ? createPortal(
               <div
                 data-od-file-actions-owner={file.name}
@@ -17964,7 +18065,7 @@ function HtmlViewer({
               >
                 {filePrimaryActions}
               </div>,
-              chromeActionsHost,
+              fileActionsPortalHost,
             )
           : workspaceActive
             ? filePrimaryActions
@@ -18008,7 +18109,7 @@ function HtmlViewer({
               ) : null}
             </div>
           ) : null}
-          {versioningAvailable && (rawCanShare || rawCanDownload) ? (
+          {!POISSON_TOOLBAR && versioningAvailable && (rawCanShare || rawCanDownload) ? (
             <button
               type="button"
               data-od-version-entry="true"
@@ -18063,6 +18164,9 @@ function HtmlViewer({
                     aria-haspopup="menu"
                     aria-expanded={deployMenuOpen && unifiedActionTab === 'export'}
                     aria-label={t('fileViewer.unifiedExportTab')}
+                    data-artifact-anchor={POISSON_TOOLBAR ? toolbarMenuAnchorId : undefined}
+                    data-tooltip={POISSON_TOOLBAR ? t('fileViewer.unifiedExportTab') : undefined}
+                    data-tooltip-placement="bottom"
                     disabled={viewerOnly}
                     title={viewerOnly ? viewerOnlyDisabledTitle : undefined}
                     onClick={openDownloadMenu}
@@ -18074,6 +18178,7 @@ function HtmlViewer({
                   <button
                     type="button"
                     className={`chrome-action chrome-action-secondary chrome-action-with-label chrome-action-text-only chrome-action-unified ${shareEntryStyles.toolbar}`}
+                    style={POISSON_TOOLBAR ? { display: 'none' } : undefined}
                     aria-haspopup="menu"
                     aria-expanded={deployMenuOpen && unifiedActionTab === 'share'}
                     data-artifact-anchor={toolbarMenuAnchorId}
@@ -18086,7 +18191,7 @@ function HtmlViewer({
                     <RemixIcon name="share-forward-line" size={15} />
                     <span>{shareMenuLabel}</span>
                   </button>
-                  {afterExportGuide.noticeId !== null ? (
+                  {!POISSON_TOOLBAR && afterExportGuide.noticeId !== null ? (
                     <AfterExportShareGuide
                       key={afterExportGuide.noticeId}
                       labels={{
@@ -18327,7 +18432,7 @@ function HtmlViewer({
                   </AnchoredMenuShell>
                 ) : null}
               </div>
-              {viewerOnly || !(rawCanShare || rawCanDownload) ? null : (
+              {POISSON_TOOLBAR || viewerOnly || !(rawCanShare || rawCanDownload) ? null : (
                 <HandoffButton
                   projectId={projectId}
                   projectKind={projectKind}
@@ -18343,6 +18448,15 @@ function HtmlViewer({
             </div>
       </>)}
       <div className="viewer-body" ref={previewBodyRef}>
+        {liveBuilding && workspaceActive ? (
+          <div className="pd-live-layer" data-testid="pd-live-layer" aria-live="polite">
+            <span className="pd-live-badge pd-live-badge--viewer">
+              <span className="pd-live-dot" aria-hidden />
+              {poissonCopy(locale).liveUpdating}
+            </span>
+            <span className="pd-live-scan" aria-hidden />
+          </div>
+        ) : null}
         {initialPreviewLoading ? (
           <FileViewerLoadingSkeleton />
         ) : (

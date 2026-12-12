@@ -113,7 +113,7 @@ describe('S0/S13 signed-out Share panel', () => {
 
   it('explains why an unbound workspace cannot publish and offers a real sign-in entry, not an empty shell', () => {
     const input = props({ canPublishPublic: false, filePublished: false, publishedFileUrl: '' });
-    render(<I18nProvider><ShareTab {...input} /></I18nProvider>);
+    render(<I18nProvider initial="en"><ShareTab {...input} /></I18nProvider>);
     expect(screen.getByText('fileViewer.signInToShareDescription')).toBeVisible();
     expect(screen.getByRole('button', { name: 'fileViewer.signInToShare' })).toBeEnabled();
     expect(screen.queryByRole('switch', { name: 'fileViewer.linkAccessTitle' })).toBeNull();
@@ -128,7 +128,7 @@ describe('S0/S13 signed-out Share panel', () => {
       publicationFreshness: 'outdated',
       updateCurrentFilePublic: vi.fn().mockResolvedValue(undefined),
     });
-    render(<I18nProvider><ShareTab {...input} /></I18nProvider>);
+    render(<I18nProvider initial="en"><ShareTab {...input} /></I18nProvider>);
 
     expect(screen.getByText(input.publishedFileUrl)).toBeVisible();
     const accessSwitch = screen.getByRole('switch', { name: 'fileViewer.linkAccessTitle' });

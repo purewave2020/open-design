@@ -308,6 +308,16 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
+
+// The PoissonDesign sidebar lists every project under 历史任务, so a project
+// name can appear there as well as on the page under test. These assertions
+// are about the page, so they read past the sidebar.
+function outsideSidebar(text: string): HTMLElement[] {
+  return screen
+    .queryAllByText(text)
+    .filter((element) => !element.closest('[data-testid="pd-sidebar"]'));
+}
+
 describe('App project list across a workspace switch', () => {
   beforeEach(() => {
     resetWorkspaceContextCache();
@@ -368,7 +378,8 @@ describe('App project list across a workspace switch', () => {
 
     render(<App />);
     await waitFor(() => expect(screen.getByTestId(`entry-project-${WORKSPACE_A_PROJECT.id}`)).toBeTruthy());
-    expect(screen.getByText('Just moved to team').closest('[data-testid]')?.getAttribute('data-testid'))
+    expect(outsideSidebar('Just moved to team')).toHaveLength(1);
+    expect(outsideSidebar('Just moved to team')[0]!.closest('[data-testid]')?.getAttribute('data-testid'))
       .toBe('entry-project-locally-shared');
   });
 
@@ -481,7 +492,7 @@ describe('App project list across a workspace switch', () => {
       refreshedRecent.resolve([{ ...WORKSPACE_A_PROJECT, name: 'Workspace A refreshed' }]);
       await refreshedRecent.promise;
     });
-    await waitFor(() => expect(screen.getByText('Workspace A refreshed')).toBeTruthy());
+    await waitFor(() => expect(outsideSidebar('Workspace A refreshed')).toHaveLength(1));
   });
 
   it('keeps the exact last-good view when its background refresh fails', async () => {

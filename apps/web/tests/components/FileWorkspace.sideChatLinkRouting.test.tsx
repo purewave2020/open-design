@@ -94,7 +94,7 @@ function renderSideChatWorkspace(messageText: string) {
     },
   ] as unknown as Conversation[];
   const utils = render(
-    <I18nProvider>
+    <I18nProvider initial="en">
       <FileWorkspace
         projectId="project-1"
         projectKind="prototype"

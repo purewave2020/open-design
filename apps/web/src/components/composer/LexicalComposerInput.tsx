@@ -1,5 +1,6 @@
 'use client';
 
+import { poissonLegacyUi } from '../poisson/flags';
 import {
   forwardRef,
   useEffect,
@@ -342,14 +343,18 @@ function TriggerPlugin({
         }
         const before = textBeforeCaretOnLine(node, sel.anchor.offset);
         const m = /(^|\s)@([^\s@]*)$/.exec(before);
-        const s = /^\/([^\s/]*)$/.exec(before);
+        // "/" opens the palette at the start of a line or after a space
+        // (PoissonDesign), so it is reachable mid-sentence too.
+        const s = poissonLegacyUi()
+          ? /^()\/([^\s/]*)$/.exec(before)
+          : /(^|\s)\/([^\s/]*)$/.exec(before);
         const active = Boolean(m) || Boolean(s);
         // Only pay for the DOM read when a trigger is live; otherwise the rect
         // is unused. Viewport coords (position:fixed portal) — no scroll add.
         const anchorRect = active ? readCaretRect(editor.getRootElement()) : null;
         onTriggerRef.current({
           mention: m ? { q: m[2] ?? '' } : null,
-          slash: s ? { q: s[1] ?? '' } : null,
+          slash: s ? { q: s[2] ?? '' } : null,
           anchorRect,
         });
       });
@@ -802,7 +807,8 @@ export const LexicalComposerInput = forwardRef<
             sel = $getSelection();
           }
           if (!$isRangeSelection(sel)) return;
-          deleteActiveTrigger(sel, /(^|\s)@[^\s@]*$/);
+          // The pill replaces whichever trigger is live: "@query" or "/query".
+          deleteActiveTrigger(sel, poissonLegacyUi() ? /(^|\s)@[^\s@]*$/ : /(^|\s)[@/][^\s@]*$/);
           const node = $createMentionNode({
             mentionId: insert.entity.id,
             mentionKind:

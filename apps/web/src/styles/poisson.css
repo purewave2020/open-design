@@ -1,0 +1,795 @@
+/* ============================================================
+   PoissonDesign shell — layout and skin from the design draft
+   "PoissonDesign · UI/UX设计智能体全状态" (Figma RteY2ExS16yklnfV4ysH4R).
+
+   Loaded last (app/layout.tsx) so these rules sit on top of the OpenDesign
+   component styles. Colours come from tokens.css; the few literals below are
+   values read straight off the draft.
+   ============================================================ */
+
+/* Platform palette and type, layered over the OpenDesign tokens
+   (styles/tokens.css keeps the base theme its own spec tests describe; this
+   sheet loads after it, so these win at runtime). The app is light-only. */
+:root {
+  --bg-panel: #f8fafb;
+  --bg-subtle: #f3f4f6;
+  --bg-muted: #e5e7eb;
+  --bg-elevated: #ffffff;
+  --glass-regular: rgba(255, 255, 255, 0.92);
+  --border: #e6e8eb;
+  --border-strong: #d0d5db;
+  --border-selected: #9ca3af;
+  --border-soft: #eef0f3;
+
+  --text: #333333;
+  --text-muted: #5a5a5a;
+  --text-soft: #8c8c8c;
+
+  --accent: #00b0b0;
+  --accent-strong: #0c7979;
+  --accent-soft: #d1f1f1;
+  --accent-tint: #e8f8f8;
+  --accent-hover: #049f9f;
+  --brand: #00b0b0;
+  --brand-soft: #e6f7f7;
+  --brand-text: #006f74;
+  --brand-ink: #006f74;
+  --brand-surface: #e7fafa;
+  --send-ink: #00b0b0;
+  --upgrade-ground: #00b0b0;
+  --selected: #00b0b0;
+  --selected-soft: color-mix(in srgb, #00b0b0 16%, transparent);
+
+  /* One neutral sans for UI and headings: the platform's own faces. */
+  --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 6px 20px rgba(16, 24, 40, 0.06), 0 2px 6px rgba(16, 24, 40, 0.04);
+  --shadow-lg: 0 16px 48px rgba(16, 24, 40, 0.12), 0 4px 12px rgba(16, 24, 40, 0.06);
+
+  --code-header-bg: #f3f4f6;
+  --code-body-bg: #f8fafb;
+}
+
+:root {
+  --pd-sidebar-width: 260px;
+  --pd-sidebar-collapsed-width: 60px;
+  --pd-sidebar-bg: #f8fafb;
+  --pd-line: #eef0f3;
+  --pd-line-strong: #e6e8eb;
+  --pd-row-ink: #555858;
+  --pd-row-muted: #88898a;
+  --pd-active-bg: #e7fafa;
+  --pd-active-ink: #006f74;
+  --pd-fill: #f5f5f5;
+  --pd-radius-row: 8px;
+  --pd-radius-card: 8px;
+  --pd-radius-input: 12px;
+}
+
+/* The draft sets body copy, buttons and fields in the regular weight of the
+   platform sans; emphasis is spelled out (500 / 600) where it is wanted.
+   OpenDesign's base sheets default everything to 600, which reads as bold in
+   the system Chinese faces. */
+body {
+  font-family: var(--sans);
+  font-weight: 400;
+  background: #fff;
+}
+button,
+input,
+textarea,
+select {
+  font-weight: 400;
+}
+
+/* ---------- Shell grid: sidebar | body ---------- */
+
+.workspace-shell.workspace-shell--pd {
+  grid-template-columns: auto minmax(0, 1fr);
+  background: #fff;
+}
+.workspace-shell--pd > .workspace-tabs-chrome {
+  grid-column: 1 / -1;
+}
+.workspace-shell--pd > .pd-sidebar {
+  grid-column: 1;
+  grid-row: 2;
+}
+.workspace-shell--pd > .workspace-shell__body {
+  grid-column: 2;
+  background: #fff;
+}
+/* Browser build: the tab strip is gone — navigation lives in the sidebar. The
+   desktop build keeps the strip as its window title bar. */
+.workspace-shell--pd.workspace-shell--web {
+  grid-template-rows: minmax(0, 1fr);
+}
+.workspace-shell--pd.workspace-shell--web > .workspace-tabs-chrome {
+  display: none;
+}
+.workspace-shell--pd.workspace-shell--web > .pd-sidebar,
+.workspace-shell--pd.workspace-shell--web > .workspace-shell__body {
+  grid-row: 1;
+}
+
+/* The entry views keep their own nav rail mounted for its logic, but the
+   sidebar above replaces it on screen. */
+.workspace-shell--pd .entry-nav-rail {
+  display: none;
+}
+.workspace-shell--pd .entry-shell--no-header .entry,
+.workspace-shell--pd .entry-shell--no-header .entry.entry--rail-open {
+  grid-template-columns: 0 minmax(0, 1fr);
+  transition: none;
+  background: #fff;
+}
+/* The entry content is a flat white page here, not the floating frosted
+   card (EntryShell.module.css paints it #fcfaf9 with a 16px corner). */
+html .workspace-shell--pd .entry-shell .entry .entry-main.entry-main--scroll,
+html .workspace-shell--pd .entry-shell .entry:not(.entry--rail-open) .entry-main.entry-main--scroll {
+  --entry-content-surface: #fff;
+  background: #fff;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ---------- Sidebar ---------- */
+
+.pd-sidebar {
+  position: relative;
+  z-index: 40;
+  width: var(--pd-sidebar-width);
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--pd-sidebar-bg);
+  border-right: 1px solid var(--pd-line);
+  color: var(--text);
+  font-size: 14px;
+  transition: width 180ms var(--ease-out);
+  overflow: hidden;
+}
+.pd-sidebar.is-collapsed {
+  width: var(--pd-sidebar-collapsed-width);
+}
+
+.pd-sidebar__head {
+  flex: 0 0 auto;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 0 14px;
+}
+.pd-sidebar.is-collapsed .pd-sidebar__head {
+  justify-content: center;
+  padding: 0;
+}
+.pd-sidebar__brand,
+.pd-sidebar__mark-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  min-width: 0;
+}
+.pd-sidebar__mark-btn {
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  border-radius: var(--pd-radius-row);
+}
+.pd-sidebar__mark-btn:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+.pd-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pd-logo__mark {
+  flex: 0 0 auto;
+}
+.pd-logo__word {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #1e1e1e;
+  white-space: nowrap;
+}
+.pd-sidebar__icon-btn {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pd-row-muted);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.pd-sidebar__icon-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-strong);
+}
+.pd-sidebar__refresh {
+  width: 22px;
+  height: 22px;
+}
+.pd-sidebar__refresh.is-spinning svg {
+  animation: pd-spin 800ms linear infinite;
+}
+@keyframes pd-spin {
+  to { transform: rotate(360deg); }
+}
+
+.pd-sidebar__navs {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 12px 0;
+}
+.pd-sidebar.is-collapsed .pd-sidebar__navs {
+  padding: 4px 12px 0;
+  align-items: center;
+}
+.pd-sidebar__nav {
+  appearance: none;
+  width: 100%;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--pd-radius-row);
+  background: transparent;
+  color: #262626;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+.pd-sidebar.is-collapsed .pd-sidebar__nav {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+.pd-sidebar.is-collapsed .pd-sidebar__nav-label {
+  display: none;
+}
+.pd-sidebar__nav:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+.pd-sidebar__nav.is-active {
+  background: var(--pd-active-bg);
+  color: var(--pd-active-ink);
+}
+.pd-sidebar__nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  flex: 0 0 18px;
+}
+
+.pd-sidebar__divider {
+  flex: 0 0 auto;
+  height: 1px;
+  margin: 12px 16px 6px;
+  background: var(--pd-line);
+}
+.pd-sidebar__spacer {
+  flex: 1 1 auto;
+}
+
+/* 历史任务 — the shared recent-projects section, reskinned. */
+.pd-sidebar__history {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px;
+}
+.pd-sidebar .entry-nav-rail__recent {
+  margin-top: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.pd-sidebar .entry-nav-rail__recent > .accordion-collapsible {
+  flex: 1 1 auto;
+}
+.pd-sidebar .entry-nav-rail__recent > .accordion-collapsible > .accordion-collapsible-inner {
+  height: 100%;
+}
+.pd-sidebar .entry-nav-rail__recent-head.is-static {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 0 4px;
+  color: var(--pd-row-muted);
+  cursor: default;
+}
+.pd-sidebar .entry-nav-rail__recent-head.is-static:hover {
+  background: transparent;
+}
+.pd-sidebar .entry-nav-rail__recent-title {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--pd-row-muted);
+}
+.pd-sidebar .entry-nav-rail__recent-list {
+  max-height: none;
+  flex: 1 1 auto;
+  gap: 4px;
+  padding: 2px 0 8px;
+}
+.pd-sidebar .entry-nav-rail__recent-item {
+  height: 36px;
+  padding: 0 10px 0 10px;
+  gap: 8px;
+  border-radius: var(--pd-radius-row);
+  color: var(--pd-row-ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+.pd-sidebar .entry-nav-rail__recent-item:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-strong);
+}
+.pd-sidebar .entry-nav-rail__recent-row.is-active .entry-nav-rail__recent-item,
+.pd-sidebar .entry-nav-rail__recent-row.is-active .entry-nav-rail__recent-item:hover:not(:disabled) {
+  background: var(--pd-active-bg);
+  color: var(--pd-active-ink);
+}
+.pd-sidebar .entry-nav-rail__recent-icon {
+  flex: 0 0 16px;
+  color: inherit;
+}
+.pd-sidebar .entry-nav-rail__recent-rename {
+  height: 36px;
+  border-radius: var(--pd-radius-row);
+}
+.pd-sidebar__empty {
+  margin: 6px 4px;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+/* Account row + its menu (全部项目 / 设置 / 登录 …). */
+.pd-sidebar__foot {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 10px 12px;
+  border-top: 1px solid var(--pd-line);
+}
+.pd-sidebar.is-collapsed .pd-sidebar__foot {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+}
+.pd-sidebar__account {
+  appearance: none;
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--pd-radius-row);
+  background: transparent;
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.pd-sidebar.is-collapsed .pd-sidebar__account {
+  width: 40px;
+  justify-content: center;
+  padding: 0;
+}
+.pd-sidebar.is-collapsed .pd-sidebar__account-name {
+  display: none;
+}
+.pd-sidebar__account:hover,
+.pd-sidebar__account[aria-expanded='true'] {
+  background: rgba(0, 0, 0, 0.04);
+}
+.pd-sidebar__avatar {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+}
+.pd-sidebar__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pd-sidebar__account-name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pd-sidebar__menu {
+  position: absolute;
+  left: 12px;
+  bottom: calc(100% - 4px);
+  z-index: var(--z-menu);
+  min-width: 200px;
+  padding: 6px;
+  border: 1px solid var(--pd-line-strong);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+.pd-sidebar__menu-item {
+  appearance: none;
+  width: 100%;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+.pd-sidebar__menu-item:hover {
+  background: var(--pd-fill);
+  color: var(--text-strong);
+}
+.pd-sidebar__menu-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--pd-line);
+}
+
+/* ---------- Home (01 开始设计) ---------- */
+
+.workspace-shell--pd .home-hero {
+  --home-hero-composer-width: 760px;
+  gap: 0;
+}
+/* The draft centres the start block in the page. */
+.workspace-shell--pd .home-view:not(.home-view--dock) .home-hero {
+  padding-top: max(80px, calc(50vh - 230px));
+}
+.pd-hero-mark {
+  display: block;
+  margin: 0 auto 18px;
+}
+.workspace-shell--pd .home-hero__title {
+  margin: 0 0 10px;
+  font-family: var(--sans);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #202020;
+}
+.workspace-shell--pd .home-hero__title--optical-trim {
+  margin-right: 0;
+}
+.workspace-shell--pd .home-hero__subtitle {
+  margin: 0 0 28px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-soft);
+}
+/* One white card instead of the grey tray + inner card. */
+.workspace-shell--pd .home-hero__composer-card {
+  max-width: var(--home-hero-composer-width);
+  padding: 0;
+  gap: 0;
+  background: transparent;
+  border-radius: var(--pd-radius-input);
+}
+.workspace-shell--pd .home-hero__input-card {
+  max-width: none;
+  --composer-card-radius: var(--pd-radius-input);
+  background: #fff;
+  border: 1px solid var(--pd-line-strong);
+  box-shadow: 0 2px 10px rgba(16, 24, 40, 0.04);
+  padding: 14px 14px 12px;
+}
+.workspace-shell--pd .home-hero__input-card:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 55%, #fff);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.workspace-shell--pd .home-hero__tool {
+  border-color: var(--pd-line-strong);
+  border-radius: 8px;
+  color: #595959;
+}
+.workspace-shell--pd .home-hero__tool:hover,
+.workspace-shell--pd .home-hero__tool.is-active {
+  background: var(--pd-fill);
+  border-color: var(--border-strong);
+}
+.workspace-shell--pd .home-hero__workdir-row {
+  max-width: var(--home-hero-composer-width);
+  margin: 6px auto 0;
+  padding-left: 2px;
+}
+
+/* 试试这些设计需求 */
+.pd-suggestions {
+  width: 100%;
+  max-width: var(--home-hero-composer-width, 760px);
+  margin: 24px auto 0;
+}
+.pd-suggestions__label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.pd-suggestions__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.pd-suggestions__card {
+  appearance: none;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--pd-line);
+  border-radius: var(--pd-radius-card);
+  background: #fff;
+  color: #595959;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+.pd-suggestions__card:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--pd-line));
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.05);
+  color: var(--text-strong);
+}
+.pd-suggestions__icon {
+  display: inline-flex;
+  color: var(--accent);
+}
+.pd-suggestions__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pd-suggestions__chevron {
+  display: inline-flex;
+  color: var(--text-faint);
+}
+@media (max-width: 900px) {
+  .pd-suggestions__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The hidden nav rail leaves the grid flow; pin the entry content to the
+   content column so it does not fall into the zero-width rail track. */
+.workspace-shell--pd .entry > .entry-main {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* ---------- Project view (06 设计生成中 / 09 设计完成) ---------- */
+
+.workspace-shell--pd .app,
+.workspace-shell--pd .split {
+  background: #fff;
+}
+/* Chat column head: the task title, bold, no folder glyph. */
+.workspace-shell--pd .split-chat-tabs-dock {
+  background: #fff;
+  border-bottom: 1px solid var(--pd-line);
+}
+.workspace-shell--pd .workspace-tabs-dropdown__icon {
+  display: none;
+}
+.workspace-shell--pd .workspace-tabs-dropdown__trigger {
+  border-radius: var(--pd-radius-row);
+}
+.workspace-shell--pd .workspace-tabs-dropdown__label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #202020;
+}
+
+/* User turn: light grey bubble, dark ink. */
+.workspace-shell--pd .msg.user {
+  --chat-user-bubble-ground: #f3f4f6;
+}
+.workspace-shell--pd .msg.user .user-text {
+  color: #262626;
+  border-radius: var(--pd-radius-row);
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Assistant turn: brand mark + 设计助手, content in one outlined card. */
+.workspace-shell--pd .app .msg.assistant .role,
+.workspace-shell--pd .chat-skin .msg.assistant .role {
+  font-size: 13px;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.workspace-shell--pd .app .msg.assistant .role .role-name,
+.workspace-shell--pd .chat-skin .msg.assistant .role .role-name {
+  color: #595959;
+  font-weight: 500;
+}
+.workspace-shell--pd .app .msg.assistant .assistant-flow,
+.workspace-shell--pd .chat-skin .msg.assistant .assistant-flow {
+  margin-left: 30px;
+  padding: 14px 16px;
+  border: 1px solid var(--pd-line-strong);
+  border-radius: var(--pd-radius-card);
+  background: #fff;
+}
+.workspace-shell--pd .app .msg.assistant.assistant-continuation .assistant-flow {
+  margin-top: 8px;
+}
+.workspace-shell--pd .app .msg.assistant .prose-block {
+  font-size: 14px;
+  color: #262626;
+}
+
+/* Composer at the foot of the chat. */
+.workspace-shell--pd .composer-shell {
+  border-radius: var(--pd-radius-input);
+  border-color: var(--pd-line-strong);
+}
+.workspace-shell--pd .composer-shell:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 55%, #fff);
+}
+
+/* Right pane: 设计文件 + file tabs, then the viewer toolbar. */
+.workspace-shell--pd .ws-tabs-shell {
+  border-bottom: 1px solid var(--pd-line);
+}
+.workspace-shell--pd .ws-tab {
+  border-radius: 6px;
+  font-size: 13px;
+}
+.workspace-shell--pd .ws-tab.active {
+  background: #e6f7f7;
+  color: var(--pd-active-ink);
+  font-weight: 600;
+  border-color: transparent;
+}
+.workspace-shell--pd .ws-body {
+  background: #fff;
+}
+.workspace-shell--pd .viewer-toolbar {
+  border-bottom: 1px solid var(--pd-line);
+}
+.workspace-shell--pd .viewer-mode-tabs {
+  background: var(--pd-fill);
+  border-radius: 999px;
+}
+.workspace-shell--pd .viewer-mode-tabs .viewer-tab {
+  border-radius: 999px;
+}
+.workspace-shell--pd .viewer-mode-tabs .viewer-tab.active {
+  background: #fff;
+  color: var(--accent);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+}
+/* Share: the platform's teal primary instead of the near-black pill. The
+   share module paints from its own variables, so set those. */
+.workspace-shell--pd .chrome-action-unified[class*="ShareEntry"]:not([class*="toolbarSecondary"]) {
+  --toolbar-action-background: var(--accent);
+  --toolbar-action-color: #fff;
+  border-radius: 6px;
+}
+.workspace-shell--pd .chrome-action-unified[class*="ShareEntry"]:not([class*="toolbarSecondary"]):hover:not(:disabled) {
+  --toolbar-action-background: var(--accent-hover);
+}
+.workspace-shell--pd .chrome-action-unified[class*="toolbarSecondary"] {
+  --toolbar-action-background: #fff;
+  --toolbar-action-color: #404040;
+  box-shadow: inset 0 0 0 1px var(--pd-line-strong);
+  border-radius: 6px;
+}
+
+/* ---------- 设计体系 (25 设计体系列表) ---------- */
+
+.workspace-shell--pd [class*="DesignSystemsTab-module"][class*="__pageTitleBlock"] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.workspace-shell--pd [class*="DesignSystemsTab-module"][class*="__pageTitle"]:not([class*="__pageTitleBlock"]) {
+  font-family: var(--sans);
+}
+.workspace-shell--pd [class*="DesignSystemsTab-module"][class*="__pageDescription"] {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.workspace-shell--pd [data-testid="design-systems-create"] {
+  border-radius: 6px;
+  min-height: 34px;
+}
+
+/* 更多示例 — the example / preset list, folded by default. */
+.pd-more-examples {
+  width: 100%;
+  max-width: var(--home-hero-composer-width, 760px);
+  margin: 14px auto 0;
+}
+.pd-more-examples__toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.pd-more-examples__toggle:hover {
+  color: var(--accent-strong);
+}
+.pd-more-examples:not(.is-open) .pd-more-examples__body {
+  display: none;
+}
+.pd-more-examples__body {
+  margin-top: 8px;
+}
+
+/* The Home invite banner stays mounted for its sign-in hand-off but is not
+   shown: invite and sign-in live in the sidebar's account menu. */
+.workspace-shell--pd [data-home-invite-surface] {
+  display: none;
+}

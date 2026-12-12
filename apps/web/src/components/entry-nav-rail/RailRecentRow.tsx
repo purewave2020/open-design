@@ -6,7 +6,7 @@ import { reportProjectFailure } from '../../observability/experience-diagnostics
 // `ProjectHoverPreview.tsx`, shared with the chat project switcher so both
 // surfaces show one and the same card for a project (OPEND-2694).
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
 import type { ProjectDisplayStatus, WorkspaceCollabContext } from '@open-design/contracts';
@@ -138,6 +138,8 @@ export function DeleteMark() {
 
 export function RailRecentRow({
   project,
+  active = false,
+  leadingGlyph,
   workspaceContext,
   runStatus,
   runId,
@@ -153,6 +155,10 @@ export function RailRecentRow({
   onDelete,
 }: {
   project: Project;
+  /** The project whose view is on screen (PoissonDesign sidebar). */
+  active?: boolean;
+  /** Replaces the folder glyph for rows without a live run status. */
+  leadingGlyph?: ReactNode;
   workspaceContext?: WorkspaceCollabContext | null;
   /** This project's run status, when it has one (per product: 如果有项目在
    *  进行，这个 icon 换成状态). Drives the leading glyph — and, for a finished
@@ -278,7 +284,7 @@ export function RailRecentRow({
   return (
     <div
       ref={rootRef}
-      className="entry-nav-rail__recent-row"
+      className={`entry-nav-rail__recent-row${active ? ' is-active' : ''}`}
       onPointerEnter={(event) => {
         // Touch has no hover to leave; the panel would stick until the next tap.
         if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
@@ -322,6 +328,7 @@ export function RailRecentRow({
         <button
           type="button"
           className="entry-nav-rail__recent-item"
+          aria-current={active ? 'page' : undefined}
           onClick={() => { void onOpen?.(project.id); }}
           /* No `title`: the OS tooltip it produced opened right where the hover
              preview does and covered it (per product: hover 这的文本的气泡去掉).
@@ -340,14 +347,17 @@ export function RailRecentRow({
               ball is the design draft's 10px (P0-24 design reply 2026-10-26),
               centred in the same slot so every name keeps one left edge. */}
           <span className="entry-nav-rail__recent-icon">
-            {runStatus && hasRunStatusGlyph(runStatus) ? (
+            {runStatus && hasRunStatusGlyph(runStatus)
+              // PoissonDesign rows (a custom lead glyph): only live / blocking
+              // states take over the slot; settled runs keep the bubble.
+              && !(leadingGlyph && (runStatus === 'succeeded' || runStatus === 'incomplete' || runStatus === 'canceled')) ? (
               <ProjectRunStatusIcon
                 status={runStatus}
                 size={STATUS_BALL_SIZE}
                 label={t(STATUS_LABEL_KEYS[runStatus])}
               />
             ) : (
-              <ProjectFolderGlyph size={16} />
+              leadingGlyph ?? <ProjectFolderGlyph size={16} />
             )}
           </span>
           <span className="entry-nav-rail__recent-name">{project.name}</span>

@@ -171,7 +171,7 @@ const TEXT_FORM: QuestionForm = {
 describe('② 确认卡卡头 —— 稿子 `.card > .h`(729fa43ce7:1337)', () => {
   const mountForm = (): HTMLElement =>
     render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <QuestionFormView form={RADIO_FORM} interactive onSubmit={() => {}} />
       </I18nProvider>,
     ).container;
@@ -204,7 +204,7 @@ describe('② 确认卡卡头 —— 稿子 `.card > .h`(729fa43ce7:1337)', () =
     // 勾了一项 —— 卡头右侧才长出「已选 N」。走 `draftAnswers` 而不是模拟点击:
     // 这一格要量的是样式,不是勾选那条链路,少一层可能失手的交互。
     const container = render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <QuestionFormView form={MULTI_FORM} interactive draftAnswers={{ surfaces: ['web'] }} onSubmit={() => {}} />
       </I18nProvider>,
     ).container;
@@ -247,7 +247,7 @@ describe('④-1 选项行字号 —— 稿子 `.opt`(729fa43ce7:1420)', () => {
    */
   it('选项行是 13,不是 12', () => {
     const container = render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <QuestionFormView form={RADIO_FORM} interactive onSubmit={() => {}} />
       </I18nProvider>,
     ).container;
@@ -263,7 +263,7 @@ describe('④-1 选项行字号 —— 稿子 `.opt`(729fa43ce7:1420)', () => {
    */
   it('反向对照:「自己填」的输入框**不跟着抬**,仍是 12', () => {
     const container = render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <QuestionFormView form={RADIO_FORM} interactive onSubmit={() => {}} />
       </I18nProvider>,
     ).container;
@@ -283,7 +283,7 @@ describe('④-2 带选项的卡,标题字重降到 500 —— 稿子 `.card:has(
    */
   it('带选项的确认卡:标题 500', () => {
     const container = render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <QuestionFormView form={RADIO_FORM} interactive onSubmit={() => {}} />
       </I18nProvider>,
     ).container;
@@ -293,7 +293,7 @@ describe('④-2 带选项的卡,标题字重降到 500 —— 稿子 `.card:has(
 
   it('反向对照:没有选项区的卡仍是 600', () => {
     const container = render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <QuestionFormView form={TEXT_FORM} interactive onSubmit={() => {}} />
       </I18nProvider>,
     ).container;
@@ -310,7 +310,7 @@ describe('④-3 视觉方向卡的卡头内距 —— 稿子 `.card:has(> .cbody
    */
   it('视觉方向卡的卡头左右各 16', () => {
     const container = render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <QuestionFormView form={VISUAL_FORM} interactive visualStyleContext="prototype" onSubmit={() => {}} />
       </I18nProvider>,
     ).container;
@@ -322,7 +322,7 @@ describe('④-3 视觉方向卡的卡头内距 —— 稿子 `.card:has(> .cbody
 
   it('反向对照:别的确认卡仍是 11', () => {
     const container = render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <QuestionFormView form={RADIO_FORM} interactive onSubmit={() => {}} />
       </I18nProvider>,
     ).container;
@@ -339,7 +339,7 @@ describe('④-3 视觉方向卡的卡头内距 —— 稿子 `.card:has(> .cbody
 describe('③ 重连行整行字色 —— 稿子 `.tool`(729fa43ce7:2154)', () => {
   const mountReconnect = (): HTMLElement =>
     render(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <ChatRoot>
           <Reconnect attempt={5} max={5} exhausted onReconnect={() => {}} />
         </ChatRoot>

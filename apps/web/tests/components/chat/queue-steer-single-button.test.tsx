@@ -60,7 +60,7 @@ function renderStrip(overrides: Partial<StripProps> = {}) {
     ...overrides,
   };
   return render(
-    <I18nProvider>
+    <I18nProvider initial="en">
       <QueuedSendStrip {...props} />
     </I18nProvider>,
   );

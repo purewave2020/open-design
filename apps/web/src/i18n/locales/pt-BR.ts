@@ -1052,7 +1052,7 @@ export const ptBR: Dict = {
   'workspaceTabs.project': 'Projeto',
   'workspaceTabs.pluginDetails': 'Detalhes do plugin',
   'workspaceTabs.marketplace': 'Marketplace',
-  'homeHero.title': 'Vamos criar {word}',
+  'homeHero.title': "O que você gostaria de criar?",
   "homeHero.titleUnselected": "O que você gostaria de criar?",
   'homeHero.titleWords': 'protótipos,apresentações,documentos',
   'homeHero.subtitle': 'Um bom trabalho começa aqui',

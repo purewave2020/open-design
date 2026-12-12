@@ -138,6 +138,25 @@ export interface StageAttachmentEventDetail {
   attachments: ChatAttachment[];
 }
 import { DesignSystemSwitchPicker } from "./DesignSystemSwitchPicker";
+import { fetchDesignSystemsResult } from "../providers/registry";
+import {
+  buildPoissonMemberItems,
+  buildPoissonSlashItems,
+  PoissonMemberPopover,
+  PoissonSlashPopover,
+  type PoissonMember,
+  type PoissonMemberTab,
+  type PoissonSlashItem,
+  type PoissonSlashTab,
+} from "./poisson/PoissonComposerPopovers";
+import { poissonCopy } from "./poisson/copy";
+import { poissonLegacyUi } from "./poisson/flags";
+import type { DesignSystemSummary } from "../types";
+
+// PoissonDesign composer triggers: "/" opens 技能 · MCP · 设计体系 · 设计文件,
+// "@" opens 数字员工 · 真人员工. The OpenDesign mention / slash palettes stay
+// in the code behind this switch.
+const POISSON_COMPOSER = !poissonLegacyUi();
 import { listenForConnectorsChanged } from './connectors-events';
 import { fetchConnectorCatalogSnapshot } from './connectors-state';
 import { PlaceholderCarousel } from './home-hero/PlaceholderCarousel';
@@ -640,6 +659,8 @@ export const ChatComposer = forwardRef<ChatComposerHandle, Props>(
       leadingAccessory,
       designSystemPicker,
       onShowToast,
+      currentDesignSystemId: pdCurrentDesignSystemId = null,
+      onActiveDesignSystemChange: pdOnActiveDesignSystemChange,
       quotes,
       onClearQuotes,
       onRestoreQuotes,
@@ -835,6 +856,10 @@ export const ChatComposer = forwardRef<ChatComposerHandle, Props>(
     // so the user can type-to-filter.
     const [slash, setSlash] = useState<{ q: string } | null>(null);
     const [slashIndex, setSlashIndex] = useState(0);
+    const [pdSlashTab, setPdSlashTab] = useState<PoissonSlashTab>('all');
+    const [pdMemberTab, setPdMemberTab] = useState<PoissonMemberTab>('all');
+    const [pdDesignSystems, setPdDesignSystems] = useState<DesignSystemSummary[] | null>(null);
+    const [pdDesignSystemsLoading, setPdDesignSystemsLoading] = useState(false);
     const [uploading, setUploading] = useState(false);
     const [uploadError, setUploadError] = useState<string | null>(null);
     /* 待发送托盘里【还没传完 / 传失败】的那几张卡(设计稿 #61 / #63)。
@@ -2955,9 +2980,11 @@ export const ChatComposer = forwardRef<ChatComposerHandle, Props>(
       setCaretRect(anchorRect);
       if (nextMention && !mention) {
         setMentionTab('all');
+        setPdMemberTab('all');
       } else if (!nextMention) {
         setMentionTab('all');
       }
+      if (nextSlash && !slash) setPdSlashTab('all');
       setMention((prev) => {
         // Reset the active row only when the query identity changes (mirror of
         // the slash reset) so re-renders from unrelated state don't snap it.
@@ -2979,6 +3006,36 @@ export const ChatComposer = forwardRef<ChatComposerHandle, Props>(
     function handlePopoverKey(
       key: 'ArrowDown' | 'ArrowUp' | 'Tab' | 'Enter' | 'Escape',
     ): boolean {
+      if (POISSON_COMPOSER && (slash || mention)) {
+        const total = slash ? pdSlashItems.length : pdMemberItems.length;
+        if (key === 'Escape') {
+          if (slash) setSlash(null);
+          else setMention(null);
+          return true;
+        }
+        if (total === 0) return false;
+        if (key === 'ArrowDown') {
+          if (slash) setSlashIndex((i) => (i + 1) % total);
+          else setMentionIndex((i) => (i + 1) % total);
+          return true;
+        }
+        if (key === 'ArrowUp') {
+          if (slash) setSlashIndex((i) => (i - 1 + total) % total);
+          else setMentionIndex((i) => (i - 1 + total) % total);
+          return true;
+        }
+        if (key === 'Tab' || key === 'Enter') {
+          if (slash) {
+            const item = pdSlashItems[Math.min(slashIndex, total - 1)];
+            if (item) pickPoissonSlash(item);
+          } else {
+            const member = pdMemberItems[Math.min(mentionIndex, total - 1)];
+            if (member) pickPoissonMember(member);
+          }
+          return true;
+        }
+        return false;
+      }
       if (slash && filteredSlash.length > 0) {
         if (key === 'ArrowDown') {
           setSlashIndex((i) => (i + 1) % filteredSlash.length);
@@ -3318,6 +3375,81 @@ export const ChatComposer = forwardRef<ChatComposerHandle, Props>(
         .filter((s) => skillMatchesQuery(s, mentionQuery))
         .sort((a, b) => skillMentionRank(a, mentionQuery) - skillMentionRank(b, mentionQuery));
     }, [mention, mentionQuery, skills, stagedSkills]);
+    // ---- PoissonDesign "/" and "@" palettes ----
+    const pdCopy = poissonCopy(locale);
+    useEffect(() => {
+      if (!POISSON_COMPOSER || !slash || pdDesignSystems !== null || pdDesignSystemsLoading) return undefined;
+      let cancelled = false;
+      setPdDesignSystemsLoading(true);
+      void fetchDesignSystemsResult(workspaceContext)
+        .then((result) => {
+          if (cancelled) return;
+          setPdDesignSystems(result.ok ? result.designSystems : []);
+        })
+        .finally(() => {
+          if (!cancelled) setPdDesignSystemsLoading(false);
+        });
+      return () => {
+        cancelled = true;
+      };
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [slash, pdDesignSystems]);
+    const pdSlashItems = useMemo<PoissonSlashItem[]>(
+      () =>
+        POISSON_COMPOSER && slash
+          ? buildPoissonSlashItems({
+              query: slash.q,
+              tab: pdSlashTab,
+              skills: skills.filter((s) => !stagedSkills.some((staged) => staged.id === s.id)),
+              mcpServers: enabledMcpServers,
+              designSystems: pdDesignSystems ?? [],
+              currentDesignSystemId: pdCurrentDesignSystemId,
+              files: projectFiles,
+            })
+          : [],
+      [slash, pdSlashTab, skills, stagedSkills, enabledMcpServers, pdDesignSystems, pdCurrentDesignSystemId, projectFiles],
+    );
+    const pdMemberItems = useMemo<PoissonMember[]>(
+      () => (POISSON_COMPOSER && mention ? buildPoissonMemberItems(mention.q, pdMemberTab) : []),
+      [mention, pdMemberTab],
+    );
+    async function pickPoissonDesignSystem(system: DesignSystemSummary) {
+      editorRef.current?.insertMention({
+        token: inlineMentionToken(system.title),
+        entity: { id: system.id, kind: 'design-system', label: system.title },
+      });
+      setSlash(null);
+      if (!projectId || system.id === pdCurrentDesignSystemId) return;
+      const result = await patchProject(projectId, { designSystemId: system.id }, workspaceContext);
+      if (result) {
+        pdOnActiveDesignSystemChange?.(result);
+        onShowToast?.(pdCopy.designSystemSwitched.replace('{name}', system.title));
+      } else {
+        onShowToast?.(pdCopy.designSystemSwitchFailed);
+      }
+    }
+    function pickPoissonSlash(item: PoissonSlashItem) {
+      if (item.kind === 'skill') {
+        void insertSkillMention(item.skill);
+      } else if (item.kind === 'mcp') {
+        insertMcpMention(item.server);
+      } else if (item.kind === 'design-system') {
+        void pickPoissonDesignSystem(item.system);
+      } else {
+        insertMention(item.path);
+      }
+      setSlash(null);
+      editorRef.current?.focus();
+    }
+    function pickPoissonMember(member: PoissonMember) {
+      editorRef.current?.insertMention({
+        token: inlineMentionToken(member.name),
+        entity: { id: `member:${member.id}`, kind: 'member', label: member.name, title: `${member.role} · ${member.group}` },
+      });
+      setMention(null);
+      editorRef.current?.focus();
+    }
+
     const liveCommentAttachments = currentCommentAttachments();
     const placeholderCarouselActive =
       !streaming
@@ -3679,7 +3811,9 @@ export const ChatComposer = forwardRef<ChatComposerHandle, Props>(
               onTrigger={handleEditorTrigger}
               onEnterSend={() => void submit()}
               onPasteFiles={handlePasteFiles}
-              popoverOpen={Boolean(mention) || Boolean(slash && filteredSlash.length > 0)}
+              popoverOpen={POISSON_COMPOSER
+                ? Boolean(mention) || Boolean(slash)
+                : Boolean(mention) || Boolean(slash && filteredSlash.length > 0)}
               onPopoverKey={handlePopoverKey}
               comboboxAria={{
                 expanded: Boolean(mention),
@@ -3695,9 +3829,50 @@ export const ChatComposer = forwardRef<ChatComposerHandle, Props>(
               />
             ) : null}
           </div>
+          {POISSON_COMPOSER ? (
+            <>
+              <CaretFloatingLayer
+                caret={caretRect}
+                open={Boolean(mention)}
+                boundaryRef={composerRootRef}
+              >
+                <PoissonMemberPopover
+                  items={pdMemberItems}
+                  tab={pdMemberTab}
+                  onTabChange={(nextTab) => {
+                    setPdMemberTab(nextTab);
+                    setMentionIndex(0);
+                  }}
+                  activeIndex={Math.min(mentionIndex, Math.max(0, pdMemberItems.length - 1))}
+                  onPick={pickPoissonMember}
+                  onHover={(index) => setMentionIndex(index)}
+                  copy={pdCopy}
+                />
+              </CaretFloatingLayer>
+              <CaretFloatingLayer
+                caret={caretRect}
+                open={Boolean(slash)}
+                boundaryRef={composerRootRef}
+              >
+                <PoissonSlashPopover
+                  items={pdSlashItems}
+                  tab={pdSlashTab}
+                  onTabChange={(nextTab) => {
+                    setPdSlashTab(nextTab);
+                    setSlashIndex(0);
+                  }}
+                  activeIndex={Math.min(slashIndex, Math.max(0, pdSlashItems.length - 1))}
+                  onPick={pickPoissonSlash}
+                  onHover={(index) => setSlashIndex(index)}
+                  copy={pdCopy}
+                  designSystemsLoading={pdDesignSystemsLoading}
+                />
+              </CaretFloatingLayer>
+            </>
+          ) : null}
           <CaretFloatingLayer
             caret={caretRect}
-            open={Boolean(mention)}
+            open={!POISSON_COMPOSER && Boolean(mention)}
             boundaryRef={composerRootRef}
           >
             <MentionPopover
@@ -3725,7 +3900,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, Props>(
           </CaretFloatingLayer>
           <CaretFloatingLayer
             caret={caretRect}
-            open={Boolean(slash && filteredSlash.length > 0)}
+            open={!POISSON_COMPOSER && Boolean(slash && filteredSlash.length > 0)}
             boundaryRef={composerRootRef}
           >
             <SlashPopover

@@ -82,7 +82,7 @@ function render(
   } = {},
 ): string {
   return renderToStaticMarkup(
-    <I18nProvider>
+    <I18nProvider initial="en">
       <PluginDetailsModal
         record={record}
         onClose={() => {}}
@@ -340,7 +340,7 @@ describe('PluginDetailsModal common metadata coverage', () => {
 
   it('minimal meta variant keeps example query inline and tucks dev detail behind a disclosure', () => {
     const html = renderToStaticMarkup(
-      <I18nProvider>
+      <I18nProvider initial="en">
         <PluginMetaSections
           record={pluginWithMeta({
             id: 'minimal-meta',

@@ -43,7 +43,7 @@ function renderInsideStackingContext(record: InstalledPluginRecord) {
   document.body.appendChild(host);
 
   render(
-    <I18nProvider>
+    <I18nProvider initial="en">
       <div className="composer-shell">
         <PluginDetailsModal record={record} onClose={() => {}} onUse={() => {}} />
       </div>
