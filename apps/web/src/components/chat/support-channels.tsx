@@ -17,9 +17,16 @@ import {
 
 export { SUPPORT_DISCORD_URL, SUPPORT_FEISHU_URL };
 
+/**
+ * 渠道暂时下线(2026-12-11):飞书社群 / Discord 两行先不在弹窗里露出,
+ * 等渠道确认后再放出来。恢复时把它改回 `true` 即可,下面的渠道定义原样保留。
+ */
+const SUPPORT_CHANNELS_ENABLED = false;
+
 export function supportChannels(
   t: (key: keyof Dict) => string,
 ): SupportChannel[] {
+  if (!SUPPORT_CHANNELS_ENABLED) return [];
   return [
     {
       id: 'feishu',
